@@ -1,12 +1,13 @@
 # Molnár Tamás <molnart@bibl.u-szeged.hu>, 2021.
 # Martin Brändle <martin.braendle@uzh.ch>, 2023.
+# Marton Horvath <horvath.marton.g@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-02-13T21:06:38+00:00\n"
-"PO-Revision-Date: 2023-04-21 03:49+0000\n"
-"Last-Translator: Martin Brändle <martin.braendle@uzh.ch>\n"
+"PO-Revision-Date: 2026-11-01 21:11+0000\n"
+"Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
 "Language-Team: Hungarian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "manager/hu/>\n"
 "Language: hu\n"
@@ -14,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "manager.website.information"
 msgstr "Információ"
@@ -28,13 +29,13 @@ msgstr ""
 "feltöltött egy fájlt."
 
 msgid "manager.announcements"
-msgstr "Értesítések"
+msgstr "Hirdetmények"
 
 msgid "manager.announcements.confirmDelete"
-msgstr "Biztos benne, hogy törölni akarja ezt az értesítést {$title}?"
+msgstr "Biztos benne, hogy törölni akarja ezt az hirdetményt: {$title}?"
 
 msgid "manager.announcements.create"
-msgstr "Új értesítés létrehozása"
+msgstr "Új hirdetmény létrehozása"
 
 msgid "manager.announcements.createTitle"
 msgstr "Létrehozás"
@@ -46,10 +47,10 @@ msgid "manager.announcements.datePublish"
 msgstr "Publikált"
 
 msgid "manager.announcements.deleteAnnouncement"
-msgstr "Értesítés törlése"
+msgstr "Hirdetmény törlése"
 
 msgid "manager.announcements.edit"
-msgstr "Értesítés szerkesztése"
+msgstr "Hirdetmény szerkesztése"
 
 msgid "manager.announcements.editTitle"
 msgstr "Szerkesztés"
@@ -62,14 +63,14 @@ msgstr "Lejárati dátum"
 
 msgid "manager.announcements.form.dateExpireInstructions"
 msgstr ""
-"Az értesítés eddig a dátumig lesz látható az olvasóknak. Hagyja üresen, hogy "
-"az értesítést végtelen ideig látható legyen."
+"A hirdetmény eddig a dátumig lesz látható az olvasók számára. Hagyja üresen, "
+"ha azt szeretné, hogy a hirdetmény határozatlan ideig megjelenjen."
 
 msgid "manager.announcements.form.dateExpireMonthIncompleteDate"
 msgstr "Kérem, válasszon egy évet és/vagy egy napot a lejárati hónap mellé."
 
 msgid "manager.announcements.form.dateExpireValid"
-msgstr "Kérem, egy érvényes végdátumot adjon meg az értesítésnek."
+msgstr "Kérjük, adjon meg érvényes lejárati dátumot a hirdetményhez."
 
 msgid "manager.announcements.form.dateExpireYearIncompleteDate"
 msgstr "Kérem, válasszon egy hónapot és/vagy napot a lejárati év mellé."
@@ -78,16 +79,16 @@ msgid "manager.announcements.form.description"
 msgstr "Hirdetmény"
 
 msgid "manager.announcements.form.descriptionInstructions"
-msgstr "Az értesítés teljes szövege."
+msgstr "A hirdetmény teljes szövege."
 
 msgid "manager.announcements.form.descriptionRequired"
-msgstr "Az értesítéshez leírás kötelező."
+msgstr "A hirdetmény leírásának megadása kötelező."
 
 msgid "manager.announcements.form.descriptionShortInstructions"
-msgstr "Egy rövid leírás fog megjelenni a értesítés címével."
+msgstr "A hirdetmény címe mellett megjelenő rövid leírás."
 
 msgid "manager.announcements.form.descriptionShortRequired"
-msgstr "Egy rövid értesítés leírás kötelező."
+msgstr "A hirdetmény rövid leírásának megadása kötelező."
 
 msgid "manager.announcements.form.descriptionShort"
 msgstr "Rövid leírás"
@@ -96,7 +97,7 @@ msgid "manager.announcements.form.saveAndCreateAnother"
 msgstr "Mentés és másik készítése"
 
 msgid "manager.announcements.form.titleRequired"
-msgstr "Egy értesítéscím kötelező."
+msgstr "A hirdetmény címének megadása kötelező."
 
 msgid "manager.announcements.form.title"
 msgstr "Cím"
@@ -105,10 +106,10 @@ msgid "manager.announcements.form.typeId"
 msgstr "Típus"
 
 msgid "manager.announcements.form.typeIdValid"
-msgstr "Kérem, válasszon egy érvényes értesítés típust."
+msgstr "Kérjük, válasszon érvényes hirdetménytípust."
 
 msgid "manager.announcements.noneCreated"
-msgstr "Nincsenek értesítések."
+msgstr "Még nem hoztak létre hirdetményt."
 
 msgid "manager.announcements.title"
 msgstr "Cím"
@@ -117,21 +118,21 @@ msgid "manager.announcements.type"
 msgstr "Típus"
 
 msgid "manager.announcementTypes"
-msgstr "Értesítés típusok"
+msgstr "Hirdetménytípusok"
 
 msgid "manager.announcementTypes.confirmDelete"
 msgstr ""
-"Figyelem! Minden értesítés törlődni fog a értesítés típus törlésével. Biztos "
-"benne, hogy folytatja és törli ezt az értesítéstípust?"
+"Figyelem! A hirdetménytípus törlésével az összes hozzá tartozó hirdetmény is "
+"törlődik. Biztosan folytatja, és törli ezt a hirdetménytípust?"
 
 msgid "manager.announcementTypes.create"
-msgstr "Értesítéstípus készítése"
+msgstr "Hirdetménytípus létrehozása"
 
 msgid "manager.announcementTypes.createTitle"
-msgstr "Készítés"
+msgstr "Létrehozás"
 
 msgid "manager.announcementTypes.edit"
-msgstr "Értesítéstípus szerkesztése"
+msgstr "Hirdetménytípus szerkesztése"
 
 msgid "manager.announcementTypes.editTitle"
 msgstr "Szerkesztés"
@@ -140,19 +141,19 @@ msgid "manager.announcementTypes.form.saveAndCreateAnother"
 msgstr "Mentés és másik készítése"
 
 msgid "manager.announcementTypes.form.typeNameExists"
-msgstr "Ezzel a névvel már van egy értesítéstípus."
+msgstr "Már létezik ilyen nevű hirdetménytípus."
 
 msgid "manager.announcementTypes.form.typeName"
 msgstr "Név"
 
 msgid "manager.announcementTypes.form.typeNameRequired"
-msgstr "Egy értesítéstípus név megadása kötelező."
+msgstr "A hirdetménytípus nevének megadása kötelező."
 
 msgid "manager.announcementTypes.noneCreated"
-msgstr "Nincs létrehozott értesítéstípus."
+msgstr "Még nem hoztak létre hirdetménytípust."
 
 msgid "manager.announcementTypes.typeName"
-msgstr "Értesítéstípus"
+msgstr "Hirdetménytípus"
 
 msgid "manager.dois.actions.deposit.all"
 msgstr ""
@@ -986,7 +987,7 @@ msgid "manager.setup.noTemporaryFile"
 msgstr "A feltöltött fájl nem található. Próbálja meg újra feltölteni."
 
 msgid "manager.setup.notifications"
-msgstr "Értesítés szerzői beküldésről"
+msgstr "Értesítés új kézirat benyújtásáról"
 
 msgid "manager.setup.notifications.copySpecifiedAddress"
 msgstr "Másolat küldése erre az email címre"
@@ -1037,8 +1038,8 @@ msgstr "Értesít"
 
 msgid "manager.setup.notifyUsers.description"
 msgstr ""
-"Válassza ki azokat a felhasználókat, akiknek kapniuk kell az ön e-mailes "
-"értesítéséből."
+"Válassza ki azokat a felhasználókat, akiknek e-mailes értesítést szeretne "
+"küldeni."
 
 msgid "manager.setup.notifyUsers.copyDetails"
 msgstr "Küldjön egy példányt nekem erre a címre {$email}."
@@ -3217,12 +3218,10 @@ msgstr ""
 msgid "mailable.submissionAckNotAuthor.name"
 msgstr ""
 
-#, fuzzy
 msgid "mailable.submissionAckNotAuthor.description"
 msgstr ""
-"Ha be van kapcsolva ez az email, akkor automatikusan értesítést küld azoknak "
-"a Szerzőknek, akik a benyújtás idején nem szerepelnek aktívan ennek a "
-"beküldésnek a munkafolyamatában."
+"Ezt az e-mailt a rendszer automatikusan elküldi a kézirat azon szerzőinek, "
+"akik nem maguk nyújtották be a kéziratot."
 
 msgid "mailable.discussionSubmission.name"
 msgstr ""
@@ -3858,3 +3857,8 @@ msgstr "Impresszum"
 
 msgid "plugins.importexport.common.validation"
 msgstr "Érvényesítse az XML-t mielőtt exportálja és regisztrálja."
+
+msgid "manager.announcements.notEnabled"
+msgstr ""
+"Először <a href=\"#announcements/announcement-settings\">engedélyeznie kell "
+"a hirdetményeket</a>."

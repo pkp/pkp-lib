@@ -2,7 +2,7 @@
 # Informatikaria <informatikaria@ueu.eus>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-31 12:28+0000\n"
+"PO-Revision-Date: 2026-11-01 20:09+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/grid/eu/>"
 "\n"
@@ -122,7 +122,7 @@ msgid "grid.action.moveItem"
 msgstr "Mugitu elementua"
 
 msgid "grid.action.readReview"
-msgstr "Irakurri ebaluaketa"
+msgstr "Irakurri ebaluazioa"
 
 msgid "grid.action.email"
 msgstr "Bidali mezu elektronikoa"
@@ -188,7 +188,7 @@ msgid "grid.action.decline"
 msgstr "Baztertu bidalketa hau"
 
 msgid "grid.action.externalReview"
-msgstr "Bidali bidalketa hau kanpo-ebaluaketa batera"
+msgstr "Bidali bidalketa hau kanpo-ebaluazio batera"
 
 msgid "grid.action.sendToProduction"
 msgstr "Bidali bidalketa hau ekoizpenera"
@@ -236,7 +236,7 @@ msgid "grid.action.newRound"
 msgstr "Sortu erronda berria"
 
 msgid "grid.action.viewReviewGuidelines"
-msgstr "Ikusi ebaluaketa-jarraibideak"
+msgstr "Ikusi ebaluazio-jarraibideak"
 
 msgid "grid.action.viewCompetingInterestGuidelines"
 msgstr "Ikusi interes kontrajarrien gidalerroak"
@@ -266,7 +266,7 @@ msgid "grid.action.newVersion"
 msgstr "Sortu bertsio berri bat"
 
 msgid "grid.reviewForm.title"
-msgstr "Ebaluaketa-inprimakiak"
+msgstr "Ebaluazio-inprimakiak"
 
 msgid "grid.reviewFormElement.responseItems"
 msgstr "Erantzun-aukerak"
@@ -354,7 +354,7 @@ msgstr "Zeregin osatu gabea"
 
 msgid "grid.task.status.reviewReady"
 msgstr ""
-"Ebaluaketa prest dago. Egin klik ezkerreko oharraren ikonoan, irakurtzeko."
+"Ebaluazioa prest dago. Egin klik ezkerreko oharraren ikonoan, irakurtzeko."
 
 msgid "grid.action.deleteContributor.confirmationMessage"
 msgstr ""
@@ -730,7 +730,7 @@ msgid "grid.action.selectFiles"
 msgstr "Hautatu kudeatzeko fitxategiak"
 
 msgid "grid.action.internalReview"
-msgstr "Bidali bidalketa barne-ebaluaketa batera"
+msgstr "Bidali bidalketa barne-ebaluazio batera"
 
 msgid "grid.action.addPreparedEmail"
 msgstr "Gehitu mezu elektroniko txantiloi berria"
@@ -745,7 +745,7 @@ msgid "grid.action.mergeUser"
 msgstr "Bateratu erabiltzailea"
 
 msgid "grid.action.unconsiderReview"
-msgstr "Ebaluaketa hau amaitu da, baina kontuan hartu gabe utzi dezakezu"
+msgstr "Ebaluazio hau amaitu da, baina kontuan hartu gabe utzi dezakezu"
 
 msgid "grid.userGroup.cantRemoveDefaultUserGroup"
 msgstr "{$userGroupName} rola lehenetsia da eta ezin da ezabatu."

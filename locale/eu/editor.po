@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:45+00:00\n"
-"PO-Revision-Date: 2026-10-29 06:20+0000\n"
+"PO-Revision-Date: 2026-11-01 20:09+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/editor/"
 "eu/>\n"
@@ -39,7 +39,7 @@ msgid "editor.submission.workflowDecision.submission.published"
 msgstr "Bidalketa argitaratua."
 
 msgid "editor.submission.workflowDecision.submission.reviewRound"
-msgstr "Ebaluaketa-erronda berrira bidalia."
+msgstr "Ebaluazio-erronda berrira bidalia."
 
 msgid "editor.submission.workflowDecision.submission.production"
 msgstr "Ekoizpenera bidalia."
@@ -62,11 +62,11 @@ msgid "editor.submission.workflowDecision.invalidRecipients"
 msgstr "Ezin diezu mezu elektronikorik bidali hurrengo hartzaileei: {$names}."
 
 msgid "editor.submission.workflowDecision.invalidReviewRound"
-msgstr "Ebaluaketa-erronda hau ezin izan da aurkitu."
+msgstr "Ebaluazio-erronda hau ezin izan da aurkitu."
 
 msgid "editor.submission.workflowDecision.invalidReviewRoundStage"
 msgstr ""
-"Ebaluaketa-erronda bat eman zen, baina erabaki hori ez da ebaluaketa-fasean "
+"Ebaluazio-erronda bat eman zen, baina erabaki hori ez da ebaluazio-fasean "
 "hartu."
 
 msgid "editor.submission.workflowDecision.invalidReviewRoundSubmission"
@@ -82,7 +82,7 @@ msgstr ""
 
 msgid "editor.submission.workflowDecision.requiredReviewRound"
 msgstr ""
-"Erabaki hori hartu ahal izateko, ebaluaketa-errondaren identifikatzaile bat "
+"Erabaki hori hartu ahal izateko, ebaluazio-errondaren identifikatzaile bat "
 "aurkeztu behar da."
 
 msgid "editor.submission.workflowDecision.requiredDecidingEditor"
@@ -100,13 +100,13 @@ msgstr ""
 "Ezin izan da erabaki hori aurkitu. Mesedez, eman onartutako erabaki-mota bat."
 
 msgid "editor.review.notInitiated"
-msgstr "Ebaluaketa-prozesua oraindik ez da hasi."
+msgstr "Ebaluazio-prozesua oraindik ez da hasi."
 
 msgid "editor.submission.copyediting.personalMessageToUser"
 msgstr "Erabiltzaileari mezua"
 
 msgid "editor.submission.externalReviewDescription"
-msgstr "Hautatu fitxategi hauek ebaluaketa-fasera bidaltzeko."
+msgstr "Hautatu fitxategi hauek ebaluazio-fasera bidaltzeko."
 
 msgid "editor.submission.fileAuditor.form.fileRequired"
 msgstr "Gutxienez fitxategi bat aukeratu behar duzu erabiltzaileari esleitzeko."
@@ -127,14 +127,14 @@ msgid "editor.submission.selectFiles"
 msgstr "Hautatu fitxategiak"
 
 msgid "editor.submission.revisions"
-msgstr "Ebaluaketak"
+msgstr "Zuzenketa"
 
 msgid "editor.submission.review.reviewersDescription"
 msgstr ""
 "Erabili <em>+Ebaluatzailea gehitu</em> irakurleak bidalketa-fitxategiak "
-"ebaluatzera gonbidatzeko. Liburuxka ikonoak ebaliaketa bat bidali dela "
+"ebaluatzera gonbidatzeko. Liburuxka ikonoak ebaluazio bat bidali dela "
 "adierazten du eta <em>Onartua</em> marka jarriko zaio kontsultatu ondoren. "
-"Ebaluaketa atzeratuak daudenean, gutun-azal gorri baten ikonoarekin agertzen "
+"Ebaluazio atzeratuak daudenean, gutun-azal gorri baten ikonoarekin agertzen "
 "da ebaluatzaileak gogorarazteko."
 
 msgid "editor.submission.addReviewer"
@@ -150,7 +150,7 @@ msgid "editor.submission.fileList.includeAllStages"
 msgstr "Bistaratu lan-fluxuaren fase eskuragarri guztietako fitxategiak."
 
 msgid "editor.submission.review.currentFiles"
-msgstr "{$round}. errondako uneko ebaluaketa-fitxategiak"
+msgstr "{$round}. errondako uneko ebaluazio-fitxategiak"
 
 msgid "editor.submission.backToSearch"
 msgstr "Itzuli bilaketara"
@@ -171,10 +171,10 @@ msgid "editor.review.reinstateReviewer"
 msgstr "Berrezarri ebaluatzailea"
 
 msgid "editor.review.resendRequestReviewer"
-msgstr "Birbidali ebaluaketa-eskaera"
+msgstr "Birbidali Ebaluazio-eskaera"
 
 msgid "editor.submissionReview.reviewType"
-msgstr "Ebaluaketa mota"
+msgstr "Ebaluazio mota"
 
 msgid "editor.submissionReview.sendEmail"
 msgstr ""
@@ -203,7 +203,7 @@ msgid "editor.submissionReview.restrictFiles.hide"
 msgstr "Itxi fitxategien hautaketa"
 
 msgid "editor.submissionReview.editReview"
-msgstr "Editatu ebaluaketa"
+msgstr "Editatu Ebaluazioa"
 
 msgid "editor.review.anonymousReviewer"
 msgstr "Ebaluatzaile anonimoa"
@@ -218,40 +218,40 @@ msgid "editor.review.uploadRevision"
 msgstr "Igo zuzenketa"
 
 msgid "editor.review.newReviewRound"
-msgstr "Ebaluaketa-erronda berria behar da"
+msgstr "Ebaluazio-erronda berria behar da"
 
 msgid "editor.review.NotifyAuthorRevisions"
 msgstr ""
-"Zuzenketak ez dira parekideen ebaluaketa-erronda berri baten menpe egongo."
+"Zuzenketak ez dira parekideen ebaluazio-erronda berri baten menpe egongo."
 
 msgid "editor.review.NotifyAuthorResubmit"
-msgstr "Zuzenketak parekideen ebaluaketa-erronda berri baten menpe egongo dira."
+msgstr "Zuzenketak parekideen ebaluazio-erronda berri baten menpe egongo dira."
 
 msgid "editor.review.NotifyAuthorRevisions.recommendation"
 msgstr ""
-"Zuzeketak ez dira parekideen ebaluaketa-erronda berri baten menpe egon behar."
+"Zuzeketak ez dira parekideen ebaluazio-erronda berri baten menpe egon behar."
 
 msgid "editor.review.NotifyAuthorResubmit.recommendation"
 msgstr ""
-"Ebaliaketak parekideen ebaluaketa-erronda berri baten menpe egon behar dira."
+"Ebaluazio parekideen ebaluazio-erronda berri baten menpe egon behar dira."
 
 msgid "editor.review.dateAccepted"
-msgstr "Ebaluaketaren onarpen-data"
+msgstr "Ebaluazioaren onarpen-data"
 
 msgid "editor.review.reviewsAdded"
-msgstr "Mezuaren gorputzari ebaluaketak gehitu zaizkio."
+msgstr "Mezuaren gorputzari ebaluazioak gehitu zaizkio."
 
 msgid "editor.review.noReviews"
-msgstr "Ez dago pareen ebaluaketarik inportatzeko"
+msgstr "Ez dago pareen ebaluaziorik inportatzeko"
 
 msgid "editor.review.reminder"
-msgstr "Ebaluaketaren gogorarazlea"
+msgstr "Ebaluazioaren gogorarazlea"
 
 msgid "editor.review.thankReviewer"
 msgstr "Eskerrak eman ebaluatzaileari"
 
 msgid "editor.review.reminderError"
-msgstr "Errorea ebaluaketa-abisua bidaltzean"
+msgstr "Errorea ebaluazio-abisua bidaltzean"
 
 msgid "editor.review.thankReviewerError"
 msgstr "Errorea ebaluatzaileari eskerrak emateko mezua bidaltzean"
@@ -263,10 +263,10 @@ msgid "editor.review.sendReminder"
 msgstr "Bidali abisua"
 
 msgid "editor.review.readReview"
-msgstr "Irakurri ebaluaketa"
+msgstr "Irakurri Ebaluazioa"
 
 msgid "editor.review.readNewReview"
-msgstr "Irakurri ebaluaketa berria"
+msgstr "Irakurri Ebaluazio berria"
 
 msgid "editor.review.responseDue"
 msgstr "Erantzuteko epea: {$date}"
@@ -284,28 +284,28 @@ msgid "editor.review.requestCancelled"
 msgstr "Eskaera ezeztatua"
 
 msgid "editor.review.requestDeclined.tooltip"
-msgstr "Ebaluatzaileak ebaluaketa-eskaera hau ukatu du."
+msgstr "Ebaluatzaileak ebaluazio-eskaera hau ukatu du."
 
 msgid "editor.review.requestCancelled.tooltip"
-msgstr "Editoreak ebaluaketa-eskaera hau ezeztatu du."
+msgstr "Editoreak ebaluazio-eskaera hau ezeztatu du."
 
 msgid "editor.review.revertDecision"
 msgstr "Erabakia atzera botatzea"
 
 msgid "editor.review.reviewDue"
-msgstr "Ebaluaketaren epea: {$date}"
+msgstr "Ebaluazioaren epea: {$date}"
 
 msgid "editor.review.reviewDueDate"
 msgstr "Ebaluazioaren Epemuga"
 
 msgid "editor.review.reviewCompleted"
-msgstr "Ebaluaketa osatua"
+msgstr "Ebaluazioa osatua"
 
 msgid "editor.review.reviewConfirmed"
-msgstr "Ebaluaketa baieztatua"
+msgstr "Ebaluazioa baieztatua"
 
 msgid "editor.review.reviewSubmitted"
-msgstr "Ebaluaketa bidalia"
+msgstr "Ebaluazioa bidalia"
 
 msgid "editor.review.reviewerThanked"
 msgstr "Ebaluatzaileari eskerrak eman zaizkio"
@@ -321,7 +321,7 @@ msgstr "Ebaluatzailearen balorazioa"
 
 msgid "editor.review.rateReviewer.description"
 msgstr ""
-"Baloratu emandako ebaluaketaren kalitatea. Balorazio hau ez da partekatuko "
+"Baloratu emandako ebaluazioaren kalitatea. Balorazio hau ez da partekatuko "
 "ebaluatzailearekin."
 
 msgid "editor.review.reviewerRating.none"
@@ -342,7 +342,7 @@ msgstr ""
 
 msgid "editor.review.errorResendingReviewerRequest"
 msgstr ""
-"Errore bat gertatu da ebaluatzaileari ebaluaketa-gonbidapena berriz "
+"Errore bat gertatu da ebaluatzaileari ebaluazio-gonbidapena berriz "
 "aztertzeko eskatzean. Mesedez, saiatu berriro."
 
 msgid "editor.review.userGroupSelect"
@@ -350,22 +350,22 @@ msgstr "Erregistratu erabiltzailea ebaluatzaileen erabiltzaile-talde honetan"
 
 msgid "editor.review.unconsiderReviewText"
 msgstr ""
-"Ebaluaketa hori kontuan hartu gabe gisa markatu nahi duzu? Ebaluaketaren "
+"Ebaluazio hori kontuan hartu gabe gisa markatu nahi duzu? Ebaluazioaren "
 "historia gordeko da."
 
 msgid "editor.review.unconsiderReview"
-msgstr "Ez hartu kontuan ebaluaketa hau"
+msgstr "Ez hartu kontuan ebaluazio hau"
 
 msgid "editor.review.readConfirmation"
 msgstr ""
-"Ebaluaketa hori irakurri ondoren, sakatu \"Berretsi\", ebaluaketa-prozesuak "
-"aurrera jarrai dezakeela adierazteko. Ebaluatzaileak bere ebaluaketa beste "
+"Ebaluazio hori irakurri ondoren, sakatu \"Berretsi\", ebaluazio-prozesuak "
+"aurrera jarrai dezakeela adierazteko. Ebaluatzaileak bere ebaluazioa beste "
 "nonbait bidali badu, fitxategia igo dezakezu behean eta ondoren \"Berretsi\" "
 "sakatu jarraitzeko."
 
 msgid "editor.discussion.errorAnonymousParticipants"
 msgstr ""
-"Ezin da eztabaida bat sortu hautatutako parte-hartzaileekin, ebaluaketa-"
+"Ezin da eztabaida bat sortu hautatutako parte-hartzaileekin, ebaluazio-"
 "prozesuaren anonimotasunean eragina izango lukeelako."
 
 msgid "editor.discussion.errorNotStageParticipant"
@@ -420,7 +420,7 @@ msgstr ""
 "batzuk zerrendara gehitu daitezke Igo fitxategia estekan klik eginez."
 
 msgid "editor.review"
-msgstr "Ebaluaketa"
+msgstr "Ebaluazioa"
 
 msgid "editor.review.reviewDetails"
 msgstr "Berrikusi xehetasunak"
@@ -429,7 +429,7 @@ msgid "editor.review.noReviewFilesUploaded"
 msgstr "Ez da fitxategirik igo"
 
 msgid "editor.review.noReviewFilesUploaded.details"
-msgstr "Ez duzu ebaluaketa-fitxategirik kargatu."
+msgstr "Ez duzu ebaluazio-fitxategirik kargatu."
 
 msgid "editor.review.emailReviewer"
 msgstr "Bidali mezu elektronikoa ebaluatzaileari"
@@ -453,18 +453,18 @@ msgid "editor.submissionReview.recordRecommendation.skipEmail"
 msgstr "Ez bidali mezu elektronikorik editoreei."
 
 msgid "editor.submissionReview.recordRecommendation.createDiscussion"
-msgstr "Sortu ebaluaketa-eztabaida bat gomendio horri buruz."
+msgstr "Sortu ebaluazio-eztabaida bat gomendio horri buruz."
 
 msgid "editor.submissionReview.recordRecommendation.skipDiscussion"
-msgstr "Ez sortu ebaluaketa-eztabaidarik."
+msgstr "Ez sortu ebaluazio-eztabaidarik."
 
 msgid "editor.submission.newRoundDescription"
 msgstr ""
-"Bidalketa honetarako ebaluaketa-erronda berri bat sortzera zoaz. Jarraian, "
-"beste ebaluaketa-errondetan erabili ez diren fitxategiak zerrendatzen dira."
+"Bidalketa honetarako ebaluazio-erronda berri bat sortzera zoaz. Jarraian, "
+"beste ebaluazio-errondetan erabili ez diren fitxategiak zerrendatzen dira."
 
 msgid "editor.submission.createNewRound"
-msgstr "Sortu ebaluaketa-erronda berri bat"
+msgstr "Sortu ebaluazio-erronda berri bat"
 
 msgid "editor.article.reviewForms"
 msgstr "Ebaluazio-inprimakiak"
@@ -641,7 +641,7 @@ msgid "editor.review.download"
 msgstr "Deskargatu ebaluazio-inprimakia"
 
 msgid "editor.review.reviewViewed"
-msgstr "Ebaluaketa ikusia"
+msgstr "Ebaluazioa ikusia"
 
 msgid "editor.submission.viewSummary"
 msgstr "Laburpena"
@@ -651,12 +651,12 @@ msgstr "Egilearen erakunde bera"
 
 msgid "editor.review.importantDates.notice"
 msgstr ""
-"Ebaluaketaren epemugak erantzunaren epemugaren berdina edo handiagoa izan "
+"Ebaluazioaren epemugak erantzunaren epemugaren berdina edo handiagoa izan "
 "behar du."
 
 msgid "editor.review.errorAddingReviewer.dateValidationFailed"
 msgstr ""
-"Errore bat gertatu da ebaluatzailea gehitzean, ebaluaketaren amaiera-datak "
+"Errore bat gertatu da ebaluatzailea gehitzean, ebaluazioaren amaiera-datak "
 "erantzunen amaiera-dataren berdina edo handiagoa izan behar baitu."
 
 msgid "editor.review.logResponse.form.option.declined"

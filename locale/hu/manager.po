@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-02-13T21:06:38+00:00\n"
-"PO-Revision-Date: 2026-11-02 22:35+0000\n"
+"PO-Revision-Date: 2026-11-02 22:55+0000\n"
 "Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
 "Language-Team: Hungarian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "manager/hu/>\n"
@@ -290,94 +290,117 @@ msgid "manager.dois.status.error.filterTitle"
 msgstr "Hibás"
 
 msgid "manager.dois.status.stale"
-msgstr ""
+msgstr "Szinkronizálás szükséges"
 
 msgid "manager.dois.filters.doiAssigned"
-msgstr ""
+msgstr "DOI hozzárendelve"
 
 msgid "manager.dois.status.needsDoi.description"
-msgstr ""
+msgstr "Az összes DOI-val nem rendelkező tétel."
 
 msgid "manager.dois.filters.doiAssigned.description"
-msgstr ""
+msgstr "Az összes DOI-val rendelkező tétel."
 
 msgid "manager.dois.status.unregistered.description"
 msgstr ""
+"Az összes olyan megjelentetett, DOI-val rendelkező tétel, amelynek "
+"metaadatait még nem küldték el regisztrálásra egy regisztrációs ügynökséghez."
 
 msgid "manager.dois.status.submitted.description"
 msgstr ""
+"Az összes olyan tétel, amelynek metaadatait már elküldték egy regisztrációs "
+"ügynökséghez."
 
 msgid "manager.dois.status.registered.description"
 msgstr ""
+"Az összes olyan tétel, amelyet regisztráltak egy regisztrációs ügynökségnél, "
+"vagy manuálisan regisztráltként jelöltek meg."
 
 msgid "manager.dois.status.error.description"
-msgstr ""
+msgstr "Az összes olyan tétel, amelynek regisztrálása során hiba történt."
 
 msgid "manager.dois.status.stale.description"
 msgstr ""
+"Az összes olyan tétel, amelyet a DOI-metaadatok legutóbbi regisztrációja óta "
+"újra megjelentettek. Ezek metaadatait ismételten el kell küldeni a "
+"regisztrációs ügynökséghez, hogy a nyilvántartásban szereplő rekordok "
+"frissüljenek."
 
 msgid "manager.dois.update.failedCreation"
-msgstr ""
+msgstr "A DOI-k frissítése sikertelen"
 
 msgid "manager.dois.update.partialFailure"
-msgstr ""
+msgstr "Néhány DOI-t nem sikerült frissíteni"
 
 msgid "manager.dois.notification.exportSuccess"
-msgstr ""
+msgstr "A tételek exportálása sikeres volt"
 
 msgid "manager.dois.notification.markRegisteredSuccess"
-msgstr ""
+msgstr "A tételek sikeresen regisztráltként lettek megjelölve"
 
 msgid "manager.dois.notification.markUnregisteredSuccess"
-msgstr ""
+msgstr "A tételek sikeresen nem regisztráltként lettek megjelölve"
 
 msgid "manager.dois.notification.markStaleSuccess"
-msgstr ""
+msgstr "A tételeket sikeresen szinkronizálást igénylőként jelöltük meg"
 
 msgid "manager.dois.notification.assignDoisSuccess"
-msgstr ""
+msgstr "A tételekhez sikeresen hozzárendeltük az új DOI-kat"
 
 msgid "manager.dois.notification.depositQueuedSuccess"
-msgstr ""
+msgstr "A tételek DOI-metaadatait sikeresen elküldtük regisztrálásra"
 
 msgid "manager.dois.help.statuses.title"
-msgstr ""
+msgstr "DOI-k állapota"
 
 msgid "manager.dois.settings.relocated"
 msgstr ""
+"A DOI-k kezelése másik helyre került. Kérjük, keresse fel a <a href=\""
+"{$doiManagementUrl}\">DOI-k kezelése</a> és a <a href=\"{$doiSettingsUrl"
+"}\">DOI-beállítások</a> oldalt."
 
 msgid "manager.dois.settings.prefixRequired"
 msgstr ""
+"A DOI-k hozzárendeléséhez meg kell adnia az Önnek kiosztott DOI-prefixet. <a "
+"href=\"{$doiSettingsUrl}\">DOI-prefix megadása</a>."
 
 msgid "doi.exceptions.missingPrefix"
 msgstr ""
+"A rendszer megpróbált DOI-t létrehozni, de ehhez meg kell adni a folyóirat "
+"DOI-prefixét."
 
 msgid "manager.genres.alertDelete"
 msgstr ""
+"Az összetevő törlése előtt az összes hozzá tartozó kéziratfájlt egy másik "
+"összetevőhöz kell rendelni."
 
 msgid "manager.institutions.edit"
-msgstr ""
+msgstr "Intézmény szerkesztése"
 
 msgid "manager.institutions.form.ror"
-msgstr ""
+msgstr "ROR"
 
 msgid "manager.institutions.form.ror.description"
-msgstr ""
+msgstr "Az intézmény ROR-azonosítója (Research Organization Registry)."
 
 msgid "manager.institutions.form.ipRanges"
-msgstr ""
+msgstr "IP-címtartományok"
 
 msgid "manager.institutions.form.ipRangesInstructions"
 msgstr ""
+"Érvényes értékként megadható egy IP-cím (pl. 142.58.103.1), egy IP-"
+"címtartomány (pl. 142.58.103.1 - 142.58.103.4), egy helyettesítő karaktert "
+"('*') tartalmazó IP-címtartomány (pl. 142.58.*.*), valamint egy CIDR-"
+"jelöléssel megadott IP-címtartomány (pl. 142.58.100.0/24)."
 
 msgid "manager.institutions.deleteInstitution"
-msgstr ""
+msgstr "Intézmény törlése"
 
 msgid "manager.institutions.confirmDelete"
-msgstr ""
+msgstr "Biztosan folytatni szeretné, és törli ezt az intézményt?"
 
 msgid "manager.institutions.invalidIPRange"
-msgstr ""
+msgstr "Érvénytelen IP-címtartomány"
 
 msgid "manager.publication.submissionStage"
 msgstr "Beküldés"
@@ -401,13 +424,17 @@ msgid "manager.publication.reviewReminders.success"
 msgstr "A szakmai lektorálási emlékeztető részletei frissítve."
 
 msgid "manager.dois.title"
-msgstr ""
+msgstr "DOI-k"
 
 msgid "manager.dois.registrationAgency.errorMessagePreamble"
 msgstr ""
+"A(z) {$registrationAgency} regisztrációs ügynökség az alábbi hibaüzenetet "
+"küldte, amely részletes tájékoztatást ad a hiba okáról:"
 
 msgid "manager.dois.registrationAgency.registeredMessagePreamble"
 msgstr ""
+"A(z) {$registrationAgency} regisztrációs ügynökség az alábbi üzenetet "
+"küldte, amely részletes tájékoztatást ad a regisztrációról:"
 
 msgid "manager.emails.addEmail"
 msgstr "Email sablon hozzáadása"
@@ -763,43 +790,55 @@ msgid "manager.roles"
 msgstr "Szerepkörök"
 
 msgid "manager.setup.statistics"
-msgstr ""
+msgstr "Statisztikák"
 
 msgid "manager.settings.statistics.geoUsageStats"
-msgstr ""
+msgstr "Földrajzi statisztikák"
 
 msgid "manager.settings.statistics.geoUsageStats.description"
 msgstr ""
+"Válassza ki, milyen részletességű földrajzi használati statisztikákat "
+"szeretne gyűjteni. A részletesebb földrajzi statisztikák jelentősen "
+"megnövelhetik az adatbázis méretét, és ritka esetekben veszélyeztethetik a "
+"látogatók anonimitását."
 
 msgid "manager.settings.statistics.geoUsageStats.disabled"
-msgstr ""
+msgstr "Ne gyűjtson földrajzi adatokat"
 
 msgid "manager.settings.statistics.geoUsageStats.countryLevel"
-msgstr ""
+msgstr "A látogató országának rögzítése"
 
 msgid "manager.settings.statistics.geoUsageStats.regionLevel"
-msgstr ""
+msgstr "A látogató országának és régiójának rögzítése"
 
 msgid "manager.settings.statistics.geoUsageStats.cityLevel"
-msgstr ""
+msgstr "A látogató országának, régiójának és városának rögzítése"
 
 msgid "manager.settings.statistics.institutionUsageStats"
-msgstr ""
+msgstr "Intézményi statisztikák"
 
 msgid "manager.settings.statistics.institutionUsageStats.description"
 msgstr ""
+"Engedélyezze az intézményi statisztikákat, ha intézményenként szeretne "
+"használati adatokat gyűjteni. Az engedélyezést követően minden nyomon "
+"követni kívánt intézményhez be kell állítania a megfelelő IP-"
+"címtartományokat."
 
 msgid "manager.settings.statistics.institutionUsageStats.enable"
-msgstr ""
+msgstr "Intézményi statisztikák engedélyezése"
 
 msgid "manager.settings.statistics.publicSushiApi"
-msgstr ""
+msgstr "Nyilvános API"
 
 msgid "manager.settings.statistics.publicSushiApi.description"
 msgstr ""
+"A COUNTER SUSHI statisztikákhoz tartozó API-végpontok hozzáférésének "
+"szabályozása. Ha a jelölőnégyzet nincs bejelölve, az API-hoz csak az "
+"adminisztrátori vagy menedzseri szerepkörrel rendelkező felhasználók "
+"férhetnek hozzá."
 
 msgid "manager.settings.statistics.publicSushiApi.public"
-msgstr ""
+msgstr "A COUNTER SUSHI statisztikák nyilvánossá tétele"
 
 #, fuzzy
 msgid "manager.statistics.reports"
@@ -3891,3 +3930,67 @@ msgid "manager.announcements.notEnabled"
 msgstr ""
 "Először <a href=\"#announcements/announcement-settings\">engedélyeznie kell "
 "a hirdetményeket</a>."
+
+msgid "manager.language.websiteLanguages"
+msgstr "A weboldal nyelvei"
+
+msgid "manager.language.submissionLanguages"
+msgstr "A kéziratok nyelvei"
+
+msgid "manager.language.gridAction.addLangauage"
+msgstr "Nyelvek hozzáadása/eltávolítása"
+
+msgid "manager.language.submissionMetadata"
+msgstr "Metaadatok"
+
+msgid "manager.language.submission.form.description"
+msgstr "Válassza ki a kéziratok és a metaadatok nyelveit."
+
+msgid "manager.language.submission.from.error"
+msgstr "Legalább egy nyelvet ki kell választani."
+
+msgid "manager.statistics.counterR5"
+msgstr "COUNTER R5"
+
+msgid "manager.statistics.counterR5Reports"
+msgstr "COUNTER R5-jelentések"
+
+msgid "manager.statistics.counterR5Reports.usageNotPossible"
+msgstr "Még nem állnak rendelkezésre COUNTER R5 használati statisztikák."
+
+msgid "manager.highlights.add"
+msgstr "Kiemelt tartalom hozzáadása"
+
+msgid "manager.highlights.confirmDelete"
+msgstr ""
+"Biztosan törölni szeretné a következőt: {$title}? Ez a művelet nem vonható "
+"vissza."
+
+msgid "manager.highlights.delete"
+msgstr "Kiemelt tartalom törlése"
+
+msgid "manager.highlights.edit"
+msgstr "Kiemelt tartalom szerkesztése"
+
+msgid "manager.highlights.image"
+msgstr "Kép"
+
+msgid "manager.highlights.url.description"
+msgstr ""
+"A kiemelt tartalomban megjelenő gomb teljes URL-címe, a https:// előtaggal "
+"együtt."
+
+msgid "manager.highlights.urlText"
+msgstr "Gomb felirata"
+
+msgid "manager.image"
+msgstr "Kép"
+
+msgid "manager.highlights.urlText.description"
+msgstr "A kiemelt tartalomban megjelenő gomb felirata, például \"Bővebben\"."
+
+msgid "manager.statistics.counterR5Reports.description"
+msgstr ""
+"Az egyes jelentésekről további információkat a <a href=\"https://cop5."
+"projectcounter.org/en/5.0.3/04-reports/index.html\" target=\"_new\">COUNTER "
+"5.0.3 dokumentációjában</a> talál."

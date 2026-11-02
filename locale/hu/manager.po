@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-02-13T21:06:38+00:00\n"
-"PO-Revision-Date: 2026-11-01 21:11+0000\n"
+"PO-Revision-Date: 2026-11-02 22:35+0000\n"
 "Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
 "Language-Team: Hungarian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "manager/hu/>\n"
@@ -156,109 +156,138 @@ msgid "manager.announcementTypes.typeName"
 msgstr "Hirdetménytípus"
 
 msgid "manager.dois.actions.deposit.all"
-msgstr ""
+msgstr "Összes DOI regisztrálása"
 
 msgid "manager.dois.actions.deposit.label"
-msgstr ""
+msgstr "DOI-k regisztrálása"
 
 msgid "manager.dois.actions.deposit.prompt"
 msgstr ""
+"Ön {$count} tétel DOI-metaadatait készül elküldeni a(z) {$registrationAgency}"
+" regisztrációs ügynökségnek. Biztosan el szeretné küldeni ezeket a "
+"rekordokat?"
 
 msgid "manager.dois.actions.markRegistered.label"
-msgstr ""
+msgstr "DOI-k megjelölése regisztráltként"
 
 msgid "manager.dois.actions.markRegistered.prompt"
 msgstr ""
+"Ön {$count} tétel DOI-metaadatait tartalmazó rekordot készül regisztráltként "
+"megjelölni. Biztosan regisztráltként szeretné megjelölni ezeket a rekordokat?"
 
 msgid "manager.dois.actions.markUnregistered.label"
-msgstr ""
+msgstr "DOI-k megjelölése nem regisztráltként"
 
 msgid "manager.dois.actions.markUnregistered.prompt"
 msgstr ""
+"Ön {$count} tétel DOI-metaadatait tartalmazó rekordot készül nem "
+"regisztráltként megjelölni. Biztosan nem regisztráltként szeretné megjelölni "
+"ezeket a rekordokat?"
 
 msgid "manager.dois.actions.markStale.label"
-msgstr ""
+msgstr "DOI-k megjelölése szinkronizálást igénylőként"
 
 msgid "manager.dois.actions.markStale.prompt"
 msgstr ""
+"Ön {$count} tétel DOI-metaadatait tartalmazó rekordot készül szinkronizálást "
+"igénylőként megjelölni. Ez az állapot csak a korábban már beküldött DOI-k "
+"esetében alkalmazható. Biztosan elavultként szeretné megjelölni ezeket a "
+"rekordokat?"
 
 msgid "manager.dois.actions.export.label"
-msgstr ""
+msgstr "DOI-k exportálása"
 
 msgid "manager.dois.actions.export.prompt"
 msgstr ""
+"Ön {$count} tétel DOI-metaadatait tartalmazó rekordot készül exportálni a(z) "
+"{$registrationAgency} regisztrációs ügynökség számára. Biztosan exportálni "
+"szeretné ezeket a rekordokat?"
 
 msgid "manager.dois.actions.assign.label"
-msgstr ""
+msgstr "DOI-k hozzárendelése"
 
 msgid "manager.dois.actions.assign.prompt"
 msgstr ""
+"Ön {$count} tételhez készül új DOI-t hozzárendelni, amennyiben a tétel "
+"jogosult DOI-ra, és még nem rendelkezik DOI-val. Biztosan hozzá szeretné "
+"rendelni a DOI-kat ezekhez a tételekhez?"
 
 msgid "manager.dois.actions.depositAll.label"
-msgstr ""
+msgstr "Az összes DOI regisztrálása"
 
 msgid "manager.dois.actions.depositAll.prompt"
 msgstr ""
+"Ön az összes még be nem küldött DOI-metaadatrekord regisztrálását készül "
+"ütemezni a(z) {$registrationAgency} regisztrációs ügynökségnél. Csak a már "
+"megjelentetett, DOI-val rendelkező tételek metaadatait küldi el a rendszer. "
+"Az egyes tételek állapota a válasz beérkezésekor frissül. Biztosan ütemezni "
+"szeretné az összes érintett tétel DOI-metaadatainak beküldését?"
 
 msgid "manager.dois.actions.description"
-msgstr ""
+msgstr "Művelet végrehajtása {$count} kijelölt tételen."
 
 msgid "manager.dois.actions.bulkActions"
-msgstr ""
+msgstr "Csoportos műveletek"
 
 msgid "manager.dois.depositStatus"
-msgstr ""
+msgstr "Regisztráció állapota"
 
 msgid "manager.dois.publicationStatus"
-msgstr ""
+msgstr "Megjelenési állapot"
 
 msgid "manager.dois.registration.submittedDescription"
 msgstr ""
+"A tétel metaadatait elküldtük a(z) {$registrationAgency} regisztrációs "
+"ügynökségnek."
 
 msgid "manager.dois.registration.manuallyMarkedRegistered"
-msgstr ""
+msgstr "A tételt manuálisan regisztrálták egy regisztrációs ügynökségnél."
 
 msgid "manager.dois.registration.notSubmittedDescription"
 msgstr ""
+"A tétel metaadatait még nem küldtük el a(z) {$registrationAgency} "
+"regisztrációs ügynökségnek."
 
 msgid "manager.dois.registration.notPublishedDescription"
 msgstr ""
+"A tétel DOI-metaadatai csak a megjelenést követően küldhetők be "
+"regisztrálásra."
 
 msgid "manager.dois.registration.viewError"
-msgstr ""
+msgstr "Hiba megtekintése"
 
 msgid "manager.dois.registration.viewError.title"
-msgstr ""
+msgstr "Regisztrációs hibaüzenet"
 
 msgid "manager.dois.registration.viewRecord"
-msgstr ""
+msgstr "Rekord megtekintése"
 
 msgid "manager.dois.registration.viewRecord.title"
-msgstr ""
+msgstr "Sikeres regisztrációról szóló üzenet"
 
 msgid "manager.dois.update.success"
-msgstr ""
+msgstr "A DOI(-k) frissítése sikeres volt"
 
 msgid "manager.dois.registration.depositDois"
-msgstr ""
+msgstr "DOI-k regisztrálása"
 
 msgid "manager.dois.status.needsDoi"
-msgstr ""
+msgstr "DOI hozzárendelése szükséges"
 
 msgid "manager.dois.status.unregistered"
-msgstr ""
+msgstr "Nem regisztrált"
 
 msgid "manager.dois.status.submitted"
-msgstr ""
+msgstr "Beküldve"
 
 msgid "manager.dois.status.registered"
-msgstr ""
+msgstr "Regisztrálva"
 
 msgid "manager.dois.status.error"
-msgstr ""
+msgstr "Hiba"
 
 msgid "manager.dois.status.error.filterTitle"
-msgstr ""
+msgstr "Hibás"
 
 msgid "manager.dois.status.stale"
 msgstr ""

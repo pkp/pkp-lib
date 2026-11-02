@@ -1,11 +1,12 @@
 # Molnár Tamás <molnart@bibl.u-szeged.hu>, 2021, 2022, 2024.
+# Marton Horvath <horvath.marton.g@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-02-13T21:06:38+00:00\n"
-"PO-Revision-Date: 2024-02-01 09:12+0000\n"
-"Last-Translator: Molnár Tamás <molnart@bibl.u-szeged.hu>\n"
+"PO-Revision-Date: 2026-11-02 22:35+0000\n"
+"Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
 "Language-Team: Hungarian <http://translate.pkp.sfu.ca/projects/pkp-lib/admin/"
 "hu/>\n"
 "Language: hu\n"
@@ -263,7 +264,7 @@ msgid "admin.job.processLogFile.invalidLogEntry.representationId"
 msgstr "A Representation ID nem egész szám."
 
 msgid "admin.job.processLogFile.invalidLogEntry.assocType"
-msgstr ""
+msgstr "Az asszociatív tömb típusa nem támogatott."
 
 msgid "admin.job.processLogFile.invalidLogEntry.fileType"
 msgstr "A fájltípus nem támogatott."
@@ -284,6 +285,8 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
+"A naplófájlok feldolgozását és a statisztikai adatok tárolását végző "
+"háttérfeladatok elindítását kezdeményeztük."
 
 msgid "admin.server.apacheVersion"
 msgstr "Apache verzió"
@@ -373,9 +376,11 @@ msgstr "Rendszer információ"
 
 msgid "admin.systemInformation.description"
 msgstr ""
+"Az alkalmazás és a szerver verziójára, valamint konfigurációs beállításaira "
+"vonatkozó információk megtekintése."
 
 msgid "admin.systemInformation.view"
-msgstr ""
+msgstr "Rendszerinformációk megtekintése"
 
 msgid "admin.versionBuild"
 msgstr "Felépítés"
@@ -437,45 +442,76 @@ msgstr "Fájltöltő"
 
 msgid "admin.error.gzDecompressFile.gzopen"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található GZ-forrásfájlt nem sikerült megnyitni a gzopen függvénnyel."
 
 msgid "admin.error.gzDecompressFile.fopen"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} célfájlt nem sikerült "
+"megnyitni az fopen függvénnyel."
 
 msgid "admin.error.gzDecompressFile.gzread"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$file} GZ-forrásfájlt nem sikerült "
+"beolvasni a gzread függvénnyel."
 
 msgid "admin.error.gzDecompressFile.fwrite"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} célfájlba nem sikerült "
+"írni az fwrite függvénnyel."
 
 msgid "admin.error.gzDecompressFile.fclose"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} megnyitott célfájlt nem "
+"sikerült bezárni az fclose függvénnyel."
 
 msgid "admin.error.gzDecompressFile.gzclose"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található megnyitott GZ-forrásfájlt nem sikerült bezárni a gzclose "
+"függvénnyel."
 
 msgid "admin.error.gzDecompressFile.unlink"
 msgstr ""
+"Nem sikerült kicsomagolni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található, már kicsomagolt GZ-forrásfájlt nem sikerült törölni az unlink "
+"függvénnyel."
 
 msgid "admin.error.gzCompressFile.gzopen"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található GZ-célfájlt nem sikerült megnyitni a gzopen függvénnyel."
 
 msgid "admin.error.gzCompressFile.fopen"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} forrásfájlt nem sikerült "
+"megnyitni az fopen függvénnyel."
 
 msgid "admin.error.gzCompressFile.fread"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} forrásfájlt nem sikerült "
+"beolvasni az fread függvénnyel."
 
 msgid "admin.error.gzCompressFile.gzwrite"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található GZ-célfájlba nem sikerült írni a gzwrite függvénnyel."
 
 msgid "admin.error.gzCompressFile.fclose"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} megnyitott forrásfájlt nem "
+"sikerült bezárni az fclose függvénnyel."
 
 msgid "admin.error.gzCompressFile.gzclose"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található megnyitott GZ-célfájlt nem sikerült bezárni a gzclose függvénnyel."
 
 msgid "admin.error.gzCompressFile.unlink"
 msgstr ""
+"Nem sikerült tömöríteni a fájlt. A(z) {$filePath} elérési útvonalon "
+"található, már tömörített forrásfájlt nem sikerült törölni az unlink "
+"függvénnyel."
 
 msgid "admin.languages.noLocalesToDownload"
 msgstr "Nincsenek elérhető nyelvi fájlok letöltésre."
@@ -491,6 +527,8 @@ msgstr "Elérhető parancsok ehhez a `{$namespace}` névtérhez:"
 
 msgid "admin.cli.tool.jobs.maintenance.message"
 msgstr ""
+"A várakozó feladatok nem futtathatók, mert az alkalmazás karbantartási "
+"üzemmódban van."
 
 msgid "admin.cli.tool.jobs.available.options.list.description"
 msgstr ""
@@ -508,6 +546,9 @@ msgstr "Tesztfeladat hozzáadása az alapértelmezett várólistához"
 
 msgid "admin.cli.tool.jobs.available.options.work.description"
 msgstr ""
+"Egy folyamatosan futó háttérfolyamat indítása, amely megszakítás nélkül "
+"dolgozza fel a várakozó feladatokat. A parancshoz tartozó beállítások "
+"megtekintéséhez használja a --help kapcsolót."
 
 msgid "admin.cli.tool.jobs.available.options.failed.description"
 msgstr ""
@@ -692,7 +733,7 @@ msgid "admin.jobs.list.exception"
 msgstr ""
 
 msgid "admin.jobs.list.actions"
-msgstr ""
+msgstr "Műveletek"
 
 msgid "admin.jobs.failedAt"
 msgstr ""
@@ -845,3 +886,101 @@ msgstr ""
 #~ msgstr ""
 #~ "Érvénytelen az oldal logo képformátuma. Az elfogadott formátumok: .gif, ."
 #~ "jpg vagy .png."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset"
+msgstr "A ROR-nyilvántartás adatállományának gyorsítótár-frissítése"
+
+msgid "admin.settings.sharedReviewerStatistics.disable"
+msgstr "Az összesített lektori statisztikák letiltása"
+
+msgid "admin.settings.sharedReviewerStatistics"
+msgstr "Lektori statisztikák"
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.checksum"
+msgstr ""
+"A ROR-nyilvántartás adatállományának frissítése nem sikerült, mert az "
+"ellenőrzőösszegek nem egyeznek. Várt ellenőrzőösszeg: {$expected}. Tényleges "
+"ellenőrzőösszeg: {$actual}."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.zipOpen"
+msgstr ""
+"Nem sikerült megnyitni a ROR-nyilvántartás adatállományát tartalmazó ZIP-"
+"fájlt. Hibakód: {$code}."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.warning.missingNameValue"
+msgstr ""
+"A ROR-nyilvántartás \"{$id}\" azonosítójú rekordjában a [{$types}] típusú "
+"névbejegyzésből hiányzik a kötelező \"value\" mező, ezért a rendszer "
+"kihagyta a feldolgozásból."
+
+msgid "admin.settings.sharedReviewerStatistics.description"
+msgstr ""
+"Több folyóiratot tartalmazó telepítés esetén a lektori statisztikák, például "
+"a beküldött lektori vélemények száma, folyóiratonként külön-külön vagy az "
+"összes folyóiratra összesítve jeleníthetők meg."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.missingFields"
+msgstr ""
+"A ROR-nyilvántartás \"{$id}\" azonosítójú rekordjából egy vagy több kötelező "
+"mező (id, names, status) hiányzik, ezért a rendszer kihagyta a "
+"feldolgozásból."
+
+msgid "admin.fileLoader.fileDispatched"
+msgstr ""
+"A(z) {$filename} fájl átkerült a feladatok továbbítására szolgáló mappába."
+
+msgid "admin.cli.tool.jobs.sandbox.message"
+msgstr ""
+"A várakozó feladatok nem futtathatók, mert az alkalmazás tesztüzemmódban van."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.checksumVerify"
+msgstr ""
+"Nem sikerült ellenőrizni a ROR-nyilvántartás letöltött ZIP-fájljának "
+"ellenőrzőösszegét."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.checksumAlgorithm"
+msgstr ""
+"Nem sikerült ellenőrizni a ROR-nyilvántartás adatállományát tartalmazó ZIP-"
+"fájlt: nem támogatott ellenőrzőösszeg-algoritmus. Csak az MD5 és a SHA256 "
+"támogatott."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.statusCode"
+msgstr ""
+"Nem sikerült lekérni a ROR-nyilvántartás adatállományának metaadatait. "
+"Váratlan HTTP-állapotkód: {$statusCode}."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.noDownloadFile"
+msgstr ""
+"Nem sikerült lekérni a ROR-nyilvántartás adatállományának metaadatait. Az "
+"API válaszában nem található letölthető fájl."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.download"
+msgstr ""
+"Nem sikerült letölteni a ROR-nyilvántartás adatállományát tartalmazó ZIP-"
+"fájlt."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.extract"
+msgstr ""
+"Nem sikerült kicsomagolni a ROR-nyilvántartás adatállományát tartalmazó ZIP-"
+"fájlt."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.jsonNotFound"
+msgstr ""
+"A ROR-nyilvántartás kicsomagolt adatállományában nem található a(z) "
+"{$version} sémaverziónak megfelelő JSON-adatfájl."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.schemaVersionRead"
+msgstr ""
+"Nem sikerült kiolvasni a sémaverziót a ROR-nyilvántartás {$file} JSON-"
+"fájljából. Hiba: {$error}."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.error.noRecordsProcessed"
+msgstr ""
+"A ROR-nyilvántartás adatállományából egyetlen rekordot sem sikerült "
+"feldolgozni. Lehetséges, hogy az adatállomány üres, vagy egyik rekord sem "
+"felelt meg az ellenőrzési követelményeknek."
+
+msgid "admin.scheduledTask.UpdateRorRegistryDataset.warning.noValidName"
+msgstr ""
+"A ROR-nyilvántartás \"{$id}\" azonosítójú rekordja nem tartalmaz érvényes "
+"nevet, ezért a rendszer kihagyta a feldolgozásból."

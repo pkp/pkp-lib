@@ -1,12 +1,13 @@
 # Molnár Tamás <molnart@bibl.u-szeged.hu>, 2021.
 # Marton Horvath <horvath.marton.g@gmail.com>, 2026.
+# Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-02-13T21:06:38+00:00\n"
-"PO-Revision-Date: 2026-10-30 13:03+0000\n"
-"Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
+"PO-Revision-Date: 2026-11-05 10:06+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
 "Language-Team: Hungarian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "reviewer/hu/>\n"
 "Language: hu\n"
@@ -20,7 +21,7 @@ msgid "reviewer.reviewSteps.request"
 msgstr "1. Kérés"
 
 msgid "reviewer.reviewSteps.guidelines"
-msgstr "2. Útmutatók"
+msgstr "2. Irányelvek"
 
 msgid "reviewer.reviewSteps.download"
 msgstr "3. Letöltés & Szakmai lektorálás"
@@ -56,7 +57,7 @@ msgid "reviewer.submission.acceptReview"
 msgstr "Szakmai lektorálás elfogadása, tovább a #2 lépéshez"
 
 msgid "reviewer.submission.continueToStepThree"
-msgstr "Folytatás a #3 lépésnél"
+msgstr "Tovább a #3 lépéshez"
 
 msgid "reviewer.submission.submitReview"
 msgstr "Szakmai lektorálás beküldése"

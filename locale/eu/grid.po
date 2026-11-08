@@ -2,7 +2,7 @@
 # Informatikaria <informatikaria@ueu.eus>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-01 20:09+0000\n"
+"PO-Revision-Date: 2026-11-09 20:06+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/grid/eu/>"
 "\n"
@@ -371,7 +371,7 @@ msgid "grid.libraryFiles.editorial.title"
 msgstr "Argitalpenen liburutegia"
 
 msgid "grid.libraryFiles.review.title"
-msgstr "Ebaluaketen liburutegia"
+msgstr "Ebaluazioen liburutegia"
 
 msgid "grid.libraryFiles.production.title"
 msgstr "Ekoizpen-liburutegia"

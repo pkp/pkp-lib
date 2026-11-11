@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:02+00:00\n"
-"PO-Revision-Date: 2026-07-06 08:51+0000\n"
+"PO-Revision-Date: 2026-11-11 13:06+0000\n"
 "Last-Translator: Primož Svetek <primoz.svetek@gmail.com>\n"
 "Language-Team: Slovenian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "manager/sl/>\n"
@@ -3898,8 +3898,9 @@ msgstr "Določite vrstni red vlog v kolofonu."
 
 msgid "manager.setup.editorialMasthead.order.reviewers.description"
 msgstr ""
-"Recenzenti bodo prikazani v standardni obliki, da se ohranit enotnost in "
-"zagotovit enostavno iskanje v tem oddelku."
+"Recenzenti, ki so v preteklem koledarskem letu opravili recenzijo, bodo v "
+"tem poglavju navedeni v standardizirani obliki, da se ohrani enotnost in "
+"zagotovi enostavno iskanje."
 
 msgid "notification.submissionLocales"
 msgstr "Jeziki prispevka so posodobljeni."
@@ -3934,3 +3935,32 @@ msgstr ""
 
 msgid "doi.manager.settings.doiSuffixPattern.required"
 msgstr "DOI pripona je obvezna."
+
+msgid "mailable.changeProfileEmailInvitationNotify.description"
+msgstr ""
+"To zahtevo za potrditev bodo prejeli uporabniki, ki v svojem uporabniškem "
+"profilu zahtevajo spremembo svojega email naslova."
+
+msgid "plugins.importexport.user.error.invalidRoleDate"
+msgstr ""
+"Vloga »{$userGroup}« uporabnika »{$username}« ni bila uvožena, ker »{$date}« "
+"ni veljaven datum."
+
+msgid "plugins.importexport.user.error.invalidRolePeriod"
+msgstr ""
+"Vloga »{$userGroup}« uporabnika »{$username}« ni bila uvožena, ker datum "
+"začetka ni pred datumom konca."
+
+msgid "plugins.importexport.user.error.roleOverlap"
+msgstr ""
+"Vloga »{$userGroup}« uporabnika »{$username}« ni bila uvožena, ker je "
+"uporabnik to vlogo že imel v prekrivnem obdobju."
+
+msgid "manager.setup.enableEnrollmentMasthead"
+msgstr "Kolofon na podlagi vpisanih vlog"
+
+msgid "manager.setup.enableEnrollmentMasthead.enable"
+msgstr "Prikaži kolofon na podlagi vpisanih vlog uporabnikov"
+
+msgid "manager.setup.enableEnrollmentMastheadReviewers.enable"
+msgstr "Omogoči prikaz seznama recenzentov v kolofonu"

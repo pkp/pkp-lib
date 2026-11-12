@@ -1,7 +1,7 @@
 # Cyril Kamburov <cc@intermedia.bg>, 2022, 2023, 2024, 2025, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-10 15:23+0000\n"
+"PO-Revision-Date: 2026-11-13 09:06+0000\n"
 "Last-Translator: Cyril Kamburov <cc@intermedia.bg>\n"
 "Language-Team: Bulgarian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/bg/>\n"
@@ -3167,7 +3167,6 @@ msgstr ""
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
 msgstr "Рецензията е просрочена с {$days} дни"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
 "Този рецензент не е завършил рецензията си. Рецензията трябваше да бъде "
@@ -3187,11 +3186,9 @@ msgstr "Рецензията беше потвърдена от редактор
 msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr "Рецензията беше приета от редактора на <b>{$date}</b>."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
 msgstr "Молбата за рецензия е отменена от редактора"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
 msgstr "Редакторът отмени тази молба за рецензия на <b>{$date}</b>."
 
@@ -3272,3 +3269,7 @@ msgstr "Конкурентни интереси"
 
 msgid "ror.invalidRorId"
 msgstr "Моля, предоставете валиден ROR ID."
+
+msgid "publication.publish.warning"
+msgstr ""
+"Следните проблеми бяха открити, но това няма да попречи на публикуването"

@@ -1,13 +1,13 @@
 # rl <biuro@fimagis.pl>, 2022, 2024, 2026.
 # Dariusz Lis <Dariusz@Lis.PL>, 2023.
-# Adam <koleszka2006@hotmail.com>, 2025.
+# Adam <koleszka2006@hotmail.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-01-30T17:13:39+00:00\n"
-"PO-Revision-Date: 2026-01-21 23:01+0000\n"
-"Last-Translator: rl <biuro@fimagis.pl>\n"
+"PO-Revision-Date: 2026-11-13 09:06+0000\n"
+"Last-Translator: Adam <koleszka2006@hotmail.com>\n"
 "Language-Team: Polish <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/pl/>\n"
 "Language: pl\n"
@@ -1313,11 +1313,9 @@ msgid "editor.submission.roundStatus.revisionsSubmitted"
 msgstr ""
 "Poprawki zostały przesłane. Wymagana decyzja o dalszym toku postępowania."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.resubmitForReview"
 msgstr "Tekst musi zostać ponownie przesłany do kolejnej rundy recenzji."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.submissionResubmitted"
 msgstr "Tekst został ponownie przesłany do kolejnej rudny recenzji."
 
@@ -1339,7 +1337,6 @@ msgstr "Oczekiwanie na odpowiedzi recenzentów."
 msgid "editor.submission.roundStatus.reviewsReady"
 msgstr "Nowe recenzje zostały przesłane."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.reviewsCompleted"
 msgstr "Wszyscy recenzenci odpowiedzieli. Wymagana decyzja redaktora."
 
@@ -1568,9 +1565,11 @@ msgstr "{$editorName} anulował rundę recenzji."
 msgid "editor.submission.decision.cancelReviewRound.completed"
 msgstr "Ostatnia runda recenzji została anulowana."
 
-#, fuzzy
 msgid "editor.submission.decision.cancelReviewRound.completed.description"
-msgstr "Runda recenzji dla zgłoszenia: {$title} została anulowana."
+msgstr ""
+"Runda recenzji dla zgłoszenia: {$title} została anulowana. Wszystkie "
+"powiadomienia zostały wysłane, z wyjątkiem tych, które zdecydowałeś się "
+"pominąć."
 
 msgid "editor.submission.decision.cancelReviewRound.restriction"
 msgstr ""
@@ -1593,11 +1592,12 @@ msgstr ""
 msgid "editor.submission.decision.resubmit.completed"
 msgstr "Wymagane poprawki"
 
-#, fuzzy
 msgid "editor.submission.decision.resubmit.completed.description"
 msgstr ""
-"Została wygenerowana prośba o poprawki dla zgłoszenia {$title}. Zapisano "
-"decyzję o wysłaniu poprawek do następnej rundy recenzji."
+"Zgłoszono prośbę o wprowadzenie poprawek do zgłoszenia {$title}. Odnotowano "
+"decyzję o przekazaniu poprawionego tekstu do kolejnej rundy recenzji. "
+"Wysłano wszystkie powiadomienia, z wyjątkiem tych, których wysłanie "
+"zdecydowałeś pominąć."
 
 msgid "editor.submission.decision.resubmit.notifyAuthorsDescription"
 msgstr ""
@@ -2988,3 +2988,46 @@ msgstr "Zgłoszenie znajduje się obecnie na etapie {$stage}."
 
 msgid "reviewer.competingInterests"
 msgstr "Zainteresowania badawcze"
+
+msgid "author.affiliationRorAndNameEmpty"
+msgstr ""
+"Proszę podać przynależność do ROR lub przynajmniej jedną nazwę organizacji."
+
+msgid "ror.nameRequired"
+msgstr "Wymagana jest nazwa ROR."
+
+msgid "author.affiliationNamePrimaryLocaleMissing"
+msgstr "Proszę podać nazwę instytucji w podstawowej lokalizacji zgłoszenia."
+
+msgid "submission.authors.label"
+msgstr "Autorzy"
+
+#, fuzzy
+msgid "submission.forReviewerSuggestion"
+msgstr "Do rozpatrzenia przez recenzenta"
+
+msgid "submission.reviewerSuggestions"
+msgstr "Sugestie recenzentów"
+
+msgid "editor.submission.roundStatus.returnedToReview"
+msgstr "Zwrócono do ponownego rozpatrzenia."
+
+msgid "submission.author.list"
+msgstr "Lista autorów zgłoszenia"
+
+msgid "publication.editorEditWarning"
+msgstr ""
+"Ostrzeżenie: Ta wersja została opublikowana. Wprowadzanie zmian może wpłynąć "
+"na opublikowaną treść."
+
+msgid "ror.displayLocaleRequired"
+msgstr "Wymagane jest ustawienie regionalne wyświetlania ROR."
+
+msgid "ror.invalidRorId"
+msgstr "Proszę podać prawidłowy identyfikator ROR."
+
+msgid "editor.submission.roundStatus.recommendationMadeByYou"
+msgstr "Rekomendacja została złożona przez Ciebie."
+
+msgid "editor.submission.reviewerSuggestions"
+msgstr "Recenzenci zaproponowani przez autora"

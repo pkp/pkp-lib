@@ -133,6 +133,13 @@ class Repository
     {
         Hook::call('User::delete::before', [&$user]);
 
+        $associatedCommentsId = UserComment::withUserIds([$user->getId()])->pluck('user_comment_id')->all();
+        $reportIds = !empty($associatedCommentsId)
+            ? UserCommentReport::withCommentIds($associatedCommentsId)->pluck('user_comment_report_id')->all()
+            : [];
+
+        Repo::userComment()->deleteNotifications($associatedCommentsId, $reportIds);
+
         $this->dao->delete($user);
 
         AuditLog::log(AuditEvent::USER_DELETED, LogLevel::NOTICE, ['deletedUserId' => $user->getId()]);
@@ -420,15 +427,7 @@ class Repository
             }
         }
 
-        // Transfer public comments made on publications
-        UserComment::query()
-            ->where('user_id', $oldUserId)
-            ->update(['user_id' => $newUserId]);
-
-        // Transfer public comment reports
-        UserCommentReport::query()
-            ->where('user_id', $oldUserId)
-            ->update(['user_id' => $newUserId]);
+        Repo::userComment()->transfer($oldUserId, $newUserId);
 
         AuditLog::log(AuditEvent::USER_MERGED, LogLevel::NOTICE, ['oldUserId' => $oldUserId, 'newUserId' => $newUserId]);
 

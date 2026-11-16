@@ -31,7 +31,6 @@ use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
 use PKP\core\PKPString;
 use PKP\notification\Notification;
-use PKP\publication\PKPPublication;
 use PKP\security\authorization\PublicAccessPolicy;
 use PKP\security\Role;
 use PKP\userComment\relationships\UserCommentReport;
@@ -475,7 +474,6 @@ class UserCommentController extends PKPBaseController
 
         $report->delete();
 
-        // Delete notifications associated with the report
         Repo::userComment()->deleteNotifications(reportIds: [$reportId]);
         return response()->json([], Response::HTTP_OK);
     }
@@ -498,7 +496,6 @@ class UserCommentController extends PKPBaseController
         $reportIds = $comment->reports()->pluck('user_comment_report_id')->all();
         UserCommentReport::withReportIds($reportIds)->delete();
 
-        // Delete notifications associated with the reports
         Repo::userComment()->deleteNotifications(reportIds: $reportIds);
 
         return response()->json([], Response::HTTP_OK);

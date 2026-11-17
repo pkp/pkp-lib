@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:00+00:00\n"
-"PO-Revision-Date: 2026-07-12 16:32+0000\n"
+"PO-Revision-Date: 2026-11-18 01:20+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Russian <http://translate.pkp.sfu.ca/projects/pkp-lib/manager/"
 "ru/>\n"
@@ -3906,8 +3906,9 @@ msgstr ""
 
 msgid "manager.setup.editorialMasthead.order.reviewers.description"
 msgstr ""
-"Рецензенты будут отображаться в стандартизированном формате, чтобы сохранить "
-"единообразие и обеспечить лёгкую доступность в этом разделе."
+"Рецензенты, завершившие рецензирование в предыдущем календарном году, будут "
+"указаны в этом разделе в стандартизированном формате для сохранения "
+"единообразия и удобства поиска."
 
 msgid "manager.setup.reviewOptions.reminders"
 msgstr "Установить напоминания для рецензии"
@@ -3946,3 +3947,32 @@ msgstr "Изменить адрес электронной почты для п�
 
 msgid "doi.manager.settings.doiSuffixPattern.required"
 msgstr "Требуется шаблон суффикса DOI."
+
+msgid "mailable.changeProfileEmailInvitationNotify.description"
+msgstr ""
+"Пользователи, запросившие изменение адреса электронной почты в своём "
+"профиле, получат этот запрос для подтверждения."
+
+msgid "plugins.importexport.user.error.roleOverlap"
+msgstr ""
+"Роль «{$userGroup}» пользователя «{$username}» не импортирована, так как "
+"пользователь уже занимает эту роль в пересекающийся период."
+
+msgid "manager.setup.enableEnrollmentMasthead"
+msgstr "Выходные данные на основе назначений"
+
+msgid "manager.setup.enableEnrollmentMasthead.enable"
+msgstr "Показывать выходные данные на основе назначений пользователей"
+
+msgid "manager.setup.enableEnrollmentMastheadReviewers.enable"
+msgstr "Включить список рецензентов в выходных данных"
+
+msgid "plugins.importexport.user.error.invalidRoleDate"
+msgstr ""
+"Роль «{$userGroup}» пользователя «{$username}» не импортирована, так как "
+"«{$date}» не является допустимой датой."
+
+msgid "plugins.importexport.user.error.invalidRolePeriod"
+msgstr ""
+"Роль «{$userGroup}» пользователя «{$username}» не импортирована, так как её "
+"дата начала не предшествует дате окончания."

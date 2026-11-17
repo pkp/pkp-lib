@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:08+00:00\n"
-"PO-Revision-Date: 2026-07-12 16:32+0000\n"
+"PO-Revision-Date: 2026-11-18 01:20+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Turkish <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/tr/>\n"
@@ -3137,11 +3137,10 @@ msgstr "Değerlendirme devam ediyor - Hakemlik daveti kabul edildi"
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
 msgstr "Değerlendirme, {$days} gün gecikmiştir."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
-"Hakem, değerlendirmeyi tamamlamamıştır. <b>{$date}</b> tarihine kadar "
-"tamamlaması gerekliydi."
+"Bu hakem değerlendirmesini tamamlamadı. Değerlendirmenin son tarihi "
+"<b>{$date}</b> idi."
 
 msgid "dashboard.reviewAssignment.statusReceived.title"
 msgstr "{$date} tarihinde değerlendirme tamamlandı"
@@ -3158,13 +3157,11 @@ msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr ""
 "Değerlendirme, editör tarafından <b>{$date}</b> tarihinde onaylanmıştır."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
-msgstr "Editör, hakemlik davetini iptal etti"
+msgstr "Değerlendirme talebi editör tarafından iptal edildi"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
-msgstr "Editör, bu hakemlik davetini <b>{$date}</b> tarihinde iptal etti."
+msgstr "Editör bu değerlendirme talebini <b>{$date}</b> tarihinde iptal etti."
 
 msgid "dashboard.reviewAssignment.statusRequestResend.title"
 msgstr "Hakemlik davetine yanıt bekleniyor"
@@ -3196,3 +3193,6 @@ msgstr "Çıkar Çelişkisi"
 
 msgid "ror.invalidRorId"
 msgstr "Lütfen geçerli bir ROR ID girin."
+
+msgid "publication.publish.warning"
+msgstr "Aşağıdaki sorunlar bulundu, ancak bunlar yayımlamayı engellemeyecek"

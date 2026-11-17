@@ -1,7 +1,7 @@
 # Mahmut  VURAL <mahmut.vural@outlook.com>, 2024, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-07-12 16:32+0000\n"
+"PO-Revision-Date: 2026-11-18 01:20+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/pkp-lib/manager/"
 "ky/>\n"
@@ -3790,8 +3790,9 @@ msgstr "Башкы тизме ролдорунун коомдук көрсөтү
 
 msgid "manager.setup.editorialMasthead.order.reviewers.description"
 msgstr ""
-"Рецензенттер бул бөлүмдө бирдиктүү форматта көрсөтүлөт, бул бирдейликти "
-"сактап жана оңой табууну камсыз кылат."
+"Өткөн календардык жылда рецензиясын аяктаган рецензенттер бирдейликти сактоо "
+"жана оңой табууну камсыз кылуу үчүн бул бөлүмдө стандарттуу форматта "
+"көрсөтүлөт."
 
 msgid "manager.setup.editorialMasthead.editorialHistory.description"
 msgstr ""
@@ -3806,3 +3807,32 @@ msgstr "Экспорт жана каттоодон мурун XMLди текше
 
 msgid "doi.manager.settings.doiSuffixPattern.required"
 msgstr "DOI суффикс үлгүсү талап кылынат."
+
+msgid "mailable.changeProfileEmailInvitationNotify.description"
+msgstr ""
+"Колдонуучу профилиндеги электрондук почта дарегин өзгөртүүнү сураган "
+"колдонуучулар ырастоо үчүн ушул сурамды алышат."
+
+msgid "plugins.importexport.user.error.roleOverlap"
+msgstr ""
+"\"{$username}\" колдонуучусунун \"{$userGroup}\" ролу импорттолгон жок, "
+"анткени колдонуучу бул ролду дал келген мезгилде мурунтан эле аткарат."
+
+msgid "manager.setup.enableEnrollmentMasthead"
+msgstr "Катталууга негизделген титулдук барак"
+
+msgid "manager.setup.enableEnrollmentMasthead.enable"
+msgstr "Колдонуучулардын катталуусуна негизделген титулдук баракты көрсөтүү"
+
+msgid "manager.setup.enableEnrollmentMastheadReviewers.enable"
+msgstr "Титулдук баракта рецензенттердин тизмесин көрсөтүүнү иштетүү"
+
+msgid "plugins.importexport.user.error.invalidRoleDate"
+msgstr ""
+"\"{$username}\" колдонуучусунун \"{$userGroup}\" ролу импорттолгон жок, "
+"анткени \"{$date}\" жарактуу күн эмес."
+
+msgid "plugins.importexport.user.error.invalidRolePeriod"
+msgstr ""
+"\"{$username}\" колдонуучусунун \"{$userGroup}\" ролу импорттолгон жок, "
+"анткени анын баштоо күнү аяктоо күнүнөн мурун эмес."

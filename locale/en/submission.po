@@ -3069,6 +3069,9 @@ msgstr "Needs reviews"
 msgid "submission.dashboard.view.awaitingReviews"
 msgstr "Awaiting reviews"
 
+msgid "submission.dashboard.view.awaitingReviewsOrConfirmation"
+msgstr "Awaiting reviews or editor confirmation"
+
 msgid "submission.dashboard.view.reviewsSubmitted"
 msgstr "Reviews submitted"
 

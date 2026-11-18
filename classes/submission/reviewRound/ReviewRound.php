@@ -23,7 +23,6 @@ namespace PKP\submission\reviewRound;
 
 use APP\decision\Decision;
 use APP\facades\Repo;
-use Illuminate\Support\Enumerable;
 use PKP\context\Context;
 use PKP\core\PKPApplication;
 use PKP\security\Role;
@@ -359,26 +358,6 @@ class ReviewRound extends \PKP\core\DataObject
                 return 'editor.submission.roundStatus.returnedToReview';
             default: return null;
         }
-    }
-
-    /**
-     * Gets public review status along with relevant dates.
-     *
-     * @param Enumerable<int, ReviewAssignment> $assignments Review assignments to include, typically only publicly visible ones
-     */
-    public function getPublicReviewStatusByAssignments(Enumerable $assignments): PublicReviewStatusData
-    {
-        $assignmentsData = $assignments->map(function (ReviewAssignment $reviewAssignment) {
-            return [
-                'declined' => $reviewAssignment->getDeclined(),
-                'cancelled' => $reviewAssignment->getCancelled(),
-                'dateAssigned' => $reviewAssignment->getDateAssigned(),
-                'dateConfirmed' => $reviewAssignment->getDateConfirmed(),
-                'dateCompleted' => $reviewAssignment->getDateCompleted(),
-            ];
-        });
-
-        return PublicReviewStatusData::fromAssignmentsData($assignmentsData);
     }
 
     /*

@@ -1007,8 +1007,6 @@ class PKPReviewController extends PKPBaseController
 
         /** @var ReviewRound $reviewRound */
         $reviewRound = $validated['reviewRound'];
-
-
         $reviewAuthorResponseManager = new AuthorResponseManager(
             reviewRound: $reviewRound,
             submission: $validated['submission'],

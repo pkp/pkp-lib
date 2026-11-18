@@ -22,6 +22,12 @@ enum PublicReviewStatus: string
     case NotStarted = 'notStarted';
     /** At least one review assignment has been accepted */
     case InProgress = 'inProgress';
-    /** All review assignments in round that were not declined or canceled have been completed */
+    /**
+     * Every accepted review assignment in the round that was not declined or cancelled has been completed
+     * and confirmed by an editor, or at least the configured minimum number of reviews has been completed
+     * and confirmed by an editor.
+     * For a submission with a published PMUR, a published VoR also marks the submission's status complete
+     * (see `SubmissionPeerReviewSummaryResource::getReviewStatus()`).
+     */
     case Complete = 'complete';
 }

@@ -773,6 +773,14 @@ class ReviewAssignment extends \PKP\core\DataObject
     }
 
     /**
+     * Whether the reviewer has submitted the review and an editor has confirmed it.
+     */
+    public function isCompleteAndConfirmed(): bool
+    {
+        return $this->getDateCompleted() !== null && $this->isConfirmedByEditor();
+    }
+
+    /**
      * Get the translation key for the current status
      *
      * @param int $status Optionally pass a status to retrieve a specific key.

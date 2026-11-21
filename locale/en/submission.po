@@ -1686,6 +1686,9 @@ msgstr "New reviews have been submitted."
 msgid "editor.submission.roundStatus.reviewsCompleted"
 msgstr "All reviews are confirmed and a decision is needed."
 
+msgid "editor.submission.roundStatus.authorResponseSubmitted"
+msgstr "An author response was submitted by {$userFullName}."
+
 msgid "editor.submission.roundStatus.reviewOverdue"
 msgstr "A review is overdue."
 
@@ -3988,6 +3991,9 @@ msgstr "Waiting for the author to respond."
 msgid "editor.submission.reviewRound.authorResponse.noActiveAuthors"
 msgstr "No active authors are assigned to this submission, so a response cannot be requested."
 
+msgid "editor.submission.reviewRound.authorResponse.completedBy"
+msgstr "Author Response confirmed by {$userFullName}"
+
 msgid "submission.reviewRound.authorResponse.note"
 msgstr ""
 "All reviews for your submission have been completed. Please review the comments and provide a written response to the reviewers. "
@@ -4006,6 +4012,12 @@ msgstr "Once you have read this response, press \"Mark as Complete\"."
 
 msgid "submission.reviewRound.authorResponse.submittedOn"
 msgstr "Submitted on"
+
+msgid "submission.reviewRound.authorResponse.completedOn"
+msgstr "Completed on"
+
+msgid "submission.reviewRound.authorResponse.requestedFromYou"
+msgstr "The editor has requested your response to the reviewer feedback."
 
 msgid "submission.reviewRound.authorResponse.modify"
 msgstr "Modify Response"
@@ -4030,6 +4042,15 @@ msgstr "You can still modify this response after marking it as complete."
 
 msgid "submission.reviewRound.authorResponse.markAsComplete.message.publiclyVisible"
 msgstr "This response will be made publicly visible alongside the reviews."
+
+msgid "submission.reviewRound.authorResponse.markAsComplete.success"
+msgstr "The author response has been marked as complete."
+
+msgid "submission.reviewRound.authorResponse.revertDecision.title"
+msgstr "Revert this decision?"
+
+msgid "submission.reviewRound.authorResponse.revertDecision.message"
+msgstr "This author response will no longer be marked as complete. You can modify it and mark it as complete again when you're ready. The response history will be preserved."
 
 msgid "submission.reviewRound.authorResponse.saveChanges.title"
 msgstr "Save changes to this author response?"

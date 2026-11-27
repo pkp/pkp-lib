@@ -3989,10 +3989,13 @@ msgid "editor.submission.reviewRound.authorResponse.awaitingResponse"
 msgstr "Waiting for the author to respond."
 
 msgid "editor.submission.reviewRound.authorResponse.noActiveAuthors"
-msgstr "No active authors are assigned to this submission, so a response cannot be requested."
+msgstr "No authors are assigned to this submission. A response cannot be requested."
+
+msgid "editor.submission.reviewRound.authorResponse.submittedOn"
+msgstr "Response submitted on {$date}"
 
 msgid "editor.submission.reviewRound.authorResponse.completedBy"
-msgstr "Author Response confirmed by {$userFullName}"
+msgstr "Response completed by {$userFullName}"
 
 msgid "submission.reviewRound.authorResponse.note"
 msgstr ""
@@ -4018,6 +4021,9 @@ msgstr "Completed on"
 
 msgid "submission.reviewRound.authorResponse.requestedFromYou"
 msgstr "The editor has requested your response to the reviewer feedback."
+
+msgid "submission.reviewRound.authorResponse.submittedByYouOn"
+msgstr "Response to reviewer feedback has been submitted on {$date}."
 
 msgid "submission.reviewRound.authorResponse.modify"
 msgstr "Modify Response"

@@ -29,9 +29,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 use Mpdf\Mpdf;
 use PKP\API\v1\reviews\formRequests\AddResponse;
+use PKP\API\v1\reviews\formRequests\EditAuthorReviewResponseConfirmation;
 use PKP\API\v1\reviews\formRequests\EditResponse;
 use PKP\API\v1\reviews\formRequests\RequestAuthorResponse;
 use PKP\API\v1\reviews\resources\ReviewRoundAuthorResponseResource;
+use PKP\core\Core;
 use PKP\core\PKPApplication;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
@@ -48,7 +50,6 @@ use PKP\security\authorization\ContextAccessPolicy;
 use PKP\security\authorization\SubmissionAccessPolicy;
 use PKP\security\authorization\UserRolesRequiredPolicy;
 use PKP\security\Role;
-use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewer\ReviewerAction;
 use PKP\submission\reviewRound\authorResponse\AuthorResponse;
 use PKP\submission\reviewRound\authorResponse\AuthorResponseManager;
@@ -105,6 +106,18 @@ class PKPReviewController extends PKPBaseController
                 ])
             ]);
 
+        Route::get('{submissionId}/{reviewRoundId}/authorResponse/{responseId}', $this->getAuthorResponse(...))
+            ->name('review.authorResponse.getAuthorResponse')
+            ->whereNumber(['submissionId', 'reviewRoundId', 'responseId'])
+            ->middleware([
+                self::roleAuthorizer([
+                    Role::ROLE_ID_SITE_ADMIN,
+                    Role::ROLE_ID_MANAGER,
+                    Role::ROLE_ID_SUB_EDITOR,
+                    Role::ROLE_ID_AUTHOR,
+                ])
+            ]);
+
         Route::put('{submissionId}/{reviewRoundId}/authorResponse/{responseId}', $this->editAuthorResponse(...))
             ->name('review.authorResponse.editAuthorResponse')
             ->whereNumber(['submissionId', 'reviewRoundId', 'responseId'])
@@ -116,6 +129,17 @@ class PKPReviewController extends PKPBaseController
                 ])
             ]);
 
+
+        Route::put('{submissionId}/{reviewRoundId}/authorResponse/{responseId}/confirmation', $this->editAuthorResponseConfirmation(...))
+            ->name('review.authorResponse.editAuthorResponseConfirmation')
+            ->whereNumber(['submissionId', 'reviewRoundId', 'responseId'])
+            ->middleware([
+                self::roleAuthorizer([
+                    Role::ROLE_ID_SITE_ADMIN,
+                    Role::ROLE_ID_MANAGER,
+                    Role::ROLE_ID_SUB_EDITOR,
+                ])
+            ]);
 
         Route::delete('{submissionId}/{reviewRoundId}/authorResponse/{responseId}', $this->deleteAuthorResponse(...))
             ->name('review.authorResponse.deleteAuthorResponse')
@@ -853,6 +877,67 @@ class PKPReviewController extends PKPBaseController
     }
 
     /**
+     * Get an author response by ID.
+     */
+    public function getAuthorResponse(Request $illuminateRequest): JsonResponse
+    {
+        $request = $this->getRequest();
+        $context = $request->getContext();
+        $user = $this->getRequest()->getUser();
+        $submissionId = (int) $illuminateRequest->route('submissionId');
+
+        $submission = Repo::submission()->get($submissionId, $context->getId());
+        if (!$submission) {
+            return response()->json(
+                [
+                    'error' => __('api.404.resourceNotFound')
+                ],
+                Response::HTTP_NOT_FOUND
+            );
+        }
+
+        $reviewRoundId = (int) $illuminateRequest->route('reviewRoundId');
+
+        /** @var ReviewRoundDAO $reviewRoundDao */
+        $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO');
+        $reviewRound = $reviewRoundDao->getById($reviewRoundId);
+
+        if (!$reviewRound || $reviewRound->getSubmissionId() !== $submission->getId()) {
+            return response()->json(
+                [
+                    'error' => __('api.404.resourceNotFound')
+                ],
+                Response::HTTP_NOT_FOUND
+            );
+        }
+
+        $canView = $reviewRound->canUserAccessAuthorResponses($user, [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_AUTHOR], $context);
+
+        if (!$canView) {
+            return response()->json(
+                [
+                    'error' => __('api.403.unauthorized')
+                ],
+                Response::HTTP_FORBIDDEN
+            );
+        }
+
+        $responseId = (int) $illuminateRequest->route('responseId');
+        $response = AuthorResponse::withReviewRoundIds([$reviewRound->getId()])->find($responseId);
+
+        if (!$response) {
+            return response()->json(
+                [
+                    'error' => __('api.404.resourceNotFound')
+                ],
+                Response::HTTP_NOT_FOUND
+            );
+        }
+
+        return response()->json(new ReviewRoundAuthorResponseResource($response), Response::HTTP_OK);
+    }
+
+    /**
      * Edit review response.
      */
     public function editAuthorResponse(EditResponse $illuminateRequest): JsonResponse
@@ -862,12 +947,51 @@ class PKPReviewController extends PKPBaseController
         $existingResponse = $validated['existingResponse'];
 
         $existingResponse->update([
-            'authorResponse' => $validated['authorResponse']
+            'authorResponse' => $validated['authorResponse'],
+            'lastModifiedById' => $this->getRequest()->getUser()->getId(),
         ]);
 
         $associatedAuthorIds = $validated['associatedAuthorIds'];
         $existingResponse->associateAuthorsToResponse($associatedAuthorIds);
 
+        return response()->json(new ReviewRoundAuthorResponseResource($existingResponse->refresh()), Response::HTTP_OK);
+    }
+
+    /**
+     * Mark the author response as confirmed or revert its confirmation.
+     */
+    public function editAuthorResponseConfirmation(EditAuthorReviewResponseConfirmation $illuminateRequest): JsonResponse
+    {
+        $validated = $illuminateRequest->validated();
+        /** @var AuthorResponse $existingResponse */
+        $existingResponse = $validated['existingResponse'];
+
+        $data = [
+            'confirmationChangedByUserId' => $this->getRequest()->getUser()->getId(),
+        ];
+
+        if ($validated['markAs'] === AuthorResponse::STATUS_CONFIRMED) {
+            // If the response was confirmed, then no need to update DB again. Return early
+            if ($existingResponse->isConfirmed) {
+                return response()->json(new ReviewRoundAuthorResponseResource($existingResponse), Response::HTTP_OK);
+            }
+
+            $data = array_merge($data, [
+                'dateConfirmed' => Core::getCurrentDate(),
+                'dateReverted' => null,
+            ]);
+        } else {
+            // If a confirmation was already reverted, then no need to update DB again. Return early
+            if ($existingResponse->isReverted) {
+                return response()->json(new ReviewRoundAuthorResponseResource($existingResponse), Response::HTTP_OK);
+            }
+            $data = array_merge($data, [
+                'dateConfirmed' => null,
+                'dateReverted' => Core::getCurrentDate(),
+            ]);
+        }
+
+        $existingResponse->update($data);
         return response()->json(new ReviewRoundAuthorResponseResource($existingResponse->refresh()), Response::HTTP_OK);
     }
 
@@ -884,39 +1008,6 @@ class PKPReviewController extends PKPBaseController
         /** @var ReviewRound $reviewRound */
         $reviewRound = $validated['reviewRound'];
 
-        $assignments = Repo::reviewAssignment()->getCollector()
-            ->filterByIsAccepted(true)
-            ->filterByReviewRoundIds([$reviewRound->getId()])
-            ->getMany();
-
-        /**
-         * Only allow request to be sent if either:
-         * 1) The number of completed reviews meets the minimum required number of reviews per submission as defined on the Context, or;
-         * 2) All reviews for the round are completed.
-         */
-        $shouldConsiderMinimumRequiredReviews = (bool)$context->getNumReviewsPerSubmission();
-
-        $hasMinimumRequiredReviews = $assignments
-            ->filter(fn (ReviewAssignment $assignment) => $assignment->getDateCompleted() !== null)
-            ->count() >= $context->getNumReviewsPerSubmission();
-
-        $areAllReviewsCompleted = $assignments->isNotEmpty() &&
-            $assignments
-                ->every(fn ($assignment) => $assignment->getDateCompleted() !== null);
-
-        $passesMinimumReviewsCheck = $shouldConsiderMinimumRequiredReviews && $hasMinimumRequiredReviews;
-
-        if (!$passesMinimumReviewsCheck && !$areAllReviewsCompleted) {
-            return response()->json([
-                'error' => __('api.reviewRound.422.reviewAssignments')
-            ], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        if ($reviewRound->getAuthorResponse()) {
-            return response()->json([
-                'error' => __('api.409.resourceActionConflict')
-            ], Response::HTTP_CONFLICT);
-        }
 
         $reviewAuthorResponseManager = new AuthorResponseManager(
             reviewRound: $reviewRound,
@@ -930,6 +1021,7 @@ class PKPReviewController extends PKPBaseController
         /** @var ReviewRoundDAO $reviewRoundDao */
         $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO');
         $reviewRound->setData('isAuthorResponseRequested', true);
+        $reviewRound->setData('dateAuthorResponseRequested', Core::getCurrentDate());
         $reviewRoundDao->updateObject($reviewRound);
 
         return response()->json([], Response::HTTP_OK);
@@ -961,6 +1053,10 @@ class PKPReviewController extends PKPBaseController
         AuthorResponse::withReviewRoundIds([$reviewRoundId])
             ->where('response_id', '=', $responseId)
             ->delete();
+
+        $reviewRound->setData('isAuthorResponseRequested', null);
+        $reviewRound->setData('dateAuthorResponseRequested', null);
+        $reviewRoundDao->updateObject($reviewRound);
 
         return response()->json([], Response::HTTP_OK);
     }

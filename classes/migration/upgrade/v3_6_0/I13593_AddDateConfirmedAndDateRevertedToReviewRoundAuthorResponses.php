@@ -14,7 +14,9 @@
 
 namespace PKP\migration\upgrade\v3_6_0;
 
+use Carbon\Carbon;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use PKP\migration\Migration;
 
@@ -26,6 +28,9 @@ class I13593_AddDateConfirmedAndDateRevertedToReviewRoundAuthorResponses extends
             $table->datetime('date_confirmed')->nullable()->comment('Date the author response was confirmed by editor.');
             $table->datetime('date_reverted')->nullable()->comment('Date the author response was reverted from confirmed to not confirmed.');
         });
+
+        // Mark all existing author review responses as confirmed.
+        DB::table('review_round_author_responses')->update(['date_confirmed' => Carbon::now()]);
     }
 
     public function down(): void

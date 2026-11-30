@@ -32,25 +32,25 @@
 		<ul>
 			<li><a href="{url op="systemInfo"}">{translate key="admin.systemInformation"}</a></li>
 			<li>
-				<form type="post" action="{url op="expireSessions"}">
+				<form method="POST" action="{url op="expireSessions"}">
 					{csrf}
 					<button class="-linkButton" onclick="return confirm({translate|json_encode|escape key="admin.confirmExpireSessions"})">{translate key="admin.expireSessions"}</button>
 				</form>
 			</li>
 			<li>
-				<form type="post" action="{url op="clearDataCache"}">
+				<form method="POST" action="{url op="clearDataCache"}">
 					{csrf}
 					<button class="-linkButton">{translate key="admin.clearDataCache"}</button>
 				</form>
 			</li>
 			<li>
-				<form type="post" action="{url op="clearTemplateCache"}">
+				<form method="POST" action="{url op="clearTemplateCache"}">
 					{csrf}
 					<button class="-linkButton" onclick="return confirm({translate|json_encode|escape key="admin.confirmClearTemplateCache"})">{translate key="admin.clearTemplateCache"}</button>
 				</form>
 			</li>
 			<li>
-				<form type="post" action="{url op="clearScheduledTaskLogFiles"}">
+				<form method="POST" action="{url op="clearScheduledTaskLogFiles"}">
 					{csrf}
 					<button class="-linkButton" onclick="return confirm({translate|json_encode|escape key="admin.scheduledTask.confirmClearLogs"})">{translate key="admin.scheduledTask.clearLogs"}</button>
 				</form>

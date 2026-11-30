@@ -43,6 +43,8 @@ class ReviewRoundAuthorResponse extends \PKP\migration\Migration
             $table->bigInteger('response_id')->autoIncrement()->comment('Primary key.');
             $table->bigInteger('review_round_id')->comment('ID of the review round the response belongs to.');
             $table->bigInteger('user_id')->comment('User ID of the assigned author participant that is submitting the response.');
+            $table->datetime('date_confirmed')->nullable()->comment('Date the author response was confirmed by editor.');
+            $table->datetime('date_reverted')->nullable()->comment('Date the author response was reverted from confirmed to not confirmed.');
             $table->timestamps();
 
             $table->foreign('review_round_id')

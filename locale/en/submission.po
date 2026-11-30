@@ -4039,6 +4039,9 @@ msgstr "No authors are assigned to this submission. A response cannot be request
 msgid "editor.submission.reviewRound.authorResponse.submittedOn"
 msgstr "Response submitted on {$date}"
 
+msgid "editor.submission.reviewRound.authorResponse.viewResponse"
+msgstr "View Response"
+
 msgid "editor.submission.reviewRound.authorResponse.completedBy"
 msgstr "Response completed by {$userFullName}"
 

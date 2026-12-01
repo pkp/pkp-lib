@@ -127,7 +127,7 @@ class SiteDAO extends \PKP\db\DAO
         foreach ($this->primaryTableColumns as $propName => $column) {
             $set[] = $column . ' = ?';
             $property = $schema->properties->{$propName};
-            $params[] = $this->convertToDb($sanitizedProps[$propName], $property->type, in_array('nullable', $property->validation ?? []));
+            $params[] = $this->convertToDb($sanitizedProps[$propName] ?? null, $property->type, in_array('nullable', $property->validation ?? []));
         }
         $this->update('UPDATE site SET ' . join(',', $set), $params);
 

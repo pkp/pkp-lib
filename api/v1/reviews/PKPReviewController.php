@@ -900,18 +900,13 @@ class PKPReviewController extends PKPBaseController
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
             'dateLogged' => Core::getCurrentDate(),
             'data' => json_encode([
-                'fieldName' => [
-                    'label' => 'submission.event.field.authorResponse',
-                    'labelIsKey' => true,   // optional, defaults to true; false means the label is literal text
-                ],
-                'data' => [
+                'changes' => [
                     [
                         'type' => 'text',
                         'new' => $reviewResponse->authorResponse,
                     ],
                     [
                         'label' => 'submission.event.field.associatedAuthors',
-                        'labelIsKey' => true,   // optional
                         'type' => 'list',
                         'new' => $this->authorNames($reviewResponse),
                     ],
@@ -1019,19 +1014,15 @@ class PKPReviewController extends PKPBaseController
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
             'dateLogged' => Core::getCurrentDate(),
             'data' => json_encode([
-                'fieldName' => [
-                    'label' => 'submission.event.field.authorResponse',
-                    'labelIsKey' => true,   // optional, defaults to true; false means the label is literal text
-                ],
-                'data' => [
+                'changes' => [
                     [
                         'type' => 'text',
                         'old' => $oldText,
                         'new' => $existingResponse->authorResponse,
+                        'labelKey' => 'submission.event.field.authorResponse',
                     ],
                     [
-                        'label' => 'submission.event.field.associatedAuthors',
-                        'labelIsKey' => true,   // optional
+                        'labelKey' => 'submission.event.field.associatedAuthors',
                         'type' => 'list',
                         'old' => $oldNames,
                         'new' => $this->authorNames($existingResponse),
@@ -1209,10 +1200,7 @@ class PKPReviewController extends PKPBaseController
                 'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
                 'dateLogged' => Core::getCurrentDate(),
                 'data' => json_encode([
-                    'fieldName' => [
-                        'label' => 'submission.event.field.authorResponse',
-                    ],
-                    'data' => [
+                    'changes' => [
                         [
                             'type' => 'text',
                             'old' => $oldText,

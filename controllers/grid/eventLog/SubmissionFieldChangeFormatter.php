@@ -23,26 +23,17 @@ class SubmissionFieldChangeFormatter
      * Takes a generic log data array and renders it as HTML.
      *
      * @param array{
-     *      fieldName: array{
-     *          label: string,
-     *          labelIsKey?: bool
-     *      },
-     *      data: array<array{
-     *          label: string,
-     *          labelIsKey?: bool,
+     *      changes: array<array{
+     *          label?: string,
+     *          labelKey?: string,
      *          type: 'text'|'list',
      *          new: string|int|bool,
      *          old: string|int|bool
      *      }>
      *  }
      * $value The log entry data as an assoc array.
-     *
-     *  `fieldName`:
-     *      The name of the field that was changed.
-     *      - `labelIsKey` defaults to true. Indicates whether the label is a locale key or a string to be displayed as-is.
-     *
-     *
-     *  `data`:
+
+     *  `changes`:
      *   - Individual record of data that was changed. Example: `authorResponse` & `associatedAuthors`
      *      - `label` is displayed above the field data.
      *      - `labelIsKey` defaults to true. Indicates whether the label is a locale key or a string to be displayed as-is.
@@ -55,27 +46,46 @@ class SubmissionFieldChangeFormatter
         $locale = Locale::getLocale();
         $html = '';
 
+        $hasPreviousFields = !empty(array_filter(
+            $value['changes'] ?? [],
+            fn (array $item) => array_key_exists('old', $item)
+        ));
+
+        $hasUpdatedFields = !empty(array_filter(
+            $value['changes'] ?? [],
+            fn (array $item) => array_key_exists('new', $item)
+        ));
+
         foreach (['new' => 'submission.event.field.updated', 'old' => 'submission.event.field.previous'] as $section => $sectionLabel) {
             $body = '';
-            foreach ($value['data'] ?? [] as $field) {
+            foreach ($value['changes'] ?? [] as $field) {
                 if (!array_key_exists($section, $field)) {
                     continue;
                 }
 
-                $body .= '<div class="mt-2">'
-                    . (isset($field['label']) ? '<em>' . $this->label($field) . '</em>' : '')
-                    . $this->value($field['type'] ?? null, $field[$section], $locale) . '</div>';
+                $hasLabel = isset($field['label']) || isset($field['labelKey']);
+
+                $labelHtml = $hasLabel
+                    ? '<h2 class="text-secondary">' . $this->label($field) . '</h2>'
+                    : '';
+
+                $valueHtml = $this->value($field['type'] ?? null, $field[$section], $locale);
+
+                $body .= '<div class="mt-2">' . $labelHtml . $valueHtml . '</div>';
             }
 
-            if ($body !== '') {
-                $fieldName = $value['fieldName'];
-                $isFieldNameKey = !array_key_exists('labelIsKey', $fieldName) || (bool)($fieldName['labelIsKey']);
-                $filedNameLabel = $isFieldNameKey ? __($fieldName['label']) : $fieldName['label'];
-
-                $html .= '<div class="mt-4"><h3>' .
-                    htmlspecialchars($isFieldNameKey ? __($sectionLabel, ['fieldName' => $filedNameLabel]) : $filedNameLabel) .
-                    '</h3><div>' . $body . '</div></div>';
+            if ($body === '') {
+                continue;
             }
+
+
+            $requiresSectionHeader = $hasPreviousFields && $hasUpdatedFields;
+
+            // An event might not be recording changes from one value to a new one, example: a new author response submission.
+            // In such cases, don't display any top-level header text (Updated Value/Previous Value), only display the value that was submitted
+            $sectionTitle = $requiresSectionHeader ? '<h1 class="text-4xl-bold">' . __($sectionLabel) . '</h1>' : '';
+
+            $html .= '<div class="mt-4">' . ($sectionTitle ?: '') . '<div>' . $body . '</div></div>';
         }
 
         return '<form class="pkp_form"><div class="mt-6">' . $html . '</div></form>';
@@ -86,9 +96,15 @@ class SubmissionFieldChangeFormatter
      */
     protected function label(array $field): string
     {
-        $label = (string)($field['label'] ?? '');
+        $label = '';
 
-        return htmlspecialchars(($field['labelIsKey'] ?? true) ? __($label) : $label);
+        if (isset($field['label'])) {
+            $label = $field['label'];
+        } elseif (isset($field['labelKey'])) {
+            $label = __($field['labelKey']);
+        }
+
+        return htmlspecialchars($label);
     }
 
     /**

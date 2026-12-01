@@ -61,7 +61,8 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
         if (in_array($logEntry->getEventType(), $this->authorResponseEventTypes())) {
-            return (new SubmissionFieldChangeFormatter())->format($this->dataFor($logEntry));
+            $data = $this->genericReviewEventData($logEntry);
+            return $data?->toHTML();
         }
 
         $results = '';
@@ -77,17 +78,6 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return $results;
     }
-
-    protected function dataFor(EventLogEntry $entry): array
-    {
-        return match ($entry->getEventType()) {
-            default => json_decode((string)$entry->getData('data'), true) ?: [],
-            // If an event requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter can be used.
-            // Example: PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => $this->recommendationData($entry)
-            // The above would call a method named recommendationData() that would fetch the data and return it in the format expected by the SubmissionFieldChangeFormatter.
-        };
-    }
-
     /**
      * Render a new value / previous value pair.
      */
@@ -286,5 +276,19 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_REQUESTED,
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
         ];
+    }
+
+    /** Picks the class that loads and renders an entry's data. */
+    protected function genericReviewEventData(EventLogEntry $entry): ?SubmissionReviewGenericEventLogFormatter
+    {
+        $class = match ($entry->getEventType()) {
+            default => SubmissionReviewGenericEventLogFormatter::class,
+            // If an event requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter class can be used.
+            // Example:PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => RecommendationModified::class,
+            // The above would load a RecommendationModified class that would fetch the data and return from a `preRenderActions` method.
+            // See SubmissionGenericEventLogFormatter::preRenderActions() for more details.
+        };
+
+        return $class::fromEntry($entry);
     }
 }

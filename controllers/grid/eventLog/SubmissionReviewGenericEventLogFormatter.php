@@ -7,7 +7,7 @@
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @class SubmissionFieldChangeFormatter
+ * @class SubmissionReviewGenericEventLogDataFormatter
  *
  * @brief Renders the log data for generic submission field changes.
  */
@@ -17,34 +17,43 @@ namespace PKP\controllers\grid\eventLog;
 use PKP\core\PKPString;
 use PKP\facades\Locale;
 
-class SubmissionFieldChangeFormatter
+class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLogFormatter
 {
     /**
-     * Takes a generic log data array and renders it as HTML.
+     * The log entry data. Each item in `changes` is one changed field (e.g. `authorResponse`, `associatedAuthors`):
      *
-     * @param array{
-     *      changes: array<array{
-     *          label?: string,
-     *          labelKey?: string,
-     *          type: 'text'|'list',
-     *          new: string|int|bool,
-     *          old: string|int|bool
-     *      }>
-     *  }
-     * $value The log entry data as an assoc array.
-
-     *  `changes`:
-     *   - Individual record of data that was changed. Example: `authorResponse` & `associatedAuthors`
-     *      - `label` is displayed above the field data.
-     *      - `labelIsKey` defaults to true. Indicates whether the label is a locale key or a string to be displayed as-is.
-     *      - `type` determines how the data is presented in the UI. 'text' can be used as a blanket type for all non-list data.
-     *      - `new` is the new value of the field. This should be a scalar value or multilingual text ready for display without additional processing
-     *      - `old` is the old value of the field. This should be a scalar value or multilingual text ready for display without additional processing
+     * - `label`: text displayed above the changed field data, shown as-is.
+     * - `labelKey`: locale key for the label. Used when `label` is not set.
+     * - `type`: how the data is presented. `list` for lists; `text` for everything else, including multilingual text.
+     * - `new`: new value, scalar or multilingual text ready for display.
+     * - `old`: previous value, same format as `new`.
+     *
+     * @var array{
+     *     changes: array<array{
+     *         label?: string,
+     *         labelKey?: string,
+     *         type?: 'text'|'list',
+     *         new?: string|int|bool|array,
+     *         old?: string|int|bool|array
+     *     }>
+     * }
      */
-    public function format(array $value): string
+    protected array $data = [];
+
+    protected function rules(array $data): array
+    {
+        return [];
+    }
+
+
+    /**
+     * Takes a generic log data array and renders it as HTML.
+     */
+    public function toHtml(): string
     {
         $locale = Locale::getLocale();
         $html = '';
+        $value = $this->data;
 
         $hasPreviousFields = !empty(array_filter(
             $value['changes'] ?? [],
@@ -56,8 +65,11 @@ class SubmissionFieldChangeFormatter
             fn (array $item) => array_key_exists('new', $item)
         ));
 
+        $requiresSectionHeader = $hasPreviousFields && $hasUpdatedFields;
+
         foreach (['new' => 'submission.event.field.updated', 'old' => 'submission.event.field.previous'] as $section => $sectionLabel) {
             $body = '';
+
             foreach ($value['changes'] ?? [] as $field) {
                 if (!array_key_exists($section, $field)) {
                     continue;
@@ -77,9 +89,6 @@ class SubmissionFieldChangeFormatter
             if ($body === '') {
                 continue;
             }
-
-
-            $requiresSectionHeader = $hasPreviousFields && $hasUpdatedFields;
 
             // An event might not be recording changes from one value to a new one, example: a new author response submission.
             // In such cases, don't display any top-level header text (Updated Value/Previous Value), only display the value that was submitted

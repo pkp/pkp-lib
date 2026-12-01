@@ -4112,10 +4112,10 @@ msgid "submission.event.review.authorResponse.deleted"
 msgstr "The author response for review round {$reviewRoundNumber} was deleted. Select \"View changes\" to see the deleted response."
 
 msgid "submission.event.field.previous"
-msgstr "Previous {$fieldName}"
+msgstr "Previous Value"
 
 msgid "submission.event.field.updated"
-msgstr "Updated {$fieldName}"
+msgstr "Updated Value"
 
 msgid "submission.event.field.authorResponse"
 msgstr "Author Response"

@@ -3189,6 +3189,48 @@ msgstr "Document Outline"
 msgid "publication.bodyText.references.dragHint"
 msgstr "Drag references into the editor to place an in-text citation."
 
+msgid "publication.bodyText.references.empty"
+msgstr "No references yet."
+
+msgid "publication.bodyText.references.cite"
+msgstr "Cite"
+
+msgid "publication.bodyText.references.drag"
+msgstr "Drag"
+
+msgid "publication.bodyText.references.cited"
+msgstr "Cited ({$count})"
+
+msgid "publication.bodyText.references.notCited"
+msgstr "Not cited yet ({$count})"
+
+msgid "publication.bodyText.references.unstructured"
+msgstr "No structured data, so the citation style cannot format this reference."
+
+msgid "publication.bodyText.citationStyle"
+msgstr "Citation style"
+
+msgid "publication.bodyText.citationStyle.loading"
+msgstr "Loading the citation style…"
+
+msgid "publication.bodyText.citationStyle.error"
+msgstr "The citation style could not be loaded."
+
+msgid "publication.bodyText.citation.references"
+msgstr "Cited references"
+
+msgid "publication.bodyText.citation.missingReference"
+msgstr "Reference {$id} is no longer in the reference list."
+
+msgid "publication.bodyText.citation.customText"
+msgstr "Custom citation text"
+
+msgid "publication.bodyText.citation.customText.description"
+msgstr ""
+"Leave empty to show what the citation style gives this citation ({$number}), "
+"which is kept up to date. Text entered here is shown as it is and is no "
+"longer updated."
+
 msgid "publication.bodyText.import.importing"
 msgstr "Importing document"
 

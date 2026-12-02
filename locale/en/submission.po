@@ -4100,19 +4100,19 @@ msgid "submission.event.review.authorResponse.requested"
 msgstr "An author response was requested for review round {$reviewRoundNumber}."
 
 msgid "submission.event.review.authorResponse.submitted"
-msgstr "The author response was submitted for review round {$reviewRoundNumber}. Select \"View changes\" to see the response."
+msgstr "An author response was submitted for review round {$reviewRoundNumber}. Select \"View changes\" to see the response."
 
 msgid "submission.event.review.authorResponse.modified"
 msgstr "The author response was modified for review round {$reviewRoundNumber}. Select \"View changes\" to see a detailed summary of all modifications."
 
 msgid "submission.event.review.authorResponse.confirmed"
-msgstr "The author response was for review round {$reviewRoundNumber} confirmed."
+msgstr "The author response for review round {$reviewRoundNumber} was confirmed by an editor."
 
 msgid "submission.event.review.authorResponse.reverted"
 msgstr "The author response confirmation was reverted for review round {$reviewRoundNumber}."
 
 msgid "submission.event.review.authorResponse.deleted"
-msgstr "The author response for review round {$reviewRoundNumber} was deleted. Select \"View changes\" to see the deleted response."
+msgstr "The author response for review round {$reviewRoundNumber} was deleted."
 
 msgid "submission.event.field.previous"
 msgstr "Previous Value"

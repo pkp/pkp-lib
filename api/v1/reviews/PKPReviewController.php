@@ -53,7 +53,6 @@ use PKP\security\authorization\SubmissionAccessPolicy;
 use PKP\security\authorization\UserRolesRequiredPolicy;
 use PKP\security\Role;
 use PKP\security\Validation;
-use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewer\ReviewerAction;
 use PKP\submission\reviewRound\authorResponse\AuthorResponse;
 use PKP\submission\reviewRound\authorResponse\AuthorResponseManager;
@@ -890,7 +889,6 @@ class PKPReviewController extends PKPBaseController
         Repo::eventLog()->add(Repo::eventLog()->newDataObject([
             'assocType' => Application::ASSOC_TYPE_SUBMISSION,
             'assocId' => $reviewRound->getSubmissionId(),
-            'submissionId' => $reviewRound->getSubmissionId(),
             'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
             'message' => 'submission.event.review.authorResponse.submitted',
             'reviewRoundNumber' => $reviewRound->getRound(),
@@ -902,13 +900,13 @@ class PKPReviewController extends PKPBaseController
             'data' => json_encode([
                 'changes' => [
                     [
-                        'type' => 'text',
+                        'labelKey' => 'submission.event.field.authorResponse',
                         'new' => $reviewResponse->authorResponse,
                     ],
                     [
-                        'label' => 'submission.event.field.associatedAuthors',
-                        'type' => 'list',
+                        'labelKey' => 'submission.event.field.associatedAuthors',
                         'new' => $this->authorNames($reviewResponse),
+                        'type' => 'list',
                     ],
                 ],
             ]),
@@ -1004,7 +1002,6 @@ class PKPReviewController extends PKPBaseController
         Repo::eventLog()->add(Repo::eventLog()->newDataObject([
             'assocType' => Application::ASSOC_TYPE_SUBMISSION,
             'assocId' => $reviewRound->getSubmissionId(),
-            'submissionId' => $reviewRound->getSubmissionId(),
             'reviewRoundNumber' => $reviewRound->getRound(),
             'authorResponseId' => $existingResponse->id,
             'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
@@ -1013,13 +1010,13 @@ class PKPReviewController extends PKPBaseController
             'userId' => Validation::loggedInAs() ?? $user->getId(),
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
             'dateLogged' => Core::getCurrentDate(),
+            'editorName' => $user->getFullName(),
             'data' => json_encode([
                 'changes' => [
                     [
-                        'type' => 'text',
+                        'labelKey' => 'submission.event.field.authorResponse',
                         'old' => $oldText,
                         'new' => $existingResponse->authorResponse,
-                        'labelKey' => 'submission.event.field.authorResponse',
                     ],
                     [
                         'labelKey' => 'submission.event.field.associatedAuthors',
@@ -1077,7 +1074,6 @@ class PKPReviewController extends PKPBaseController
         Repo::eventLog()->add(Repo::eventLog()->newDataObject([
             'assocType' => Application::ASSOC_TYPE_SUBMISSION,
             'assocId' => $reviewRound->getSubmissionId(),
-            'submissionId' => $reviewRound->getSubmissionId(),
             'reviewRoundId' => $reviewRound->getId(),
             'authorResponseId' => $existingResponse->id,
             'reviewRoundNumber' => $reviewRound->getRound(),
@@ -1088,6 +1084,7 @@ class PKPReviewController extends PKPBaseController
                 ? 'submission.event.review.authorResponse.confirmed'
                 : 'submission.event.review.authorResponse.reverted',
             'isTranslated' => false,
+            'editorName' => $user->getFullName(),
             'userId' => Validation::loggedInAs() ?? $user->getId(),
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
             'dateLogged' => Core::getCurrentDate(),
@@ -1127,9 +1124,9 @@ class PKPReviewController extends PKPBaseController
         Repo::eventLog()->add(Repo::eventLog()->newDataObject([
             'assocType' => Application::ASSOC_TYPE_SUBMISSION,
             'assocId' => $reviewRound->getSubmissionId(),
-            'submissionId' => $reviewRound->getSubmissionId(),
             'reviewRoundId' => $reviewRound->getId(),
             'reviewRoundNumber' => $reviewRound->getRound(),
+            'editorName' => $user->getFullName(),
             'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_REQUESTED,
             'message' => 'submission.event.review.authorResponse.requested',
             'isTranslated' => false,
@@ -1165,6 +1162,7 @@ class PKPReviewController extends PKPBaseController
         }
 
         $response = AuthorResponse::withReviewRoundIds([$reviewRoundId])->find($responseId);
+        $oldNames = $response ? $this->authorNames($response) : null;
 
 
         if (!$response) {
@@ -1183,14 +1181,12 @@ class PKPReviewController extends PKPBaseController
         $reviewRoundDao->updateObject($reviewRound);
 
         $oldText = $response?->authorResponse;
-        $oldNames = $response ? $this->authorNames($response) : null;
         $user = $this->getRequest()->getUser();
 
         if ($response) {
             Repo::eventLog()->add(Repo::eventLog()->newDataObject([
                 'assocType' => Application::ASSOC_TYPE_SUBMISSION,
                 'assocId' => $submission->getId(),
-                'submissionId' => $submission->getId(),
                 'authorResponseId' => $responseId,
                 'reviewRoundNumber' => $reviewRound->getRound(),
                 'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_DELETED,
@@ -1199,19 +1195,7 @@ class PKPReviewController extends PKPBaseController
                 'userId' => Validation::loggedInAs() ?? $user->getId(),
                 'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
                 'dateLogged' => Core::getCurrentDate(),
-                'data' => json_encode([
-                    'changes' => [
-                        [
-                            'type' => 'text',
-                            'old' => $oldText,
-                        ],
-                        [
-                            'label' => 'submission.event.field.associatedAuthors',
-                            'type' => 'list',
-                            'old' => $oldNames,
-                        ],
-                    ],
-                ]),
+                'editorName' => $user->getFullName(),
             ]));
         }
 

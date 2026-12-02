@@ -42,13 +42,16 @@ class BodyTextFile
     }
 
     /**
-     * Returns the default empty body text document structure
+     * Returns the default body text: an empty document. The body text is
+     * stored as the editor's document (`doc`) with what is kept along with it.
      */
     protected function getDefaultContent(): string
     {
         return json_encode([
-            'type' => 'doc',
-            'content' => [],
+            'doc' => [
+                'type' => 'doc',
+                'content' => [],
+            ],
         ]);
     }
 }

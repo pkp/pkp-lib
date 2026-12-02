@@ -46,9 +46,16 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     {
         $submissionId = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION)->getId();
         $logEntry = Repo::eventLog()->get((int)$args['logEntryId']);
-        $submissionIdForLoggedResource = $logEntry?->getData('submissionId');
+        $loggedSubmissionId = (int)$logEntry?->getData('submissionId');
 
-        if (!$logEntry || (int)$submissionIdForLoggedResource !== $submissionId) {
+        // Return a 404 message if the log entry does not exist or if the log entry is not associated with the submission.
+        // Note: logs with an assocType of Application::ASSOC_TYPE_SUBMISSION may not have a `submissionId` field stored in the data, so fo those logs we check the assocId instead.
+        $belongsToSubmission = $logEntry && (
+            $loggedSubmissionId === $submissionId ||
+                ($logEntry->getAssocType() === Application::ASSOC_TYPE_SUBMISSION && $logEntry->getAssocId() === $submissionId)
+        );
+
+        if (!$belongsToSubmission) {
             return new JSONMessage(false, __('api.404.resourceNotFound'));
         }
 
@@ -60,7 +67,11 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
      */
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
-        if (in_array($logEntry->getEventType(), $this->authorResponseEventTypes())) {
+        // Currently, only a subset of review related logs is rendered using the generic formatter.
+        if (in_array($logEntry->getEventType(), [
+            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
+            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
+        ])) {
             $data = $this->genericReviewEventData($logEntry);
             return $data?->toHTML();
         }
@@ -261,21 +272,6 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return '<div class="' . ($elementType === ReviewFormElement::REVIEW_FORM_ELEMENT_TYPE_SMALL_TEXT_FIELD ? 'pkp_helpers_quarter' : '') . '">'
             . '<input class="field text" disabled type="text" value="' . PKPString::html2text($answer) . '"></div>';
-    }
-
-    /**
-     * Get author response event types
-     */
-    private function authorResponseEventTypes(): array
-    {
-        return [
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_CONFIRMED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_UNCONFIRMED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_DELETED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_REQUESTED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
-        ];
     }
 
     /** Picks the class that loads and renders an entry's data. */

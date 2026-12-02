@@ -14,6 +14,7 @@
 
 namespace PKP\controllers\grid\eventLog;
 
+use Illuminate\Validation\Rule;
 use PKP\core\PKPString;
 use PKP\facades\Locale;
 
@@ -25,7 +26,7 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
      * - `label`: text displayed above the changed field data, shown as-is.
      * - `labelKey`: locale key for the label. Used when `label` is not set.
      * - `type`: how the data is presented. `list` for lists; `text` for everything else, including multilingual text.
-     * - `new`: new value, scalar or multilingual text ready for display.
+     * - `new`: new value, scalar or multilingual.
      * - `old`: previous value, same format as `new`.
      *
      * @var array{
@@ -40,9 +41,47 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
      */
     protected array $data = [];
 
+    /**
+     * The rules that will be applied when validating a review related generic log entry.
+     * Rules:
+     * - `changes` must be an array of at least one entry. Meaning the log must represent  change in at least one field
+     * - Each entry in `changes` must have a `label` or `labelKey` set to represent the field name.
+     * - `type` in each `entry on `changes` is optional and can be either 'text' or 'list'.
+     * - Each entry in `changes` must have a `new` or `old` set.
+     * - A `new` or `old` value of a 'text' entry must be a string, an integer, a boolean, or an assoc array representing multilingual text, keyed by locale. A locale entry in that array may be `null`.
+     */
     protected function rules(array $data): array
     {
-        return [];
+        $rules = [
+            'changes' => ['required', 'array', 'min:1'],
+            'changes.*' => ['array'],
+            'changes.*.label' => ['required_without:changes.*.labelKey', 'string'],
+            'changes.*.labelKey' => ['required_without:changes.*.label', 'string'],
+            'changes.*.type' => ['sometimes', Rule::in(['text', 'list'])],
+            // each change must have a `new` or an `old` set
+            'changes.*.old' => ['required_without:changes.*.new'],
+            'changes.*.new' => ['required_without:changes.*.old'],
+        ];
+
+        $changes = is_array($data['changes'] ?? null) ? $data['changes'] : [];
+
+        // Apply simple rules for the values in `old` and `new` fields.
+        foreach ($changes as $i => $change) {
+            $isList = is_array($change) && ($change['type'] ?? null) === 'list';
+
+            foreach (['old', 'new'] as $side) {
+                $rules["changes.{$i}.{$side}"] = $isList
+                    ? ['array']
+                    : [Rule::anyOf([['string'], ['integer'], ['boolean'], ['array']])];
+
+                // Rules for the actual value in new/old.
+                // list items must be a string, int or bool; a multilingual text may have `null` for a locale key.
+                $item = Rule::anyOf([['string'], ['integer'], ['boolean']]);
+                $rules["changes.{$i}.{$side}.*"] = $isList ? [$item] : ['nullable', $item];
+            }
+        }
+
+        return $rules;
     }
 
 

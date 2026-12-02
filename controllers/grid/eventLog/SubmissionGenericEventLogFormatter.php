@@ -2,9 +2,9 @@
 
 namespace PKP\controllers\grid\eventLog;
 
+use Exception;
 use PKP\log\event\EventLogEntry;
 use PKP\validation\ValidatorFactory;
-use UnexpectedValueException;
 
 abstract class SubmissionGenericEventLogFormatter
 {
@@ -29,15 +29,17 @@ abstract class SubmissionGenericEventLogFormatter
     public static function fromEntry(EventLogEntry $entry): ?static
     {
         $self = new static();
-        $data = $self->preRenderActions($entry);
-
-        if ($data === null) {
-            return null;
-        }
+        $data = $self->preRenderActions($entry) ?? [];
 
         $validator = ValidatorFactory::make($data, $self->rules($data));
+
         if ($validator->fails()) {
-            throw new UnexpectedValueException(static::class . ': ' . implode('; ', $validator->errors()->all()));
+            $errors = [];
+            foreach ($validator->errors()->toArray() as $field => $messages) {
+                $errors[] = $field . ': ' . implode(', ', $messages);
+            }
+
+            throw new Exception(static::class . ': ' . implode('; ', $errors));
         }
 
         $self->data = $data;
@@ -46,7 +48,7 @@ abstract class SubmissionGenericEventLogFormatter
     }
 
     /**
-     * Run actions required to prepare the data of an entry before it is rendered
+     * Run additional actions required to prepare the data of an entry before it is rendered
      *
      * This callback method is fired whenever an entry is loaded for display. By default,
      * it decodes the JSON stored in the scenario's property.

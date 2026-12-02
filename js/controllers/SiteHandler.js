@@ -329,11 +329,23 @@
 
 		// When the field is being saved, replace any tag placeholders
 		tinyMCEObject.on('GetContent', function(e) {
-			var $content = $('<div>' + e.content + '</div>');
+			/*global DOMParser: false */
+			var doc, $content;
+
+			// Plain text holds no tag placeholders
+			if (typeof e.content !== 'string' || e.format === 'text') {
+				return;
+			}
+
+			doc = new DOMParser().parseFromString(
+					'<!DOCTYPE html><body><div>' + e.content + '</div>',
+					'text/html');
+			$content = $(doc.body.firstChild);
 
 			// Replace tag span elements with the raw tags
 			$content.find('.pkpTag').replaceWith(function() {
-				return '{$' + $(this).attr('data-symbolic') + '}';
+				return doc.createTextNode(
+						'{$' + $(this).attr('data-symbolic') + '}');
 			});
 			e.content = $content.html();
 		});

@@ -1,4 +1,4 @@
-# Diego José Macêdo <diegojmacedo@gmail.com>, 2021, 2022, 2023, 2024, 2025.
+# Diego José Macêdo <diegojmacedo@gmail.com>, 2021, 2022, 2023, 2024, 2025, 2026.
 # Diego Abadan <diego@lepidus.com.br>, 2022, 2026.
 # Daniel Caixeta <daniel.caixeta@inep.gov.br>, 2022.
 # Alex Mendonça <alex.mendonca@scielo.org>, 2023.
@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-09-30T11:54:14-07:00\n"
-"PO-Revision-Date: 2026-05-28 20:06+0000\n"
-"Last-Translator: Diego Abadan <diego@lepidus.com.br>\n"
+"PO-Revision-Date: 2026-11-05 10:06+0000\n"
+"Last-Translator: Diego José Macêdo <diegojmacedo@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <http://translate.pkp.sfu.ca/projects/"
 "pkp-lib/submission/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -3329,7 +3329,6 @@ msgstr "A ser publicada na edição {$issue}"
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
 msgstr "Avaliação atrasada por {$days} dias"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
 "Este avaliador não concluiu sua avaliação. A avaliação estava prevista para "
@@ -3338,11 +3337,9 @@ msgstr ""
 msgid "dashboard.reviewAssignment.statusReceived.title"
 msgstr "Avaliação concluída em {$date}"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
 msgstr "Solicitação de avaliação cancelada pelo editor"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
 msgstr "O editor cancelou esta solicitação de avaliação em <b>{$date}</b>."
 
@@ -3652,3 +3649,10 @@ msgstr "A avaliação foi concluída em {$date}"
 
 msgid "reviewer.competingInterests"
 msgstr "Conflito de Interesses"
+
+msgid "ror.invalidRorId"
+msgstr "Forneça um ID ROR válido."
+
+msgid "publication.publish.warning"
+msgstr ""
+"Foram encontrados os seguintes problemas, mas eles não impedirão a publicação"

@@ -1,7 +1,7 @@
 # Mahmut  VURAL <mahmut.vural@outlook.com>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-07-12 16:32+0000\n"
+"PO-Revision-Date: 2026-11-18 01:20+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/pkp-lib/user/ky/>"
 "\n"
@@ -935,3 +935,13 @@ msgid "user.affiliations.error.rorApiUnavailable"
 msgstr ""
 "ROR API кызматы азыр жеткиликсиз. Сураныч, баракты жаңыртыңыз же кийинчерээк "
 "кайра аракет кылыңыз."
+
+msgid "orcid.manager.siteWide.orcidCustomRedirectBaseUrl"
+msgstr "Багыттоонун ыңгайлаштырылган негизги URL дареги"
+
+msgid "orcid.manager.siteWide.orcidCustomRedirectBaseUrl.description"
+msgstr ""
+"ORCID багыттоо URL даректерин түзүүдө колдонулуучу ыңгайлаштырылган негизги "
+"URL. Бул жөндөө сайт деңгээлинде гана колдонулгандыктан, жогорудагы сайт "
+"боюнча ORCID жөндөөлөрүн жокко чыгарууну иштетпей эле аны бүт сайт үчүн "
+"колдонсо болот."

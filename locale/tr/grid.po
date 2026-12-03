@@ -1,11 +1,12 @@
 # Hüseyin Körpeoğlu <yoruyenturk@hotmail.com>, 2022, 2023, 2025.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:07+00:00\n"
-"PO-Revision-Date: 2025-04-08 04:21+0000\n"
-"Last-Translator: Hüseyin Körpeoğlu <yoruyenturk@hotmail.com>\n"
+"PO-Revision-Date: 2026-11-25 05:41+0000\n"
+"Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Turkish <http://translate.pkp.sfu.ca/projects/pkp-lib/grid/tr/"
 ">\n"
 "Language: tr\n"
@@ -539,7 +540,7 @@ msgid "grid.user.mustProvideName"
 msgstr "Lütfen ilk üye için en az bir soyadını veriniz."
 
 msgid "grid.user.generatePassword"
-msgstr "Şifre Pluştur"
+msgstr "Şifre Oluştur"
 
 msgid "grid.user.generatePasswordDescription"
 msgstr "Bu üye için rastgele bir şifre oluştur."

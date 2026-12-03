@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:02+00:00\n"
-"PO-Revision-Date: 2026-07-13 17:35+0000\n"
+"PO-Revision-Date: 2026-11-11 13:06+0000\n"
 "Last-Translator: Primož Svetek <primoz.svetek@gmail.com>\n"
 "Language-Team: Slovenian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/sl/>\n"
@@ -3029,11 +3029,9 @@ msgstr "Urednik je potrdil recenzijo"
 msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr "Urednik je sprejel recenzijo dne <b>{$date}</b>."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
 msgstr "Urednik je preklical prošnjo za recenzijo"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
 msgstr "Urednik je preklical to prošnjo za recenzijo dne <b>{$date}</b>."
 
@@ -3077,10 +3075,9 @@ msgstr ""
 "Recenzent je sprejel prošnjo za opravljanje recenzije. Za dokončanje "
 "recenzije je še <b>{$days} dni, rok je {$date}.</b>"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
-"Ta recenzent ni dokončal recenzije. Rok za dokončanje je bil <b>{$date}.</b>"
+"Ta recenzent ni dokončal recenzije. Rok za dokončanje je bil <b>{$date}</b>."
 
 msgid "dashboard.reviewAssignment.statusReceived.description"
 msgstr ""
@@ -3213,3 +3210,6 @@ msgstr "Nasprotujoči interesi"
 
 msgid "ror.invalidRorId"
 msgstr "Prosimo vnesite veljaven ROR ID."
+
+msgid "publication.publish.warning"
+msgstr "Ugotovljene so bile naslednje težave, ki pa ne bodo preprečile objave"

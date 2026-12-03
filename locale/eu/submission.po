@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:45+00:00\n"
-"PO-Revision-Date: 2026-10-28 21:44+0000\n"
+"PO-Revision-Date: 2026-11-09 20:06+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/eu/>\n"
@@ -505,7 +505,7 @@ msgid "submission.comments.importPeerReviews"
 msgstr "Inportatu adituen ebaluazioa"
 
 msgid "submission.comments.addReviews"
-msgstr "Erantsi ebaluaketak posta elektronikoari"
+msgstr "Erantsi ebaluazioak posta elektronikoari"
 
 msgid "submission.comments.importPeerReviews.reviewerLetter"
 msgstr "{$reviewerLetter} Ebaluatzailea:"
@@ -517,7 +517,7 @@ msgid "submission.comments.noReviews"
 msgstr "Ebaluaziorik ez"
 
 msgid "submission.comments.review"
-msgstr "Ebaluaketa"
+msgstr "Ebaluazioa"
 
 msgid "submission.comments.sendDecisionToReviewers"
 msgstr "Bidali editorearen erabakia ebaluatzaileei"
@@ -618,7 +618,7 @@ msgstr ""
 "baldintzak."
 
 msgid "submission.event.fileRevised"
-msgstr "\"{$filename}\" ebaluaketa igo da {$submissionFileId} fitxategirako."
+msgstr "\"{$filename}\" Zuzenketa igo da {$submissionFileId} fitxategirako."
 
 msgid "submission.event.general.metadataUpdated"
 msgstr "Bidalketaren metadatuak eguneratu"
@@ -668,11 +668,11 @@ msgstr "Ebaluatzailearen aldaketen fitxategia eguneratu"
 msgid "submission.event.reviewer.reviewerReminded"
 msgstr ""
 "{$senderName}-k gogorarazpen bat bidali dio {$recipientName}-ri bere "
-"ebaluaketaren esleipenari buruz"
+"ebaluazioaren esleipenari buruz"
 
 msgid "submission.event.reviewer.reviewerRemindedAuto"
 msgstr ""
-"{$recipientName} erabiltzaileari bere ebaluaketaren esleipenari buruzko "
+"{$recipientName} erabiltzaileari bere ebaluazioaren esleipenari buruzko "
 "gogorarazpen-mezu elektroniko automatiko bat bidali zaio"
 
 msgid "submission.event.subjectPrefix"
@@ -1203,7 +1203,7 @@ msgid "submission.form.replaceExisting"
 msgstr "Ordeztu jada badagoen fitxategi bat?"
 
 msgid "workflow.review.internalReview"
-msgstr "Barneko ebaluaketa"
+msgstr "Barneko ebaluazioa"
 
 msgid "workflow.stage.any"
 msgstr "Edozein fase"
@@ -1239,7 +1239,7 @@ msgid "submission.submit.uploadSubmissionFile"
 msgstr "Igo bidalketaren fitxategia"
 
 msgid "submission.submit.metadataStep"
-msgstr "2. Ebaluaketaren xehetasunak"
+msgstr "2. Ebaluazioaren xehetasunak"
 
 msgid "submission.submit.finishingUpStep"
 msgstr "3. Amaitu"
@@ -1254,7 +1254,7 @@ msgid "submission.upload.invalidUserGroup"
 msgstr "Erabiltzaile-taldea falta da edo baliogabea da!"
 
 msgid "submission.upload.possibleRevision"
-msgstr "Bikoiztasun edo ebaluaketa posiblea detektatu da"
+msgstr "Bikoiztasun edo zuzenketa posiblea detektatu da"
 
 msgid "submission.upload.possibleRevisionDescription"
 msgstr ""
@@ -1313,7 +1313,7 @@ msgid "submission.upload.noAvailableReviewFiles"
 msgstr "Ez dago zuzendu beharreko fitxategirik une honetan."
 
 msgid "editor.submission.roundStatus.revisionsRequested"
-msgstr "Ebaluaketak eskatu dira."
+msgstr "Zuzenketak eskatu dira."
 
 msgid "editor.submission.roundStatus.revisionsSubmitted"
 msgstr "Zuzenketak aurkeztu dira eta erabaki bat behar da."
@@ -1324,10 +1324,10 @@ msgstr ""
 "dira."
 
 msgid "editor.submission.roundStatus.submissionResubmitted"
-msgstr "Zuzenketak bidali dira. Ebaluaketa-erronda berri bat sortu behar da."
+msgstr "Zuzenketak bidali dira. Ebaluazio-erronda berri bat sortu behar da."
 
 msgid "editor.submission.roundStatus.sentToExternal"
-msgstr "Kanpoko ebaluaketarako bidalia."
+msgstr "Kanpoko ebaluaziorako bidalia."
 
 msgid "editor.submission.roundStatus.accepted"
 msgstr "Bidalketa onartu da."
@@ -1345,10 +1345,10 @@ msgid "editor.submission.roundStatus.reviewsReady"
 msgstr "Ebaluazio berriak aurkeztu dira."
 
 msgid "editor.submission.roundStatus.reviewsCompleted"
-msgstr "Ebaluaketa guztiak baieztatuta daude eta erabaki bat hartu behar da."
+msgstr "Ebaluazio guztiak baieztatuta daude eta erabaki bat hartu behar da."
 
 msgid "editor.submission.roundStatus.reviewOverdue"
-msgstr "Ebaluaketa bat epez kanpo dago."
+msgstr "Ebaluazioa bat epez kanpo dago."
 
 msgid "editor.submission.roundStatus.pendingRecommendations"
 msgstr "Editoreen gomendioen zain."
@@ -1401,10 +1401,10 @@ msgstr "Erabiltzaile bat hautatu behar duzu zehaztutako erabiltzaile-talderako."
 
 msgid "editor.submission.addStageParticipant.form.reviewerWarning"
 msgstr ""
-"Hautatu duzun parte-hartzaileari ebaluaketa anonimo bat esleitu zaio. Parte-"
+"Hautatu duzun parte-hartzaileari ebaluazio anonimo bat esleitu zaio. Parte-"
 "hartzaile gisa esleitzen baduzu, egilearen identitaterako sarbidea izango "
 "du. Parte-hartzaile hau ez esleitzea gomendatzen dizugu, parekideen "
-"ebaluaketa prozesuaren osotasuna modu independentean bermatu ezean behintzat."
+"ebaluazio prozesuaren osotasuna modu independentean bermatu ezean behintzat."
 
 msgid "editor.submission.removePermissionToEdit"
 msgstr "Ez baimendu metadatuak editatzea"
@@ -1433,7 +1433,7 @@ msgstr "Jakinarazi ebaluatzaileak"
 
 msgid "editor.submission.decision.notifyReviewers.description"
 msgstr ""
-"Bidali mezu elektroniko bat ebaluatzaileei beren ebaluaketagatik eskerrak "
+"Bidali mezu elektroniko bat ebaluatzaileei beren ebaluazioagatik eskerrak "
 "emateko eta erabakia hartu dela jakinarazteko. Ebaluatzaile bakoitzari mezu "
 "elektroniko bana bidaliko zaio haien anonimotasuna babesteko. "
 "{$recipientName} esaldia erabil daiteke mezuan ebaluatzaile bakoitzaren "
@@ -1442,7 +1442,7 @@ msgstr ""
 msgid ""
 "editor.submission.decision.reviewerUnassigned.notifyReviewers.description"
 msgstr ""
-"Bidali mezu elektroniko bat esleitutako ebaluatzaileei, beren ebaluaketa-"
+"Bidali mezu elektroniko bat esleitutako ebaluatzaileei, beren ebaluazio-"
 "esleipena bertan behera utzi dela jakinarazteko."
 
 msgid "editor.submission.decision.accept"
@@ -1470,7 +1470,7 @@ msgstr ""
 
 msgid "editor.submission.decision.cancelReviewRound.notifyAuthorsDescription"
 msgstr ""
-"Bidali mezu elektroniko bat egileei ebaluaketa-erronda itxi dela "
+"Bidali mezu elektroniko bat egileei ebaluazio-erronda itxi dela "
 "jakinarazteko. Mezu elektroniko hau ez da bidaliko erabakia erregistratu "
 "arte."
 
@@ -1479,7 +1479,7 @@ msgstr "Baztertu bidalketa"
 
 msgid "editor.submission.decision.decline.description"
 msgstr ""
-"Bidalketa hau argitaratzeko baztertua izango da. Pareen ebaluaketa-fasea "
+"Bidalketa hau argitaratzeko baztertua izango da. Pareen ebaluazio-fasea "
 "itxiko da eta bidalketa artxibatu egingo da."
 
 msgid "editor.submission.decision.decline.log"
@@ -1501,31 +1501,31 @@ msgstr ""
 
 msgid "editor.submission.decision.initialDecline.description"
 msgstr ""
-"Bidalketa hau argitaratzeko baztertua izango da. Ez da ebaluaketa gehiago "
+"Bidalketa hau argitaratzeko baztertua izango da. Ez da ebaluazio gehiago "
 "egingo eta bidalketa artxibatu egingo da."
 
 msgid "editor.submission.decision.newReviewRound"
 msgstr "Ebaluazio-txanda berria"
 
 msgid "editor.submission.decision.newReviewRound.description"
-msgstr "Ireki beste ebaluaketa-erronda bat bidalketa honetarako."
+msgstr "Ireki beste ebaluazio-erronda bat bidalketa honetarako."
 
 msgid "editor.submission.decision.newReviewRound.log"
 msgstr ""
-"{$editorName}-ek ebaluaketa-erronda berri bat sortu du bidalketa honetarako."
+"{$editorName}-ek ebaluazio-erronda berri bat sortu du bidalketa honetarako."
 
 msgid "editor.submission.decision.newReviewRound.completed"
-msgstr "Ebaluaketa-erronda sortua"
+msgstr "Ebaluazio-erronda sortua"
 
 msgid "editor.submission.decision.newReviewRound.completedDescription"
 msgstr ""
-"Ebaluaketa-erronda berri bat sortu da {$title} bidalketarako. Egileari "
+"Ebaluazio-erronda berri bat sortu da {$title} bidalketarako. Egileari "
 "jakinarazi zaio, mezu elektroniko hori saltatzea aukeratu ez baduzu "
 "behintzat."
 
 msgid "editor.submission.decision.newReviewRound.notifyAuthorsDescription"
 msgstr ""
-"Bidali mezu elektroniko bat egileei, jakinarazteko bidalketa ebaluaketa-"
+"Bidali mezu elektroniko bat egileei, jakinarazteko bidalketa ebaluazio-"
 "erronda berri batera bidali dela. Mezu elektroniko hau ez da bidaliko "
 "erabakia erregistratu arte."
 
@@ -1533,7 +1533,7 @@ msgid "editor.submission.decision.promoteFiles.copyediting"
 msgstr "Hautatu zuzenketa-fasera bidali behar diren fitxategiak."
 
 msgid "editor.submission.decision.promoteFiles.review"
-msgstr "Hautatu ebaluaketarako bidali behar diren fitxategiak."
+msgstr "Hautatu ebaluaziorako bidali behar diren fitxategiak."
 
 msgid "editor.submission.decision.promoteFiles.production"
 msgstr "Hautatu ekoizpen-fasera bidali behar diren fitxategiak."
@@ -1566,56 +1566,56 @@ msgstr ""
 "elektroniko hau ez da bidaliko erabakia erregistratu arte."
 
 msgid "editor.submission.decision.cancelReviewRound"
-msgstr "Ezeztatu ebaluaketa-erronda"
+msgstr "Ezeztatu ebaluazio-erronda"
 
 #, fuzzy
 msgid "editor.submission.decision.cancelReviewRound.description"
 msgstr ""
-"Utzi uneko ebaluaketa-erronda eta bidali bidalketa aurreko ebaluaketa-"
-"errondara. Lehenengo ebaluaketa-erronda bada, bidalketa-fasera bidaliko da "
+"Utzi uneko ebaluazio-erronda eta bidali bidalketa aurreko ebaluazio-"
+"errondara. Lehenengo ebaluazio-erronda bada, bidalketa-fasera bidaliko da "
 "berriro."
 
 msgid "editor.submission.decision.cancelReviewRound.log"
-msgstr "{$editorName}-ek ebaluaketa-erronda bertan behera utzi du."
+msgstr "{$editorName}-ek ebaluazio-erronda bertan behera utzi du."
 
 msgid "editor.submission.decision.cancelReviewRound.completed"
-msgstr "Azken ebaluaketa-erronda bertan behera utzi da."
+msgstr "Azken ebaluazio-erronda bertan behera utzi da."
 
 msgid "editor.submission.decision.cancelReviewRound.completed.description"
 msgstr ""
-"{$title} bidalketaren ebaluaketa-erronda bertan behera utzi da. Jakinarazpen "
+"{$title} bidalketaren ebaluazio-erronda bertan behera utzi da. Jakinarazpen "
 "guztiak bidali dira, saltatzea aukeratu duzuna izan ezik."
 
 msgid "editor.submission.decision.cancelReviewRound.restriction"
 msgstr ""
-"Ebaluaketa-erronda bertan behera utz daiteke, baldin eta lotutako "
-"ebaluatzaile bakar batek ere ez badu amaitutako edo bidalitako ebaluaketarik."
+"Ebaluazio-erronda bertan behera utz daiteke, baldin eta lotutako "
+"ebaluatzaile bakar batek ere ez badu amaitutako edo bidalitako ebaluaziorik."
 
 msgid "editor.submission.decision.resubmit"
 msgstr "Birbidali ebaluaziora"
 
 msgid "editor.submission.decision.resubmit.description"
 msgstr ""
-"Egileak zuzenketak eman behar ditu, eta hauek beste ebaluaketa-erronda "
-"batera bidaliko dira bidalketa hau argitaratzeko onartu aurretik."
+"Egileak zuzenketak eman behar ditu, eta hauek beste ebaluazio-erronda batera "
+"bidaliko dira bidalketa hau argitaratzeko onartu aurretik."
 
 msgid "editor.submission.decision.resubmit.log"
 msgstr ""
 "{$editorName}-ek bidalketa honetarako zuzenketak eskatu ditu, eta horiek "
-"beste ebaluaketa-erronda batera bidali beharko lirateke."
+"beste ebaluazio-erronda batera bidali beharko lirateke."
 
 msgid "editor.submission.decision.resubmit.completed"
 msgstr "Eskatutako zuzenketak"
 
 msgid "editor.submission.decision.resubmit.completed.description"
 msgstr ""
-"{$title} bidalketaren zuzenketak eskatu dira. Ebaluaketa-erronda berri "
+"{$title} bidalketaren zuzenketak eskatu dira. Ebaluazio-erronda berri "
 "baterako zuzenketak bidaltzeko erabakia erregistratu da. Jakinarazpen "
 "guztiak bidali dira, saltatzea aukeratu dituzunak izan ezik."
 
 msgid "editor.submission.decision.resubmit.notifyAuthorsDescription"
 msgstr ""
-"Bidali mezu elektroniko bat egileei, zuzenketak osatu eta beste ebaluaketa-"
+"Bidali mezu elektroniko bat egileei, zuzenketak osatu eta beste ebaluazio-"
 "erronda batera bidali beharko direla jakinarazteko. Sartu egileak bere "
 "bidalketa zuzentzeko behar dituen xehetasun guztiak. Dagokionean, gogoratu "
 "ebaluatzailearen iruzkinak anonimizatu behar dituzula."
@@ -1624,17 +1624,17 @@ msgid "editor.submission.decision.sendExternalReview"
 msgstr "Bidali ebaliaziora"
 
 msgid "editor.submission.decision.sendExternalReview.description"
-msgstr "Bidalketa hau pareen ebaluaketara bidaltzeko prest dago."
+msgstr "Bidalketa hau pareen ebaluaziora bidaltzeko prest dago."
 
 msgid "editor.submission.decision.sendExternalReview.log"
-msgstr "{$editorName}-ek bidalketa hau ebaluaketa-fasera bidali du."
+msgstr "{$editorName}-ek bidalketa hau ebaluazio-fasera bidali du."
 
 msgid "editor.submission.decision.sendExternalReview.completed"
 msgstr "Ebaluaziora bidalia"
 
 msgid "editor.submission.decision.sendExternalReview.completed.description"
 msgstr ""
-"{$title} bidalketa ebaluaketa-fasera bidali da. Egileari jakinarazi zaio, "
+"{$title} bidalketa ebaluazio-fasera bidali da. Egileari jakinarazi zaio, "
 "mezu elektroniko hori saltatzea aukeratu ez baduzu behintzat."
 
 msgid "editor.submission.decision.newRound"
@@ -1684,7 +1684,7 @@ msgstr ""
 msgid "editor.submission.decision.backFromCopyediting.notifyAuthorsDescription"
 msgstr ""
 "Bidali mezu elektroniko bat egileei jakinarazteko edizioa bertan behera utzi "
-"dela eta beraien bidalketak ebaluaketa editorial gehiago jasango duela."
+"dela eta beraien bidalketak ebaluazio editorial gehiago jasango duela."
 
 #, fuzzy
 msgid "editor.submission.decision.backToCopyediting"
@@ -1720,20 +1720,20 @@ msgstr "Onartu eta ebaluazioa saihestu"
 
 msgid "editor.submission.decision.skipReview.description"
 msgstr ""
-"Onartu bidalketa hau argitaratzeko eta saltatu ebaluaketa-fasea. Erabaki "
+"Onartu bidalketa hau argitaratzeko eta saltatu ebaluazio-fasea. Erabaki "
 "honek bidalketa edizio-fasera bidaliko du."
 
 msgid "editor.submission.decision.skipReview.log"
 msgstr ""
-"{$editorName}-ek ebaluaketa-fasea saltatu du eta bidalketa hau edizio-fasera "
+"{$editorName}-ek ebaluazio-fasea saltatu du eta bidalketa hau edizio-fasera "
 "bidali du."
 
 msgid "editor.submission.decision.skipReview.completed"
-msgstr "Ebaluaketa saltatuta"
+msgstr "Ebaluazioa saltatuta"
 
 msgid "editor.submission.decision.skipReview.completed.description"
 msgstr ""
-"{$title} bidalketak ebaluaketa-fasea saltatu du eta edizio-fasera bidali da. "
+"{$title} bidalketak ebaluazio-fasea saltatu du eta edizio-fasera bidali da. "
 "Egileari jakinarazi zaio, zuk mezu elektroniko hori saltatzea aukeratu ez "
 "baduzu behintzat."
 
@@ -1744,7 +1744,7 @@ msgstr ""
 "elektroniko hau ez da bidaliko erabakia erregistratu arte."
 
 msgid "editor.submission.decision.sendInternalReview"
-msgstr "Barne ebaluaketara bidalia"
+msgstr "Barne-ebaluaziora bidalia"
 
 msgid "editor.submission.decision.approveProofsDescription"
 msgstr ""
@@ -1777,14 +1777,14 @@ msgstr "Bidalketa berraktibatua"
 
 msgid "editor.submission.decision.revertDecline.completed.description"
 msgstr ""
-"{$title} bidalketa ebaluaketa-fasean dagoen bidalketa aktibo bat da orain."
+"{$title} bidalketa ebaluazio-fasean dagoen bidalketa aktibo bat da orain."
 
 msgid "editor.submission.decision.revertDecline.notifyAuthorsDescription"
 msgstr ""
 "Bidali mezu elektroniko bat egileei bidalketa hau baztertzeko aurreko "
 "erabakia atzera bota dela jakinarazteko. Azaldu zergatik atzera bota den "
-"erabakia eta jakinarazi bidalketak ebaluaketa gehiago jasotzea espero den "
-"ala ez."
+"erabakia eta jakinarazi bidalketak ebaluazio gehiago jasotzea espero den ala "
+"ez."
 
 msgid "editor.submission.decision.revertInitialDecline.completed.description"
 msgstr ""
@@ -1829,16 +1829,16 @@ msgid "editor.submission.recommend.revisions.log"
 msgstr "{$editorName}-ek zuzenketak eskatzea gomendatu du."
 
 msgid "editor.submission.recommend.resubmit"
-msgstr "Gomendatu ebaluaketarako berriz bidaltzea"
+msgstr "Gomendatu ebaluaziorako berriz bidaltzea"
 
 msgid "editor.submission.recommend.resubmit.description"
 msgstr ""
-"Gomendatu egileari beste ebaluaketa-erronda baterako zuzenketak bidaltzeko "
+"Gomendatu egileari beste ebaluazio-erronda baterako zuzenketak bidaltzeko "
 "eskatzea."
 
 msgid "editor.submission.recommend.resubmit.log"
 msgstr ""
-"{$editorName}-ek gomendatu zuen zuzenketak eskatzea eta horiek ebaluaketa-"
+"{$editorName}-ek gomendatu zuen zuzenketak eskatzea eta horiek ebaluazio-"
 "erronda berri batera bidaltzea."
 
 msgid "editor.submission.recommend.decline"
@@ -1886,7 +1886,7 @@ msgid "submission.actionNeeded"
 msgstr "Ekintza behar du"
 
 msgid "reviewer.submission.reviewFiles"
-msgstr "Ebaluaketa fitxategiak"
+msgstr "Ebaluazio fitxategiak"
 
 msgid "submission.submit.currentFile"
 msgstr "Uneko fitxategia"
@@ -1988,7 +1988,7 @@ msgid "notification.type.editorDecisionResubmit"
 msgstr "Berriro bidali ebaluatzeko."
 
 msgid "notification.type.editorDecisionNewRound"
-msgstr "Ebaluaketa-erronda berri bat hasi da."
+msgstr "Ebaluazio-erronda berri bat hasi da."
 
 msgid "notification.type.editorDecisionDecline"
 msgstr "Bidalketa ukatua."
@@ -2001,7 +2001,7 @@ msgstr "Erantzuna igo da."
 
 msgid "notification.type.editorAssignment"
 msgstr ""
-"Editore bat esleitu behar da ebaluaketa hasi aurretik. Gehitu editorea parte-"
+"Editore bat esleitu behar da ebaluazioa hasi aurretik. Gehitu editorea parte-"
 "hartzaileen zerrenda erabiliz."
 
 msgid "notification.type.submissionNewVersion"
@@ -2014,7 +2014,7 @@ msgid "grid.reviewAttachments.title"
 msgstr "Ebaluatzailearen fitxategi erantsiak"
 
 msgid "grid.reviewAttachments.send.title"
-msgstr "Hautatu ebaluaketa-fitxategiak egilearekin edo egileekin partekatzeko"
+msgstr "Hautatu ebaluazio-fitxategiak egilearekin edo egileekin partekatzeko"
 
 msgid "submission.productionReady"
 msgstr "Liburua eskuragarri"
@@ -2025,7 +2025,7 @@ msgstr "Igo zuzendutako fitxategia"
 msgid "log.review.reviewerAssigned"
 msgstr ""
 "{$reviewerName} ebaluatzaileari {$submissionId} bidalketa ebaluatzeko ardura "
-"esleitu zaio {$round} ebaluaketa-errondarako."
+"esleitu zaio {$round} ebaluazio-errondarako."
 
 msgid "log.review.reviewCleared"
 msgstr ""
@@ -2034,7 +2034,7 @@ msgstr ""
 
 msgid "log.review.reviewUnconsidered"
 msgstr ""
-"{$editorName}-ek {$submissionId} bidalketaren {$round} errondako ebaluaketa "
+"{$editorName}-ek {$submissionId} bidalketaren {$round} errondako ebaluazioa "
 "aintzat hartu gabekotzat markatu du."
 
 msgid "log.review.reviewReinstated"
@@ -2044,40 +2044,40 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$reviewerName}-ri  {$submissionid} bidalketako {$round} errondako "
-"ebaluaketa-eskaera birbidali."
+"{$reviewerName}-ri  {$submissionid} bidalketako {$round} errondako ebaluazio-"
+"eskaera birbidali."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
-"{$editorName} editoreak baieztatu du {$submissionId} lanaren ebaluaketa "
-"{$round} ebaluaketa-errondarako."
+"{$editorName} editoreak baieztatu du {$submissionId} lanaren ebaluazioa "
+"{$round} ebaluazio-errondarako."
 
 #, fuzzy
 msgid "log.review.reviewReady"
 msgstr ""
-"{$reviewerName}-ek amaitu du ebaluaketa {$submissionId} bidalketaren {$round}"
-" ebaluaketa-errondarako."
+"{$reviewerName}-ek amaitu du ebaluazioa {$submissionId} bidalketaren {$round}"
+" ebaluazio-errondarako."
 
 msgid "submission.review.status.awaitingResponse"
 msgstr "Ebaluatzailearen erantzunaren zain."
 
 msgid "submission.review.status.declined"
-msgstr "Ebaluatzaileak ebaluaketa-eskaera hau ukatu du."
+msgstr "Ebaluatzaileak ebaluazio-eskaera hau ukatu du."
 
 msgid "submission.review.status.responseOverdue"
 msgstr "Ebaluatzaileak erantzuteko epea gainditu du."
 
 msgid "submission.review.status.reviewOverdue"
-msgstr "Ebaluatzaileak ebaluaketarako epea gainditu du."
+msgstr "Ebaluatzaileak ebaluaziorako epea gainditu du."
 
 msgid "submission.review.status.accepted"
-msgstr "Ebaluaketa hau onartua izan da."
+msgstr "Ebaluazioa hau onartua izan da."
 
 msgid "submission.review.status.received"
-msgstr "Ebaluatzaileak bere ebaluaketa bidali du."
+msgstr "Ebaluatzaileak bere ebaluazioa bidali du."
 
 msgid "submission.review.status.complete"
-msgstr "Ebaluaketa hau amaitu da."
+msgstr "Ebaluazioa hau amaitu da."
 
 msgid "submission.review.status.thanked"
 msgstr ""
@@ -2128,7 +2128,7 @@ msgid "submission.reviewFormResponse"
 msgstr "Ebaluazio-inprimakiaren erantzuna"
 
 msgid "grid.action.createReviewFormElement"
-msgstr "Sortu ebaluaketarako inprimaki berria"
+msgstr "Sortu ebaluaziorako inprimaki berria"
 
 msgid "grid.action.editMetadata"
 msgstr "Editatu metadatuak"
@@ -2364,16 +2364,16 @@ msgid "submission.list.responseDue"
 msgstr "Erantzuteko epea: {$date}"
 
 msgid "submission.list.reviewAssignment"
-msgstr "Ebaluaketaren esleipena"
+msgstr "Ebaluazioaren esleipena"
 
 msgid "submission.list.reviewDue"
-msgstr "Ebaluaketaren epea: {$date}"
+msgstr "Ebaluazioaren epea: {$date}"
 
 msgid "submission.list.reviewComplete"
-msgstr "Ebaluaketa bidalia"
+msgstr "Ebaluazioa bidalia"
 
 msgid "submission.list.reviewCancelled"
-msgstr "Ebaluaketa bertan behera utzi da"
+msgstr "Ebaluazioa bertan behera utzi da"
 
 msgid "submission.list.confirmDelete"
 msgstr "Ezabatu bidalketa?"
@@ -2385,7 +2385,7 @@ msgid "submission.list.viewSubmission"
 msgstr "Ikusi bidalketa"
 
 msgid "submission.list.reviewsCompleted"
-msgstr "Esleitutako ebaluaketak osatuta"
+msgstr "Esleitutako ebaluazioak osatuta"
 
 msgid "submission.list.revisionsSubmitted"
 msgstr "Zuzenketak bidalita"
@@ -2448,7 +2448,7 @@ msgstr "Osatu bidalketa egiteko urratsak"
 msgid "submission.wizard.confirmSubmit"
 msgstr ""
 "<strong>{$title}</strong> bidalketa <strong>{$context}</strong>-era bidaliko "
-"da ebaluaketa editoriala egiteko. Ziur zaude bidalketa hau osatu nahi duzula?"
+"da ebaluazio editoriala egiteko. Ziur zaude bidalketa hau osatu nahi duzula?"
 
 msgid "submission.wizard.errors"
 msgstr ""
@@ -2717,7 +2717,7 @@ msgid "editor.submission.roundStatus.recommendationMadeByYou"
 msgstr "Gomendioa zuk egin duzu."
 
 msgid "editor.submission.roundStatus.returnedToReview"
-msgstr "Ebaluaketara itzuli da."
+msgstr "Ebaluaziora itzuli da."
 
 msgid "editor.submission.reviewerSuggestions"
 msgstr "Egileak iradokitako ebaluatzaileak"
@@ -2738,31 +2738,31 @@ msgid "dashboard.submissions.incomplete.bulkDelete.column.description"
 msgstr "Hautatu bidalketa osatugabeak ezabatu daitezen."
 
 msgid "fileManager.revisionsUploaded"
-msgstr "Ebaluaketa igota"
+msgstr "Ebaluazioa igota"
 
 msgid "dashboard.recommendOnly.recommendationsReady"
 msgstr "Gomendio editorial bat jaso da"
 
 msgid "dashboard.reviewAssignment.statusCancelled.description"
-msgstr "Editoreak ebaluaketa-eskaera hau ezeztatu du <b>{$date}</b> egunean."
+msgstr "Editoreak ebaluazio-eskaera hau ezeztatu du <b>{$date}</b> egunean."
 
 msgid "dashboard.reviewAssignment.statusComplete.description"
-msgstr "Editoreak ebaluaketa onartu zuen <b>{$date}</b> egunean."
+msgstr "Editoreak ebaluazioa onartu zuen <b>{$date}</b> egunean."
 
 msgid "dashboard.reviewAssignment.statusResponseOverdue.title"
-msgstr "Ebaluaketa-eskaera iraungia duela {$days} egun"
+msgstr "Ebaluazio-eskaera iraungia duela {$days} egun"
 
 msgid "publication.jats.confirmDeleteFileMessage"
 msgstr "JATS XML fitxategia argitalpen honetatik kentzear zaude. Ziur zaude?"
 
 msgid "dashboard.reviewAssignment.action.resendReviewRequest"
-msgstr "Birbidali ebaluaketa-eskaera"
+msgstr "Birbidali ebaluazio-eskaera"
 
 msgid "dashboard.reviewAssignment.statusRequestResend.title"
 msgstr "Ebaluatzailearen erantzunaren zain"
 
 msgid "dashboard.reviewAssignment.statusReceived.withoutRecommendation.description"
-msgstr "Ebaluaketa {$date} egunean osatu zen"
+msgstr "Ebaluazioa {$date} egunean osatu zen"
 
 msgid "dashboard.toBePublishedInIssue"
 msgstr "{$issue} zenbakian argitaratuko da"
@@ -2771,13 +2771,13 @@ msgid "dashboard.copyEditedFilesUploaded"
 msgstr "Estilo zuzenketarako igotako fitxategiak: {$count}"
 
 msgid "submission.dashboard.view.needsReviews"
-msgstr "Ebaluaketak behar ditu"
+msgstr "Ebaluazioak behar ditu"
 
 msgid "submission.dashboard.view.reviewsOverdue"
-msgstr "Atzeratutako ebaluaketak"
+msgstr "Atzeratutako ebaluazioak"
 
 msgid "submission.dashboard.view.reviewAll"
-msgstr "Guztia ebaluaketa-fasean"
+msgstr "Guztia ebaluazio-fasean"
 
 msgid "submission.dashboard.view.submissionStageAll"
 msgstr "Guztia bidalketa-fasean"
@@ -2786,11 +2786,11 @@ msgid "dashboard.reviewAssignment.statusAccepted.title"
 msgstr "Ebalauketa martxan - eskaera onartua"
 
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
-msgstr "Ebaluaketa {$days} egun atzeratu da"
+msgstr "Ebaluazioa {$days} egun atzeratu da"
 
 msgid "dashboard.reviewAssignment.statusAccepted.description"
 msgstr ""
-"Ebaluatzaile honek ebaluaketa-eskaera onartu du. Bere ebaluaketa <b>{$days} "
+"Ebaluatzaile honek ebaluazio-eskaera onartu du. Bere ebaluazioa <b>{$days} "
 "eguneko epean aurkeztu behar da, {$date} (e)an.</b>"
 
 msgid "dashboard.reviewAssignment.deadlineForRespondingAcceptOrDecline"
@@ -2799,7 +2799,7 @@ msgstr ""
 "hau lehenbailehen."
 
 msgid "dashboard.reviewAssignment.reviewSubmitted"
-msgstr "Ebaluaketa bidali da {$date} egunean"
+msgstr "Ebaluazioa bidali da {$date} egunean"
 
 msgid "dashboard.reviewAssignment.declined"
 msgstr "Eskaera ukatu da {$date} egunean"
@@ -2808,7 +2808,7 @@ msgid "dashboard.reviewAssignment.acceptOrDeclineRequestDate"
 msgstr "Mesedez, onartu edo ukatu eskaera hau {$date} baino lehen"
 
 msgid "dashboard.actions.finishReview"
-msgstr "Amaitu ebaluaketa"
+msgstr "Amaitu ebaluazioa"
 
 msgid "dashboard.actions.respondToRequest"
 msgstr "Erantzun eskaerari"
@@ -2823,7 +2823,7 @@ msgid "dashboard.revisionRequested"
 msgstr "Zuzenketa eskatuta"
 
 msgid "dashboard.newReviewRoundToBeCreated"
-msgstr "Ebaluaketa-erronda berria sortuko da"
+msgstr "Ebaluazio-erronda berria sortuko da"
 
 msgid "dashboard.revisionRequestedFromAuthor"
 msgstr "Egileari eskatutako zuzenketak"
@@ -2838,16 +2838,16 @@ msgid "dashboard.applyFilters"
 msgstr "Aplikatu iragazkiak"
 
 msgid "dashboard.reviewUpdateCounts"
-msgstr "Ebaluaketaren egoera {$reviewsCompletedCount}/{$reviewsTotalCount}"
+msgstr "Ebaluazioaren egoera {$reviewsCompletedCount}/{$reviewsTotalCount}"
 
 msgid "dashboard.reviewersAssigned"
 msgstr "Esleitutako ebaluatzaileak"
 
 msgid "submission.dashboard.view.awaitingReviews"
-msgstr "Ebaluaketen zain"
+msgstr "Ebaluazioaren zain"
 
 msgid "submission.dashboard.view.reviewExternal"
-msgstr "Guztia pareen ebaluaketan"
+msgstr "Guztia pareen-ebaluazioan"
 
 msgid "submission.dashboard.view.revisionsSubmitted"
 msgstr "Egilearen zuzenketak bidalita"
@@ -2871,7 +2871,7 @@ msgid "submission.dashboard.view.copyediting"
 msgstr "Guztia edizio-fasean"
 
 msgid "submission.dashboard.view.reviewsSubmitted"
-msgstr "Bidalitako ebaluaketak"
+msgstr "Bidalitako ebaluazioak"
 
 msgid "submission.dashboard.view.needsEditor"
 msgstr "Editorea behar du"
@@ -2883,27 +2883,27 @@ msgid "submission.dashboard.view.assigned"
 msgstr "Niri esleituak"
 
 msgid "dashboard.reviewAssignment.statusComplete.title"
-msgstr "Editoreak ebaluaketa berretsi du"
+msgstr "Editoreak ebaluazioa berretsi du"
 
 msgid "dashboard.reviewAssignment.statusReceived.description"
 msgstr ""
-"Ebaluaketa {$date} egunean osatu zen, gomendio honekin: "
+"Ebaluazioa {$date} egunean osatu zen, gomendio honekin: "
 "<b>{$recommendation}</b>"
 
 msgid "dashboard.reviewAssignment.statusReceived.title"
-msgstr "Ebaluaketa osatua {$date} (e)an"
+msgstr "Ebaluazioa osatua {$date} (e)an"
 
 msgid "dashboard.reviewAssignment.statusDeclined.description"
-msgstr "<b>{$date}</b>(e)an, ebaluatzaileak uko egin dio ebaluaketa egiteari"
+msgstr "<b>{$date}</b>(e)an, ebaluatzaileak uko egin dio ebaluazioa egiteari"
 
 msgid "dashboard.reviewAssignment.statusDeclined.title"
-msgstr "Ebaluaketa eskaera baztertu da {$date} egunean"
+msgstr "Ebaluazio eskaera baztertu da {$date} egunean"
 
 msgid "dashboard.reviewAssignment.statusAwaitingResponse.title"
 msgstr "Ebaluatzailearen erantzunaren zain"
 
 msgid "dashboard.reviewAssignment.completeReviewByDate"
-msgstr "Mesedez, osatu ebaluaketa hau {$date} baino lehen."
+msgstr "Mesedez, osatu ebaluazio hau {$date} baino lehen."
 
 msgid "reviewerSuggestion.suggestionReason"
 msgstr "Ebaluatzailea iradokitzeko arrazoiak"
@@ -2930,7 +2930,7 @@ msgid "submission.stage.scheduledForPublication"
 msgstr "Argitaratzeko programatuta"
 
 msgid "submission.stage.externalReviewWithRound"
-msgstr "Ebaluaketa (Erronda {$round})"
+msgstr "Ebaluazio Erronda {$round})"
 
 msgid "submission.dashboard.view.reviewAssignments.published"
 msgstr "Argitaratuta"
@@ -2972,7 +2972,7 @@ msgid "fileManager.productionReadyFilesDescription"
 msgstr "Hauek dira argitaratzeko bidaliko diren fitxategiak"
 
 msgid "fileManager.draftFilesDescription"
-msgstr "Hauek ebaluaketa-faseko fitxategiak dira, editatu behar direnak"
+msgstr "Hauek ebaluazio-faseko fitxategiak dira, editatu behar direnak"
 
 msgid "fileManager.copyeditedFilesDescription"
 msgstr "Hauek dira editatutako fitxategiak, ekoizpen fasera eramango direnak"
@@ -2984,16 +2984,16 @@ msgid "fileManager.filesForReviewDescription"
 msgstr "Fitxategi hauek ebaluatzaileei bidaliko zaizkie ebaluatu ditzaten"
 
 msgid "fileManager.filesForReview"
-msgstr "Ebaluaketarako fitxategiak"
+msgstr "Ebaluaziorako fitxategiak"
 
 msgid "fileManager.submissionFilesDescription"
 msgstr "Bidalketa unean igotako fitxategiak"
 
 msgid "workflow.reviewRoundN"
-msgstr "Ebaluaketa-erronda {$number}"
+msgstr "Ebaluazio-erronda {$number}"
 
 msgid "workflow.submissionInNextReviewRound"
-msgstr "Bidalketa hurrengo ebaluaketa-errondara aurreratu da"
+msgstr "Bidalketa hurrengo ebaluazio-errondara aurreratu da"
 
 msgid "workflow.submissionInFutureStage"
 msgstr "Bidalketa {$stage} fasean dago une honetan."
@@ -3008,16 +3008,16 @@ msgid "dashboard.proceedWithoutMinimumReviews"
 msgstr "Jarraitu ebaluazio-baieztatuen gutxieneko kopurua izan gabe?"
 
 msgid "dashboard.minimumConfirmedReviewsRequired"
-msgstr "Gutxieneko ebaluaketa-baieztatu kopuru beharrezkoa: {$number}."
+msgstr "Gutxieneko ebaluazio-baieztatu kopuru beharrezkoa: {$number}."
 
 msgid "dashboard.declinedDuringStage"
 msgstr "{$stageName} fasean baztertua."
 
 msgid "dashboard.reviewAssignment.action.sendReviewToOrcid.confirm"
-msgstr "Bidali ebaluaketa hau ebaluatzailearen ORCIDera?"
+msgstr "Bidali ebaluazio hau ebaluatzailearen ORCIDera?"
 
 msgid "dashboard.reviewAssignment.action.sendReviewToOrcid"
-msgstr "Bidali ebaluaketa ORCIDera"
+msgstr "Bidali ebaluazioa ORCIDera"
 
 msgid "dashboard.reviewAssignment.action.viewUnreadRecommendation"
 msgstr "Ikusi irakurri gabeko gomendioa"
@@ -3035,7 +3035,7 @@ msgid "dashboard.reviewAssignment.action.cancelReviewer"
 msgstr "Ezeztatu ebaluatzailea"
 
 msgid "dashboard.reviewAssignment.statusCancelled.title"
-msgstr "Editoreak ebaluaketa-eskaera ezeztatu du"
+msgstr "Editoreak ebaluazio-eskaera ezeztatu du"
 
 msgid "dashboard.submissions.incomplete.bulkDelete.button"
 msgstr "Ezabatu bidalketa osatugabeak"
@@ -3050,19 +3050,19 @@ msgstr ""
 
 msgid "workflow.submissionNextReviewRoundInFutureStage"
 msgstr ""
-"Bidalketa hurrengo ebaluaketa-errondara igaro da, onartu da eta une honetan "
+"Bidalketa hurrengo ebaluazio-errondara igaro da, onartu da eta une honetan "
 "{$stage} fasean dago."
 
 msgid "dashboard.reviewAssignment.deadlineForCompletingReviewHasPassed"
 msgstr ""
-"Ebaluaketa hau burutzeko epea amaitu da. Mesedez, burutu ebaluaketa ahalik "
+"Ebaluazio hau burutzeko epea amaitu da. Mesedez, burutu ebaluazioa ahalik "
 "eta azkarren."
 
 msgid "submission.query.allowedEditTime"
 msgstr "Eztabaida hau {$allowedEditTimeNoticeLimit} minutuz eguneratu dezakezu."
 
 msgid "submission.review.status.viewed"
-msgstr "Editoreak ebaluaketa ikusi du."
+msgstr "Editoreak ebaluazioa ikusi du."
 
 msgid "submission.list.changeSubmissionLanguage.currentLanguage"
 msgstr "Bidalketaren uneko hizkuntza:"
@@ -3116,16 +3116,16 @@ msgstr ""
 "eskuragarri egotea ziurtatzen laguntzen du"
 
 msgid "dashboard.minimumReviewsConfirmedDecisionNeeded"
-msgstr "Gutxieneko ebaluaketa kopurua baieztatu da. Erabaki bat hartu behar da."
+msgstr "Gutxieneko ebaluazio kopurua baieztatu da. Erabaki bat hartu behar da."
 
 msgid "dashboard.reviewAssignment.statusRequestResend.description"
 msgstr ""
-"Ebaluaketa-eskaera ebaluatzailearekin berriz partekatu da. Erantzunaren zain "
+"Ebaluazio-eskaera ebaluatzailearekin berriz partekatu da. Erantzunaren zain "
 "egongo da {$days} egun egunez, {$date} egunera arte"
 
 msgid "dashboard.reviewAssignment.statusResponseOverdue.description"
 msgstr ""
-"Ebaluatzaile honek ez dio ebaluaketa-eskaerari erantzun. Erantzun bat eman "
+"Ebaluatzaile honek ez dio ebaluazio-eskaerari erantzun. Erantzun bat eman "
 "behar zen data honetarako: <b>{$date}</b>"
 
 msgid "submission.list.changeSubmissionLanguage.metadataDescription"
@@ -3136,8 +3136,7 @@ msgstr ""
 "sartutako informaziotik kopiatuko direla.</strong>"
 
 msgid "dashboard.revisionsRequestedFromAuthorNextRound"
-msgstr ""
-"Egileari eskatutako zuzeneketak ebaluaketa-erronda berri batera eramateko"
+msgstr "Egileari eskatutako zuzenketak ebaluazio-erronda berri batera eramateko"
 
 msgid "publication.jats.defaultContentCreationError"
 msgstr ""
@@ -3157,12 +3156,12 @@ msgstr ""
 
 msgid "dashboard.reviewAssignment.statusAwaitingResponse.description"
 msgstr ""
-"Ebaluaketa-eskaera ebaluatzailearekin partekatu da. Erantzuna <b>{$days} "
-"egun barru, {$date}-n</b> espero da"
+"Ebaluazio-eskaera ebaluatzailearekin partekatu da. Erantzuna <b>{$days} egun "
+"barru, {$date}-n</b> espero da"
 
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
-"Ebaluatzaile honek ez du bere ebaluaketa amaitu. Ebaluaketa <b>{$date}</b> "
+"Ebaluatzaile honek ez du bere ebaluazioa amaitu. Ebaluazioa <b>{$date}</b> "
 "egunerako eman behar zen."
 
 msgid "dashboard.recommendOnly.pendingRecommendations"
@@ -3181,7 +3180,7 @@ msgstr ""
 msgid "dashboard.noAccessBeingReviewer"
 msgstr ""
 "Ezin zara bidalketa honetara Aldizkariaren kudeatzaile gisa sartu, "
-"ebaluatzailea zarelako. Ikusteko, joan \"Ebaluaketa esleipenak\" atalera"
+"ebaluatzailea zarelako. Ikusteko, joan \"Ebaluazio esleipenak\" atalera"
 
 msgid "dashboard.minimumConfirmedReviewsNotMet"
 msgstr ""

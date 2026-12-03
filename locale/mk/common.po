@@ -3,7 +3,7 @@
 # Teodora Fildishevska <t.fildishevska@gmail.com>, 2023.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-04-22 18:48+0000\n"
+"PO-Revision-Date: 2026-11-07 11:52+0000\n"
 "Last-Translator: Mirko Spiroski <mspiroski@id-press.eu>\n"
 "Language-Team: Macedonian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "common/mk/>\n"
@@ -2381,7 +2381,7 @@ msgid "common.moreActions"
 msgstr "Повеќе акции"
 
 msgid "common.editorialMasthead"
-msgstr "Редакциски мастхед"
+msgstr "Редакциски тим"
 
 msgid "common.editorialHistory.peerReviewers"
 msgstr "Врсни рецензенти во изминатите години"

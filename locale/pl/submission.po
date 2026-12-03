@@ -1,13 +1,13 @@
 # rl <biuro@fimagis.pl>, 2022, 2024, 2026.
 # Dariusz Lis <Dariusz@Lis.PL>, 2023.
-# Adam <koleszka2006@hotmail.com>, 2025.
+# Adam <koleszka2006@hotmail.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-01-30T17:13:39+00:00\n"
-"PO-Revision-Date: 2026-01-21 23:01+0000\n"
-"Last-Translator: rl <biuro@fimagis.pl>\n"
+"PO-Revision-Date: 2026-11-13 12:04+0000\n"
+"Last-Translator: Adam <koleszka2006@hotmail.com>\n"
 "Language-Team: Polish <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/pl/>\n"
 "Language: pl\n"
@@ -1313,11 +1313,9 @@ msgid "editor.submission.roundStatus.revisionsSubmitted"
 msgstr ""
 "Poprawki zostały przesłane. Wymagana decyzja o dalszym toku postępowania."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.resubmitForReview"
 msgstr "Tekst musi zostać ponownie przesłany do kolejnej rundy recenzji."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.submissionResubmitted"
 msgstr "Tekst został ponownie przesłany do kolejnej rudny recenzji."
 
@@ -1339,7 +1337,6 @@ msgstr "Oczekiwanie na odpowiedzi recenzentów."
 msgid "editor.submission.roundStatus.reviewsReady"
 msgstr "Nowe recenzje zostały przesłane."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.reviewsCompleted"
 msgstr "Wszyscy recenzenci odpowiedzieli. Wymagana decyzja redaktora."
 
@@ -1569,9 +1566,11 @@ msgstr "{$editorName} anulował rundę recenzji."
 msgid "editor.submission.decision.cancelReviewRound.completed"
 msgstr "Ostatnia runda recenzji została anulowana."
 
-#, fuzzy
 msgid "editor.submission.decision.cancelReviewRound.completed.description"
-msgstr "Runda recenzji dla zgłoszenia: {$title} została anulowana."
+msgstr ""
+"Runda recenzji dla zgłoszenia: {$title} została anulowana. Wszystkie "
+"powiadomienia zostały wysłane, z wyjątkiem tych, które zdecydowałeś się "
+"pominąć."
 
 msgid "editor.submission.decision.cancelReviewRound.restriction"
 msgstr ""
@@ -1594,11 +1593,12 @@ msgstr ""
 msgid "editor.submission.decision.resubmit.completed"
 msgstr "Wymagane poprawki"
 
-#, fuzzy
 msgid "editor.submission.decision.resubmit.completed.description"
 msgstr ""
-"Została wygenerowana prośba o poprawki dla zgłoszenia {$title}. Zapisano "
-"decyzję o wysłaniu poprawek do następnej rundy recenzji."
+"Zgłoszono prośbę o wprowadzenie poprawek do zgłoszenia {$title}. Odnotowano "
+"decyzję o przekazaniu poprawionego tekstu do kolejnej rundy recenzji. "
+"Wysłano wszystkie powiadomienia, z wyjątkiem tych, których wysłanie "
+"zdecydowałeś pominąć."
 
 msgid "editor.submission.decision.resubmit.notifyAuthorsDescription"
 msgstr ""
@@ -1620,9 +1620,11 @@ msgstr "{$editorName} wysłał zgłoszenie do etapu recenzji."
 msgid "editor.submission.decision.sendExternalReview.completed"
 msgstr "Wysłane do recenzji"
 
-#, fuzzy
 msgid "editor.submission.decision.sendExternalReview.completed.description"
-msgstr "Zgłoszenie {$title} zostało wysłane do etapu recenzji."
+msgstr ""
+"Zgłoszenie o tytule {$title} zostało przekazane do etapu recenzji. Autor "
+"został o tym poinformowany, chyba że zdecydowałeś się pominąć wysłanie tej "
+"wiadomości e-mail."
 
 msgid "editor.submission.decision.newRound"
 msgstr "Nowa runda recenzji"
@@ -1640,15 +1642,17 @@ msgstr "{$editorName} wysłał zgłoszenie do etapu produkcji."
 msgid "editor.submission.decision.sendToProduction.completed"
 msgstr "Wysłane do Produkcji"
 
-#, fuzzy
 msgid "editor.submission.decision.sendToProduction.completed.description"
-msgstr "Zgłoszenie: {$title} zostało wysłane do etapu produkcji."
+msgstr ""
+"Zgłoszenie o tytule {$title} zostało przekazane do etapu produkcji. Autor "
+"został o tym poinformowany, chyba że zdecydowałeś się pominąć wysłanie tej "
+"wiadomości e-mail."
 
-#, fuzzy
 msgid "editor.submission.decision.sendToProduction.notifyAuthorsDescription"
 msgstr ""
-"Wyślij email do autorów z powiadomieniem o wysłaniu zgłoszenia do etapu "
-"produkcji."
+"Wyślij wiadomość e-mail do autorów, aby poinformować ich, że zgłoszenie "
+"zostało przekazane do etapu produkcji. Wiadomość ta zostanie wysłana dopiero "
+"po zarejestrowaniu decyzji."
 
 #, fuzzy
 msgid "editor.submission.decision.backFromCopyediting"
@@ -1663,9 +1667,10 @@ msgstr "{$editorName} odesłał to zgłoszenie z etapu redakcji."
 msgid "editor.submission.decision.backFromCopyediting.completed"
 msgstr "Odesłane z etapu Korekty"
 
-#, fuzzy
 msgid "editor.submission.decision.backFromCopyediting.completed.description"
-msgstr "Zgłoszenie {$title}, zostało odesłane z etapu redakcji."
+msgstr ""
+"Artykuł {$title} został odesłany z etapu redakcji. Autor został o tym "
+"poinformowany, chyba że zdecydowałeś się pominąć tę wiadomość e-mail."
 
 msgid "editor.submission.decision.backFromCopyediting.notifyAuthorsDescription"
 msgstr ""
@@ -1688,9 +1693,11 @@ msgstr "{$editorName} odesłał zgłoszenie do etapu Korekty."
 msgid "editor.submission.decision.backToCopyediting.completed"
 msgstr "Odesłane powtórnie do Korekty"
 
-#, fuzzy
 msgid "editor.submission.decision.backToCopyediting.completed.description"
-msgstr "Zgłoszenie: {$title} zostało odesłane ponownie do Korekty."
+msgstr ""
+"Zgłoszenie o tytule {$title} zostało odesłane do etapu redakcji. Autor "
+"został o tym poinformowany, chyba że zdecydowałeś się pominąć wysłanie tej "
+"wiadomości e-mail."
 
 #, fuzzy
 msgid "editor.submission.decision.backToCopyediting.notifyAuthorsDescription"
@@ -1715,17 +1722,17 @@ msgstr ""
 msgid "editor.submission.decision.skipReview.completed"
 msgstr "Recenzja pominięta"
 
-#, fuzzy
 msgid "editor.submission.decision.skipReview.completed.description"
 msgstr ""
-"Zgłoszenie {$title} zostało przesłane do Korekty z pominięciem etapu "
-"recenzji."
+"Zgłoszenie o tytule {$title} pominęło etap recenzji i zostało przekazane do "
+"etapu redakcji. Autor został o tym poinformowany, chyba że zdecydowałeś się "
+"pominąć wysłanie tej wiadomości e-mail."
 
-#, fuzzy
 msgid "editor.submission.decision.skipReview.notifyAuthorsDescription"
 msgstr ""
-"Wyślij email do autorów z informacją, że zgłoszenie zostało zaakceptowane do "
-"publikacji z pominięciem recenzji i znajduje się w etapie Korekty."
+"Wyślij wiadomość e-mail do autorów, aby poinformować ich, że zgłoszenie "
+"zostało przyjęte do publikacji i przekazane do etapu redakcji bez recenzji. "
+"Wiadomość ta zostanie wysłana dopiero po zarejestrowaniu decyzji."
 
 msgid "editor.submission.decision.sendInternalReview"
 msgstr "Wyślij do recenzji wewnętrznej"
@@ -1746,11 +1753,11 @@ msgstr ""
 msgid "editor.submission.decision.revertDecline"
 msgstr "Przywróć"
 
-#, fuzzy
 msgid "editor.submission.decision.revertDecline.description"
 msgstr ""
-"Zmień poprzednią decyzję o odrzuceniu zgłoszenia i wróć do procesu "
-"redakcyjnego."
+"Cofnij poprzednią decyzję o odrzuceniu tego zgłoszenia i przywróć je do "
+"aktywnego procesu redakcyjnego. Autor został o tym poinformowany, chyba że "
+"zdecydowałeś się pominąć wysłanie tej wiadomości e-mail."
 
 msgid "editor.submission.decision.revertDecline.log"
 msgstr "{$editorName} odwrócił decyzję o odrzuceniu tego zgłoszenia."
@@ -1769,10 +1776,11 @@ msgstr ""
 "decyzja została cofnięta i poinformuj ich, czy zgłoszenie ma zostać poddane "
 "dalszej weryfikacji."
 
-#, fuzzy
 msgid "editor.submission.decision.revertInitialDecline.completed.description"
 msgstr ""
-"Zgłoszenie: {$title} jest obecnie aktywnym tekstem w etapie zgłoszenia."
+"Zgłoszenie o tytule {$title} znajduje się obecnie na etapie rozpatrywania. "
+"Autor został o tym powiadomiony, chyba że zdecydowałeś się pominąć wysłanie "
+"tej wiadomości e-mail."
 
 #, fuzzy
 msgid "editor.submission.decision.noDecisionsAvailable"
@@ -2601,11 +2609,10 @@ msgstr ""
 "Nie udało się oznaczyć DOI jako zarejestrowanego dla {$pubObjectTitle}. "
 "Zgłoszenie musi zostać opublikowane przed aktualizacją statusu."
 
-#, fuzzy
 msgid "submission.viewingPreview"
 msgstr ""
-"To jest wgląd do artykułu, który jeszcze nie był publikowany.<a href="
-"\"{$url}\">Wyświetl zgłoszenie</a>"
+"To jest wgląd do artykułu, który jeszcze nie był publikowany.<a href=\"{$url}"
+"\">Wyświetl zgłoszenie</a>"
 
 msgid "author.submit.noFiles"
 msgstr "Żadne pliki nie zostały dołączone."
@@ -2999,3 +3006,77 @@ msgstr "Zgłoszenie znajduje się obecnie na etapie {$stage}."
 
 msgid "reviewer.competingInterests"
 msgstr "Zainteresowania badawcze"
+
+msgid "author.affiliationRorAndNameEmpty"
+msgstr ""
+"Proszę podać przynależność do ROR lub przynajmniej jedną nazwę organizacji."
+
+msgid "ror.nameRequired"
+msgstr "Wymagana jest nazwa ROR."
+
+msgid "author.affiliationNamePrimaryLocaleMissing"
+msgstr "Proszę podać nazwę instytucji w podstawowej lokalizacji zgłoszenia."
+
+msgid "submission.authors.label"
+msgstr "Autorzy"
+
+#, fuzzy
+msgid "submission.forReviewerSuggestion"
+msgstr "Do rozpatrzenia przez recenzenta"
+
+msgid "submission.reviewerSuggestions"
+msgstr "Sugestie recenzentów"
+
+msgid "editor.submission.roundStatus.returnedToReview"
+msgstr "Zwrócono do ponownego rozpatrzenia."
+
+msgid "submission.author.list"
+msgstr "Lista autorów zgłoszenia"
+
+msgid "publication.editorEditWarning"
+msgstr ""
+"Ostrzeżenie: Ta wersja została opublikowana. Wprowadzanie zmian może wpłynąć "
+"na opublikowaną treść."
+
+msgid "ror.displayLocaleRequired"
+msgstr "Wymagane jest ustawienie regionalne wyświetlania ROR."
+
+msgid "ror.invalidRorId"
+msgstr "Proszę podać prawidłowy identyfikator ROR."
+
+msgid "editor.submission.roundStatus.recommendationMadeByYou"
+msgstr "Rekomendacja została złożona przez Ciebie."
+
+msgid "editor.submission.reviewerSuggestions"
+msgstr "Recenzenci zaproponowani przez autora"
+
+msgid "submission.wizard.noReviewerSuggestions"
+msgstr "Nie zaproponowano żadnych recenzentów dla tego zgłoszenia."
+
+msgid "submission.review.status.viewed"
+msgstr "Redaktor zapoznał się z recenzją."
+
+msgid "submission.list.changeSubmissionLanguage.metadataDescription"
+msgstr ""
+"<strong>Przed zmianą języka zgłoszenia upewnij się, że wypełniłeś poniższe "
+"pola metadanych, aby zachować integralność systemu. Pamiętaj również, że "
+"informacje o autorze oraz nazwy plików zostaną skopiowane z wcześniej "
+"wprowadzonych danych.</strong>"
+
+msgid "submission.wizard.missingContributorAffiliationLanguage"
+msgstr ""
+"W języku {$language} brakuje nazwy instytucji w przypadku jednej lub kilku "
+"instytucji, z którymi powiązani są jeden lub kilku autorów."
+
+msgid "submission.list.changeSubmissionLanguage.metadataDescription.title"
+msgstr ""
+"Wpisz tutaj tytuł zgłoszenia w języku {$language}. Możesz sformatować tytuł "
+"według własnego uznania"
+
+msgid "submission.list.changeSubmissionLanguage.metadataDescription.abstract"
+msgstr ""
+"Zaleca się dołączenie streszczenia w języku {$language}. Pomaga to zapewnić "
+"dostępność treści"
+
+msgid "submission.list.viewSubmissionSummary"
+msgstr "Wyświetl podsumowanie zgłoszenia"

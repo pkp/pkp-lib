@@ -1,10 +1,10 @@
-# Informatikaria <informatikaria@ueu.eus>, 2023.
+# Informatikaria <informatikaria@ueu.eus>, 2023, 2026.
 # Josu Acosta <josuacostacalvo@gmail.com>, 2024.
 # Oihan Odriozola <oodriozola@euskaltzaindia.eus>, 2025.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-10-29 16:00+0000\n"
-"Last-Translator: Oihan Odriozola <oodriozola@euskaltzaindia.eus>\n"
+"PO-Revision-Date: 2026-11-09 20:06+0000\n"
+"Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/default/"
 "eu/>\n"
 "Language: eu\n"
@@ -171,7 +171,7 @@ msgstr ""
 "<p>Bidaltzean, hainbat ebaluatzaile potentzial iradokitzeko aukera duzu. "
 "Horrek berrikuspen prozesua erraztu eta ekarpen baliotsua eman diezaioke "
 "erredakzio-taldeari. Aukeratu zure arloan adituak diren eta zure lanarekin "
-"interes-gatazkarik ez duten ebaluatzaileak. Ezaugarri honek berrikuspen-"
+"interes-gatazkarik ez duten ebaluatzaileak. Ezaugarri honek ebaluazio-"
 "prozesua hobetzea eta egileentzat zein erredakzio-taldearentzat esperientzia "
 "eraginkorragoa sustatzea du helburu.</p>"
 
@@ -209,5 +209,5 @@ msgstr ""
 "<p>Berrikusi sartu duzun informazioa, bidalketa amaitu aurretik. Hemen "
 "agertzen diren xehetasunak alda ditzakezu atal bakoitzaren goialdean dagoen "
 "editatu botoian klik eginez.</p><p>Bidalketa amaitutakoan, gure erredakzio-"
-"taldeko kide bati esleituko zaio berrikuspena. Ziurtatu hemen sartu dituzun "
+"taldeko kide bati esleituko zaio ebaluazioa. Ziurtatu hemen sartu dituzun "
 "datuak ahalik eta zehatzenak direla.</p>"

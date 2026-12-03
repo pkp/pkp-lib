@@ -4,13 +4,14 @@
 # Piero Grandesso <piero.grandesso2@unibo.it>, 2024.
 # Gabriele Raimondi <gabriele.raimondi5@unibo.it>, 2024.
 # Martina Marafioti <martina.marafioti3@unibo.it>, 2024.
+# Marton Horvath <horvath.marton.g@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:52+00:00\n"
-"PO-Revision-Date: 2025-12-01 12:13+0000\n"
-"Last-Translator: Stefano Bolelli Gallevi <stefano.bolelli@unimi.it>\n"
+"PO-Revision-Date: 2026-11-05 10:06+0000\n"
+"Last-Translator: Marton Horvath <horvath.marton.g@gmail.com>\n"
 "Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/common/"
 "it/>\n"
 "Language: it\n"
@@ -2375,3 +2376,31 @@ msgstr "Assegnazioni"
 
 msgid "common.filtersClear"
 msgstr "Pulisci i filtri"
+
+msgid "navigation.dashboards"
+msgstr "Dashboard editoriale"
+
+msgid "common.showingXofX"
+msgstr "Visualizzazione di <strong>{$start}–{$finish}</strong> di {$total}"
+
+msgid "navigation.reviewAssignments"
+msgstr "Le mie revisioni assegnate"
+
+msgid "navigation.mySubmissions"
+msgstr "I miei contributi inviati"
+
+msgid "common.inParenthesis"
+msgstr "({$text})"
+
+msgid "common.loaded"
+msgstr "Caricato"
+
+msgid "form.errorSummaryOne"
+msgstr ""
+"È stato rilevato 1 errore! Correggi l'errore indicato di seguito prima di "
+"procedere."
+
+msgid "form.errorSummaryMany"
+msgstr ""
+"Sono stati rilevati {$count} errori! Correggi gli errori indicati di seguito "
+"prima di procedere."

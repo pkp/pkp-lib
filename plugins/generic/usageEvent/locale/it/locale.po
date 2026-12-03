@@ -1,0 +1,19 @@
+# Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>, 2026.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-04 03:16+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
+"Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
+"generic-usageEvent/it/>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+msgid "plugins.generic.usageEvent.displayName"
+msgstr "Evento di utilizzo"
+
+msgid "plugins.generic.usageEvent.description"
+msgstr "Crea un hook che fornisce un evento di utilizzo in un formato definito."

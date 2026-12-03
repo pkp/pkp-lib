@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-29 06:20+0000\n"
+"PO-Revision-Date: 2026-11-09 20:06+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "invitation/eu/>\n"
@@ -205,6 +205,17 @@ msgstr ""
 msgid "invitation.reviewerAccess.validation.error.reviewAssignmentId.notExisting"
 msgstr ""
 "{$reviewAssignmentId} IDa ez dator bat baliozko berrikuspen-esleipen batekin"
+
+msgid "invitation.userRoleAssignment.error.update.prohibitedForExistingUser"
+msgstr ""
+"Atributu hori atzitzea ez dago baimenduta existitzen diren erabiltzaileetan"
+
+msgid "invitation.userRoleAssignment.error.update.prohibitedForNonExistingUser"
+msgstr ""
+"Atributua ez dago baimenduta ez dauden erabiltzaileentzat sarbidea izateko"
+
+msgid "invitation.userRoleAssignment.userGroup.startDate.mustBeAfterToday"
+msgstr "Atributu honek gaurko balio berdina edo geroagokoa izan behar du"
 
 msgid "invitation.validation.error.propertyProhibited"
 msgstr ":attribute eremua debekatuta dago"

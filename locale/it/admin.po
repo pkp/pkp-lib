@@ -1,13 +1,14 @@
 # Fulvio Delle Donne <fulviodelledonne@libero.it>, 2022, 2023.
 # Stefano Bolelli Gallevi <stefano.bolelli@unimi.it>, 2022, 2023, 2025.
 # Gabriele Raimondi <gabriele.raimondi5@unibo.it>, 2024.
+# Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:52+00:00\n"
-"PO-Revision-Date: 2025-12-01 12:13+0000\n"
-"Last-Translator: Stefano Bolelli Gallevi <stefano.bolelli@unimi.it>\n"
+"PO-Revision-Date: 2026-11-04 03:16+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
 "Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/admin/"
 "it/>\n"
 "Language: it\n"
@@ -18,7 +19,7 @@ msgstr ""
 "X-Generator: Weblate 4.18.2\n"
 
 msgid "admin.systemInfo.settingName"
-msgstr "Nome"
+msgstr "Nome dell'impostazione"
 
 msgid "admin.systemInfo.settingValue"
 msgstr "Valore"

@@ -21,6 +21,21 @@
 		"publicationId": {
 			"type": "integer"
 		},
+		"isAuthorResponseRequested": {
+			"type": "boolean",
+			"description": "Whether an author response is requested for this review round.",
+			"validation": [
+				"nullable"
+			]
+		},
+		"dateAuthorResponseRequested": {
+			"type": "string",
+			"description": "The date when an author response was requested for this review round.",
+			"validation": [
+				"nullable",
+				"date:Y-m-d H:i:s"
+			]
+		},
 		"authorResponse": {
 			"description": "The author response associated with this review round, if any.",
 			"type": "object",

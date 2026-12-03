@@ -84,10 +84,13 @@ class ViewHelper
             return '';
         }
 
+        // Remove null characters, which have no place in the output
+        $value = str_replace("\0", '', (string) $value);
+
         return str_replace(
             ['{{', '}}'],
             ['<span v-pre>{{</span>', '<span v-pre>}}</span>'],
-            (string) $value
+            $value
         );
     }
 }

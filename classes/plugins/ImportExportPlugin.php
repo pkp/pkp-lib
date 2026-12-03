@@ -238,7 +238,7 @@ abstract class ImportExportPlugin extends Plugin
             echo '<html><body>';
             echo '<h2>' . __('plugins.importexport.common.validationErrors') . '</h2>';
             foreach ($errors as $error) {
-                echo '<p>' . trim($error->message) . '</p>';
+                echo '<p>' . htmlspecialchars(trim($error->message)) . '</p>';
             }
             libxml_clear_errors();
             echo '<h3>' . __('plugins.importexport.common.invalidXML') . '</h3>';

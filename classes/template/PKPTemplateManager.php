@@ -1281,6 +1281,8 @@ class PKPTemplateManager extends Smarty
                 $result = $string;
                 if($esc_type === 'html') {
                     $result = $this->smartyEscape($result, $esc_type, $char_set);
+                    // Remove null characters, which have no place in the output
+                    $result = str_replace("\0", '', $result);
                     $result = str_replace('{{', '<span v-pre>{{</span>', $result);
                     $result = str_replace('}}', '<span v-pre>}}</span>', $result);
                     return $result;
@@ -1296,6 +1298,8 @@ class PKPTemplateManager extends Smarty
             /** prevent {{ JS }} injection  */
             $this->registerPlugin('modifier', 'strip_unsafe_html', function ($input, $configKey = 'allowed_html') {
                 $result = \PKP\core\PKPString::stripUnsafeHtml($input, $configKey);
+                // Remove null characters, which have no place in the output
+                $result = str_replace("\0", '', $result);
                 $result = str_replace('{{', '<span v-pre>{{</span>', $result);
                 $result = str_replace('}}', '<span v-pre>}}</span>', $result);
                 return $result;

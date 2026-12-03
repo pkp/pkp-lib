@@ -8,11 +8,16 @@
  * Display submission metadata.
  *}
 
+{* This window is mounted as a Vue app (see the script below). The submission's text is static
+ * content: keep it under v-pre, on a wrapping div or span and not on a heading or a
+ * component tag, so that it is displayed as it is. *}
 <div id="viewSubmissionMetadata" class="">
-	<h3>{$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}</h3>
-	{if $authors}<h4>{$authors|escape}</h4>{/if}
-	<div class="abstract">
-		{$publication->getLocalizedData('abstract')|strip_unsafe_html}
+	<div v-pre>
+		<h3>{$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}</h3>
+		{if $authors}<h4>{$authors|escape}</h4>{/if}
+		<div class="abstract">
+			{$publication->getLocalizedData('abstract')|strip_unsafe_html}
+		</div>
 	</div>
 	{if $additionalMetadata || $dataAvailability}
 		<pkp-table>
@@ -20,9 +25,9 @@
 			<pkp-table-row>
 				{foreach $metadata as $metadataItem}
 					{if $metadataItem@iteration % 2 != 0}
-						<pkp-table-cell :is-row-header="true">{$metadataItem|escape}</pkp-table-cell>
+						<pkp-table-cell :is-row-header="true"><span v-pre>{$metadataItem|escape}</span></pkp-table-cell>
 					{else}
-						<pkp-table-cell>{$metadataItem|escape}</pkp-table-cell>
+						<pkp-table-cell><span v-pre>{$metadataItem|escape}</span></pkp-table-cell>
 					{/if}
 				{/foreach}
 			</pkp-table-row>
@@ -33,7 +38,7 @@
 					{translate key="submission.dataAvailability"}
 				</pkp-table-cell>
 				<pkp-table-cell>
-					{$dataAvailability|strip_unsafe_html}
+					<div v-pre>{$dataAvailability|strip_unsafe_html}</div>
 				</pkp-table-cell>
 			</pkp-table-row>
 		{/if}
@@ -41,5 +46,5 @@
 	{/if}
 </div>
 <script type="text/javascript">
-	pkp.registry.init('viewSubmissionMetadata', 'Page', {$additionalMetadata|json_encode});
+	pkp.registry.init('viewSubmissionMetadata', 'Page');
 </script>

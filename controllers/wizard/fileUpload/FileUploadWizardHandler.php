@@ -107,7 +107,9 @@ class FileUploadWizardHandler extends Handler
         $revisedFileId = (int)$request->getUserVar('revisedFileId');
         // CASE 2: user already have uploaded a file (and it's editing the metadata),
         // we will need to validate the uploaded file id.
-        $submissionFileId = (int)$request->getUserVar('submissionFileId');
+        $submissionFileId = in_array($request->getRouter()->getRequestedOp($request), ['editMetadata', 'finishFileSubmission'])
+            ? (int) $request->getUserVar('submissionFileId')
+            : 0;
         // Get the right one to validate.
         $submissionFileIdToValidate = null;
         if ($revisedFileId && !$submissionFileId) {

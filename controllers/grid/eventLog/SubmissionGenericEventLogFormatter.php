@@ -24,9 +24,8 @@ abstract class SubmissionGenericEventLogFormatter
 
     /**
      * Builds the data for an entry: runs preRenderActions(), then validates what it returns.
-     * Null when the entry has nothing to show for this scenario; throws when the data has the wrong shape.
      */
-    public static function fromEntry(EventLogEntry $entry): ?static
+    public static function fromEntry(EventLogEntry $entry): static
     {
         $self = new static();
         $data = $self->preRenderActions($entry) ?? [];

@@ -46,9 +46,16 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     {
         $submissionId = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION)->getId();
         $logEntry = Repo::eventLog()->get((int)$args['logEntryId']);
-        $submissionIdForLoggedResource = $logEntry?->getData('submissionId');
+        $loggedSubmissionId = (int)$logEntry?->getData('submissionId');
 
-        if (!$logEntry || (int)$submissionIdForLoggedResource !== $submissionId) {
+        // Return a 404 message if the log entry does not exist or if the log entry is not associated with the submission.
+        // Note: logs with an assocType of Application::ASSOC_TYPE_SUBMISSION may not have a `submissionId` field stored in the data, so fo those logs we check the assocId instead.
+        $belongsToSubmission = $logEntry && (
+            $loggedSubmissionId === $submissionId ||
+                ($logEntry->getAssocType() === Application::ASSOC_TYPE_SUBMISSION && $logEntry->getAssocId() === $submissionId)
+        );
+
+        if (!$belongsToSubmission) {
             return new JSONMessage(false, __('api.404.resourceNotFound'));
         }
 
@@ -60,6 +67,15 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
      */
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
+        // Currently, only a subset of review related logs are rendered using the generic formatter.
+        if (in_array($logEntry->getEventType(), [
+            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
+            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
+        ])) {
+            $data = $this->genericReviewEventData($logEntry);
+            return $data->toHtml();
+        }
+
         $results = '';
         if ($logEntry->getEventType() === PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED) {
             $results = '<form class="pkp_form">' . $this->formatReviewerRecommendationChange($logEntry) . '</form>';
@@ -257,5 +273,19 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return '<div class="' . ($elementType === ReviewFormElement::REVIEW_FORM_ELEMENT_TYPE_SMALL_TEXT_FIELD ? 'pkp_helpers_quarter' : '') . '">'
             . '<input class="field text" disabled type="text" value="' . PKPString::html2text($answer) . '"></div>';
+    }
+
+    /** Picks the class that loads and renders an entry's data. */
+    protected function genericReviewEventData(EventLogEntry $entry): SubmissionReviewGenericEventLogFormatter
+    {
+        $class = match ($entry->getEventType()) {
+            default => SubmissionReviewGenericEventLogFormatter::class,
+            // If an event requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter class can be used.
+            // Example:PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => RecommendationModified::class,
+            // The above would load a RecommendationModified class that would fetch the data and return from a `preRenderActions` method.
+            // See SubmissionGenericEventLogFormatter::preRenderActions() for more details.
+        };
+
+        return $class::fromEntry($entry);
     }
 }

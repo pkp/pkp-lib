@@ -893,6 +893,7 @@ class PKPReviewController extends PKPBaseController
             'message' => 'submission.event.review.authorResponse.submitted',
             'reviewRoundNumber' => $reviewRound->getRound(),
             'authorResponseId' => $reviewResponse->id,
+            'reviewRoundId' => $reviewRound->getId(),
             'isTranslated' => false,
             'userId' => Validation::loggedInAs() ?? $user->getId(),
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
@@ -1004,6 +1005,7 @@ class PKPReviewController extends PKPBaseController
             'assocId' => $reviewRound->getSubmissionId(),
             'reviewRoundNumber' => $reviewRound->getRound(),
             'authorResponseId' => $existingResponse->id,
+            'reviewRoundId' => $reviewRound->getId(),
             'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
             'message' => 'submission.event.review.authorResponse.modified',
             'isTranslated' => false,
@@ -1144,7 +1146,6 @@ class PKPReviewController extends PKPBaseController
     public function deleteAuthorResponse(Request $illuminateRequest): JsonResponse
     {
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
-
         $reviewRoundId = (int)$illuminateRequest->route('reviewRoundId');
         $responseId = (int)$illuminateRequest->route('responseId');
 
@@ -1162,7 +1163,6 @@ class PKPReviewController extends PKPBaseController
         }
 
         $response = AuthorResponse::withReviewRoundIds([$reviewRoundId])->find($responseId);
-        $oldNames = $response ? $this->authorNames($response) : null;
 
 
         if (!$response) {
@@ -1180,7 +1180,6 @@ class PKPReviewController extends PKPBaseController
         $reviewRound->setData('dateAuthorResponseRequested', null);
         $reviewRoundDao->updateObject($reviewRound);
 
-        $oldText = $response?->authorResponse;
         $user = $this->getRequest()->getUser();
 
         if ($response) {
@@ -1189,6 +1188,7 @@ class PKPReviewController extends PKPBaseController
                 'assocId' => $submission->getId(),
                 'authorResponseId' => $responseId,
                 'reviewRoundNumber' => $reviewRound->getRound(),
+                'reviewRoundId' => $reviewRound->getId(),
                 'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_DELETED,
                 'message' => 'submission.event.review.authorResponse.deleted',
                 'isTranslated' => false,

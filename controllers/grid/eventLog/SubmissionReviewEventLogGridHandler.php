@@ -49,7 +49,7 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
         $loggedSubmissionId = (int)$logEntry?->getData('submissionId');
 
         // Return a 404 message if the log entry does not exist or if the log entry is not associated with the submission.
-        // Note: logs with an assocType of Application::ASSOC_TYPE_SUBMISSION may not have a `submissionId` field stored in the data, so fo those logs we check the assocId instead.
+        // Note: logs with an assocType of Application::ASSOC_TYPE_SUBMISSION may not have a `submissionId` field stored in the data, so for those logs we check the assocId instead.
         $belongsToSubmission = $logEntry && (
             $loggedSubmissionId === $submissionId ||
                 ($logEntry->getAssocType() === Application::ASSOC_TYPE_SUBMISSION && $logEntry->getAssocId() === $submissionId)
@@ -59,7 +59,12 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
             return new JSONMessage(false, __('api.404.resourceNotFound'));
         }
 
-        return new JSONMessage(true, $this->formatReviewChange($logEntry));
+        try {
+            return new JSONMessage(true, $this->formatReviewChange($logEntry));
+        } catch (Exception $e) {
+            error_log("Could not render review log entry {$logEntry->getId()}: " . $e);
+            return new JSONMessage(false, __('common.unknownError'));
+        }
     }
 
     /**
@@ -67,13 +72,13 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
      */
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
-        // Currently, only a subset of review related logs is rendered using the generic formatter.
+        // Currently, only a subset of review related logs are rendered using the generic formatter.
         if (in_array($logEntry->getEventType(), [
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
         ])) {
             $data = $this->genericReviewEventData($logEntry);
-            return $data?->toHTML();
+            return $data->toHtml();
         }
 
         $results = '';
@@ -89,6 +94,7 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return $results;
     }
+
     /**
      * Render a new value / previous value pair.
      */
@@ -275,7 +281,7 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     }
 
     /** Picks the class that loads and renders an entry's data. */
-    protected function genericReviewEventData(EventLogEntry $entry): ?SubmissionReviewGenericEventLogFormatter
+    protected function genericReviewEventData(EventLogEntry $entry): SubmissionReviewGenericEventLogFormatter
     {
         $class = match ($entry->getEventType()) {
             default => SubmissionReviewGenericEventLogFormatter::class,

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file classes/log/event/SubmissionFieldChangeFormatter.php
+ * @file classes/log/event/SubmissionReviewGenericEventLogFormatter.php
  *
  * Copyright (c) 2026 Simon Fraser University
  * Copyright (c) 2026 John Willinsky
@@ -9,7 +9,7 @@
  *
  * @class SubmissionReviewGenericEventLogDataFormatter
  *
- * @brief Renders the log data for generic submission field changes.
+ * @brief Renders the log data for review-related changes.
  */
 
 namespace PKP\controllers\grid\eventLog;
@@ -23,9 +23,9 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
     /**
      * The log entry data. Each item in `changes` is one changed field (e.g. `authorResponse`, `associatedAuthors`):
      *
-     * - `label`: text displayed above the changed field data, shown as-is.
-     * - `labelKey`: locale key for the label. Used when `label` is not set.
-     * - `type`: how the data is presented. `list` for lists; `text` for everything else, including multilingual text.
+     * - `label`: text displayed above the changed field data, shown as-is. (required when `labelKey` is not set)
+     * - `labelKey`: locale key for the label. Used when `label` is not set. (required when `label` is not set)
+     * - `type`: how the data is presented. `list` for lists; `text` for everything else, including multilingual text. (optional, defaults to `text`)
      * - `new`: new value, scalar or multilingual.
      * - `old`: previous value, same format as `new`.
      *
@@ -44,9 +44,9 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
     /**
      * The rules that will be applied when validating a review related generic log entry.
      * Rules:
-     * - `changes` must be an array of at least one entry. Meaning the log must represent  change in at least one field
+     * - `changes` must be an array of at least one entry. Meaning the log must represent a change in at least one field
      * - Each entry in `changes` must have a `label` or `labelKey` set to represent the field name.
-     * - `type` in each `entry on `changes` is optional and can be either 'text' or 'list'.
+     * - `type` in each entry on `changes` is optional and can be either 'text' or 'list'.
      * - Each entry in `changes` must have a `new` or `old` set.
      * - A `new` or `old` value of a 'text' entry must be a string, an integer, a boolean, or an assoc array representing multilingual text, keyed by locale. A locale entry in that array may be `null`.
      */
@@ -65,13 +65,12 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
 
         $changes = is_array($data['changes'] ?? null) ? $data['changes'] : [];
 
-        // Apply simple rules for the values in `old` and `new` fields.
         foreach ($changes as $i => $change) {
             $isList = is_array($change) && ($change['type'] ?? null) === 'list';
 
             foreach (['old', 'new'] as $side) {
                 $rules["changes.{$i}.{$side}"] = $isList
-                    ? ['array']
+                    ? ['array', 'list']
                     : [Rule::anyOf([['string'], ['integer'], ['boolean'], ['array']])];
 
                 // Rules for the actual value in new/old.
@@ -86,7 +85,7 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
 
 
     /**
-     * Takes a generic log data array and renders it as HTML.
+     * Converts the log entry data into HTML for display in a modal.
      */
     public function toHtml(): string
     {
@@ -133,7 +132,7 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
             // In such cases, don't display any top-level header text (Updated Value/Previous Value), only display the value that was submitted
             $sectionTitle = $requiresSectionHeader ? '<h1 class="text-4xl-bold">' . __($sectionLabel) . '</h1>' : '';
 
-            $html .= '<div class="mt-4">' . ($sectionTitle ?: '') . '<div>' . $body . '</div></div>';
+            $html .= '<div class="mt-4">' . $sectionTitle . '<div>' . $body . '</div></div>';
         }
 
         return '<form class="pkp_form"><div class="mt-6">' . $html . '</div></form>';
@@ -178,10 +177,20 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
         $type ??= is_array($value) && array_is_list($value) ? 'list' : 'text';
 
         return match ($type) {
-            'list' => '<ul>' . implode('', array_map(fn ($item) => '<li>' . htmlspecialchars((string)$item) . '</li>', (array)$value)) . '</ul>',
+            'list' => '<ul>' . implode('', array_map(fn ($item) => '<li>' . htmlspecialchars($this->scalar($item)) . '</li>', (array)$value)) . '</ul>',
             // Default will handle any value that doesn't have an explicit type.
             // It will also handle the `text` type. The `text` type can be used for any none-list value, including multilingual text
-            default => '<div>' . PKPString::stripUnsafeHtml((string)$value) . '</div>',
+            default => '<div>' . PKPString::stripUnsafeHtml($this->scalar($value)) . '</div>',
         };
+    }
+
+    /**
+     * Convert a single value to display text. A boolean is shown as Yes/No; everything else is cast to a string.
+     */
+    protected function scalar(mixed $value): string
+    {
+        return is_bool($value)
+            ? __($value ? 'common.yes' : 'common.no')
+            : (string)$value;
     }
 }

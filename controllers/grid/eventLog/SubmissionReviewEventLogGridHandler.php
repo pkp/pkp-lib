@@ -67,13 +67,13 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
      */
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
-        // Currently, only a subset of review related logs is rendered using the generic formatter.
+        // Currently, only a subset of review related logs are rendered using the generic formatter.
         if (in_array($logEntry->getEventType(), [
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
             PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
         ])) {
             $data = $this->genericReviewEventData($logEntry);
-            return $data?->toHTML();
+            return $data->toHtml();
         }
 
         $results = '';
@@ -89,6 +89,7 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return $results;
     }
+
     /**
      * Render a new value / previous value pair.
      */
@@ -275,7 +276,7 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     }
 
     /** Picks the class that loads and renders an entry's data. */
-    protected function genericReviewEventData(EventLogEntry $entry): ?SubmissionReviewGenericEventLogFormatter
+    protected function genericReviewEventData(EventLogEntry $entry): SubmissionReviewGenericEventLogFormatter
     {
         $class = match ($entry->getEventType()) {
             default => SubmissionReviewGenericEventLogFormatter::class,

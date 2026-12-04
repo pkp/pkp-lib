@@ -11,7 +11,7 @@
  *
  * @ingroup api_v1_peerReviews
  *
- * @brief Resource that maps a submission to its open peer review record: a flat,
+ * @brief Resource that maps a submission via its `SubmissionReviewData` to its open peer review record: a flat,
  *  chronological list of review rounds, each carrying the publication version it reviewed.
  */
 
@@ -29,7 +29,10 @@ use PKP\API\v1\reviews\resources\ReviewRoundAuthorResponseResource;
 use PKP\context\Context;
 use PKP\db\DAORegistry;
 use PKP\facades\Locale;
-use PKP\peerReview\PeerReviewResourceBuilder;
+use PKP\peerReview\enums\PeerReviewStatus;
+use PKP\peerReview\ReviewStatus;
+use PKP\peerReview\SubmissionReviewData;
+use PKP\peerReview\VersionRules;
 use PKP\reviewForm\ReviewForm;
 use PKP\reviewForm\ReviewFormDAO;
 use PKP\reviewForm\ReviewFormElement;
@@ -39,8 +42,6 @@ use PKP\reviewForm\ReviewFormResponseDAO;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewer\recommendation\ReviewerRecommendation;
 use PKP\submission\reviewRound\authorResponse\AuthorResponse;
-use PKP\submission\reviewRound\enums\PublicReviewStatus;
-use PKP\submission\reviewRound\PeerReviewStatusData;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\submission\SubmissionComment;
 use PKP\submission\SubmissionCommentDAO;
@@ -48,8 +49,6 @@ use PKP\submission\SubmissionCommentDAO;
 class SubmissionPeerReviewResource extends JsonResource
 {
     use ReviewerRecommendationSummary;
-
-    private ?Enumerable $availableReviewerRecommendations = null;
 
     /** @var Collection<int, ReviewForm>|null Caches review forms to avoid redundant fetches */
     private ?Collection $reviewFormsCache = null;
@@ -65,31 +64,19 @@ class SubmissionPeerReviewResource extends JsonResource
 
     public function toArray(?Request $request = null)
     {
-        /** @var Submission $submission */
-        $submission = $this->resource;
-
-        $contextDao = Application::getContextDAO();
-        /** @var Context $context */
-        $context = $contextDao->getById($submission->getData('contextId'));
+        /** @var SubmissionReviewData $resource */
+        $resource = $this->resource;
+        $submission = $resource->submission;
+        $context = $resource->context;
 
         /** @var Collection<int, Publication> $publishedPublications */
         $publishedPublications = collect($submission->getPublishedPublications())
             ->keyBy(fn (Publication $publication) => $publication->getId());
 
-        $reviewRounds = $this->getPublicReviewRounds($submission);
-        $roundIds = $reviewRounds->keys()->all();
+        $reviewRounds = $resource->reviewRounds;
 
-        // Get all accepted review assignments. Confirmed ones will be filtered and exposed to peer review API, while all accepted reviews will be considered for summary.
-        $acceptedReviewAssignments = empty($roundIds) ? collect() : Repo::reviewAssignment()
-            ->getCollector()
-            ->filterByReviewRoundIds($roundIds)
-            ->filterByIsPubliclyVisible(true)
-            ->filterByIsAccepted(true)
-            ->getMany()
-            // Materialize the lazy collection: it is iterated once per consumer
-            // below and each LazyCollection iteration re-runs the query and
-            // re-hydrates every assignment
-            ->collect();
+        // All accepted review assignments. Confirmed ones will be filtered and exposed to peer review API, while all accepted reviews will be considered for summary.
+        $acceptedReviewAssignments = $resource->reviewAssignments;
 
         // Only confirmed reviews are to be exposed; however, all accepted reviews are to be considered when preparing summary further down
         $confirmedReviewAssignments = $acceptedReviewAssignments->filter(
@@ -99,14 +86,12 @@ class SubmissionPeerReviewResource extends JsonResource
         $confirmedReviewsGroupedByRoundId = $confirmedReviewAssignments
             ->groupBy(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewRoundId());
 
-        $roundResponses = empty($roundIds)
-            ? collect()
-            : AuthorResponse::withReviewRoundIds($roundIds)->get()->groupBy('reviewRoundId');
+        $roundResponses = $resource->authorResponses;
 
         $roundsData = collect();
         $roundNumber = 0;
 
-        $isPeerReviewEnded = PeerReviewResourceBuilder::isPeerReviewEndedByFinalVersion($submission);
+        $isPeerReviewEnded = VersionRules::isEndedByFinalVersion($submission);
 
         /** @var ReviewRound $reviewRound */
         foreach ($reviewRounds as $reviewRound) {
@@ -129,19 +114,9 @@ class SubmissionPeerReviewResource extends JsonResource
             $acceptedReviewsInRound = $acceptedReviewAssignments->filter(
                 fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewRoundId() === $reviewRound->getId()
             );
-            $reviewStatusData = $reviewRound->getPeerReviewStatusByAssignments($acceptedReviewsInRound, $context->getNumReviewsPerSubmission());
-            if ($isPeerReviewEnded && $reviewStatusData->status !== PublicReviewStatus::Complete) {
-                $dateCompleted = $acceptedReviewsInRound
-                    ->filter(fn (ReviewAssignment $reviewAssignment) => PeerReviewStatusData::isCompleteAndConfirmed($reviewAssignment))
-                    ->map(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getDateCompleted())
-                    ->sort()
-                    ->last();
-                $reviewStatusData = new PeerReviewStatusData(
-                    PublicReviewStatus::Complete,
-                    $reviewStatusData->dateStarted,
-                    $reviewStatusData->dateInProgress,
-                    $dateCompleted
-                );
+            $reviewStatus = ReviewStatus::forRound($acceptedReviewsInRound, $context->getNumReviewsPerSubmission());
+            if ($isPeerReviewEnded && $reviewStatus->status !== PeerReviewStatus::Complete) {
+                $reviewStatus = $reviewStatus->completedBy(null, $acceptedReviewsInRound);
             }
 
             $canShowAuthorResponse = $currentRoundResponse?->isPublic && $currentRoundResponse?->isConfirmed;
@@ -156,7 +131,7 @@ class SubmissionPeerReviewResource extends JsonResource
                     'datePublished' => $publication->getData('datePublished'),
                     'doi' => $this->getReviewedVersionDoi($publication, $submission, $context),
                 ],
-                ...$reviewStatusData->toArray(),
+                ...$reviewStatus->toArray(),
                 'reviews' => $this->getReviewAssignmentPeerReviews($assignments, $context)->toArray(),
                 'authorResponse' => $canShowAuthorResponse ? (new ReviewRoundAuthorResponseResource($currentRoundResponse))->resolve() : null,
             ]);
@@ -165,7 +140,7 @@ class SubmissionPeerReviewResource extends JsonResource
         return [
             'submissionId' => $submission->getId(),
             'reviewRounds' => $roundsData->toArray(),
-            'reviewerRecommendationsSummary' => $this->getReviewerRecommendationsSummary($acceptedReviewAssignments, $this->getAvailableReviewerRecommendations($context)),
+            'reviewerRecommendationsSummary' => $this->getReviewerRecommendationsSummary($acceptedReviewAssignments, $resource->recommendationTypes),
         ];
     }
 
@@ -199,13 +174,13 @@ class SubmissionPeerReviewResource extends JsonResource
      */
     private function getReviewAssignmentPeerReviews(Enumerable $assignments, Context $context): Enumerable
     {
-        $this->availableReviewerRecommendations = $this->getAvailableReviewerRecommendations($context);
+        $availableReviewerRecommendations = $this->resource->recommendationTypes;
         $recommendationTypesTypeLabels = Repo::reviewerRecommendation()->getRecommendationTypeLabels();
 
         // Preload all review form data for use in class
         $this->preloadFormsAndComments($assignments, $context);
 
-        return $assignments->map(function (ReviewAssignment $assignment) use ($recommendationTypesTypeLabels, $context) {
+        return $assignments->map(function (ReviewAssignment $assignment) use ($availableReviewerRecommendations, $recommendationTypesTypeLabels, $context) {
             $reviewForm = null;
             $reviewerComments = null;
 
@@ -225,7 +200,7 @@ class SubmissionPeerReviewResource extends JsonResource
             $isReviewOpen = $assignment->getReviewMethod() === ReviewAssignment::SUBMISSION_REVIEW_METHOD_OPEN;
             $reviewer = $isReviewOpen ? Repo::user()->get($assignment->getReviewerId()) : null;
             /** @var ReviewerRecommendation $recommendation */
-            $recommendation = $this->availableReviewerRecommendations->get($assignment->getReviewerRecommendationId());
+            $recommendation = $availableReviewerRecommendations->get($assignment->getReviewerRecommendationId());
             // A recommendation a journal defined itself may have no machine-readable type
             $recommendationType = $recommendation?->type;
 
@@ -424,18 +399,5 @@ class SubmissionPeerReviewResource extends JsonResource
     private function getReviewAssignmentComments(ReviewAssignment $assignment): array
     {
         return $this->reviewerCommentsCache->get($assignment->getId(), []);
-    }
-
-    /**
-     * Lazily get reviewer recommendations by context
-     *
-     * @return Collection<int, ReviewerRecommendation> keyed by reviewerRecommendationId
-     */
-    private function getAvailableReviewerRecommendations(Context $context): Collection
-    {
-        return $this->availableReviewerRecommendations ??=
-            ReviewerRecommendation::withContextId($context->getId())
-                ->get()
-                ->keyBy('reviewerRecommendationId');
     }
 }

@@ -25,7 +25,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
-use PKP\peerReview\PeerReviewResourceBuilder;
+use PKP\peerReview\PeerReview;
 use PKP\security\authorization\PublicAccessPolicy;
 
 class PeerReviewController extends PKPBaseController
@@ -96,7 +96,7 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $resource = PeerReviewResourceBuilder::fromSubmission($submission, $context)->make();
+        $resource = PeerReview::forSubmission($submission, $context)->record();
         return response()->json(
             $resource,
             Response::HTTP_OK
@@ -134,7 +134,7 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $resourceCollection = PeerReviewResourceBuilder::fromSubmissions($submissions, $context)->makeCollection();
+        $resourceCollection = PeerReview::forSubmissions($submissions, $context)->records();
         return response()->json(
             $resourceCollection,
             Response::HTTP_OK
@@ -158,7 +158,7 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $resource = PeerReviewResourceBuilder::fromSubmission($submission, $context)->makeSummary();
+        $resource = PeerReview::forSubmission($submission, $context)->summary();
         return response()->json(
             $resource,
             Response::HTTP_OK
@@ -196,8 +196,7 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $resourceCollection = PeerReviewResourceBuilder::fromSubmissions($submissions, $context)
-            ->makeSummaryCollection();
+        $resourceCollection = PeerReview::forSubmissions($submissions, $context)->summaries();
         return response()->json(
             $resourceCollection,
             Response::HTTP_OK

@@ -11,19 +11,21 @@
  *
  * @ingroup api_v1_peerReviews
  *
- * @brief Resource that maps a submission to a summary of its peer reviews
+ * @brief Resource that maps a submission via its `SubmissionReviewData` to a summary of its peer reviews
  */
 
 namespace PKP\API\v1\peerReviews\resources;
 
+use APP\publication\Publication;
+use APP\submission\Submission;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
+use PKP\peerReview\ReviewStatus;
 use PKP\peerReview\SubmissionReviewData;
+use PKP\peerReview\VersionRules;
 use PKP\submission\reviewAssignment\ReviewAssignment;
-use PKP\submission\reviewRound\enums\PublicReviewStatus;
-use PKP\submission\reviewRound\PeerReviewStatusData;
 
 class SubmissionPeerReviewSummaryResource extends JsonResource
 {
@@ -53,24 +55,25 @@ class SubmissionPeerReviewSummaryResource extends JsonResource
      *
      * Rounds otherwise with no public, accepted assignments do not affect the status.
      *
-     * For submissions with a published PMUR (see PeerReviewResourceBuilder):
+     * For submissions with a published PMUR (see VersionRules):
      * - rounds on a VoR version do not affect the status;
      * - a published VoR overrides the rounds: the status is complete, dated with the latest completed
      *   and editor-confirmed review, or the VoR's publication date if there is none.
      *
-     * @param Collection<ReviewAssignment> $reviewAssignments
+     * @param Collection<int, ReviewAssignment> $reviewAssignments
      *
      * @return array{dateStarted: ?string, dateInProgress: ?string, dateCompleted: ?string}
      */
-    private function getReviewStatus(Enumerable $reviewAssignments): array
+    private function getReviewStatus(Collection $reviewAssignments): array
     {
         /** @var SubmissionReviewData $resource */
         $resource = $this->resource;
 
+        /** @var Collection<int, Collection<int, ReviewAssignment> $roundsWithAssignments keyed by review round ID */
         $roundsWithAssignments = $reviewAssignments
-            ->reject(
+            ->filter(
                 fn (ReviewAssignment $reviewAssignment) =>
-                    in_array($reviewAssignment->getReviewRoundId(), $resource->finalVersionReviewRoundIds)
+                    VersionRules::countsTowardStatus($reviewAssignment->getReviewRoundId(), $resource->finalVersionReviewRoundIds)
             )
             ->groupBy(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewRoundId());
 
@@ -80,32 +83,50 @@ class SubmissionPeerReviewSummaryResource extends JsonResource
             }
         }
 
-        $peerReviewStatusData = $roundsWithAssignments
-            ->map(
+        $reviewStatus = ReviewStatus::combine(
+            $roundsWithAssignments->map(
                 fn (Enumerable $roundAssignments) =>
-                    PeerReviewStatusData::fromReviewAssignments(
-                        $roundAssignments,
-                        $resource->context->getNumReviewsPerSubmission()
-                    )
-            );
-        $reviewStatus = PeerReviewStatusData::fromPeerReviewStatusData($peerReviewStatusData);
+                    ReviewStatus::forRound($roundAssignments, $resource->context->getNumReviewsPerSubmission())
+            )
+        );
 
-        if ($resource->finalVersionDatePublished !== null) {
-            $latestConfirmedReviewDate = $roundsWithAssignments
-                ->flatten(1)
-                ->filter(fn (ReviewAssignment $reviewAssignment) => PeerReviewStatusData::isCompleteAndConfirmed($reviewAssignment))
-                ->map(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getDateCompleted())
-                ->sort()
-                ->last();
-
-            $reviewStatus = new PeerReviewStatusData(
-                PublicReviewStatus::Complete,
-                $reviewStatus->dateStarted,
-                $reviewStatus->dateInProgress,
-                $latestConfirmedReviewDate ?? $resource->finalVersionDatePublished
-            );
+        if (VersionRules::isEndedByFinalVersion($resource->submission)) {
+            $reviewStatus = $reviewStatus->completedBy($resource->finalVersionDatePublished, $roundsWithAssignments->flatten(1));
         }
 
         return $reviewStatus->toArray();
+    }
+
+    /**
+     * Get count of reviewers who have contributed to reviews.
+     *
+     * @param Enumerable<int, ReviewAssignment> $reviewAssignments
+     */
+    private function getReviewerCount(Enumerable $reviewAssignments): int
+    {
+        $reviewerIds = $reviewAssignments
+            ->filter(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getDateCompleted() !== null)
+            ->map(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewerId())
+            ->all();
+
+        return count(array_unique($reviewerIds));
+    }
+
+    /**
+     * Get info for the latest published publication for a submission.
+     *
+     * @return array{'versionString': string, 'datePublished': string}|null
+     * - versionString: The version string of the latest published publication.
+     * - datePublished: The publication date as a string.
+     */
+    private function getSubmissionLatestPublishedPublication(Submission $submission): ?array
+    {
+        /** @var Publication $latestVersion */
+        $latestVersion = collect(array_reverse($submission->getPublishedPublications()))->first();
+
+        return $latestVersion ? [
+            'versionString' => $latestVersion->getData('versionString'),
+            'datePublished' => $latestVersion->getData('datePublished'),
+        ] : null;
     }
 }

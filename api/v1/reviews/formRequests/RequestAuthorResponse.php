@@ -26,8 +26,8 @@ use Illuminate\Http\Response;
 use PKP\context\LibraryFileDAO;
 use PKP\db\DAORegistry;
 use PKP\file\TemporaryFileManager;
+use PKP\peerReview\ReviewStatus;
 use PKP\submission\reviewAssignment\ReviewAssignment;
-use PKP\submission\reviewRound\PeerReviewStatusData;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\submission\reviewRound\ReviewRoundDAO;
 use PKP\submissionFile\SubmissionFile;
@@ -210,15 +210,11 @@ class RequestAuthorResponse extends FormRequest
          */
         $minimumRequiredReviews = $context->getNumReviewsPerSubmission();
 
-        $passesMinimumReviewsCheck = PeerReviewStatusData::meetsConfiguredMinimumReviewCount(
-            $assignments,
-            $minimumRequiredReviews,
-            requireEditorConfirmation: true
-        );
+        $passesMinimumReviewsCheck = ReviewStatus::meetsConfiguredMinimumReviewCount($assignments, $minimumRequiredReviews);
 
         $areAllReviewsCompleted = $assignments->isNotEmpty()
             && $assignments->every(
-                fn (ReviewAssignment $assignment) => PeerReviewStatusData::isCompleteAndConfirmed($assignment)
+                fn (ReviewAssignment $assignment) => $assignment->isCompleteAndConfirmed()
             );
         if (!$passesMinimumReviewsCheck && !$areAllReviewsCompleted) {
             throw new HttpResponseException(

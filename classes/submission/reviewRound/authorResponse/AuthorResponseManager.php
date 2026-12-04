@@ -25,7 +25,6 @@ use PKP\mail\mailables\RequestReviewRoundAuthorResponse;
 use PKP\security\Role;
 use PKP\stageAssignment\StageAssignment;
 use PKP\submission\reviewAssignment\ReviewAssignment;
-use PKP\submission\reviewRound\PeerReviewStatusData;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\user\User;
 
@@ -94,7 +93,7 @@ class AuthorResponseManager
             ->filterByIsAccepted(true)
             ->filterByIsConfirmedByEditor(true)
             ->getMany()
-            ->filter(fn (ReviewAssignment $reviewAssignment) => PeerReviewStatusData::isCompleteAndConfirmed($reviewAssignment))
+            ->filter(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->isCompleteAndConfirmed())
             ->toArray();
     }
 

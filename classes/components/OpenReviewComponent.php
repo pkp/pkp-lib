@@ -18,7 +18,7 @@ namespace PKP\components;
 
 use APP\submission\Submission;
 use PKP\context\Context;
-use PKP\peerReview\PeerReviewResourceBuilder;
+use PKP\peerReview\PeerReview;
 use PKP\submission\reviewer\recommendation\enums\ReviewerRecommendationType;
 
 class OpenReviewComponent
@@ -28,12 +28,10 @@ class OpenReviewComponent
 
     public function __construct(Submission $submission, Context $context)
     {
-        $this->submissionPeerReviews = PeerReviewResourceBuilder::fromSubmission($submission, $context)
-            ->make()
-            ->resolve();
-        $this->submissionPeerReviewSummary = PeerReviewResourceBuilder::fromSubmission($submission, $context)
-            ->makeSummary()
-            ->resolve();
+        // The record and the summary are derived from a single data instantiation
+        $peerReview = PeerReview::forSubmission($submission, $context);
+        $this->submissionPeerReviews = $peerReview->record()->resolve();
+        $this->submissionPeerReviewSummary = $peerReview->summary()->resolve();
     }
 
     /**

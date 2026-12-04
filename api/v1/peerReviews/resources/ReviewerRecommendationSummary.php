@@ -11,44 +11,19 @@
  *
  * @ingroup api_v1_peerReviews
  *
- * @brief Trait for summarizing reviewer recommendations.
+ * @brief Trait for calculating reviewer recommendations, shared by the peer review record and summary resources.
  */
 
 namespace PKP\API\v1\peerReviews\resources;
 
 use APP\facades\Repo;
-use APP\publication\Publication;
-use APP\submission\Submission;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
-use PKP\db\DAORegistry;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewer\recommendation\ReviewerRecommendation;
-use PKP\submission\reviewRound\ReviewRound;
-use PKP\submission\reviewRound\ReviewRoundDAO;
 
 trait ReviewerRecommendationSummary
 {
-    /**
-     * Get the review rounds that are part of the public peer review record.
-     * Only rounds whose reviewed publication version is published are included;
-     * rounds of an unpublished (in-review) version stay hidden.
-     *
-     * @return Collection<int, ReviewRound> Review rounds keyed by review round ID
-     */
-    private function getPublicReviewRounds(Submission $submission): Collection
-    {
-        /** @var ReviewRoundDAO $reviewRoundDao */
-        $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO');
-
-        $publishedPublicationIds = collect($submission->getPublishedPublications())
-            ->map(fn (Publication $publication) => $publication->getId());
-
-        return collect($reviewRoundDao->getBySubmissionId($submission->getId())->toAssociativeArray())
-            ->filter(fn (ReviewRound $reviewRound) => $reviewRound->getPublicationId() !== null
-                && $publishedPublicationIds->contains((int) $reviewRound->getPublicationId()));
-    }
-
     /**
      * Aggregates reviewer recommendations into summary counts.
      *  - If a reviewer participates in multiple rounds, only their latest completed review counts
@@ -82,7 +57,7 @@ trait ReviewerRecommendationSummary
                 // For each review in each round, record the reviewer's decision, overriding any decision from previous rounds, keeping their latest recommendation
                 $responses->put(
                     $review->getReviewerId(),
-                    $recommendationTypes->get($review->getReviewerRecommendationId())->type,
+                    $recommendationTypes->get($review->getReviewerRecommendationId())?->type,
                 );
             }
         }
@@ -96,7 +71,9 @@ trait ReviewerRecommendationSummary
     private function buildSummaryCount(Enumerable $reviewerResponseCount, $recommendationTypes): array
     {
         $summary = [];
-        $recommendationTypes = $recommendationTypes->groupBy('type');
+        // Custom recommendation types may have no machine-readable type sos this ignores them.
+        // It shouldn't happen in practice but may otherwise skew data.
+        $recommendationTypes = $recommendationTypes->whereNotNull('type')->groupBy('type');
         $recommendationTypeLabels = Repo::reviewerRecommendation()->getRecommendationTypeLabels();
 
         foreach ($recommendationTypes as $typeId => $recommendation) {
@@ -107,38 +84,5 @@ trait ReviewerRecommendationSummary
             ];
         }
         return $summary;
-    }
-
-    /**
-     * Get count of reviewers who have contributed to reviews.
-     *
-     * @param Enumerable $reviewAssignments - List of review assignments to generate count from.
-     */
-    private function getReviewerCount(Enumerable $reviewAssignments)
-    {
-        $reviewerIds = $reviewAssignments
-            ->filter(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getDateCompleted() !== null)
-            ->map(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewerId())
-            ->all();
-
-        return count(array_unique($reviewerIds));
-    }
-
-    /**
-     * Get info for the latest published publication for a submission.
-     *
-     * @return array{'versionString': string, 'datePublished': string}|null
-     * - versionString: The version string of the latest published publication.
-     * - datePublished: The publication date as a string.
-     */
-    private function getSubmissionLatestPublishedPublication(Submission $submission): ?array
-    {
-        /** @var Publication $latestVersion */
-        $latestVersion = collect(array_reverse($submission->getPublishedPublications()))->first();
-
-        return $latestVersion ? [
-            'versionString' => $latestVersion->getData('versionString'),
-            'datePublished' => $latestVersion->getData('datePublished'),
-        ] : null;
     }
 }

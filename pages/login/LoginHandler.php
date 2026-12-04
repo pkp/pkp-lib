@@ -475,12 +475,33 @@ class LoginHandler extends Handler
      */
     public function _redirectByURL($request)
     {
-        $requestVars = $request->getUserVars();
-        if (isset($requestVars['redirectUrl']) && !empty($requestVars['redirectUrl'])) {
-            $request->redirectUrl($requestVars['redirectUrl']);
-        } else {
-            $this->sendHome($request);
+        $redirectUrl = $request->getUserVar('redirectUrl');
+        if (is_string($redirectUrl) && $this->isSiteUrl($request, $redirectUrl)) {
+            $request->redirectUrl($redirectUrl);
         }
+        $this->sendHome($request);
+    }
+
+    /**
+     * Whether a redirect target stays on this site: a path on this host
+     * ("/index.php/..."), or an http(s) address whose host is the one
+     * serving this request. "//host" and "/\\host" are other hosts.
+     */
+    protected function isSiteUrl($request, $url)
+    {
+        if (preg_match('/[\x00-\x20\x7f\\\\]/', $url)) {
+            return false;
+        }
+        if (preg_match('#^/(?!/)#', $url)) {
+            return true;
+        }
+        $parts = parse_url($url);
+        if (!isset($parts['scheme'], $parts['host']) || isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+        $host = $parts['host'] . (isset($parts['port']) ? ":{$parts['port']}" : '');
+        return in_array(strtolower($parts['scheme']), ['http', 'https'], true)
+            && strcasecmp($host, $request->getServerHost()) === 0;
     }
 
     /**

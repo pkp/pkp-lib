@@ -283,7 +283,7 @@ class PluginGalleryGridHandler extends GridHandler
     /**
      * Install or upgrade a plugin
      *
-     * @hook PluginGalleryGridHandler::installPlugin [[$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]]
+     * @hook PluginGalleryGridHandler::installPlugin [$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]
      */
     public function installPlugin(array $args, PKPRequest $request, bool $isUpgrade = false): JSONMessage
     {
@@ -328,9 +328,8 @@ class PluginGalleryGridHandler extends GridHandler
             // Install/upgrade the plugin
             $fileName = basename(parse_url($plugin->getReleasePackage(), PHP_URL_PATH));
 
-            // Let a plugin perform the installation itself. it receives only the checksum-verified package.
             $pluginVersion = null;
-            if (Hook::call('PluginGalleryGridHandler::installPlugin', [$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion])) {
+            if (Hook::run('PluginGalleryGridHandler::installPlugin', [$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]) === Hook::ABORT) {
                 if (!$pluginVersion instanceof Version) {
                     throw new Exception('A PluginGalleryGridHandler::installPlugin hook aborted the installation without providing the installed Version');
                 }

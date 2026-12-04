@@ -26,6 +26,7 @@ use Illuminate\Http\Response;
 use PKP\context\LibraryFileDAO;
 use PKP\db\DAORegistry;
 use PKP\file\TemporaryFileManager;
+use PKP\peerReview\ReviewStatus;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\submission\reviewRound\ReviewRoundDAO;
@@ -194,28 +195,27 @@ class RequestAuthorResponse extends FormRequest
 
         $context = Application::get()->getRequest()->getContext();
 
-        $assignments = Repo::reviewAssignment()->getCollector()
+        $assignments = Repo::reviewAssignment()
+            ->getCollector()
             ->filterByIsAccepted(true)
             ->filterByReviewRoundIds([$this->reviewRound->getId()])
             ->getMany();
 
         /**
          * Only allow request to be sent if either:
-         * 1) The number of completed reviews meets the minimum required number of reviews per submission as defined on the Context, or;
-         * 2) All reviews for the round are completed.
+         * 1) The number of completed and editor confirmed reviews meets the minimum required number of reviews per submission as defined on the Context, or;
+         * 2) All reviews for the round are completed and editor confirmed.
+         *
+         * Unlike the public-facing API endpoints and functionality, this is not limited to public reviews.
          */
-        $shouldConsiderMinimumRequiredReviews = (bool)$context->getNumReviewsPerSubmission();
+        $minimumRequiredReviews = $context->getNumReviewsPerSubmission();
 
-        $hasMinimumRequiredReviews = $assignments
-            ->filter(fn (ReviewAssignment $assignment) => $assignment->getDateCompleted() !== null)
-            ->count() >= $context->getNumReviewsPerSubmission();
+        $passesMinimumReviewsCheck = ReviewStatus::meetsConfiguredMinimumReviewCount($assignments, $minimumRequiredReviews);
 
-        $areAllReviewsCompleted = $assignments->isNotEmpty() &&
-            $assignments
-                ->every(fn ($assignment) => $assignment->getDateCompleted() !== null);
-
-        $passesMinimumReviewsCheck = $shouldConsiderMinimumRequiredReviews && $hasMinimumRequiredReviews;
-
+        $areAllReviewsCompleted = $assignments->isNotEmpty()
+            && $assignments->every(
+                fn (ReviewAssignment $assignment) => $assignment->isCompleteAndConfirmed()
+            );
         if (!$passesMinimumReviewsCheck && !$areAllReviewsCompleted) {
             throw new HttpResponseException(
                 response()->json(['error' => __('api.reviewRound.422.reviewAssignments')], Response::HTTP_UNPROCESSABLE_ENTITY)

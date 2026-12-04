@@ -11,22 +11,21 @@
  *
  * @ingroup api_v1_peerReviews
  *
- * @brief Resource that maps a submission to a summary of its peer reviews
+ * @brief Resource that maps a submission via its `SubmissionReviewData` to a summary of its peer reviews
  */
 
 namespace PKP\API\v1\peerReviews\resources;
 
-use APP\core\Application;
-use APP\facades\Repo;
+use APP\publication\Publication;
 use APP\submission\Submission;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
-use PKP\context\Context;
+use PKP\peerReview\ReviewStatus;
+use PKP\peerReview\SubmissionReviewData;
+use PKP\peerReview\VersionRules;
 use PKP\submission\reviewAssignment\ReviewAssignment;
-use PKP\submission\reviewRound\PublicReviewStatusData;
-use PKP\submission\reviewRound\ReviewRound;
 
 class SubmissionPeerReviewSummaryResource extends JsonResource
 {
@@ -34,46 +33,100 @@ class SubmissionPeerReviewSummaryResource extends JsonResource
 
     public function toArray(Request $request)
     {
-        /** @var Submission $submission */
-        $submission = $this->resource;
-
-        // Summarize only what the full peer review record exposes: reviews from
-        // rounds whose reviewed publication version is published
-        $publicReviewRounds = $this->getPublicReviewRounds($submission);
-        $roundIds = $publicReviewRounds->keys()->all();
-
-        $reviewAssignments = empty($roundIds) ? collect() : Repo::reviewAssignment()->getCollector()
-            ->filterByReviewRoundIds($roundIds)
-            ->filterByIsPubliclyVisible(true)
-            ->filterByIsAccepted(true)
-            ->getMany()
-            ->collect();
-
-        $contextDao = Application::getContextDAO();
-        /** @var Context $context */
-        $context = $contextDao->getById($submission->getData('contextId'));
+        /** @var SubmissionReviewData $resource */
+        $resource = $this->resource;
 
         return [
-            'submissionId' => $submission->getId(),
-            'reviewerRecommendations' => $this->getReviewerRecommendationsSummary($reviewAssignments, $context),
-            'submissionPublishedVersionsCount' => count($submission->getPublishedPublications()),
-            'reviewerCount' => $this->getReviewerCount($reviewAssignments),
-            'submissionCurrentVersion' => $this->getSubmissionLatestPublishedPublication($submission),
-            'reviewStatus' => $this->getReviewStatus($reviewAssignments, $publicReviewRounds),
+            'submissionId' => $resource->submission->getId(),
+            'reviewerRecommendations' => $this->getReviewerRecommendationsSummary($resource->reviewAssignments, $resource->recommendationTypes),
+            'submissionPublishedVersionsCount' => count($resource->submission->getPublishedPublications()),
+            'reviewerCount' => $this->getReviewerCount($resource->reviewAssignments),
+            'submissionCurrentVersion' => $this->getSubmissionLatestPublishedPublication($resource->submission),
+            'reviewStatus' => $this->getReviewStatus($resource->reviewAssignments),
         ];
     }
 
     /**
      * Gets aggregated review round status for submission as a whole.
      *
-     * @param Collection<ReviewAssignment> $reviewAssignments
-     * @param Collection<int, ReviewRound> $reviewRounds Review rounds keyed by review round ID
+     * Rounds are derived from assignments, not ReviewRound objects;
+     * however, review rounds associated with PMUR publications are included even when
+     * they have no valid review assignments yet.
+     *
+     * Rounds otherwise with no public, accepted assignments do not affect the status.
+     *
+     * For submissions with a published PMUR (see VersionRules):
+     * - rounds on a VoR version do not affect the status;
+     * - a published VoR overrides the rounds: the status is complete, dated with the latest completed
+     *   and editor-confirmed review, or the VoR's publication date if there is none.
+     *
+     * @param Collection<int, ReviewAssignment> $reviewAssignments
      *
      * @return array{dateStarted: ?string, dateInProgress: ?string, dateCompleted: ?string}
      */
-    private function getReviewStatus(Enumerable $reviewAssignments, Collection $reviewRounds): array
+    private function getReviewStatus(Collection $reviewAssignments): array
     {
-        $roundsStatusData = $this->getReviewRoundsStatusData($reviewAssignments, $reviewRounds->all());
-        return PublicReviewStatusData::fromRoundsData(collect($roundsStatusData))->toArray();
+        /** @var SubmissionReviewData $resource */
+        $resource = $this->resource;
+
+        /** @var Collection<int, Collection<int, ReviewAssignment> $roundsWithAssignments keyed by review round ID */
+        $roundsWithAssignments = $reviewAssignments
+            ->filter(
+                fn (ReviewAssignment $reviewAssignment) =>
+                    VersionRules::countsTowardStatus($reviewAssignment->getReviewRoundId(), $resource->finalVersionReviewRoundIds)
+            )
+            ->groupBy(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewRoundId());
+
+        foreach ($resource->pmurReviewRoundIds as $pmurReviewRoundId) {
+            if (!$roundsWithAssignments->has($pmurReviewRoundId)) {
+                $roundsWithAssignments->put($pmurReviewRoundId, collect());
+            }
+        }
+
+        $reviewStatus = ReviewStatus::combine(
+            $roundsWithAssignments->map(
+                fn (Enumerable $roundAssignments) =>
+                    ReviewStatus::forRound($roundAssignments, $resource->context->getNumReviewsPerSubmission())
+            )
+        );
+
+        if (VersionRules::isEndedByFinalVersion($resource->submission)) {
+            $reviewStatus = $reviewStatus->completedBy($resource->finalVersionDatePublished, $roundsWithAssignments->flatten(1));
+        }
+
+        return $reviewStatus->toArray();
+    }
+
+    /**
+     * Get count of reviewers who have contributed to reviews.
+     *
+     * @param Enumerable<int, ReviewAssignment> $reviewAssignments
+     */
+    private function getReviewerCount(Enumerable $reviewAssignments): int
+    {
+        $reviewerIds = $reviewAssignments
+            ->filter(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getDateCompleted() !== null)
+            ->map(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewerId())
+            ->all();
+
+        return count(array_unique($reviewerIds));
+    }
+
+    /**
+     * Get info for the latest published publication for a submission.
+     *
+     * @return array{'versionString': string, 'datePublished': string}|null
+     * - versionString: The version string of the latest published publication.
+     * - datePublished: The publication date as a string.
+     */
+    private function getSubmissionLatestPublishedPublication(Submission $submission): ?array
+    {
+        /** @var Publication $latestVersion */
+        $latestVersion = collect(array_reverse($submission->getPublishedPublications()))->first();
+
+        return $latestVersion ? [
+            'versionString' => $latestVersion->getData('versionString'),
+            'datePublished' => $latestVersion->getData('datePublished'),
+        ] : null;
     }
 }

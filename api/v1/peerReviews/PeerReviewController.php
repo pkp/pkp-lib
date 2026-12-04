@@ -23,10 +23,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
-use PKP\API\v1\peerReviews\resources\SubmissionPeerReviewResource;
-use PKP\API\v1\peerReviews\resources\SubmissionPeerReviewSummaryResource;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
+use PKP\peerReview\PeerReview;
 use PKP\security\authorization\PublicAccessPolicy;
 
 class PeerReviewController extends PKPBaseController
@@ -97,8 +96,9 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        $resource = PeerReview::forSubmission($submission, $context)->record();
         return response()->json(
-            new SubmissionPeerReviewResource($submission),
+            $resource,
             Response::HTTP_OK
         );
     }
@@ -134,8 +134,9 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        $resourceCollection = PeerReview::forSubmissions($submissions, $context)->records();
         return response()->json(
-            SubmissionPeerReviewResource::collection($submissions),
+            $resourceCollection,
             Response::HTTP_OK
         );
     }
@@ -157,8 +158,9 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        $resource = PeerReview::forSubmission($submission, $context)->summary();
         return response()->json(
-            new SubmissionPeerReviewSummaryResource($submission),
+            $resource,
             Response::HTTP_OK
         );
     }
@@ -194,8 +196,9 @@ class PeerReviewController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        $resourceCollection = PeerReview::forSubmissions($submissions, $context)->summaries();
         return response()->json(
-            SubmissionPeerReviewSummaryResource::collection($submissions),
+            $resourceCollection,
             Response::HTTP_OK
         );
     }

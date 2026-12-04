@@ -40,7 +40,7 @@
 </script>
 
 {* Form for deleting the profile image (placed here to avoid nesting forms) *}
-<form type="post" action="{url op="deleteProfileImage"}" id="deleteProfileImageForm">
+<form method="POST" action="{url op="deleteProfileImage"}" id="deleteProfileImageForm">
 	{csrf}
 </form>
 

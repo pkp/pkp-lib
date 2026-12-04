@@ -144,6 +144,9 @@ class Schema extends \PKP\core\maps\Schema
                         $citationDao->getByPublicationId($publication->getId())->toArray()
                     );
                     break;
+                case 'dataAvailability':
+                    $output[$prop] = $this->anonymize ? null : $publication->getData('dataAvailability');
+                    break;
                 case 'doiObject':
                     if ($publication->getData('doiObject')) {
                         $retVal = Repo::doi()->getSchemaMap()->summarize($publication->getData('doiObject'));
@@ -155,6 +158,9 @@ class Schema extends \PKP\core\maps\Schema
                     break;
                 case 'fullTitle':
                     $output[$prop] = $publication->getFullTitles('html');
+                    break;
+                case 'supportingAgencies':
+                    $output[$prop] = $this->anonymize ? [] : $publication->getData($prop);
                     break;
                 default:
                     $output[$prop] = $publication->getData($prop);

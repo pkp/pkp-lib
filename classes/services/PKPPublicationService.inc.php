@@ -138,7 +138,7 @@ class PKPPublicationService implements EntityPropertyInterface, EntityReadInterf
 			: $args['context'] = Services::get('context')->get($submission->getData('contextId'));
 
 		// Users assigned as reviewers should not receive author details
-		if (array_intersect(['authors', 'authorsString', 'authorsStringShort', 'galleys'], $props)) {
+		if (array_intersect(['authors', 'authorsString', 'authorsStringShort', 'galleys', 'supportingAgencies'], $props)) {
 			$currentUserReviewAssignment = isset($args['currentUserReviewAssignment'])
 				? $args['currentUserReviewAssignment']
 				: DAORegistry::getDAO('ReviewAssignmentDAO')
@@ -209,6 +209,13 @@ class PKPPublicationService implements EntityPropertyInterface, EntityReadInterf
 							},
 							$publication->getData('galleys')
 						);
+					}
+					break;
+				case 'supportingAgencies':
+					if ($currentUserReviewAssignment && $currentUserReviewAssignment->getReviewMethod() === SUBMISSION_REVIEW_METHOD_DOUBLEANONYMOUS) {
+						$values[$prop] = [];
+					} else {
+						$values[$prop] = $publication->getData($prop);
 					}
 					break;
 				default:

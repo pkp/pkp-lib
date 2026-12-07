@@ -7,7 +7,7 @@
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief Tests for file-backed body text and its translations.
+ * @brief Tests for file-backed body text, its translations, and citation style selection.
  */
 
 namespace PKP\tests\classes\bodyText;
@@ -15,15 +15,19 @@ namespace PKP\tests\classes\bodyText;
 use APP\publication\Publication;
 use APP\submissionFile\Repository as SubmissionFileRepository;
 use Illuminate\Support\LazyCollection;
+use Mockery;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PKP\bodyText\BodyText;
 use PKP\bodyText\Repository;
+use PKP\core\Registry;
+use PKP\plugins\GenericPlugin;
 use PKP\submissionFile\exceptions\UnableToCreateFileContentException;
 use PKP\submissionFile\SubmissionFile;
 use PKP\tests\PKPTestCase;
 
 #[CoversClass(BodyText::class)]
+#[CoversClass(Repository::class)]
 class BodyTextTest extends PKPTestCase
 {
     private function publication(string $locale = 'en'): Publication
@@ -36,6 +40,36 @@ class BodyTextTest extends PKPTestCase
     protected function getMockedContainerKeys(): array
     {
         return [Repository::class, SubmissionFileRepository::class];
+    }
+
+    protected function getMockedRegistryKeys(): array
+    {
+        return [...parent::getMockedRegistryKeys(), 'plugins'];
+    }
+
+    public static function citationStyleOrders(): array
+    {
+        $abnt = 'associacao-brasileira-de-normas-tecnicas';
+        return [
+            'IEEE enabled' => [[$abnt, 'apa', 'ieee'], ['ieee', $abnt, 'apa']],
+            'IEEE already first' => [['ieee', 'apa'], ['ieee', 'apa']],
+            'IEEE disabled' => [[$abnt, 'apa'], [$abnt, 'apa']],
+            'no enabled styles' => [[], []],
+        ];
+    }
+
+    #[DataProvider('citationStyleOrders')]
+    public function testDefaultStyleComesFirstOnlyWhenEnabled(array $enabled, array $expected): void
+    {
+        $plugin = Mockery::mock(GenericPlugin::class);
+        $plugin->shouldReceive('getEnabled')->with(1)->andReturn(true);
+        $plugin->shouldReceive('getEnabledCitationStyles')->with(1)->andReturn(
+            array_map(static fn (string $id): array => ['id' => $id], $enabled)
+        );
+        $plugins = ['generic' => ['citationstylelanguageplugin' => $plugin]];
+        Registry::set('plugins', $plugins);
+
+        self::assertSame($expected, (new Repository())->getCitationStyleIds(1));
     }
 
     public static function fileReadScenarios(): array

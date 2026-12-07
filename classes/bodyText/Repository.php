@@ -38,8 +38,12 @@ use PKP\user\User;
 class Repository
 {
     /**
-     * @return list<string> List of available citation style IDs.
-     * If the plugin is disabled, returns only the default citation style.
+     * List the journal's enabled citation styles, placing the default one, IEEE, first when enabled
+     * and preserving the plugin's order for the other styles.
+     * For example, [ABNT, APA, IEEE] becomes [IEEE, ABNT, APA], while [ABNT, APA] stays unchanged.
+     * If the plugin is disabled or unavailable, return only default one.
+     *
+     * @return list<string> Citation style IDs used by the body-text editor.
      */
     public function getCitationStyleIds(int $contextId): array
     {
@@ -48,8 +52,12 @@ class Repository
             return [BodyText::DEFAULT_CITATION_STYLE];
         }
 
-        $enabled = array_column($plugin->getEnabledCitationStyles($contextId), 'id');
-        return array_map($this->mapPluginCitationStyleId(...), $enabled);
+        return collect($plugin->getEnabledCitationStyles($contextId))
+            ->pluck('id')
+            ->map($this->mapPluginCitationStyleId(...))
+            ->sortByDesc(static fn (string $id): bool => $id === BodyText::DEFAULT_CITATION_STYLE)
+            ->values()
+            ->all();
     }
 
     public function mapPluginCitationStyleId(string $id): string

@@ -3,8 +3,8 @@
 /**
  * @file classes/controlledVocab/Repository.php
  *
- * Copyright (c) 2024 Simon Fraser University
- * Copyright (c) 2024 John Willinsky
+ * Copyright (c) 2024-2026 Simon Fraser University
+ * Copyright (c) 2024-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class Repository
@@ -14,16 +14,11 @@
 
 namespace PKP\controlledVocab;
 
-use APP\core\Application;
 use Illuminate\Support\Arr;
-use PKP\controlledVocab\ControlledVocab;
-use PKP\controlledVocab\ControlledVocabEntry;
-use PKP\publication\PKPPublication;
 
 class Repository
 {
-
-    const AS_ENTRY_DATA = true;
+    public const AS_ENTRY_DATA = true;
 
     /**
      * Fetch a Controlled Vocab by symbolic info, building it if needed.
@@ -32,8 +27,7 @@ class Repository
         string $symbolic,
         int $assocType,
         ?int $assocId
-    ): ControlledVocab
-    {
+    ): ControlledVocab {
         return ControlledVocab::query()
             ->withSymbolics([$symbolic])
             ->withAssoc($assocType, $assocId)
@@ -62,6 +56,7 @@ class Repository
                 fn ($query) => $query->withSymbolics([$symbolic])->withAssoc($assocType, $assocId)
             )
             ->when(!empty($locales), fn ($query) => $query->withLocales($locales))
+            ->orderBy('seq')
             ->get()
             ->each(function ($entry) use (&$result, $asEntryData) {
                 foreach ($entry->name as $locale => $value) {
@@ -83,10 +78,9 @@ class Repository
         int $assocType,
         ?int $assocId,
         bool $deleteFirst = true,
-    ): void
-    {
+    ): void {
         $controlledVocab = $this->build($symbolic, $assocType, $assocId);
-        $controlledVocabEntry = new ControlledVocabEntry;
+        $controlledVocabEntry = new ControlledVocabEntry();
         $controlledVocabEntrySettings = $controlledVocabEntry->getSettings();
         $multilingualProps = array_flip($controlledVocabEntry->getMultilingualProps());
         $idKey = ControlledVocabEntry::CONTROLLED_VOCAB_ENTRY_IDENTIFIER;
@@ -102,7 +96,7 @@ class Repository
                     ->reject(fn (string|array $vocab) => is_array($vocab) && isset($vocab[$idKey]) && !isset($vocab[$srcKey])) // Remove vocabs that have id but not source
                     ->unique(fn (string|array $vocab): string => ($vocab[$idKey] ?? '') . ($vocab[$srcKey] ?? '') . ($vocab['name'] ?? $vocab))
                     ->each(
-                        fn (array|string $vocab, int $index) => 
+                        fn (array|string $vocab, int $index) =>
                             ControlledVocabEntry::create([
                                 'controlledVocabId' => $controlledVocab->id,
                                 'seq' => $index + 1,
@@ -112,11 +106,10 @@ class Repository
                                         ->whereNotNull()
                                         ->map(fn ($prop, string $propName) => isset($multilingualProps[$propName])
                                             ? [$locale => $prop]
-                                            : $prop
-                                        )
+                                            : $prop)
                                         ->toArray()
                                     : ['name' => [$locale => $vocab]],
-                            ]) 
+                            ])
                     )
             );
 
@@ -142,5 +135,4 @@ class Repository
                 ]);
             });
     }
-
 }

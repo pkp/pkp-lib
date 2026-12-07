@@ -95,6 +95,21 @@ class PKPSubmissionFileController extends PKPBaseController
 
         Route::middleware([
             self::roleAuthorizer([
+                Role::ROLE_ID_MANAGER,
+                Role::ROLE_ID_SITE_ADMIN,
+                Role::ROLE_ID_SUB_EDITOR,
+                Role::ROLE_ID_ASSISTANT,
+                Role::ROLE_ID_AUTHOR,
+                Role::ROLE_ID_SUBSCRIPTION_MANAGER
+            ]),
+        ])->group(function () {
+            Route::get('{submissionFileId}/download', $this->download(...))
+                ->name('submission.files.download')
+                ->whereNumber('submissionFileId');
+        })->whereNumber('submissionId');
+
+        Route::middleware([
+            self::roleAuthorizer([
                 Role::ROLE_ID_REVIEWER,
                 Role::ROLE_ID_MANAGER,
                 Role::ROLE_ID_SITE_ADMIN,
@@ -309,6 +324,23 @@ class PKPSubmissionFileController extends PKPBaseController
             ->map($submissionFile);
 
         return response()->json($data, Response::HTTP_OK);
+    }
+
+    /**
+     * Download the current revision of a submission file
+     */
+    public function download(Request $illuminateRequest): Response
+    {
+        $submissionFile = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION_FILE);
+
+        $fileService = app()->get('file');
+        $fileName = $fileService->formatFilename(
+            $submissionFile->getData('path'),
+            $submissionFile->getLocalizedData('name')
+        );
+        // Streams the file and exits
+        $fileService->download($submissionFile->getData('fileId'), $fileName);
+        return response()->noContent(Response::HTTP_OK);
     }
 
     /**

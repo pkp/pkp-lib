@@ -21,6 +21,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
+use PKP\API\v1\bodyText\formRequests\BodyTextRequest;
+use PKP\API\v1\bodyText\formRequests\SaveBodyText;
+use PKP\API\v1\bodyText\resources\BodyTextResource;
+use PKP\bodyText\BodyText;
 use PKP\bodyText\ConversionException;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
@@ -130,7 +134,7 @@ class PKPBodyTextController extends PKPBaseController
     /**
      * Get body text content for a publication
      */
-    public function get(Request $illuminateRequest): JsonResponse
+    public function get(BodyTextRequest $illuminateRequest): JsonResponse
     {
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
@@ -141,10 +145,11 @@ class PKPBodyTextController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $bodyTextFile = Repo::bodyText()->getBodyTextFile($publication->getId());
+        $bodyTextFile = new BodyText(['publication' => $publication]);
+        $bodyTextFile->contentLocale = $illuminateRequest->validated('contentLocale');
 
         return response()->json(
-            Repo::bodyText()->map($bodyTextFile),
+            new BodyTextResource($bodyTextFile, data: ['submission' => $submission]),
             Response::HTTP_OK
         );
     }
@@ -152,20 +157,22 @@ class PKPBodyTextController extends PKPBaseController
     /**
      * Save body text content for a publication
      */
-    public function save(Request $illuminateRequest): JsonResponse
+    public function save(SaveBodyText $illuminateRequest): JsonResponse
     {
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
-        Repo::bodyText()->setBodyText(
-            $_POST['bodyText'],
+        $data = $illuminateRequest->validated();
+        $locale = $data['contentLocale'] ?? null;
+        $bodyTextFile = Repo::bodyText()->setBodyText(
+            $data['bodyText'],
             $publication->getId(),
+            $locale,
         );
-
-        $bodyTextFile = Repo::bodyText()->getBodyTextFile($publication->getId());
+        $bodyTextFile->contentLocale = $locale;
 
         return response()->json(
-            Repo::bodyText()->map($bodyTextFile),
+            new BodyTextResource($bodyTextFile, data: ['submission' => $submission]),
             Response::HTTP_OK
         );
     }
@@ -178,28 +185,26 @@ class PKPBodyTextController extends PKPBaseController
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
-        $bodyTextFile = Repo::bodyText()->getBodyTextFile($publication->getId());
+        $bodyText = Repo::bodyText()->getByPublicationIds([$publication->getId()])->first();
 
-        if (!$bodyTextFile->submissionFile) {
+        if (!$bodyText) {
             return response()->json([
                 'error' => __('api.404.resourceNotFound'),
             ], Response::HTTP_NOT_FOUND);
         }
 
-        Repo::submissionFile()->delete($bodyTextFile->submissionFile);
+        $data = (new BodyTextResource($bodyText, data: ['submission' => $submission]))
+            ->resolve($illuminateRequest);
 
-        $bodyTextFile = Repo::bodyText()->getBodyTextFile($publication->getId());
+        Repo::bodyText()->delete($bodyText);
 
-        return response()->json(
-            Repo::bodyText()->map($bodyTextFile),
-            Response::HTTP_OK
-        );
+        return response()->json($data, Response::HTTP_OK);
     }
 
     /**
      * Creates a PDF from body text and imports it as a galley
      */
-    public function createPdfGalley(Request $illuminateRequest): JsonResponse
+    public function createPdfGalley(BodyTextRequest $illuminateRequest): JsonResponse
     {
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
@@ -223,7 +228,7 @@ class PKPBodyTextController extends PKPBaseController
         }
 
         try {
-            $galley = Repo::bodyText()->createPdfGalley($pdf, $publication->getId());
+            $galley = Repo::bodyText()->createPdfGalley($pdf, $publication->getId(), $illuminateRequest->validated('contentLocale'));
         } catch (\Throwable $exception) {
             return $this->conversionErrorResponse($exception, $publication->getId());
         }
@@ -239,7 +244,7 @@ class PKPBodyTextController extends PKPBaseController
     /**
      * Create an HTML galley received from the editor's JSON document.
      */
-    public function createHtmlFile(Request $illuminateRequest): JsonResponse
+    public function createHtmlFile(BodyTextRequest $illuminateRequest): JsonResponse
     {
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
@@ -263,7 +268,7 @@ class PKPBodyTextController extends PKPBaseController
         }
 
         try {
-            $galley = Repo::bodyText()->createHtmlFile($html, $publication->getId());
+            $galley = Repo::bodyText()->createHtmlFile($html, $publication->getId(), $illuminateRequest->validated('contentLocale'));
         } catch (\Throwable $exception) {
             return $this->conversionErrorResponse($exception, $publication->getId());
         }

@@ -30,6 +30,7 @@ use PKP\security\authorization\internal\SubmissionFileRepresentationEditablePoli
 use PKP\security\authorization\internal\SubmissionFileRequestedRevisionRequiredPolicy;
 use PKP\security\authorization\internal\SubmissionFileStageRequiredPolicy;
 use PKP\security\authorization\internal\SubmissionFileUploaderAccessPolicy;
+use PKP\security\authorization\internal\SubmissionPublishedPolicy;
 use PKP\security\authorization\internal\SubmissionRequiredPolicy;
 use PKP\security\authorization\internal\UserAccessibleWorkflowStageRequiredPolicy;
 use PKP\security\authorization\internal\WorkflowStageRequiredPolicy;
@@ -276,6 +277,19 @@ class SubmissionFileAccessPolicy extends ContextPolicy
             $subEditorFileAccessPolicy->addPolicy(new SubmissionFileAuthorEditorPolicy($request, $submissionFileId));
 
             $fileAccessPolicy->addPolicy($subEditorFileAccessPolicy);
+        }
+
+        //
+        // Subscription manager role
+        //
+        if (isset($roleAssignments[Role::ROLE_ID_SUBSCRIPTION_MANAGER]) && !($mode & self::SUBMISSION_FILE_ACCESS_MODIFY)) {
+            // Subscription managers can ready production-ready files of published submission
+            $subscriptionManagerFileAccessPolicy = new PolicySet(PolicySet::COMBINING_DENY_OVERRIDES);
+            $subscriptionManagerFileAccessPolicy->addPolicy(new RoleBasedHandlerOperationPolicy($request, Role::ROLE_ID_SUBSCRIPTION_MANAGER, $roleAssignments[Role::ROLE_ID_SUBSCRIPTION_MANAGER]));
+            $subscriptionManagerFileAccessPolicy->addPolicy(new SubmissionPublishedPolicy());
+            $subscriptionManagerFileAccessPolicy->addPolicy(new SubmissionFileStageRequiredPolicy($request, $submissionFileId, SubmissionFile::SUBMISSION_FILE_PRODUCTION_READY));
+
+            $fileAccessPolicy->addPolicy($subscriptionManagerFileAccessPolicy);
         }
 
         $this->addPolicy($fileAccessPolicy);

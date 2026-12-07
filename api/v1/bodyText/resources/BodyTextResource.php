@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file api/v1/bodyText/resources/BodyTextResource.php
+ *
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
+ *
+ * @brief Maps one translation of a publication's body text for the editor.
+ */
+
+namespace PKP\API\v1\bodyText\resources;
+
+use APP\core\Application;
+use APP\facades\Repo;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use PKP\bodyText\BodyText;
+use PKP\core\traits\ResourceWithData;
+use PKP\facades\Locale;
+
+/** @mixin BodyText */
+class BodyTextResource extends JsonResource
+{
+    use ResourceWithData;
+
+    public function toArray(Request $request): array
+    {
+        [$submission] = $this->getData('submission');
+        $fileMetadata = $this->submissionFile
+            ? Repo::submissionFile()->getSchemaMap($submission, [])->map($this->submissionFile)
+            : [];
+        $hasContent = (bool) $this->bodyTextContent;
+
+        return [
+            ...$fileMetadata,
+            'citationStyleIds' => Repo::bodyText()->getCitationStyleIds($submission->getData('contextId')),
+            'contentLocales' => $this->when($hasContent, fn () => $this->contentLocaleNames()),
+            'bodyTextContent' => $this->when($hasContent, fn () => $this->editorContent),
+            'loadingContentError' => $this->when((bool) $this->loadingContentError, $this->loadingContentError),
+        ];
+    }
+
+    /**
+     * Include the primary locale and locales saved in the document even if the journal no longer supports them.
+     *
+     * @return array<string, string> Editor labels keyed by locale code.
+     */
+    protected function contentLocaleNames(): array
+    {
+        $names = Application::get()->getRequest()->getContext()->getSupportedSubmissionLocaleNames();
+        $locales = [$this->primaryLocale, ...$this->locales];
+        $names += Locale::getSubmissionLocaleDisplayNames($locales);
+
+        foreach ($locales as $locale) {
+            $names[$locale] ??= $locale;
+        }
+        return $names;
+    }
+
+    /**
+     * Require the submission so the schema mapper can retrieve the body text file's metadata.
+     */
+    protected static function requiredKeys(): array
+    {
+        return ['submission'];
+    }
+}

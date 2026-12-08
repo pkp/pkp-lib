@@ -37,6 +37,11 @@ class SettingsBuilder extends Builder
     protected const ID_CHUNK_SIZE = 1000;
 
     /**
+     * The ID of the loaded model that is saved or deleted
+     */
+    protected ?int $savedModelId = null;
+
+    /**
      * Get the hydrated models without eager loading.
      *
      * @param  array|string  $columns
@@ -71,14 +76,28 @@ class SettingsBuilder extends Builder
             return parent::update($primaryValues->toArray());
         }
 
-        // Resolve the models to update before the primary values are updated,
-        // as that can change which rows the query matches
-        $modelIds = $this->getTargetModelIds();
+        return DB::transaction(function () use ($settingValues, $primaryValues) {
+            // Resolve the models to update before the primary values are updated,
+            // as that can change which rows the query matches
+            $modelIds = $this->getTargetModelIds();
 
-        if ($primaryValues->isNotEmpty()) {
-            $count = parent::update($primaryValues->toArray());
-        }
+            if ($primaryValues->isNotEmpty()) {
+                $count = parent::update($primaryValues->toArray());
+            }
 
+            $this->updateModelSettings($settingValues, $modelIds);
+
+            return $count ?? count($modelIds);
+        });
+    }
+
+    /**
+     * Update the settings of the given models
+     *
+     * @param int[] $modelIds
+     */
+    protected function updateModelSettings(Collection $settingValues, array $modelIds): void
+    {
         // FIXME pkp/pkp-lib#10485 Eloquent transforms attributes to snake case, find and override instead of transforming here
         $settingValues = $settingValues->mapWithKeys(
             fn (mixed $value, string $key) => [Str::camel($key) => $value]
@@ -126,8 +145,6 @@ class SettingsBuilder extends Builder
         foreach ($modelIds as $modelId) {
             $this->updateSettings($settingValues->toArray(), $modelId, $schema);
         }
-
-        return $count ?? count($modelIds);
     }
 
     /**
@@ -172,21 +189,34 @@ class SettingsBuilder extends Builder
         // Delete the child settings rows first, then the main row. Child-before-parent
         // is the correct relational-integrity discipline: it works on any schema,
         // cascade or not, and doesn't depend on the FK constraint as a safety net.
-        $targetModelIds = $this->getTargetModelIds();
-        foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
-            DB::table($this->getSettingsTable())
-                ->whereIn($this->getPrimaryKeyName(), $modelIds)
-                ->delete();
-        }
+        return DB::transaction(function () {
+            $targetModelIds = is_null($this->savedModelId) ? $this->getTargetModelIds() : [$this->savedModelId];
+            foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
+                DB::table($this->getSettingsTable())
+                    ->whereIn($this->getPrimaryKeyName(), $modelIds)
+                    ->delete();
+            }
 
-        $count = 0;
-        foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
-            $count += DB::table($this->model->getTable())
-                ->whereIn($this->getPrimaryKeyName(), $modelIds)
-                ->delete();
-        }
+            $count = 0;
+            foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
+                $count += DB::table($this->model->getTable())
+                    ->whereIn($this->getPrimaryKeyName(), $modelIds)
+                    ->delete();
+            }
 
-        return $count;
+            return $count;
+        });
+    }
+
+    /**
+     * Limit the query to the loaded model that is saved or deleted
+     *
+     * @see \PKP\core\traits\ModelWithSettings::setKeysForSaveQuery()
+     */
+    public function whereSavedModel(int $modelId): static
+    {
+        $this->savedModelId = $modelId;
+        return $this->where($this->model->getKeyName(), '=', $modelId);
     }
 
     /**
@@ -489,6 +519,15 @@ class SettingsBuilder extends Builder
                     }
                 }
             }
+        }
+
+        // Keep the primary key of the models with selected settings, so they can be saved
+        $columns = Arr::wrap($columns);
+        if (!in_array('*', $columns) && !in_array($primaryKey, $columns) && collect($columns)->contains(fn (mixed $column) => is_string($column) && $this->isSetting($column))) {
+            foreach ($rows as $row) {
+                $row->{$primaryKey} = $row->{$rowKey};
+            }
+            $columns[] = $primaryKey;
         }
 
         foreach ($rows as $row) {

@@ -409,6 +409,80 @@ class SettingsBuilderTest extends PKPTestCase
         $this->assertSame(0, DB::table('test_settings_schema_entity_settings')->where('test_id', $modelId)->count());
     }
 
+    public function testDeleteHydratedModelDoesNotQueryItsId(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'English']);
+        $model = TestSettingsSchemaModel::find($modelId);
+
+        $queries = $this->getQueries(fn () => $model->delete());
+
+        $this->assertCount(2, $queries);
+        $this->assertStringStartsWith('delete from', strtolower($queries[0]));
+        $this->assertStringContainsString('test_settings_schema_entity_settings', $queries[0]);
+        $this->assertStringStartsWith('delete from', strtolower($queries[1]));
+        $this->assertSame(0, DB::table('test_settings_schema_entity')->where('test_id', $modelId)->count());
+        $this->assertSame(0, DB::table('test_settings_schema_entity_settings')->where('test_id', $modelId)->count());
+    }
+
+    public function testSaveHydratedModelWhoseRowWasDeletedDoesNotWriteSettings(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'English']);
+        $model = TestSettingsSchemaModel::find($modelId);
+        DB::table('test_settings_schema_entity_settings')->where('test_id', $modelId)->delete();
+        DB::table('test_settings_schema_entity')->where('test_id', $modelId)->delete();
+
+        $model->title = ['en' => 'Updated'];
+        $model->save();
+
+        $this->assertSame(0, DB::table('test_settings_schema_entity_settings')->where('test_id', $modelId)->count());
+    }
+
+    public function testDeleteIsRolledBackWhenTheMainRowCannotBeDeleted(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'English']);
+        $fail = true;
+        DB::beforeExecuting(function (string $query) use (&$fail) {
+            if ($fail && preg_match('/^delete from ["`]test_settings_schema_entity["`]/i', $query)) {
+                throw new \RuntimeException('Main row not deleted');
+            }
+        });
+
+        try {
+            TestSettingsSchemaModel::query()->whereKey($modelId)->delete();
+            $this->fail('The exception was not rethrown.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('Main row not deleted', $e->getMessage());
+        } finally {
+            $fail = false;
+        }
+
+        $this->assertSame(1, DB::table('test_settings_schema_entity')->where('test_id', $modelId)->count());
+        $this->assertSettingRowCount('test_settings_schema_entity_settings', $modelId, 'title', 1);
+    }
+
+    public function testUpdateIsRolledBackWhenTheSettingsCannotBeUpdated(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'English']);
+        $fail = true;
+        DB::beforeExecuting(function (string $query) use (&$fail) {
+            if ($fail && preg_match('/^(insert into|update) ["`]test_settings_schema_entity_settings["`]/i', $query)) {
+                throw new \RuntimeException('Settings not updated');
+            }
+        });
+
+        try {
+            TestSettingsSchemaModel::query()->whereKey($modelId)->update(['parent_id' => 5, 'title' => ['en' => 'Updated']]);
+            $this->fail('The exception was not rethrown.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('Settings not updated', $e->getMessage());
+        } finally {
+            $fail = false;
+        }
+
+        $this->assertSame(1, (int) DB::table('test_settings_schema_entity')->where('test_id', $modelId)->value('parent_id'));
+        $this->assertSame('English', $this->getSettingRows('test_settings_schema_entity_settings', $modelId, 'title')[0]->setting_value);
+    }
+
     public function testDeleteRemovesAllLocaleRowsForOneId(): void
     {
         $modelId = $this->seedSchemaModel([
@@ -849,8 +923,20 @@ class SettingsBuilderTest extends PKPTestCase
         $model = TestSettingsSchemaModel::query()->select(['title'])->find($modelId);
 
         $this->assertSame(['en' => 'English', 'fr_CA' => 'Français'], $model->getAttribute('title'));
-        // Only the selected columns are kept
-        $this->assertSame(['title'], array_keys($model->getAttributes()));
+        // Only the selected columns and the primary key are kept
+        $this->assertSame(['title', 'test_id'], array_keys($model->getAttributes()));
+        $this->assertSame($modelId, (int) $model->getKey());
+    }
+
+    public function testSelectSettingColumnKeepsTheKeyToSaveTheModel(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'English']);
+
+        $model = TestSettingsSchemaModel::query()->select(['title'])->find($modelId);
+        $model->title = ['en' => 'Updated'];
+        $model->save();
+
+        $this->assertSame('Updated', $this->getSettingRows('test_settings_schema_entity_settings', $modelId, 'title')[0]->setting_value);
     }
 
     public function testSelectPrimaryKeyAndSettingColumn(): void
@@ -955,7 +1041,7 @@ class SettingsBuilderTest extends PKPTestCase
 
         $model = TestSettingsSchemaModel::query()->whereKey($modelId)->first(['title']);
 
-        $this->assertSame(['title'], array_keys($model->getAttributes()));
+        $this->assertEqualsCanonicalizing(['title', 'test_id'], array_keys($model->getAttributes()));
     }
 
     public function testSelectColumnOfAJoinedTableWithTheNameOfASetting(): void
@@ -997,7 +1083,7 @@ class SettingsBuilderTest extends PKPTestCase
 
         $this->assertSame(1, (int) $model->getAttribute('parent_id'));
         $this->assertSame(['en' => 'English'], $model->getAttribute('title'));
-        $this->assertArrayNotHasKey('test_id', $model->getAttributes());
+        $this->assertEqualsCanonicalizing(['parent_id', 'title', 'test_id'], array_keys($model->getAttributes()));
     }
 
     public function testFindWithCamelCaseColumnFiltersAttributes(): void
@@ -1017,6 +1103,23 @@ class SettingsBuilderTest extends PKPTestCase
 
         $this->assertSame(1, (int) $model->getAttribute('parent_id'));
         $this->assertSame(['en' => 'English'], $model->getAttribute('title'));
+    }
+
+    /**
+     * Get the SQL of the queries the callback runs
+     *
+     * @return string[]
+     */
+    protected function getQueries(callable $callback): array
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        try {
+            $callback();
+        } finally {
+            DB::disableQueryLog();
+        }
+        return array_column(DB::getQueryLog(), 'query');
     }
 
     //

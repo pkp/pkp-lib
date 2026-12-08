@@ -20,14 +20,26 @@ use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use LogicException;
 use PKP\core\traits\EntityUpdate;
 use stdClass;
 
 class SettingsBuilder extends Builder
 {
     use EntityUpdate;
+
+    /**
+     * The maximum number of IDs to use in a single query
+     */
+    protected const ID_CHUNK_SIZE = 1000;
+
+    /**
+     * The ID of the loaded model that is saved or deleted
+     */
+    protected ?int $savedModelId = null;
 
     /**
      * Get the hydrated models without eager loading.
@@ -64,10 +76,28 @@ class SettingsBuilder extends Builder
             return parent::update($primaryValues->toArray());
         }
 
-        if ($primaryValues->isNotEmpty()) {
-            $count = parent::update($primaryValues->toArray());
-        }
+        return DB::transaction(function () use ($settingValues, $primaryValues) {
+            // Resolve the models to update before the primary values are updated,
+            // as that can change which rows the query matches
+            $modelIds = $this->getTargetModelIds();
 
+            if ($primaryValues->isNotEmpty()) {
+                $count = parent::update($primaryValues->toArray());
+            }
+
+            $this->updateModelSettings($settingValues, $modelIds);
+
+            return $count ?? count($modelIds);
+        });
+    }
+
+    /**
+     * Update the settings of the given models
+     *
+     * @param int[] $modelIds
+     */
+    protected function updateModelSettings(Collection $settingValues, array $modelIds): void
+    {
         // FIXME pkp/pkp-lib#10485 Eloquent transforms attributes to snake case, find and override instead of transforming here
         $settingValues = $settingValues->mapWithKeys(
             fn (mixed $value, string $key) => [Str::camel($key) => $value]
@@ -111,13 +141,10 @@ class SettingsBuilder extends Builder
             }
         }
 
-        $this->updateSettings(
-            $settingValues->toArray(),
-            $this->model->getKey(),
-            !is_null($schema) ? json_decode(json_encode($schema)) : null
-        );
-
-        return $count ?? 0;
+        $schema = !is_null($schema) ? json_decode(json_encode($schema)) : null;
+        foreach ($modelIds as $modelId) {
+            $this->updateSettings($settingValues->toArray(), $modelId, $schema);
+        }
     }
 
     /**
@@ -162,12 +189,34 @@ class SettingsBuilder extends Builder
         // Delete the child settings rows first, then the main row. Child-before-parent
         // is the correct relational-integrity discipline: it works on any schema,
         // cascade or not, and doesn't depend on the FK constraint as a safety net.
-        DB::table($this->getSettingsTable())->where(
-            $this->getPrimaryKeyName(),
-            $this->model->getRawOriginal($this->getPrimaryKeyName()) ?? $this->model->getKey()
-        )->delete();
+        return DB::transaction(function () {
+            $targetModelIds = is_null($this->savedModelId) ? $this->getTargetModelIds() : [$this->savedModelId];
+            foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
+                DB::table($this->getSettingsTable())
+                    ->whereIn($this->getPrimaryKeyName(), $modelIds)
+                    ->delete();
+            }
 
-        return parent::delete();
+            $count = 0;
+            foreach (array_chunk($targetModelIds, static::ID_CHUNK_SIZE) as $modelIds) {
+                $count += DB::table($this->model->getTable())
+                    ->whereIn($this->getPrimaryKeyName(), $modelIds)
+                    ->delete();
+            }
+
+            return $count;
+        });
+    }
+
+    /**
+     * Limit the query to the loaded model that is saved or deleted
+     *
+     * @see \PKP\core\traits\ModelWithSettings::setKeysForSaveQuery()
+     */
+    public function whereSavedModel(int $modelId): static
+    {
+        $this->savedModelId = $modelId;
+        return $this->where($this->model->getKeyName(), '=', $modelId);
     }
 
     /**
@@ -283,6 +332,64 @@ class SettingsBuilder extends Builder
     }
 
     /**
+     * Get the IDs of the models the query matches
+     *
+     * The selected columns are replaced by the primary key of the main table, as they don't have to include it
+     * and a joined table can have a column with the same name. A join can also match a model more than once.
+     *
+     * @throws LogicException if the query has a having clause
+     *
+     * @return int[]
+     */
+    protected function getTargetModelIds(): array
+    {
+        $key = $this->model->getQualifiedKeyName();
+        $query = clone $this;
+
+        // The groups can't be resolved to IDs, some databases would return any ID of a group
+        if (!empty($this->query->havings)) {
+            throw new LogicException('Models with settings cannot be updated or deleted with a having clause');
+        }
+
+        // Without a having clause the groups don't change which rows match
+        $query->getQuery()->groups = null;
+        $query->getQuery()->bindings['groupBy'] = [];
+
+        // The order only matters with a limit or an offset, and it can use an alias of the replaced columns
+        if (is_null($this->query->limit) && is_null($this->query->offset)) {
+            $query->reorder();
+        }
+
+        return $query
+            ->select($key)
+            ->pluck($key)
+            ->map(fn (mixed $id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Whether the columns are a plain list of column names, i.e. not "*", an expression or an alias
+     */
+    protected function isColumnProjection(array $columns): bool
+    {
+        return !empty($columns) && collect($columns)->every(
+            fn (mixed $column) => is_string($column) && preg_match('/^\w+(\.\w+)?$/', $column)
+        );
+    }
+
+    /**
+     * Whether the selected column is a setting of the model, i.e. not a column of a joined table with the same name
+     */
+    protected function isSettingColumn(string $column): bool
+    {
+        $table = Str::contains($column, '.') ? Str::before($column, '.') : $this->model->getTable();
+
+        return $table === $this->model->getTable() && $this->isSetting(Str::afterLast($column, '.'));
+    }
+
+    /**
      * @see \PKP\core\traits\EntityUpdate::getSettingsTable()
      */
     public function getSettingsTable(): ?string
@@ -330,16 +437,50 @@ class SettingsBuilder extends Builder
         // First, get all Model columns from the main table
         $primaryKey = $this->model->getKeyName();
 
-        $rows = $this->query->get()->keyBy($primaryKey);
+        // The columns set with select() take precedence, the same as in the query builder.
+        // The columns of get() only filter the attributes, so they don't have to be columns of the main table.
+        $selectedColumns = $this->query->columns ?? [];
+        $settingColumns = null;
+        $rowKey = $primaryKey;
+
+        $query = clone $this->query;
+        if ($this->isColumnProjection($selectedColumns)) {
+            // Only the columns of the main table can be selected from it,
+            // the primary key is needed to attach the settings to the rows
+            $columns = array_map(fn (string $column) => Arr::last(explode('.', $column)), $selectedColumns);
+            [$settingColumns, $primaryColumns] = collect($selectedColumns)
+                ->partition(fn (string $column) => $this->isSettingColumn($column))
+                ->map(fn (Collection $columns) => $columns->values());
+            $settingColumns = $settingColumns->map(fn (string $column) => Str::afterLast($column, '.'));
+            if ($settingColumns->isNotEmpty()) {
+                // Use an alias, as a selected column of a joined table can have the name of the primary key
+                $rowKey = 'settings_model_id';
+                $primaryColumns->push($this->model->getQualifiedKeyName() . ' as ' . $rowKey);
+            }
+            $query->columns = $primaryColumns->all();
+        }
+
+        $collection = $query->get();
+        if ($settingColumns?->isEmpty()) {
+            foreach ($collection as $row) {
+                $this->filterRow($row, $columns);
+            }
+            return $collection->all();
+        }
+
+        $rows = $collection->keyBy($rowKey);
         if ($rows->isEmpty()) {
             return $rows->all();
         }
 
         // Retrieve records from the settings table associated with the primary Model IDs
-        $ids = $rows->pluck($primaryKey)->toArray();
-        $settings = DB::table($this->model->getSettingsTable())
-            ->whereIn($primaryKey, $ids)
-            ->get();
+        $ids = $rows->pluck($rowKey)->toArray();
+        // Don't get the settings that weren't selected
+        $settingsQuery = DB::table($this->model->getSettingsTable())->whereIn($primaryKey, $ids);
+        if ($settingColumns) {
+            $settingsQuery->whereIn('setting_name', $settingColumns->values()->all());
+        }
+        $settings = $settingsQuery->get();
 
         $rows = $rows->all();
 
@@ -369,6 +510,15 @@ class SettingsBuilder extends Builder
                     }
                 }
             }
+        }
+
+        // Keep the primary key of the models with selected settings, so they can be saved
+        $columns = Arr::wrap($columns);
+        if (!in_array('*', $columns) && !in_array($primaryKey, $columns) && collect($columns)->contains(fn (mixed $column) => is_string($column) && $this->isSetting($column))) {
+            foreach ($rows as $row) {
+                $row->{$primaryKey} = $row->{$rowKey};
+            }
+            $columns[] = $primaryKey;
         }
 
         // Include only specified columns

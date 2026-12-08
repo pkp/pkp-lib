@@ -305,46 +305,74 @@ abstract class Repository
         ));
         Repo::eventLog()->add($logEntry);
 
-        // Update status and notifications when revisions have been uploaded
-        if ($submissionFile->getData('fileStage') === SubmissionFile::SUBMISSION_FILE_REVIEW_REVISION ||
-            $submissionFile->getData('fileStage') === SubmissionFile::SUBMISSION_FILE_INTERNAL_REVIEW_REVISION) {
-            $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO'); /** @var ReviewRoundDAO $reviewRoundDao */
-            $reviewRound = $reviewRoundDao->getById($submissionFile->getData('assocId'));
-            if (!$reviewRound) {
-                throw new Exception('Submission file added to review round that does not exist.');
-            }
-
-            $reviewRoundDao->updateStatus($reviewRound);
-
-            // Update author notifications
-            // Replaces StageAssignmentDAO::getBySubmissionAndRoleIds
-            $authorUserIds = StageAssignment::withSubmissionIds([$submissionFile->getData('submissionId')])
-                ->withRoleIds([Role::ROLE_ID_AUTHOR])
-                ->withStageIds([$reviewRound->getStageId()])
-                ->get()
-                ->pluck('user_id')
-                ->all();
-
-            $notificationMgr = new NotificationManager();
-            $notificationMgr->updateNotification(
-                $this->request,
-                [Notification::NOTIFICATION_TYPE_PENDING_INTERNAL_REVISIONS, Notification::NOTIFICATION_TYPE_PENDING_EXTERNAL_REVISIONS],
-                $authorUserIds,
-                PKPApplication::ASSOC_TYPE_SUBMISSION,
-                $submissionFile->getData('submissionId')
-            );
-
-            // Notify editors if the file is uploaded by an author
-            if (in_array($submissionFile->getData('uploaderUserId'), $authorUserIds)) {
-                if (!$submission) {
-                    throw new Exception('Submission file added to submission that does not exist.');
-                }
-
-                $this->notifyEditorsRevisionsUploaded($submissionFile);
-            }
-        }
+        $this->handleRevisionUploaded($submissionFile, $submission);
 
         return $submissionFileId;
+    }
+
+    /**
+     * Refresh the review round status and related notifications after a file
+     * is uploaded to a review round's revision stage.
+     */
+    protected function handleRevisionUploaded(SubmissionFile $submissionFile, ?Submission $submission): void
+    {
+        $authorUserIds = $this->refreshReviewRoundRevisionState($submissionFile);
+        if ($authorUserIds === null) {
+            return;
+        }
+
+        // Notify editors if the file is uploaded by an author
+        if (in_array($submissionFile->getData('uploaderUserId'), $authorUserIds)) {
+            if (!$submission) {
+                throw new Exception('Submission file added to submission that does not exist.');
+            }
+
+            $this->notifyEditorsRevisionsUploaded($submissionFile);
+        }
+    }
+
+    /**
+     * Recompute the review round status and the authors' pending-revisions notifications for a
+     * file in a review round's revisions.
+     *
+     * @return ?array Array of review round's author user IDs or null when the file is not a review revision.
+     */
+    public function refreshReviewRoundRevisionState(SubmissionFile $submissionFile): ?array
+    {
+        if (!in_array($submissionFile->getData('fileStage'), [
+            SubmissionFile::SUBMISSION_FILE_REVIEW_REVISION,
+            SubmissionFile::SUBMISSION_FILE_INTERNAL_REVIEW_REVISION,
+        ])) {
+            return null;
+        }
+
+        $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO'); /** @var ReviewRoundDAO $reviewRoundDao */
+        $reviewRound = $reviewRoundDao->getById($submissionFile->getData('assocId'));
+        if (!$reviewRound) {
+            throw new Exception('Submission file added to review round that does not exist.');
+        }
+
+        $reviewRoundDao->updateStatus($reviewRound);
+
+        // Update author notifications
+        // Replaces StageAssignmentDAO::getBySubmissionAndRoleIds
+        $authorUserIds = StageAssignment::withSubmissionIds([$submissionFile->getData('submissionId')])
+            ->withRoleIds([Role::ROLE_ID_AUTHOR])
+            ->withStageIds([$reviewRound->getStageId()])
+            ->get()
+            ->pluck('user_id')
+            ->all();
+
+        $notificationMgr = new NotificationManager();
+        $notificationMgr->updateNotification(
+            $this->request,
+            [Notification::NOTIFICATION_TYPE_PENDING_INTERNAL_REVISIONS, Notification::NOTIFICATION_TYPE_PENDING_EXTERNAL_REVISIONS],
+            $authorUserIds,
+            PKPApplication::ASSOC_TYPE_SUBMISSION,
+            $submissionFile->getData('submissionId')
+        );
+
+        return $authorUserIds;
     }
 
     /** @copydoc DAO::update() */
@@ -404,6 +432,10 @@ abstract class Repository
             ]
         ));
         Repo::eventLog()->add($submissionLogEntry);
+
+        if ($newFileUploaded) {
+            $this->handleRevisionUploaded($newSubmissionFile, $submission);
+        }
     }
 
     /**

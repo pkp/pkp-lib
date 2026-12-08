@@ -30,6 +30,7 @@ use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\RemoteActionConfirmationModal;
 use PKP\notification\Notification;
 use PKP\plugins\GalleryPlugin;
+use PKP\plugins\Hook;
 use PKP\plugins\PluginGalleryDAO;
 use PKP\plugins\PluginHelper;
 use PKP\plugins\PluginRegistry;
@@ -39,6 +40,7 @@ use PKP\security\authorization\ReauthenticationRequiredPolicy;
 use PKP\security\authorization\RoleBasedHandlerOperationPolicy;
 use PKP\security\Role;
 use PKP\security\Validation;
+use PKP\site\Version;
 use SplFileObject;
 
 /**
@@ -297,6 +299,8 @@ class PluginGalleryGridHandler extends GridHandler
 
     /**
      * Install or upgrade a plugin
+     *
+     * @hook PluginGalleryGridHandler::installPlugin [$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]
      */
     public function installPlugin(array $args, PKPRequest $request, bool $isUpgrade = false): JSONMessage
     {
@@ -350,9 +354,17 @@ class PluginGalleryGridHandler extends GridHandler
 
             // Install/upgrade the plugin
             $fileName = basename(parse_url($plugin->getReleasePackage(), PHP_URL_PATH));
-            $pluginVersion = $isUpgrade
-                ? $pluginHelper->upgradePlugin($plugin->getCategory(), $plugin->getProduct(), $pluginFilePath, $fileName, true)
-                : $pluginHelper->installPlugin($pluginFilePath, $fileName, true);
+
+            $pluginVersion = null;
+            if (Hook::run('PluginGalleryGridHandler::installPlugin', [$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]) === Hook::ABORT) {
+                if (!$pluginVersion instanceof Version) {
+                    throw new Exception('A PluginGalleryGridHandler::installPlugin hook aborted the installation without providing the installed Version');
+                }
+            } else {
+                $pluginVersion = $isUpgrade
+                    ? $pluginHelper->upgradePlugin($plugin->getCategory(), $plugin->getProduct(), $pluginFilePath, $fileName, true)
+                    : $pluginHelper->installPlugin($pluginFilePath, $fileName, true);
+            }
 
             // Success notification
             $version = $pluginVersion->getVersionString(false);

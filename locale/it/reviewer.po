@@ -1,12 +1,13 @@
 # Martin Brändle <martin.braendle@uzh.ch>, 2022.
 # Gabriele Raimondi <gabriele.raimondi5@unibo.it>, 2024.
+# Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:53+00:00\n"
-"PO-Revision-Date: 2024-08-23 14:45+0000\n"
-"Last-Translator: Gabriele Raimondi <gabriele.raimondi5@unibo.it>\n"
+"PO-Revision-Date: 2026-11-04 03:16+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
 "Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "reviewer/it/>\n"
 "Language: it\n"
@@ -135,3 +136,48 @@ msgstr "Inviare ai revisori"
 msgid "user.authorization.submissionReviewer"
 msgstr ""
 "L'attuale utente non è assegnato come revisore del documento richiesto."
+
+msgid "reviewer.submission.reviewRound.comments"
+msgstr "Commenti dei revisori"
+
+msgid "reviewer.submission.reviewRound.comments.editorOnly"
+msgstr "Solo per i redattori"
+
+msgid "reviewer.submission.reviewRound.comments.prefix"
+msgstr "Commento {$index}: "
+
+msgid "reviewer.submission.reviewRound.emailLog"
+msgstr "Motivo del rifiuto inviato via email"
+
+msgid "reviewer.submission.reviewRound.reviewDeclineDate"
+msgstr "Data di rifiuto"
+
+msgid "reviewer.submission.reviewRound.metadata"
+msgstr "Metadati dell'articolo"
+
+msgid "reviewer.submission.reviewRound.metadata.type"
+msgstr "Tipo"
+
+msgid "reviewer.submission.reviewRound.metadata.abstract"
+msgstr "Riassunto"
+
+msgid "reviewer.submission.reviewRound.metadata.keywords"
+msgstr "Parole chiave"
+
+msgid "reviewer.submission.reviewRound.general"
+msgstr "Informazioni generali"
+
+msgid "reviewer.submission.reviewRound.attachments"
+msgstr "Allegati"
+
+msgid "reviewer.submission.reviewRound.info"
+msgstr "Recensioni precedenti"
+
+msgid "reviewer.submission.reviewRound.comments.authorAndEditor"
+msgstr "Per redattori e autori"
+
+msgid "reviewer.submission.reviewRound.reviewNotCompleted"
+msgstr "La revisione non è stata completata."
+
+msgid "reviewer.submission.reviewRound.info.submittedOn"
+msgstr "Recensione del {$round} turno inviata il {$submittedOn}"

@@ -1,7 +1,7 @@
 # Mahmut  VURAL <mahmut.vural@outlook.com>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-07-12 16:32+0000\n"
+"PO-Revision-Date: 2026-11-18 01:20+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/ky/>\n"
@@ -3023,10 +3023,10 @@ msgstr ""
 "Бул рецензент рецензия өтүнүчүн кабыл алды. Анын рецензиясы <b>{$days} күн "
 "ичинде, {$date} күнү</b> тапшырылышы керек."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
-"Бул рецензент рецензиясын аяктаган жок. Рецензия <b>{$date}</b> күнү күтүлгөн."
+"Бул рецензент рецензиясын аяктаган жок. Рецензиянын мөөнөтү <b>{$date}</b> "
+"болчу."
 
 msgid "dashboard.reviewAssignment.statusReceived.title"
 msgstr "Рецензия {$date} күнү аяктады"
@@ -3044,11 +3044,9 @@ msgstr "Рецензия редактор тарабынан ырасталды"
 msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr "Рецензия редактор тарабынан <b>{$date}</b> күнү кабыл алынды."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
-msgstr "Редактор рецензия өтүнүчүн жокко чыгарды"
+msgstr "Рецензия өтүнүчүн редактор жокко чыгарды"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
 msgstr "Редактор бул рецензия өтүнүчүн <b>{$date}</b> күнү жокко чыгарды."
 
@@ -3164,3 +3162,6 @@ msgstr "Атаандаш кызыкчылыктар"
 
 msgid "ror.invalidRorId"
 msgstr "Сураныч, жарактуу ROR ID берүүнү."
+
+msgid "publication.publish.warning"
+msgstr "Төмөнкү маселелер табылды, бирок алар жарыялоого тоскоол болбойт"

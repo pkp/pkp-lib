@@ -2,7 +2,7 @@
 # Mahmut  VURAL <mahmut.vural@outlook.com>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-07-12 16:31+0000\n"
+"PO-Revision-Date: 2026-11-20 18:26+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Turkish <http://translate.pkp.sfu.ca/projects/pkp-lib/api/tr/>"
 "\n"
@@ -246,7 +246,7 @@ msgstr ""
 "sağlamanız gerekir."
 
 msgid "api.submissionFiles.400.reviewRoundSubmissionNotMatch"
-msgstr "Bu değerlendirme turu bu  aşamanın bir parçası değil."
+msgstr "Belirttiğiniz değerlendirme turu bu gönderinin bir parçası değil."
 
 msgid "api.submissionFiles.403.unauthorizedFileStageId"
 msgstr "Bu dosyalara erişim izniniz yok."

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-27 11:01+0000\n"
+"PO-Revision-Date: 2026-11-13 12:04+0000\n"
 "Last-Translator: Adam <koleszka2006@hotmail.com>\n"
 "Language-Team: Polish <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "invitation/pl/>\n"
@@ -365,3 +365,9 @@ msgstr ""
 "To zaproszenie nie jest już dostępne. Być może zostało już przyjęte, "
 "odrzucone lub straciło ważność. W celu uzyskania dalszej pomocy prosimy o "
 "kontakt z redaktorem czasopisma."
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupNotInContext"
+msgstr "Podana grupa użytkowników nie należy do kontekstu zaproszenia"
+
+msgid "invitation.tableHeader.name"
+msgstr "Nazwa"

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:50:05+00:00\n"
-"PO-Revision-Date: 2026-09-22 13:59+0000\n"
+"PO-Revision-Date: 2026-11-16 10:45+0000\n"
 "Last-Translator: lena bojcic <lenabojcicck@gmail.com>\n"
 "Language-Team: Serbian (latin) <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/sr_Latn/>\n"
@@ -2827,13 +2827,11 @@ msgstr ""
 "Ovaj recenzent je prihvatio zahtev za recenziju. Recenzija je očekivana za "
 "<b>{$days} dana, do {$date}</b>"
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
 msgstr ""
 "Ovaj recenzent nije završio recenziju. Recenzija je bila očekivana "
 "<b>{$date}</b>."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
 msgstr "Urednik je otkazao ovaj zahtev za recenziju <b>{$date}</b>."
 
@@ -2988,7 +2986,6 @@ msgstr "Recenzija završena {$date}"
 msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr "Recenzija je prihvaćena od strane urednika <b>{$date}</b>."
 
-#, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
 msgstr "Urednik je otkazao zahtev za recenziju"
 
@@ -3175,3 +3172,6 @@ msgstr "Sukob interesa"
 
 msgid "ror.invalidRorId"
 msgstr "Unesite važeći ROR ID."
+
+msgid "publication.publish.warning"
+msgstr "Pronađeni su sledeći problemi, ali oni neće sprečiti objavljivanje"

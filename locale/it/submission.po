@@ -3,13 +3,14 @@
 # Fulvio Delle Donne <fulviodelledonne@libero.it>, 2022.
 # Gabriele Raimondi <gabriele.raimondi5@unibo.it>, 2024, 2025.
 # Martina Marafioti <martina.marafioti3@unibo.it>, 2024.
+# Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:53+00:00\n"
-"PO-Revision-Date: 2025-09-10 10:54+0000\n"
-"Last-Translator: Gabriele Raimondi <gabriele.raimondi5@unibo.it>\n"
+"PO-Revision-Date: 2026-11-04 03:16+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
 "Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
 "submission/it/>\n"
 "Language: it\n"
@@ -405,7 +406,7 @@ msgstr ""
 "personale, ente, convegno."
 
 msgid "metadata.property.displayName.abstract"
-msgstr "Abstract"
+msgstr "Riassunto"
 
 msgid "common.queue.long.submissionsUnassigned"
 msgstr "Non assegnati"
@@ -541,7 +542,7 @@ msgid "submission.copyedited"
 msgstr "Revisionato"
 
 msgid "submission.copyediting"
-msgstr "Copyediting"
+msgstr "Editing stilistico-linguistico"
 
 msgid "submission.queryNoteFiles"
 msgstr "File della discussione"
@@ -571,7 +572,7 @@ msgid "submission.editMetadata"
 msgstr "Modifica i Metadati"
 
 msgid "submission.editorial"
-msgstr "Copyediting"
+msgstr "Editing stilistico-linguistico"
 
 msgid "submission.email.backToEmailLog"
 msgstr "Torna al registro delle email"
@@ -1355,9 +1356,8 @@ msgstr "In attesa delle risposte dai revisori."
 msgid "editor.submission.roundStatus.reviewsReady"
 msgstr "Nuove revisioni sono state inviate."
 
-#, fuzzy
 msgid "editor.submission.roundStatus.reviewsCompleted"
-msgstr "Sono giunte tutte le revisioni e ora è necessaria una decisione."
+msgstr "Tutte le revisioni sono confermate ed è necessaria una decisione."
 
 msgid "editor.submission.roundStatus.reviewOverdue"
 msgstr "Una revisione è in ritardo."
@@ -2735,3 +2735,6 @@ msgstr ""
 
 msgid "reviewer.competingInterests"
 msgstr "Interessi concorrenziali"
+
+msgid "author.authorNotFound"
+msgstr "Non è stato possibile trovare l’autore per questa affiliazione."

@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-04 03:16+0000\n"
+"Last-Translator: Mónika Nyitrai <nyitrai.monika@btk.ppke.hu>\n"
+"Language-Team: Italian <http://translate.pkp.sfu.ca/projects/pkp-lib/"
+"invitation/it/>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.notExisting"
+msgstr "È necessario definire almeno un gruppo di utenti da aggiungere"
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupAssignedToUser"
+msgstr "Il gruppo di utenti è assegnato all’utente invitato"
+
+msgid "invitation.userRoleAssignment.validation.error.removeUserRoles.notExisting"
+msgstr "È necessario definire almeno un gruppo di utenti da rimuovere"
+
+msgid "invitation.userRoleAssignment.validation.error.noUserGroupChanges"
+msgstr ""
+"L’invito non può essere mandato perché non è stata definita alcuna modifica "
+"ai gruppi di utenti"
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.duplicateUserGroupId"
+msgstr "I gruppi di utenti forniti contengono voci duplicate."
+
+msgid "invitation.userRoleAssignment.validation.error.username.alreadyExisting"
+msgstr "Il nome utente {$username} è già in uso. Provare con un altro."
+
+msgid "invitation.userRoleAssignment.validation.error.user.mustExist"
+msgstr ""
+"Quando a un invito è assegnato un ID utente ({$userId}), l’utente "
+"corrispondente deve esistere."
+
+msgid "invitation.userRoleAssignment.validation.error.username.mandatory"
+msgstr "È necessario indicare un nome utente"
+
+msgid "invitation.userRoleAssignment.validation.error.password.mandatory"
+msgstr "È necessario indicare una password"
+
+msgid "invitation.userRoleAssignment.validation.error.affiliation.mandatory"
+msgstr "È necessario indicare un'affiliazione"
+
+msgid "invitation.userRoleAssignment.validation.error.country.mandatory"
+msgstr "È necessario indicare un paese"
+
+msgid "invitation.userRoleAssignment.validation.error.familyName.mandatory"
+msgstr "È necessario indicare un cognome"
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupIdMandatory"
+msgstr ""
+"Per i gruppi di utenti aggiunti è necessario indicare l’ID corrispondente"
+
+msgid "invitation.userRoleAssignment.validation.error.user.emailMustNotExist"
+msgstr ""
+"Quando a un invito è assegnato un indirizzo email ({$email}), questo "
+"indirizzo non deve essere utilizzato da un altro utente."
+
+msgid "invitation.userRoleAssignment.validation.error.givenName.mandatory"
+msgstr "È necessario indicare un nome"
+
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.dateStartMandatory"
+msgstr ""
+"Per i gruppi di utenti aggiunti è necessario indicare una data di inizio"

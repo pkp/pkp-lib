@@ -1,8 +1,9 @@
 # Oihan Odriozola <oodriozola@euskaltzaindia.eus>, 2025.
+# Informatikaria <informatikaria@ueu.eus>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-10-29 16:00+0000\n"
-"Last-Translator: Oihan Odriozola <oodriozola@euskaltzaindia.eus>\n"
+"PO-Revision-Date: 2026-11-09 20:06+0000\n"
+"Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/pkp-lib/grid/eu/>"
 "\n"
 "Language: eu\n"
@@ -121,7 +122,7 @@ msgid "grid.action.moveItem"
 msgstr "Mugitu elementua"
 
 msgid "grid.action.readReview"
-msgstr "Irakurri berrikuspena"
+msgstr "Irakurri ebaluazioa"
 
 msgid "grid.action.email"
 msgstr "Bidali mezu elektronikoa"
@@ -178,7 +179,7 @@ msgid "grid.action.editFile"
 msgstr "Editatu fitxategia"
 
 msgid "grid.action.requestRevisions"
-msgstr "Eskatu berrikuspena bidalketa honentzat"
+msgstr "Eskatu zuzenketa bidalketa honentzat"
 
 msgid "grid.action.accept"
 msgstr "Onartu bidalketa hau"
@@ -187,7 +188,7 @@ msgid "grid.action.decline"
 msgstr "Baztertu bidalketa hau"
 
 msgid "grid.action.externalReview"
-msgstr "Bidali bidalketa hau kanpo-berrikuspen batera"
+msgstr "Bidali bidalketa hau kanpo-ebaluazio batera"
 
 msgid "grid.action.sendToProduction"
 msgstr "Bidali bidalketa hau ekoizpenera"
@@ -235,7 +236,7 @@ msgid "grid.action.newRound"
 msgstr "Sortu erronda berria"
 
 msgid "grid.action.viewReviewGuidelines"
-msgstr "Ikusi berrikuspen-jarraibideak"
+msgstr "Ikusi ebaluazio-jarraibideak"
 
 msgid "grid.action.viewCompetingInterestGuidelines"
 msgstr "Ikusi interes kontrajarrien gidalerroak"
@@ -265,7 +266,7 @@ msgid "grid.action.newVersion"
 msgstr "Sortu bertsio berri bat"
 
 msgid "grid.reviewForm.title"
-msgstr "Berrikuspen-inprimakiak"
+msgstr "Ebaluazio-inprimakiak"
 
 msgid "grid.reviewFormElement.responseItems"
 msgstr "Erantzun-aukerak"
@@ -353,7 +354,7 @@ msgstr "Zeregin osatu gabea"
 
 msgid "grid.task.status.reviewReady"
 msgstr ""
-"Berrikuspena prest dago. Egin klik ezkerreko oharraren ikonoan, irakurtzeko."
+"Ebaluazioa prest dago. Egin klik ezkerreko oharraren ikonoan, irakurtzeko."
 
 msgid "grid.action.deleteContributor.confirmationMessage"
 msgstr ""
@@ -370,7 +371,7 @@ msgid "grid.libraryFiles.editorial.title"
 msgstr "Argitalpenen liburutegia"
 
 msgid "grid.libraryFiles.review.title"
-msgstr "Berrikuspenen liburutegia"
+msgstr "Ebaluazioen liburutegia"
 
 msgid "grid.libraryFiles.production.title"
 msgstr "Ekoizpen-liburutegia"
@@ -729,7 +730,7 @@ msgid "grid.action.selectFiles"
 msgstr "Hautatu kudeatzeko fitxategiak"
 
 msgid "grid.action.internalReview"
-msgstr "Bidali bidalketa barne-berrikuspen batera"
+msgstr "Bidali bidalketa barne-ebaluazio batera"
 
 msgid "grid.action.addPreparedEmail"
 msgstr "Gehitu mezu elektroniko txantiloi berria"
@@ -744,7 +745,7 @@ msgid "grid.action.mergeUser"
 msgstr "Bateratu erabiltzailea"
 
 msgid "grid.action.unconsiderReview"
-msgstr "Berrikuspen hau amaitu da, baina kontuan hartu gabe utzi dezakezu"
+msgstr "Ebaluazio hau amaitu da, baina kontuan hartu gabe utzi dezakezu"
 
 msgid "grid.userGroup.cantRemoveDefaultUserGroup"
 msgstr "{$userGroupName} rola lehenetsia da eta ezin da ezabatu."

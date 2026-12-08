@@ -55,7 +55,7 @@ describe('Public Comments Tests', function() {
 
 			// Verify that the user's comment is displayed to them along with note that the comment needs approval
 			cy.get('.PkpCommentsNotificationMessageNeedsApproval')
-				.should('contain.text', 'Your comment will be visible when the editor approves it')
+				.should('contain.text', 'Your comment will be visible to everyone once a moderator approves it.')
 				.parent()
 				.find('.PkpComments__messageBody')
 				.should('contain.text', `${testCommentText} - ${index + 1}`);
@@ -114,7 +114,7 @@ describe('Public Comments Tests', function() {
 		cy.get('[role="menuitem"]:contains("Report")').click();
 
 		cy.get('.PkpCommentReportDialog')
-			.should('contain.text', 'Report the following comment by Catherine Kwantes')
+			.should('contain.text', 'Please tell us why you think this comment from Catherine Kwantes')
 			.and('contain.text', `${testCommentText} - 3`)
 			.and('contain.text', 'Please tell us why you want to report this comment');
 
@@ -184,8 +184,7 @@ describe('Public Comments Tests', function() {
 			.click();
 
 		cy.get('[role="menuitem"]:contains("Delete Comment")').click();
-		cy.contains('.PkpDialog__body', 'Are you sure you want to delete the following comment?').should('exist');
-		cy.contains('.PkpDialog__body', `${testCommentText} - 1`).should('exist');
+		cy.contains('.PkpDialog__body', 'Are you sure you want to delete your comment?').should('exist');
 		cy.get('.PkpDialog__actionButtons').contains('button', 'Delete').click();
 
 		cy.contains(`${testCommentText} - 1`).should('not.exist');
@@ -230,7 +229,7 @@ describe('Public Comments Tests', function() {
 		cy.visit('/index.php/publicknowledge/en/article/view/mwandenga-signalling-theory');
 		cy.get('.PkpCommentsNewInput textarea').should('not.exist');
 
-		cy.contains('.PkpScrollToCommentsLogInto', 'Log in to comment').click();
+		cy.contains('.PkpScrollToCommentsLogInto', 'Sign in to leave a comment').click();
 		cy.url().should('include', '/login');
 		cy.get('input[name="username"]').type('eostrom');
 		cy.get('input[name="password"]').type(Cypress.getPassword('eostrom'));

@@ -451,6 +451,7 @@ class FileUploadWizardHandler extends Handler
                     'fileId' => (int) $originalFile->getData('fileId'),
                     'name' => $originalFile->getData('name'),
                     'uploaderUserId' => (int) $originalFile->getData('uploaderUserId'),
+                    'updatedAt' => $originalFile->getData('updatedAt'),
                 ]
             );
         }
@@ -516,7 +517,7 @@ class FileUploadWizardHandler extends Handler
         $submissionFile = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION_FILE);
 
         // Deliberately not clearing the session key here as the wizard is still cancellable from the final step.
-        // A leftover entry from a completed run can't cause a wrong restore as PKPManageFileApiHandler::cancelFileUpload() 
+        // A leftover entry from a completed run can't cause a wrong restore as PKPManageFileApiHandler::cancelFileUpload()
         // refuses unless `$originalFile['fileId'] === (int)$previousRevision->fileId` . And the next revision upload of
         // the same file writes the same key, superseding it.
 

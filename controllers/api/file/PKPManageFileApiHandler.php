@@ -141,6 +141,16 @@ abstract class PKPManageFileApiHandler extends Handler
                 ],
                 log: false
             );
+
+            // The restore is not a new revision.
+            // Keep the file's last change date, so the review round does not count it as a new revision.
+            $restoredFile = Repo::submissionFile()->get($submissionFile->getId());
+            if (!empty($originalFile['updatedAt'])) {
+                $restoredFile->setData('updatedAt', $originalFile['updatedAt']);
+                Repo::submissionFile()->dao->update($restoredFile);
+            }
+            //Recompute the round the cancelled upload had already moved.
+            Repo::submissionFile()->refreshReviewRoundRevisionState($restoredFile);
         }
 
         // The cancelled upload should never became part of the file's history

@@ -544,7 +544,14 @@ class Schema extends \PKP\core\maps\Schema
                     $output[$prop] = $currentReviewRound && $currentReviewRound->getData('status') == ReviewRound::REVIEW_ROUND_STATUS_REVISIONS_REQUESTED;
                     break;
                 case 'revisionsSubmitted':
-                    $output[$prop] = $currentReviewRound && $currentReviewRound->getData('status') == ReviewRound::REVIEW_ROUND_STATUS_REVISIONS_SUBMITTED;
+                    $output[$prop] = $currentReviewRound
+                        && in_array(
+                            $currentReviewRound->getData('status'),
+                            [
+                                ReviewRound::REVIEW_ROUND_STATUS_REVISIONS_SUBMITTED,
+                                ReviewRound::REVIEW_ROUND_STATUS_RESUBMIT_FOR_REVIEW_SUBMITTED,
+                            ]
+                        );
                     break;
                 case 'stageName':
                     $output[$prop] = __(Application::get()->getWorkflowStageName($submission->getData('stageId')));

@@ -3,9 +3,13 @@
 /**
  * @file classes/bodyText/BodyText.php
  *
+ * Copyright (c) 2026 Simon Fraser University
+ * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief A publication's body text, persisted by the repository in a submission file.
+ * @class BodyText
+ *
+ * @brief Represents a publication's body text stored in a submission file. Doesn't have own database table
  */
 
 namespace PKP\bodyText;

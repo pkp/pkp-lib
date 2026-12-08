@@ -3,7 +3,11 @@
 /**
  * @file api/v1/bodyText/resources/BodyTextResource.php
  *
+ * Copyright (c) 2026 Simon Fraser University
+ * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
+ *
+ * @class BodyTextResource
  *
  * @brief Maps one translation of a publication's body text for the editor.
  */

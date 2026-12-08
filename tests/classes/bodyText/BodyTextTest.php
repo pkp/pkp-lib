@@ -7,6 +7,8 @@
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
+ * @class BodyTextTest
+ *
  * @brief Tests for file-backed body text, its translations, and citation style selection.
  */
 

@@ -68,7 +68,7 @@
                     </div>
                 {/if}
             {/if}
-            {call_hook name="Template::SubmissionWizard::Section::Review::Details" submission=$submission step=$step.id}
+            {call_hook name="Template::SubmissionWizard::Section::Review::Details" submission=$submission step=$step.id locale=$localeKey}
         </div>
     </div>
 {/foreach}

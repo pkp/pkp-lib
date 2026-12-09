@@ -1050,9 +1050,16 @@ class PKPReviewController extends PKPBaseController
             );
         }
 
-        AuthorResponse::withReviewRoundIds([$reviewRoundId])
+        $deleted = AuthorResponse::withReviewRoundIds([$reviewRoundId])
             ->where('response_id', '=', $responseId)
             ->delete();
+
+        if (!$deleted) {
+            return response()->json(
+                ['error' => __('api.404.resourceNotFound')],
+                Response::HTTP_NOT_FOUND
+            );
+        }
 
         $reviewRound->setData('isAuthorResponseRequested', null);
         $reviewRound->setData('dateAuthorResponseRequested', null);

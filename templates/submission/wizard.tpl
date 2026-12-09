@@ -65,7 +65,7 @@
                 <panel>
                     <panel-section v-for="section in step.sections" :key="section.id">
                         <template #header>
-                            <h2>{{ section.name }}</h2>
+                            <h2 v-if="section.name">{{ section.name }}</h2>
                             <div class="semantic-defaults" v-strip-unsafe-html="section.description" />
                         </template>
                         <pkp-form

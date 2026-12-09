@@ -25,7 +25,7 @@ msgid "default.groups.plural.productionEditor"
 msgstr "制作編集者"
 
 msgid "default.groups.abbrev.productionEditor"
-msgstr ""
+msgstr "制作"
 
 msgid "default.groups.name.copyeditor"
 msgstr "原稿整理者"
@@ -34,7 +34,7 @@ msgid "default.groups.plural.copyeditor"
 msgstr "原稿整理者"
 
 msgid "default.groups.abbrev.copyeditor"
-msgstr ""
+msgstr "校正"
 
 msgid "default.groups.name.proofreader"
 msgstr "校正者"
@@ -43,7 +43,7 @@ msgid "default.groups.plural.proofreader"
 msgstr "校正者"
 
 msgid "default.groups.abbrev.proofreader"
-msgstr ""
+msgstr "校閲"
 
 msgid "default.groups.name.designer"
 msgstr "デザイナー"
@@ -61,7 +61,7 @@ msgid "default.groups.plural.internalReviewer"
 msgstr "内部査読者"
 
 msgid "default.groups.abbrev.internalReviewer"
-msgstr ""
+msgstr "内部査読"
 
 msgid "default.groups.name.marketing"
 msgstr "マーケティングおよびセールスコーディネーター"
@@ -70,7 +70,7 @@ msgid "default.groups.plural.marketing"
 msgstr "マーケティングおよびセールスコーディネーター"
 
 msgid "default.groups.abbrev.marketing"
-msgstr ""
+msgstr "広報"
 
 msgid "default.groups.name.funding"
 msgstr "資金コーディネーター"
@@ -79,7 +79,7 @@ msgid "default.groups.plural.funding"
 msgstr "資金コーディネーター"
 
 msgid "default.groups.abbrev.funding"
-msgstr ""
+msgstr "資金"
 
 msgid "default.groups.name.indexer"
 msgstr "索引作製者"
@@ -88,7 +88,7 @@ msgid "default.groups.plural.indexer"
 msgstr "索引作製者"
 
 msgid "default.groups.abbrev.indexer"
-msgstr ""
+msgstr "索引"
 
 msgid "default.groups.name.layoutEditor"
 msgstr "レイアウトエディタ"
@@ -97,7 +97,7 @@ msgid "default.groups.plural.layoutEditor"
 msgstr "レイアウトエディタ"
 
 msgid "default.groups.abbrev.layoutEditor"
-msgstr ""
+msgstr "組版"
 
 msgid "default.groups.name.author"
 msgstr "著者"
@@ -106,7 +106,7 @@ msgid "default.groups.plural.author"
 msgstr "著者"
 
 msgid "default.groups.abbrev.author"
-msgstr ""
+msgstr "著者"
 
 msgid "default.groups.name.translator"
 msgstr "翻訳者"
@@ -115,7 +115,7 @@ msgid "default.groups.plural.translator"
 msgstr "翻訳者"
 
 msgid "default.groups.abbrev.translator"
-msgstr ""
+msgstr "翻訳"
 
 msgid "default.groups.name.reader"
 msgstr "購読者"
@@ -124,7 +124,7 @@ msgid "default.groups.plural.reader"
 msgstr "購読者"
 
 msgid "default.groups.abbrev.reader"
-msgstr ""
+msgstr "読者"
 
 msgid "default.genres.other"
 msgstr "その他"
@@ -200,4 +200,3 @@ msgstr "編集委員"
 
 msgid "default.groups.abbrev.editorialBoardMember"
 msgstr "編集委員"
-

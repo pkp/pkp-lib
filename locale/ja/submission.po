@@ -262,25 +262,25 @@ msgid "metadata.property.validationMessage.publisher-name"
 msgstr "適切な出版社名を入力してください。"
 
 msgid "metadata.property.displayName.isbn"
-msgstr ""
+msgstr "ISBN"
 
 msgid "metadata.property.validationMessage.isbn"
 msgstr "有効なISBN(9桁あるいは13桁)を入力してください。"
 
 msgid "metadata.property.displayName.issn"
-msgstr ""
+msgstr "印刷版 ISSN"
 
 msgid "metadata.property.validationMessage.issn"
 msgstr "適切なPrint ISSNを入力してください。"
 
 msgid "metadata.property.displayName.eissn"
-msgstr ""
+msgstr "eISSN"
 
 msgid "metadata.property.validationMessage.eissn"
 msgstr "適切なeISSNを入力してください。"
 
 msgid "metadata.property.displayName.doi"
-msgstr ""
+msgstr "DOI"
 
 msgid "metadata.property.validationMessage.doi"
 msgstr "適切なDOIを入力してください。"
@@ -292,19 +292,19 @@ msgid "metadata.property.validationMessage.publisher-id"
 msgstr "適切なカスタムIDを入力して下さい。"
 
 msgid "metadata.property.displayName.coden"
-msgstr ""
+msgstr "CODEN"
 
 msgid "metadata.property.validationMessage.coden"
 msgstr "適切なCODENを入力してください。"
 
 msgid "metadata.property.displayName.sici"
-msgstr ""
+msgstr "SICI"
 
 msgid "metadata.property.validationMessage.sici"
 msgstr "適切なSICIを入力してください。"
 
 msgid "metadata.property.displayName.pmid"
-msgstr ""
+msgstr "PMID"
 
 msgid "metadata.property.validationMessage.pmid"
 msgstr "適切なPMIDを入力してください。"
@@ -460,7 +460,7 @@ msgid "submission.parsedCitations"
 msgstr "抽出された参考文献"
 
 msgid "submission.parsedCitations.DOI"
-msgstr ""
+msgstr "DOI"
 
 msgid "submission.parsedCitations.description"
 msgstr "以下の参考文献が抽出されており、投稿メタデータにリンクされます。"
@@ -727,7 +727,7 @@ msgid "submission.versions"
 msgstr "バージョン"
 
 msgid "submission.versionIdentity"
-msgstr ""
+msgstr "{$datePublished} ({$version})"
 
 msgid "submission.outdatedVersion"
 msgstr ""
@@ -1126,10 +1126,10 @@ msgid "submission.nameRequired"
 msgstr "このアイテムには名前が必要です。"
 
 msgid "submission.date.mmdd"
-msgstr ""
+msgstr "MM-DD"
 
 msgid "submission.date.yyyymmdd"
-msgstr ""
+msgstr "YYYY-MM-DD"
 
 msgid "submission.submit.contributorRole"
 msgstr "寄稿者の役割"
@@ -2570,6 +2570,9 @@ msgstr "このディスカッションは {$allowedEditTimeNoticeLimit} 分間�
 msgid "author.competingInterests"
 msgstr "利益相反"
 
+msgid "author.competingInterests.required"
+msgstr "利益相反に関する声明は必須です。"
+
 msgid "author.competingInterests.description"
 msgstr "著者と研究対象との間に利益相反がある場合は、それを開示してください。"
 
@@ -2599,70 +2602,74 @@ msgstr ""
 "assignment is cancelled."
 
 msgid "author.authorNotFound"
-msgstr ""
+msgstr "この所属機関の著者が見つかりませんでした。"
 
 msgid "author.affiliationRorAndNameEmpty"
-msgstr ""
+msgstr "ROR 所属機関、または少なくとも1つの所属機関名を入力してください。"
 
 msgid "author.affiliationNamePrimaryLocaleMissing"
-msgstr ""
+msgstr "投稿の主言語で所属機関名を入力してください。"
 
 msgid "publication.editorEditWarning"
-msgstr ""
+msgstr "警告: このバージョンは公開済みです。編集すると公開内容に影響する可能性があります。"
 
 msgid "ror.nameRequired"
-msgstr ""
+msgstr "ROR 名は必須です。"
 
 msgid "ror.displayLocaleRequired"
-msgstr ""
+msgstr "ROR の表示言語は必須です。"
+
+msgid "ror.invalidRorId"
+msgstr "有効な ROR ID を入力してください。"
 
 msgid "submission.wizard.submissionCancelled"
-msgstr ""
+msgstr "投稿がキャンセルされました"
 
 msgid "submission.wizard.submissionCancel"
-msgstr ""
+msgstr "投稿をキャンセル"
 
 msgid "submission.wizard.submissionCancelled.description"
-msgstr ""
+msgstr "投稿はキャンセルされ、関連するすべてのデータが削除されました。"
 
 msgid "editor.submission.roundStatus.recommendationMadeByYou"
-msgstr ""
+msgstr "あなたが推奨を行いました。"
 
 msgid "submission.review.status.viewed"
-msgstr ""
+msgstr "編集者が査読を閲覧しました。"
 
 msgid "submission.list.changeSubmissionLanguage.currentLanguage"
-msgstr ""
+msgstr "現在の投稿言語:"
 
 msgid "submission.list.changeSubmissionLanguage.buttonLabel"
-msgstr ""
+msgstr "変更"
 
 msgid "submission.list.changeSubmissionLanguage.title"
-msgstr ""
+msgstr "投稿言語の変更:"
 
 msgid "submission.list.changeSubmissionLanguage.languageDescription"
-msgstr ""
+msgstr "これは投稿の主言語です。これを変更すると、投稿と入力済みのメタデータに影響します"
 
 msgid "submission.list.changeSubmissionLanguage.metadataDescription"
 msgstr ""
+"<strong>投稿言語を変更する前に、システムの整合性を保つため、以下のメタデータフィールドを入力済みであることを確認してください。また、投稿者情報とファイル名は、以前に入力された情報からコピーされます。</strong>"
 
 msgid "submission.list.changeSubmissionLanguage.metadataDescription.title"
-msgstr ""
+msgstr "{$language} で投稿タイトルをここに入力してください。タイトルは必要に応じて書式設定できます"
 
 msgid "submission.list.changeSubmissionLanguage.metadataDescription.abstract"
-msgstr ""
+msgstr "{$language} で抄録を含めることを推奨します。これにより、コンテンツへのアクセスが確保されます"
 
 msgid "submission.list.viewSubmissionSummary"
-msgstr ""
+msgstr "投稿の概要を表示"
 
 msgid "submission.list.completeSubmission"
-msgstr ""
+msgstr "投稿を完了する"
 
 msgid "submission.wizard.cancel.confirmation"
-msgstr ""
+msgstr "この投稿をキャンセルしてもよろしいですか？投稿と関連するすべてのデータが削除されます。この操作は元に戻せません。"
 
 msgid "submission.wizard.missingContributorAffiliationLanguage"
-msgstr ""
+msgstr "1人以上の投稿者の1つ以上の所属機関について、{$language} での所属機関名が不足しています。"
 
 msgid "submission.dashboard.view.assigned"
 msgstr "自分に割り当てられた投稿"
@@ -2746,40 +2753,43 @@ msgid "submission.dashboard.view.reviewAssignments.published"
 msgstr "公開済み"
 
 msgid "submission.stage.externalReviewWithRound"
-msgstr ""
+msgstr "査読 (ラウンド {$round})"
 
 msgid "submission.stage.scheduledForPublication"
-msgstr ""
+msgstr "公開予定"
 
 msgid "submission.stage.published"
-msgstr ""
+msgstr "公開済み"
 
 msgid "publication.jats"
-msgstr ""
+msgstr "JATS XML"
 
 msgid "publication.jats.confirmDeleteFileTitle"
-msgstr ""
+msgstr "JATS XML の削除の確認"
 
 msgid "publication.jats.confirmDeleteFileMessage"
-msgstr ""
+msgstr "この出版物から既存の JATS XML ファイルを削除しようとしています。よろしいですか？"
 
 msgid "publication.jats.confirmDeleteFileButton"
-msgstr ""
+msgstr "JATS ファイルを削除"
 
 msgid "publication.jats.autoCreatedMessage"
-msgstr ""
+msgstr "この JATS ファイルは投稿のメタデータから自動的に生成されます"
 
 msgid "publication.jats.lastModified"
-msgstr ""
+msgstr "最終更新 {$modificationDate}（{$username}）"
 
 msgid "publication.jats.defaultContentCreationError"
 msgstr ""
+"デフォルトの JATS コンテンツの作成中にエラーが発生しました。JatsTemplate "
+"プラグインがインストールされていることを確認してください。"
 
 msgid "submission.files.content.error"
-msgstr ""
+msgstr "投稿ファイル '{$fileName}' のコンテンツを取得できませんでした。"
 
 msgid "submission.localeNotSupported"
 msgstr ""
+"投稿の言語（{$language}）は、サポートされている投稿言語の1つではありません。投稿の詳細は引き続き編集できますが、この言語での新規投稿は現在受け付けていません。"
 
 msgid "dashboard.reviewersAssigned"
 msgstr "査読者割り当て済み"
@@ -2797,231 +2807,233 @@ msgid "dashboard.assignReviewers"
 msgstr "査読者を割り当てる"
 
 msgid "dashboard.revisionRequestedFromAuthor"
-msgstr ""
+msgstr "著者に修正を依頼しました"
 
 msgid "dashboard.revisionsRequestedFromAuthorNextRound"
-msgstr ""
+msgstr "著者に修正を依頼し、新しい査読ラウンドに進めます"
 
 msgid "dashboard.newReviewRoundToBeCreated"
-msgstr ""
+msgstr "新しい査読ラウンドが作成されます"
 
 msgid "dashboard.toBePublishedInIssue"
-msgstr ""
+msgstr "{$issue} に掲載予定"
 
 msgid "dashboard.copyEditedFilesUploaded"
-msgstr ""
+msgstr "編集済みファイルのアップロード数: {$count}"
 
 msgid "dashboard.revisionRequested"
-msgstr ""
+msgstr "修正依頼済み"
 
 msgid "dashboard.submitRevisions"
-msgstr ""
+msgstr "修正を提出"
 
 msgid "workflow.uploadRevisions"
-msgstr ""
+msgstr "修正版をアップロード"
 
 msgid "dashboard.actions.respondToRequest"
-msgstr ""
+msgstr "依頼に応答"
 
 msgid "dashboard.actions.finishReview"
-msgstr ""
+msgstr "査読を完了"
 
 msgid "dashboard.reviewAssignment.acceptOrDeclineRequestDate"
-msgstr ""
+msgstr "{$date} までにこの依頼を受けるか辞退してください"
 
 msgid "dashboard.reviewAssignment.declined"
-msgstr ""
+msgstr "{$date} に依頼を辞退しました"
 
 msgid "dashboard.reviewAssignment.reviewSubmitted"
-msgstr ""
+msgstr "{$date} に査読を提出しました"
 
 msgid "dashboard.reviewAssignment.deadlineForRespondingAcceptOrDecline"
-msgstr ""
+msgstr "この依頼への応答期限が過ぎています。できるだけ早く依頼を受けるか辞退してください。"
 
 msgid "dashboard.reviewAssignment.completeReviewByDate"
-msgstr ""
+msgstr "{$date} までに査読を完了してください。"
 
 msgid "dashboard.reviewAssignment.deadlineForCompletingReviewHasPassed"
-msgstr ""
+msgstr "査読の完了期限が過ぎています。できるだけ早く査読を完了してください。"
 
 msgid "dashboard.reviewAssignment.statusAwaitingResponse.title"
-msgstr ""
+msgstr "査読者からの応答待ち"
 
 msgid "dashboard.reviewAssignment.statusAwaitingResponse.description"
-msgstr ""
+msgstr "査読依頼を査読者に送信しました。<b>{$days} 日後の {$date}</b> までに応答が必要です。"
 
 msgid "dashboard.reviewAssignment.statusDeclined.title"
-msgstr ""
+msgstr "{$date} に査読依頼を辞退"
 
 msgid "dashboard.reviewAssignment.statusDeclined.description"
-msgstr ""
+msgstr "査読者は <b>{$date}</b> に査読依頼を辞退しました"
 
 msgid "dashboard.reviewAssignment.statusResponseOverdue.title"
-msgstr ""
+msgstr "査読依頼が {$days} 日超過"
 
 msgid "dashboard.reviewAssignment.statusResponseOverdue.description"
-msgstr ""
+msgstr "この査読者は査読依頼に応答していません。応答期限は <b>{$date}</b> でした。"
 
 msgid "dashboard.reviewAssignment.statusAccepted.title"
-msgstr ""
+msgstr "進行中の査読 - 依頼を受諾"
 
 msgid "dashboard.reviewAssignment.statusAccepted.description"
-msgstr ""
+msgstr "この査読者は査読依頼を受諾しました。査読の期限は <b>{$days} 日後の {$date}</b> です。"
 
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
-msgstr ""
+msgstr "査読が {$days} 日超過"
 
 #, fuzzy
 msgid "dashboard.reviewAssignment.statusReviewOverdue.description"
-msgstr ""
+msgstr "この査読者は査読を完了していません。査読の期限は <b>{$date}</b> でした。"
 
 msgid "dashboard.reviewAssignment.statusReceived.title"
-msgstr ""
+msgstr "{$date} に査読が完了"
 
 msgid "dashboard.reviewAssignment.statusReceived.description"
-msgstr ""
+msgstr "査読は {$date} に完了し、次の推奨が示されました: <b>{$recommendation}</b>"
 
 msgid ""
 "dashboard.reviewAssignment.statusReceived.withoutRecommendation.description"
 msgstr "The review was completed on {$date}"
 
 msgid "dashboard.reviewAssignment.statusComplete.title"
-msgstr ""
+msgstr "編集者が査読を確認しました"
 
 msgid "dashboard.reviewAssignment.statusComplete.description"
-msgstr ""
+msgstr "編集者は <b>{$date}</b> に査読を受け入れました"
 
 #, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"
-msgstr ""
+msgstr "編集者が査読依頼をキャンセルしました"
 
 #, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.description"
-msgstr ""
+msgstr "編集者は <b>{$date}</b> にこの査読依頼をキャンセルしました"
 
 msgid "dashboard.reviewAssignment.statusRequestResend.title"
-msgstr ""
+msgstr "査読者からの応答待ち"
 
 msgid "dashboard.reviewAssignment.statusRequestResend.description"
-msgstr ""
+msgstr "査読依頼を査読者に再送信しました。応答期限は {$days} 日後の {$date} です。"
 
 msgid "dashboard.reviewAssignment.action.viewDetails"
-msgstr ""
+msgstr "詳細を表示"
 
 msgid "dashboard.reviewAssignment.action.resendReviewRequest"
-msgstr ""
+msgstr "査読依頼を再送信"
 
 msgid "dashboard.reviewAssignment.action.cancelReviewer"
-msgstr ""
+msgstr "査読者をキャンセル"
 
 msgid "dashboard.reviewAssignment.action.unassignReviewer"
-msgstr ""
+msgstr "割り当てを解除"
 
 msgid "dashboard.reviewAssignment.action.editDueDate"
-msgstr ""
+msgstr "期限を編集"
 
 msgid "dashboard.reviewAssignment.action.viewRecommendation"
-msgstr ""
+msgstr "推奨を表示"
 
 msgid "dashboard.reviewAssignment.action.viewUnreadRecommendation"
-msgstr ""
+msgstr "未読の推奨を表示"
 
 msgid "dashboard.reviewAssignment.action.sendReviewToOrcid"
-msgstr ""
+msgstr "査読を ORCID に送信"
 
 msgid "dashboard.reviewAssignment.action.sendReviewToOrcid.confirm"
-msgstr ""
+msgstr "この査読を査読者の ORCID に送信しますか？"
 
 msgid "dashboard.declinedDuringStage"
-msgstr ""
+msgstr "{$stageName} ステージで却下されました。"
 
 msgid "dashboard.recommendOnly.pendingRecommendations"
-msgstr ""
+msgstr "推奨編集者は、この投稿の次のステップについて助言する役割を担っています"
 
 msgid "dashboard.recommendOnly.recommendationsReady"
-msgstr ""
+msgstr "編集上の推奨が届きました"
 
 msgid "dashboard.recommendOnly.recommendationsCompleted"
-msgstr ""
+msgstr "すべての編集上の推奨が届きました。決定が必要です。"
 
 msgid "dashboard.noAccessBeingAuthor"
-msgstr ""
+msgstr "あなたは著者であるため、ジャーナルマネージャーとしてこの投稿にアクセスできません。表示するには「自分の投稿」へ移動してください"
 
 msgid "dashboard.noAccessBeingReviewer"
-msgstr ""
+msgstr "あなたは査読者であるため、ジャーナルマネージャーとしてこの投稿にアクセスできません。表示するには「査読割り当て」へ移動してください"
 
 msgid "dashboard.minimumReviewsConfirmedDecisionNeeded"
-msgstr ""
+msgstr "必要な最小数の査読が確認されました。決定が必要です。"
 
 msgid "dashboard.minimumConfirmedReviewsRequired"
-msgstr ""
+msgstr "必要な確認済み査読の最小数: {$number}。"
 
 msgid "dashboard.proceedWithoutMinimumReviews"
-msgstr ""
+msgstr "確認済み査読の最小数を満たさずに進めますか？"
 
 msgid "dashboard.minimumConfirmedReviewsNotMet"
-msgstr ""
+msgstr "確認済み査読の最小数が満たされていません。それでもこの編集上の決定を進めますか？"
 
 msgid "participantManager.onlyAllowedToRecommend"
-msgstr ""
+msgstr "編集上の決定の推奨のみが許可されています"
 
 msgid "workflow.stageNotStarted"
-msgstr ""
+msgstr "{$stage} ステージはまだ開始されていません。"
 
 msgid "workflow.submissionInFutureStage"
-msgstr ""
+msgstr "投稿は現在 {$stage} ステージにあります。"
 
 msgid "workflow.submissionNextReviewRoundInFutureStage"
-msgstr ""
+msgstr "投稿は次の査読ラウンドに進み、受理され、現在は {$stage} ステージにあります。"
 
 msgid "workflow.submissionInNextReviewRound"
-msgstr ""
+msgstr "投稿は次の査読ラウンドに進みました"
 
 msgid "workflow.reviewRoundN"
-msgstr ""
+msgstr "査読ラウンド {$number}"
 
 msgid "fileManager.submissionFilesDescription"
-msgstr ""
+msgstr "投稿時にアップロードされたファイル"
 
 msgid "fileManager.revisionsUploaded"
-msgstr ""
+msgstr "アップロードされた修正版"
 
 msgid "fileManager.revisionsUploadedDescription"
-msgstr ""
+msgstr "これらは、修正が依頼された後に著者が提出したファイルです"
 
 msgid "fileManager.filesForReview"
-msgstr ""
+msgstr "査読用ファイル"
 
 msgid "fileManager.filesForReviewDescription"
-msgstr ""
+msgstr "これらのファイルは査読者に送られ、査読を受けます"
 
 msgid "fileManager.copyeditedFiles"
-msgstr ""
+msgstr "編集済みファイル"
 
 msgid "fileManager.copyeditedFilesDescription"
-msgstr ""
+msgstr "これらは編集されたファイルで、制作ステージに進められます"
 
 msgid "fileManager.draftFilesDescription"
-msgstr ""
+msgstr "これらは査読ステージのファイルで、編集の対象となります"
 
 msgid "fileManager.productionReadyFilesDescription"
-msgstr ""
+msgstr "これらは公開のために送られるファイルです"
 
 msgid "reviewerManager.reviewerStatus"
-msgstr ""
+msgstr "査読者の状態"
 
 msgid "dashboard.submissions.incomplete.bulkDelete.confirm"
-msgstr ""
+msgstr "未完成の投稿の一括削除の確認"
 
 msgid "dashboard.submissions.incomplete.bulkDelete.body"
-msgstr ""
+msgstr "選択したアイテムを削除してもよろしいですか？この操作は元に戻せません。続行するには確認してください。"
 
 msgid "dashboard.submissions.incomplete.bulkDelete.column.description"
-msgstr ""
+msgstr "削除する未完成の投稿を選択してください。"
 
 msgid "dashboard.submissions.incomplete.bulkDelete.button"
-msgstr ""
-
+msgstr "未完成の投稿を削除"
 
 msgid "reviewer.competingInterests"
 msgstr "利害の競合"
+
+msgid "publication.publish.warning"
+msgstr "次の問題が見つかりましたが、公開は妨げられません"

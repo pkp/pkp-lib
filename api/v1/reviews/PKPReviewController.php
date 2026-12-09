@@ -1000,35 +1000,43 @@ class PKPReviewController extends PKPBaseController
         $existingResponse->associateAuthorsToResponse($associatedAuthorIds);
         $existingResponse->refresh();
 
-        Repo::eventLog()->add(Repo::eventLog()->newDataObject([
-            'assocType' => Application::ASSOC_TYPE_SUBMISSION,
-            'assocId' => $reviewRound->getSubmissionId(),
-            'reviewRoundNumber' => $reviewRound->getRound(),
-            'authorResponseId' => $existingResponse->id,
-            'reviewRoundId' => $reviewRound->getId(),
-            'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
-            'message' => 'submission.event.review.authorResponse.modified',
-            'isTranslated' => false,
-            'userId' => Validation::loggedInAs() ?? $user->getId(),
-            'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
-            'dateLogged' => Core::getCurrentDate(),
-            'editorName' => $user->getFullName(),
-            'data' => json_encode([
-                'changes' => [
-                    [
-                        'labelKey' => 'submission.event.field.authorResponse',
-                        'old' => $oldText,
-                        'new' => $existingResponse->authorResponse,
-                    ],
-                    [
-                        'labelKey' => 'submission.event.field.associatedAuthors',
-                        'type' => 'list',
-                        'old' => $oldNames,
-                        'new' => $this->authorNames($existingResponse),
-                    ],
-                ],
-            ]),
-        ]));
+        $newText = $existingResponse->authorResponse;
+        $newNames = $this->authorNames($existingResponse);
+        $changes = [];
+
+        if ($oldText != $newText) {
+            $changes[] = [
+                'labelKey' => 'submission.event.field.authorResponse',
+                'old' => $oldText,
+                'new' => $newText,
+            ];
+        }
+        if ($oldNames != $newNames) {
+            $changes[] = [
+                'labelKey' => 'submission.event.field.associatedAuthors',
+                'type' => 'list',
+                'old' => $oldNames,
+                'new' => $newNames,
+            ];
+        }
+
+        if ($changes) {
+            Repo::eventLog()->add(Repo::eventLog()->newDataObject([
+                'assocType' => Application::ASSOC_TYPE_SUBMISSION,
+                'assocId' => $reviewRound->getSubmissionId(),
+                'reviewRoundNumber' => $reviewRound->getRound(),
+                'authorResponseId' => $existingResponse->id,
+                'reviewRoundId' => $reviewRound->getId(),
+                'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
+                'message' => 'submission.event.review.authorResponse.modified',
+                'isTranslated' => false,
+                'userId' => Validation::loggedInAs() ?? $user->getId(),
+                'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
+                'dateLogged' => Core::getCurrentDate(),
+                'editorName' => $user->getFullName(),
+                'data' => json_encode(['changes' => $changes]),
+            ]));
+        }
 
         return response()->json(new ReviewRoundAuthorResponseResource($existingResponse), Response::HTTP_OK);
     }

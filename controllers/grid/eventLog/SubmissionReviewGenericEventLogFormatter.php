@@ -17,6 +17,7 @@ namespace PKP\controllers\grid\eventLog;
 use Illuminate\Validation\Rule;
 use PKP\core\PKPString;
 use PKP\core\traits\LocalizedData;
+use PKP\facades\Locale;
 
 class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLogFormatter
 {
@@ -165,23 +166,31 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
      */
     protected function value(?string $type, mixed $value, ?string $locale = null): string
     {
-        if (is_array($value) && $value !== [] && !array_is_list($value)) {
-            /**
-             * Assoc arrays are treated as multilingual text.
-             */
-            $value = $this->getBestLocalizedData($value, $locale);
-        }
-
         if ($value === null || $value === '' || $value === []) {
             return '-';
         }
 
         $type ??= is_array($value) && array_is_list($value) ? 'list' : 'text';
 
+        if (is_array($value) && $value !== [] && !array_is_list($value)) {
+            /**
+             * Assoc arrays are treated as multilingual text. With more than one
+             * language filled in, every language is shown under its name.
+             */
+            $filled = array_filter($value, fn ($v) => $v !== null && $v !== '');
+            if (count($filled) > 1) {
+                return implode('', array_map(
+                    fn (string $locale, mixed $value) => '<div class="mt-1"><div class="text-secondary underline">' . htmlspecialchars(Locale::getMetadata($locale)?->getDisplayName() ?? $locale) . '</div>' . $this->value($type, $value) . '</div>',
+                    array_keys($filled),
+                    $filled
+                ));
+            }
+
+            $value = $this->getBestLocalizedData($value, $locale);
+        }
+
         return match ($type) {
             'list' => '<ul>' . implode('', array_map(fn ($item) => '<li>' . htmlspecialchars($this->scalar($item)) . '</li>', (array)$value)) . '</ul>',
-            // Default will handle any value that doesn't have an explicit type.
-            // It will also handle the `text` type. The `text` type can be used for any non-list value, including multilingual text
             default => '<div>' . PKPString::stripUnsafeHtml($this->scalar($value)) . '</div>',
         };
     }

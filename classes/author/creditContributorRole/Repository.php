@@ -40,10 +40,11 @@ class Repository
             ->delete();
 
         $roleIds->each(fn (int $roleId) =>
-            CreditContributorRole::updateOrCreate(
-                ['contributor_id' => $contributorId, 'contributor_role_id' => $roleId],
-                []
-            ));
+            CreditContributorRole::firstOrCreate([
+                'contributor_id' => $contributorId,
+                'contributor_role_id' => $roleId,
+                'credit_role_id' => null
+            ]));
     }
 
     /** Add CRediT roles for a contributor */
@@ -62,10 +63,12 @@ class Repository
 
         foreach ($newRoles as $rd) {
             if ($roleId = $identifiersWithIds->get($rd['role'])) {
-                CreditContributorRole::updateOrCreate(
-                    ['contributor_id' => $contributorId, 'credit_role_id' => $roleId],
-                    ['credit_degree' => $rd['degree'] ?? null]
-                );
+                CreditContributorRole::firstOrCreate([
+                    'contributor_id' => $contributorId,
+                    'contributor_role_id' => null,
+                    'credit_role_id' => $roleId,
+                    'credit_degree' => $rd['degree'] ?? null
+                ]);
             }
         }
     }

@@ -14,15 +14,16 @@
 
 namespace PKP\author\contributorRole;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use PKP\author\contributorRole\ContributorRoleIdentifier;
 use PKP\author\creditContributorRole\CreditContributorRole;
 use PKP\core\traits\ModelWithSettings;
 use PKP\services\PKPSchemaService;
 
+#[Fillable(['contributor_role_id', 'context_id', 'contributor_role_identifier'])]
 class ContributorRole extends Model
 {
     use ModelWithSettings;
@@ -36,8 +37,6 @@ class ContributorRole extends Model
      * @copydoc \Illuminate\Database\Eloquent\Model::$primaryKey
      */
     protected $primaryKey = 'contributor_role_id';
-
-    protected $fillable = ['contributor_role_id', 'context_id', 'contributor_role_identifier'];
 
     /**
      * @copydoc \PKP\core\traits\ModelWithSettings::getSettingsTable

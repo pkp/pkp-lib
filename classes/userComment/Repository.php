@@ -16,7 +16,9 @@
 
 namespace PKP\userComment;
 
+use APP\core\Application;
 use APP\core\Request;
+use APP\notification\Notification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use PKP\API\v1\comments\resources\UserCommentReportResource;
@@ -31,12 +33,10 @@ use PKP\userComment\relationships\UserCommentReport;
 class Repository
 {
     private Request $request;
-    private int $perPage;
 
     public function __construct(Request $request)
     {
         $this->request = $request;
-        $this->perPage = $request->getContext()->getData('itemsPerPage');
     }
 
     /**
@@ -72,19 +72,19 @@ class Repository
 
         $currentPage = LengthAwarePaginator::resolveCurrentPage();
         $sanitizedPage = $currentPage - 1;
-        $offsetRows = $this->perPage * $sanitizedPage;
+        $offsetRows = $this->getPerPage() * $sanitizedPage;
         $total = $query->count();
 
         $data = $query
             ->orderBy('created_at', 'DESC')
             ->skip($offsetRows)
-            ->take($this->perPage)
+            ->take($this->getPerPage())
             ->get();
 
         return new LengthAwarePaginator(
             $resourceClass::collection($data),
             $total,
-            $this->perPage
+            $this->getPerPage()
         );
     }
 
@@ -108,6 +108,39 @@ class Repository
      */
     public function getPerPage(): int
     {
-        return $this->perPage;
+        return $this->request->getContext()->getData('itemsPerPage');
+    }
+
+    /**
+     * Delete notifications associated with comments and reports.
+     * Pass in the comment IDs or report IDs to delete notifications for those items.
+     */
+    public static function deleteNotifications(array $commentIds = [], array $reportIds = []): void
+    {
+        if (!empty($commentIds)) {
+            Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT)
+                ->whereIn('assoc_id', $commentIds)
+                ->delete();
+        }
+
+        if (!empty($reportIds)) {
+            Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT_REPORT)
+                ->whereIn('assoc_id', array_unique($reportIds))
+                ->delete();
+        }
+    }
+
+    /**
+     * Transfer all comments and reports from one user to another.
+     */
+    public function transfer(int $oldUserId, int $newUserId): void
+    {
+        UserComment::query()
+            ->where('user_id', $oldUserId)
+            ->update(['user_id' => $newUserId]);
+
+        UserCommentReport::query()
+            ->where('user_id', $oldUserId)
+            ->update(['user_id' => $newUserId]);
     }
 }

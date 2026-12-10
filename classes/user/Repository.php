@@ -34,6 +34,8 @@ use PKP\security\RoleDAO;
 use PKP\stageAssignment\StageAssignment;
 use PKP\submission\SubmissionCommentDAO;
 use PKP\user\interest\UserInterest;
+use PKP\userComment\relationships\UserCommentReport;
+use PKP\userComment\UserComment;
 use PKP\userGroup\relationships\UserUserGroup;
 use PKP\workflow\WorkflowStageDAO;
 use Psr\Log\LogLevel;
@@ -130,6 +132,13 @@ class Repository
     public function delete(User $user)
     {
         Hook::call('User::delete::before', [&$user]);
+
+        $associatedCommentsId = UserComment::withUserIds([$user->getId()])->pluck('user_comment_id')->all();
+        $reportIds = !empty($associatedCommentsId)
+            ? UserCommentReport::withCommentIds($associatedCommentsId)->pluck('user_comment_report_id')->all()
+            : [];
+
+        Repo::userComment()->deleteNotifications($associatedCommentsId, $reportIds);
 
         $this->dao->delete($user);
 
@@ -417,6 +426,8 @@ class Repository
                 $stageAssignment->delete();
             }
         }
+
+        Repo::userComment()->transfer($oldUserId, $newUserId);
 
         AuditLog::log(AuditEvent::USER_MERGED, LogLevel::NOTICE, ['oldUserId' => $oldUserId, 'newUserId' => $newUserId]);
 

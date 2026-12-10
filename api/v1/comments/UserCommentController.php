@@ -31,7 +31,6 @@ use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
 use PKP\core\PKPString;
 use PKP\notification\Notification;
-use PKP\publication\PKPPublication;
 use PKP\security\authorization\PublicAccessPolicy;
 use PKP\security\Role;
 use PKP\userComment\relationships\UserCommentReport;
@@ -382,14 +381,7 @@ class UserCommentController extends PKPBaseController
         $reportIds = $comment->reports()->pluck('user_comment_report_id')->all();
         $comment->delete();
 
-        // Delete notifications associated with the comment and its reports
-        Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT)
-            ->where('assoc_id', $commentId)
-            ->delete();
-
-        Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT_REPORT)
-            ->whereIn('assoc_id', $reportIds)
-            ->delete();
+        Repo::userComment()->deleteNotifications([$commentId], $reportIds);
 
         return response()->json([], Response::HTTP_OK);
     }
@@ -482,11 +474,7 @@ class UserCommentController extends PKPBaseController
 
         $report->delete();
 
-        // Delete notifications associated with the report
-        Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT_REPORT)
-            ->where('assoc_id', $reportId)
-            ->delete();
-
+        Repo::userComment()->deleteNotifications(reportIds: [$reportId]);
         return response()->json([], Response::HTTP_OK);
     }
 
@@ -508,10 +496,7 @@ class UserCommentController extends PKPBaseController
         $reportIds = $comment->reports()->pluck('user_comment_report_id')->all();
         UserCommentReport::withReportIds($reportIds)->delete();
 
-        // Delete notifications associated with the reports
-        Notification::where('assoc_type', Application::ASSOC_TYPE_COMMENT_REPORT)
-            ->whereIn('assoc_id', $reportIds)
-            ->delete();
+        Repo::userComment()->deleteNotifications(reportIds: $reportIds);
 
         return response()->json([], Response::HTTP_OK);
     }

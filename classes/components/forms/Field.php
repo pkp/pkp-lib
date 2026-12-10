@@ -149,27 +149,23 @@ abstract class Field
     /**
      * Get a default empty value for this field type
      *
-     * The UI Library expects to receive a value property for each field. A
-     * field without a value is sent as `null`, the way an unset value is
-     * stored, so that an option whose value is `null` (e.g. "None") still
-     * matches it. Override this only for a field whose component can not
-     * operate on `null`, with a value of the type the component works on
-     * (e.g. an array for multi-select fields).
+     * The UI Library expects to receive a value property for each field, with a
+     * type matching what the field's component operates on (e.g. an array for
+     * multi-select fields). If it's a multilingual field, it expects the value
+     * property to contain keys for each locale in the form.
      *
-     * If it's a multilingual field, the UI Library expects the value property
-     * to contain keys for each locale in the form. This function also provides
-     * the value of a locale that has none.
+     * This function will provide a default empty value so that a form can fill
+     * in the empty values automatically.
      *
-     * Note: serializing `[]` instead of `null` for unset values is safe on
-     * the save path only because the API converts an empty value back to
-     * `null` before anything is persisted (see the `ConvertEmptyStringsToNull`
-     * middleware in `PKPRoutingProvider` and
-     * `PKPBaseController::convertStringsToSchema()`). A raw `''` reaching
-     * `EntityUpdate::updateSettings()` would store an empty settings row where
-     * `null` deletes it.
+     * Note: serializing `''`/`[]` instead of `null` for unset values is safe on
+     * the save path only because the API converts them back to `null` before
+     * anything is persisted (see the `ConvertEmptyStringsToNull` middleware in
+     * `PKPRoutingProvider` and `PKPBaseController::convertStringsToSchema()`).
+     * A raw `''` reaching `EntityUpdate::updateSettings()` would store an empty
+     * settings row where `null` deletes it.
      */
     public function getEmptyValue()
     {
-        return null;
+        return '';
     }
 }

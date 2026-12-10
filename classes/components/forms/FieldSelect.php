@@ -37,4 +37,16 @@ class FieldSelect extends Field
 
         return $config;
     }
+
+    /**
+     * @copydoc Field::getEmptyValue()
+     *
+     * A field that holds one choice is `null` while nothing is chosen. One of
+     * its options can itself have the value `null` (e.g. "None"): that choice
+     * is saved as no value at all and must still show as selected.
+     */
+    public function getEmptyValue()
+    {
+        return null;
+    }
 }

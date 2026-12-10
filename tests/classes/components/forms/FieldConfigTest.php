@@ -36,9 +36,8 @@ class FieldConfigTest extends PKPTestCase
 {
     public function testValueFallsBackToEmptyValue()
     {
-        // A field without a value is sent as null, the way it is stored
         $config = (new FieldText('title'))->getConfig();
-        self::assertNull($config['value']);
+        self::assertSame('', $config['value']);
     }
 
     public function testValueTakesPrecedenceOverDefaultAndEmptyValue()
@@ -83,7 +82,7 @@ class FieldConfigTest extends PKPTestCase
         self::assertSame([], (new FieldOptions('single', ['options' => [['value' => 12, 'label' => 'Section']]]))->getConfig()['value']);
         self::assertSame([], (new FieldOptions('empty'))->getConfig()['value']);
 
-        // A radio holds a single value and needs no shape
+        // A radio holds one choice: null while nothing is chosen
         self::assertNull((new FieldOptions('radios', ['type' => 'radio', 'options' => $toggleOptions]))->getConfig()['value']);
 
         // Multilingual options are keyed by locale, so the boolean toggle
@@ -120,7 +119,7 @@ class FieldConfigTest extends PKPTestCase
         $form = $this->getForm();
         $field = new FieldText('title', ['isMultilingual' => true]);
         $config = $form->getFieldConfig($field);
-        self::assertSame(['en' => null, 'fr_CA' => null], $config['value']);
+        self::assertSame(['en' => '', 'fr_CA' => ''], $config['value']);
     }
 
     public function testMultilingualFieldConfigKeepsExistingLocaleValues()
@@ -128,7 +127,7 @@ class FieldConfigTest extends PKPTestCase
         $form = $this->getForm();
         $field = new FieldText('title', ['isMultilingual' => true, 'value' => ['en' => 'Saved']]);
         $config = $form->getFieldConfig($field);
-        self::assertSame(['en' => 'Saved', 'fr_CA' => null], $config['value']);
+        self::assertSame(['en' => 'Saved', 'fr_CA' => ''], $config['value']);
     }
 
     public function testFieldConfigPreservesIntentionalNull()
@@ -141,7 +140,7 @@ class FieldConfigTest extends PKPTestCase
         self::assertNull($config['value']);
     }
 
-    public function testNullOptionMatchesFieldWithoutValue()
+    public function testChoiceFieldWithoutValueIsNull()
     {
         // A field can offer null as one of its options (e.g. "None"), which
         // is saved as no value at all. The field must then reach the client

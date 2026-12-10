@@ -445,6 +445,19 @@ msgstr ""
 "研究の場として『{$contextName}』をご検討いただきありがとうございます。</p><p>"
 "よろしくお願いいたします。</p>{$contextSignature}"
 
+msgid "emails.changeProfileEmailInvitationNotify.subject"
+msgstr "アカウントの連絡先メールアドレス変更リクエストの確認"
+
+msgid "emails.changeProfileEmailInvitationNotify.description"
+msgstr "このメールは、メールアドレスの変更をリクエストしたユーザーに送信されます。"
+
+msgid "emails.changeProfileEmailInvitationNotify.body"
+msgstr ""
+"<p>{$recipientName} 様</p><p>あなたのメールアドレスを {$newEmail} "
+"に変更するリクエストがありましたので、このメールをお送りしています。</p><p>このリクエストを行った場合は、メールアドレスの変更を<a "
+"href=\"{$acceptInvitationUrl}\">確認</a>してください。</p><p>このメールアドレス変更を<a "
+"href=\"{$declineInvitationUrl}\">拒否</a>することもできます。</p><p>投稿や査読プロセスについてご質問がありましたら、お気軽にお問い合わせください。</p><p>よろしくお願いいたします。</p>{$siteContactName}"
+
 #, fuzzy
 #~ msgid "emails.reviewAck.description"
 #~ msgstr ""
@@ -497,6 +510,32 @@ msgstr ""
 msgid "emails.orcidRequestAuthorAuthorization.description"
 msgstr "このメールテンプレートは、著者にORCIDレコードへのアクセスを要求するために使用されます。"
 
+msgid "emails.orcidRequestUpdateScope.description"
+msgstr "このメールは、ORCID のメンバー API OAuth スコープをリクエストするために送信されます。"
+
+msgid "emails.orcidRequestUpdateScope.subject"
+msgstr "ORCID レコードへのアクセス更新のリクエスト"
+
+msgid "emails.orcidRequestUpdateScope.body"
+msgstr ""
+"{$recipientName} 様<br>\n<br>\nあなたは {$contextName} への原稿投稿 "
+"\"{$submissionTitle}\" "
+"の貢献者（著者または査読者）として記載されています。\n<br>\n<br>\n以前、{$contextName} があなたの ORCID "
+"iD をサイトに掲載することを承認いただきましたが、あなたの貢献を ORCID "
+"プロフィールに追加するには、更新された権限が必要です。<br>\n公式 ORCID "
+"ウェブサイトへのリンクを開き、プロフィールでログインして、指示に従ってアクセスを承認してください。<br>\n<br>\n<a "
+"href=\"{$authorOrcidUrl}\" style=\"display: inline-flex; align-items: "
+"center; background-color: white; text-align: center; padding: 10px "
+"20px; text-decoration: none; border-radius: 5px; border: 2px solid "
+"#d7d4d4;\"><img id=\"orcid-id-logo\" "
+"src=\"https://info.orcid.org/wp-content/uploads/2020/12/ORCIDiD_icon16x16.png\" "
+"width='16' height='16' alt=\"ORCID iD icon\" style=\"display: block; "
+"margin: 0 .5em 0 0; padding: 0; float: left;\"/>ORCID iD "
+"を登録または連携</a><br/>\n<br>\n<br>\nORCID でアカウントを更新するにはこちらをクリックしてください： <a "
+"href=\"{$authorOrcidUrl}\">{$authorOrcidUrl}</a>。\n<br>\n<br>\n<a "
+"href=\"{$orcidAboutUrl}\">{$contextName} における ORCID "
+"について</a><br/>\n<br>\n<br>\nご質問がありましたらお問い合わせください。<br>\n<br>\n{$contextSignature}<br>\n"
+
 msgid "emails.orcidRequestAuthorAuthorization.subject"
 msgstr "ORCIDレコードへのアクセスを要求する"
 
@@ -511,3 +550,143 @@ msgstr "ORCID OAuth認証リンク"
 
 msgid "emailTemplate.variable.orcidAboutUrl"
 msgstr "ORCIDに関するページのURL"
+
+#, fuzzy
+msgid "orcid.orcidRequestAuthorAuthorization.name"
+msgstr "orcidRequestAuthorAuthorization"
+
+msgid "orcid.orcidRequestUpdateScope.name"
+msgstr "orcidRequestUpdateScope"
+
+#, fuzzy
+msgid "orcid.orcidCollectAuthorId.name"
+msgstr "orcidCollectAuthorId"
+
+msgid "mailable.userRoleAssignmentInvitationNotify.name"
+msgstr "役割へのユーザー招待通知"
+
+msgid "mailable.userRoleAssignmentInvitationNotify.description"
+msgstr "このメールは、特定の役割への招待を受けたユーザーに送信されます"
+
+msgid "emails.userRoleAssignmentInvitationNotify.subject"
+msgstr "新しい役割への招待"
+
+msgid "emails.userRoleAssignmentInvitationNotify.body"
+msgstr ""
+"<div class='email-container'>    <div class='email-header'>        "
+"<h2>新しい役割への招待</h2>    </div>    <div class='email-content'>        "
+"<p>{$recipientName} 様</p>        <p>あなたの専門知識に鑑み、{$inviterName} さんから "
+"{$contextName} における新しい役割への招待が届いています</p>        <p>{$contextName} "
+"ではあなたのプライバシーを大切にしています。そのため、GDPR "
+"に完全に準拠するための措置を講じています。これには、あなた自身がデータを入力する責任を持ち、どの情報を誰が閲覧できるかを選択できることが含まれます。あなたのデータの取り扱いについての詳細は、プライバシーポリシーをご参照ください。</p> "
+"       <div>{$existingRoles}</div>        <div>{$rolesAdded}</div>     "
+"   <p>招待を承諾すると、{$contextName} にリダイレクトされます。</p>        "
+"<p>プロセスについてご質問がありましたら、お気軽にお問い合わせください。</p>        <table "
+"class='btn-wrap' role='presentation' border='0' cellpadding='0' "
+"cellspacing='10'>            <tr><td class='btn-cell btn-accept'  "
+"bgcolor='#28a745'><a class='btn' "
+"href='{$acceptUrl}'>招待を承諾</a></td></tr>            <tr><td "
+"class='btn-cell btn-decline' bgcolor='#dc3545'><a class='btn' "
+"href='{$declineUrl}'>招待を辞退</a></td></tr>        </table>        "
+"<p>よろしくお願いいたします。</p>        <p>{$contextName}</p>    </div></div>"
+
+msgid "emails.userRoleAssignmentInvitationNotify.userGroupSection"
+msgstr ""
+"<div class='section'>    <div "
+"class='section-number'>{$sectionNumber}.</div>    <div "
+"class='section-content'>        <h2>{$sectionName}</h2>        "
+"<p>{$dateStart} 開始</p>        <p>{$sectionEndingDate}</p>        "
+"<p>{$sectionMastheadAppear}</p>    </div></div>"
+
+msgid "mailable.userRoleEndNotify.name"
+msgstr "ユーザーの役割終了通知"
+
+msgid "mailable.userRoleEndNotify.description"
+msgstr "ユーザーが役割から外れたときに送信されるメール通知です。"
+
+msgid "emails.userRoleEndNotify.subject"
+msgstr "役割から外されました"
+
+msgid "emails.userRoleEndNotify.body"
+msgstr ""
+"<div class='email-container'>    <div class='email-header'>        "
+"<h2>役割からの除外</h2>    </div>    <div class='email-content'>        "
+"<p>{$recipientName} 様</p>        <p>{$contextName} における {$roleRemoved} "
+"の役割へのご参加、誠にありがとうございました。</p>        <p>{$contextName} "
+"における次の役割から外れたことをお知らせします： <b>{$roleRemoved}</b>。</p>        "
+"<p>{$contextName} のアカウントは引き続き有効であり、以前に担っていた他の役割も引き続き有効です。</p>        "
+"<p>プロセスについてご質問がありましたら、お気軽にお問い合わせください。</p>        <p>よろしくお願いいたします。</p>  "
+"      <p>{$contextName}</p>    </div></div>"
+
+msgid "emailTemplate.variable.userRoleEnd.roleRemoved"
+msgstr "削除されたユーザー役割の名前です"
+
+msgid "mailable.userRoleMastheadUpdateNotify.name"
+msgstr "ユーザー役割のマストヘッド表示更新通知"
+
+msgid "mailable.userRoleMastheadUpdateNotify.description"
+msgstr "ユーザーの役割のマストヘッド表示が更新されたときに送信されるメール通知です。"
+
+msgid "emails.userRoleMastheadUpdateNotify.subject"
+msgstr "ジャーナルのマストヘッド表示が更新されました"
+
+msgid "emails.userRoleMastheadUpdateNotify.body"
+msgstr ""
+"<div class='email-container'>    <div class='email-header'>        "
+"<h2>役割のマストヘッド表示の更新</h2>    </div>    <div class='email-content'>       "
+" <p>{$recipientName} 様</p>        <p>{$contextName} における役割 "
+"{$roleNameAndDates} のジャーナルマストヘッド表示が更新されました。</p>        <p>新しい設定： "
+"{$appearOnMasthead}</p>        "
+"<p>この変更についてご質問がある場合は、ジャーナルマネージャーにお問い合わせください。</p>        "
+"<p>よろしくお願いいたします。</p>        <p>{$contextName}</p>    </div></div>"
+
+msgid "emailTemplate.variable.userRoleMastheadUpdateNotify.roleNameAndDates"
+msgstr "マストヘッド表示が更新されたユーザー役割の名前と開始日・終了日です"
+
+msgid "emailTemplate.variable.userRoleMastheadUpdateNotify.roleNameAndDates.value"
+msgstr "{$roleName} ({$startDate} &ndash; {$endDate})"
+
+msgid "emailTemplate.variable.userRoleMastheadUpdateNotify.roleNameAndDates.startDate"
+msgstr "{$roleName}（{$startDate} から）"
+
+msgid "emailTemplate.variable.userRoleMastheadUpdateNotify.roleNameAndDates.endDate"
+msgstr "{$roleName}（{$endDate} まで）"
+
+msgid "emailTemplate.variable.userRoleMastheadUpdateNotify.appearOnMasthead"
+msgstr "その役割でユーザーがマストヘッドに表示されるかどうかを示すメッセージです。"
+
+msgid "emails.userRoleAssignmentInvitationNotify.userGroupSectionEndingDate"
+msgstr "{$dateEnd} 終了"
+
+msgid "emails.userRoleAssignmentInvitationNotify.userGroupSectionWillNotAppear"
+msgstr "あなたの名前は、{$sectionName} として {$contextName} のマストヘッドには掲載されません。"
+
+msgid "emails.userRoleAssignmentInvitationNotify.userGroupSectionWillAppear"
+msgstr "あなたの名前は、{$sectionName} として {$contextName} のマストヘッドに掲載されます。"
+
+msgid "emails.userRoleAssignmentInvitationNotify.newlyAssignedRoles"
+msgstr "<p><h2>新しく割り当てられた役割</h2></p>"
+
+msgid "emails.userRoleAssignmentInvitationNotify.alreadyAssignedRoles"
+msgstr "<p><h2>すでに割り当てられている役割</h2></p>"
+
+msgid "emailTemplate.variable.invitation.recipientName"
+msgstr "招待の受信者の名前です"
+
+msgid "emailTemplate.variable.invitation.inviterName"
+msgstr "招待の送信者の名前です"
+
+msgid "emailTemplate.variable.invitation.inviterRole"
+msgstr "招待の送信者の役割です"
+
+msgid "emailTemplate.variable.invitation.rolesAdded"
+msgstr "このセクションでは、招待を承諾するとユーザーに追加される役割について説明します"
+
+msgid "emailTemplate.variable.invitation.existingRoles"
+msgstr "このセクションでは、ユーザーがすでに持っている役割について説明します。"
+
+msgid "emailTemplate.variable.invitation.acceptUrl"
+msgstr "招待を承諾する URL です"
+
+msgid "emailTemplate.variable.invitation.declineUrl"
+msgstr "招待を辞退する URL です"

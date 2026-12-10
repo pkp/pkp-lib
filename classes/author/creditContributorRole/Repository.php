@@ -63,12 +63,16 @@ class Repository
 
         foreach ($newRoles as $rd) {
             if ($roleId = $identifiersWithIds->get($rd['role'])) {
-                CreditContributorRole::firstOrCreate([
-                    'contributor_id' => $contributorId,
-                    'contributor_role_id' => null,
-                    'credit_role_id' => $roleId,
-                    'credit_degree' => $rd['degree'] ?? null
-                ]);
+                CreditContributorRole::updateOrCreate(
+                    [
+                        'contributor_id' => $contributorId,
+                        'contributor_role_id' => null,
+                        'credit_role_id' => $roleId,
+                    ],
+                    [
+                        'credit_degree' => $rd['degree'] ?? null,
+                    ]
+                );
             }
         }
     }

@@ -19,7 +19,6 @@ use APP\publication\DAO;
 use APP\publication\Publication;
 use Mockery;
 use Mockery\MockInterface;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversTrait;
 use PKP\context\Context;
 use PKP\core\Registry;

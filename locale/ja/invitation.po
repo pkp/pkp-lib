@@ -37,6 +37,9 @@ msgstr "招待操作に失敗しました。"
 msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupNotExisting"
 msgstr "指定されたユーザーグループID {$userGroupId} は存在しません。"
 
+msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupNotInContext"
+msgstr "提供されたユーザーグループは招待のコンテキストに属していません"
+
 msgid "invitation.userRoleAssignment.validation.error.userRoles.unexpectedProperties"
 msgstr "インデックス {$attribute} の項目に予期しないプロパティがあります: {$properties}。"
 
@@ -66,6 +69,12 @@ msgstr "役割に招待"
 
 msgid "invitation.wizard.pageTitle"
 msgstr "ユーザーを役割に招待"
+
+msgid "invitation.wizard.completeSteps"
+msgstr "この招待の手順を完了してください"
+
+msgid "invitation.wizard.errors"
+msgstr "続行する前に修正が必要な問題が1つ以上あります。以下の情報を確認し、求められた変更を行ってください。"
 
 msgid "userInvitation.searchUser.stepName"
 msgstr "ユーザー検索"

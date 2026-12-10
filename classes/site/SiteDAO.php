@@ -133,7 +133,7 @@ class SiteDAO extends \PKP\db\DAO
             $set[] = $column . ' = ?';
             $property = $schema->properties->{$propName};
             $params[] = $this->convertToDb(
-                value: $sanitizedProps[$propName],
+                value: $sanitizedProps[$propName] ?? null,
                 type: $property->type,
                 nullable: in_array('nullable', $property->validation ?? []),
                 encrypt: $property->encrypt ?? false

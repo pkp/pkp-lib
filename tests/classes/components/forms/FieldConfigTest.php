@@ -120,7 +120,7 @@ class FieldConfigTest extends PKPTestCase
         $form = $this->getForm();
         $field = new FieldText('title', ['isMultilingual' => true]);
         $config = $form->getFieldConfig($field);
-        self::assertSame(['en' => '', 'fr_CA' => ''], $config['value']);
+        self::assertSame(['en' => null, 'fr_CA' => null], $config['value']);
     }
 
     public function testMultilingualFieldConfigKeepsExistingLocaleValues()
@@ -128,7 +128,7 @@ class FieldConfigTest extends PKPTestCase
         $form = $this->getForm();
         $field = new FieldText('title', ['isMultilingual' => true, 'value' => ['en' => 'Saved']]);
         $config = $form->getFieldConfig($field);
-        self::assertSame(['en' => 'Saved', 'fr_CA' => ''], $config['value']);
+        self::assertSame(['en' => 'Saved', 'fr_CA' => null], $config['value']);
     }
 
     public function testFieldConfigPreservesIntentionalNull()

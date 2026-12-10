@@ -124,16 +124,28 @@ class I12392_Funders extends Migration
                     throw new \Exception('Could not open ROR-Fundref mapping file at ' . $rorMap . '.');
                 }
                 fgetcsv($handle); // skip header line
+
+                $rorCandidates = [];
                 while (($row = fgetcsv($handle)) !== false) {
                     [$rorId, $fundrefId] = $row;
                     if (isset($neededIds[$fundrefId])) {
-                        $fundrefToRor[$fundrefId] = $rorId;
-                        if (count($fundrefToRor) === count($neededIds)) {
-                            break; // all needed mappings found
-                        }
+                        $rorCandidates[$fundrefId][$rorId] = true;
                     }
                 }
                 fclose($handle);
+
+                // If a Fundref ID resolves to several RORs log a warning and migrate the funder with name and Fundref ID only.
+                foreach ($rorCandidates as $fundrefId => $rorIds) {
+                    if (count($rorIds) === 1) {
+                        $fundrefToRor[$fundrefId] = array_key_first($rorIds);
+                        continue;
+                    }
+                    $this->_installer->log(
+                        'WARNING: Fundref ID ' . $fundrefId . ' maps to multiple RORs (' .
+                        implode(', ', array_keys($rorIds)) . '); funders using it are migrated ' .
+                        'with name and Fundref ID only, without a ROR.'
+                    );
+                }
 
                 $hasAwardsTable = Schema::hasTable('funder_awards_legacy');
 
@@ -189,24 +201,26 @@ class I12392_Funders extends Migration
                                 ]);
 
                                 if (!$ror) {
-                                    // No ROR mapping found; preserve name and original Fundref ID
-                                    // so it can still be exported to Crossref etc.
+                                    // No ROR mapping found; preserve the name so the
+                                    // funder can still be displayed and exported.
                                     $newSettings[] = [
                                         'funder_id' => $newFunderId,
                                         'locale' => $legacyFunder->locale,
                                         'setting_name' => 'name',
                                         'setting_value' => $funderName,
                                     ];
-                                    if ($fundrefId) {
-                                        $newSettings[] = [
-                                            'funder_id' => $newFunderId,
-                                            'locale' => '',
-                                            'setting_name' => 'fundrefId',
-                                            'setting_value' => $fundrefId,
-                                        ];
-                                    }
                                 }
                                 // ROR found: name is provided at runtime from ROR data; skip migrating it
+
+                                // Always retain the original Fundref ID so the ROR mapping can be verified or repaired later
+                                if ($fundrefId) {
+                                    $newSettings[] = [
+                                        'funder_id' => $newFunderId,
+                                        'locale' => '',
+                                        'setting_name' => 'fundrefId',
+                                        'setting_value' => json_encode([$fundrefId]),
+                                    ];
+                                }
 
                                 // Collapse awards into grants JSON
                                 $awardNumbers = ($legacyAwards[$legacyFunder->funder_id] ?? collect())
@@ -235,6 +249,10 @@ class I12392_Funders extends Migration
                             }
 
                         }, 'funders_legacy.funder_id', 'funder_id');
+
+                    // Merge duplicate funders and set sequence.
+                    $this->mergeDuplicateFunders();
+                    $this->sequenceFunders();
                 });
             }
 
@@ -292,6 +310,87 @@ class I12392_Funders extends Migration
             DB::table('versions')
                 ->where('product_class_name', '=', 'FundingPlugin')
                 ->delete();
+        }
+    }
+
+    /**
+     * Merge funders sharing a ROR within a submission into the one with the lowest
+     * funder_id. Grants and Fundref IDs are combined. Funders without a ROR are never merged.
+     */
+    private function mergeDuplicateFunders(): void
+    {
+        // Find each (submission, ROR) pair that has more than one funder
+        $duplicates = DB::table('funders')
+            ->whereNotNull('ror')
+            ->select('submission_id', 'ror')
+            ->groupBy('submission_id', 'ror')
+            ->havingRaw('COUNT(*) > 1')
+            ->get();
+
+        foreach ($duplicates as $duplicate) {
+            $funderIds = DB::table('funders')
+                ->where('submission_id', $duplicate->submission_id)
+                ->where('ror', $duplicate->ror)
+                ->orderBy('funder_id')
+                ->pluck('funder_id');
+            $keepId = $funderIds->first();
+
+            $settings = DB::table('funder_settings')
+                ->whereIn('funder_id', $funderIds)
+                ->orderBy('funder_id')
+                ->get();
+            $decode = fn (string $name) => $settings
+                ->where('setting_name', $name)
+                ->flatMap(fn ($setting) => json_decode($setting->setting_value, true) ?? []);
+
+            // Combine in funder_id order; the first occurrence of a grant number wins
+            $merged = [
+                'grants' => $decode('grants')->uniqueStrict('grantNumber')->values()->all(),
+                'fundrefId' => $decode('fundrefId')->uniqueStrict()->values()->all(),
+            ];
+
+            DB::table('funders')->whereIn('funder_id', $funderIds->slice(1)->all())->delete();
+
+            // Update the merged funder with the combined settings
+            foreach ($merged as $settingName => $value) {
+                if (!empty($value)) {
+                    DB::table('funder_settings')->updateOrInsert(
+                        ['funder_id' => $keepId, 'locale' => '', 'setting_name' => $settingName],
+                        ['setting_value' => json_encode($value)]
+                    );
+                }
+            }
+
+            $this->_installer->log(
+                'Merged ' . $funderIds->count() . ' funders with ROR ' . $duplicate->ror .
+                ' for submission ID ' . $duplicate->submission_id . ' into funder ID ' . $keepId .
+                ' (Fundref IDs: ' . implode(', ', $merged['fundrefId']) . '; ' . count($merged['grants']) . ' grants).'
+            );
+        }
+    }
+
+    /**
+     * Set the seq column for funders within each submission.
+     */
+    private function sequenceFunders(): void
+    {
+        $submissionIds = DB::table('funders')
+            ->select('submission_id')
+            ->groupBy('submission_id')
+            ->havingRaw('COUNT(*) > 1')
+            ->pluck('submission_id');
+
+        foreach ($submissionIds as $submissionId) {
+            $funderIds = DB::table('funders')
+                ->where('submission_id', $submissionId)
+                ->orderBy('funder_id')
+                ->pluck('funder_id');
+
+            foreach ($funderIds as $seq => $funderId) {
+                DB::table('funders')
+                    ->where('funder_id', $funderId)
+                    ->update(['seq' => $seq]);
+            }
         }
     }
 

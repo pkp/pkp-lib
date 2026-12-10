@@ -265,10 +265,21 @@ msgstr ""
 msgid "admin.job.processLogFile.openFileFailed"
 msgstr "The file {$file} could not be opened and was rejected."
 
+msgid "admin.scheduledTask.usageStatsLoader.invalidLogFileName"
+msgstr ""
+"The file {$file} is not named as a usage statistics log file "
+"(usage_events_YYYYMMDD.log) and will thus be moved back to the stage "
+"directory."
+
 msgid "admin.scheduledTask.usageStatsLoader.veryOldLogFile"
 msgstr ""
 "The file {$file} is in old log file format that cannot be processed and will "
 "thus be moved back to the stage directory."
+
+msgid "admin.scheduledTask.usageStatsLoader.jobsInQueue"
+msgstr ""
+"Usage statistics jobs of a previous run are still in the queue. The new log "
+"files will be processed in a later run, after these jobs are done."
 
 msgid "admin.scheduledTask.usageStatsLoader.monthExists"
 msgstr ""
@@ -276,6 +287,27 @@ msgstr ""
 "been calculated. To recalculate statistics for a previous month, you must "
 "restore all of that month's log files and use the CLI tool to reprocess "
 "statistics."
+
+msgid "admin.scheduledTask.usageStatsLoader.noLogFilesOfMonth"
+msgstr ""
+"No log files of the month {$month} were found in {$directory}. Nothing was "
+"reprocessed. Place all log files of the month in that directory first."
+
+msgid "admin.job.processLogFile.invalidBotRegexp"
+msgstr ""
+"The regular expression {$regexp} in the bot list {$file} is not valid and is "
+"ignored."
+
+msgid "admin.job.processLogFile.botListNotReadable"
+msgstr ""
+"The bot list {$file} cannot be read, so the usage statistics cannot be "
+"processed without counting bots. Make sure the file exists and is readable, "
+"then retry the failed job."
+
+msgid "admin.job.processLogFile.userAgentsFileNotReadable"
+msgstr ""
+"The user_agents_file {$file} cannot be read. Only the COUNTER list of bots is "
+"used."
 
 msgid "admin.job.processLogFile.wrongLoglineFormat"
 msgstr ""
@@ -322,6 +354,11 @@ msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
 "The background jobs that will process the log files and store the "
 "statistics data have been dispatched."
+
+msgid "admin.scheduledTask.usageStatsLoader.jobChainFailed"
+msgstr ""
+"The usage statistics jobs for {$files} failed. Retry them (Administration > "
+"Jobs > Failed Jobs) or reprocess the log files. Error: {$error}"
 
 msgid "admin.server.apacheVersion"
 msgstr "Apache version"
@@ -818,9 +855,19 @@ msgstr ""
 "Job that loads the usage stats data from the file {$file} failed, and the "
 "file could not be moved from {$archivedFilePath} to {$stagingPath}."
 
+msgid "admin.job.archiveLogFile.alreadyArchived"
+msgstr "The usage statistics log file {$file} was already archived."
+
 msgid "admin.job.archiveLogFile.error"
 msgstr ""
 "The file {$file} could not be moved from {$dispatchFilePath} to {$archivedFilePath}."
+
+msgid "admin.job.deleteCompiledDailyMetrics.notCompiled"
+msgstr ""
+"The daily usage statistics of {$month} in {$table} were kept, because they do "
+"not match the monthly ones. Retry the failed usage statistics job of that "
+"month and then run lib/pkp/tools/deleteCompiledDailyUsageStats.php, or "
+"reprocess the month."
 
 msgid "admin.job.processLogFile.fileNotFound"
 msgstr ""
@@ -973,6 +1020,9 @@ msgstr "Run the worker deamon for test queue"
 
 msgid "admin.scheduledTask.removeExpiredInvitations"
 msgstr "Dispatch a job to automatically remove expired Invitations"
+
+msgid "admin.scheduledTask.deleteCompiledDailyUsageStats"
+msgstr "Delete the daily usage statistics that are no longer needed"
 
 msgid "admin.settings.statistics.sushiPlatform.isSiteSushiPlatform"
 msgstr "Use the site as the platform for all journals."

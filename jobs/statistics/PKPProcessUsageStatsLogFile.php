@@ -19,16 +19,14 @@ namespace PKP\jobs\statistics;
 use APP\statistics\StatisticsHelper;
 use DateTime;
 use Exception;
+use PKP\config\Config;
 use PKP\core\Core;
 use PKP\job\exceptions\JobException;
-use PKP\jobs\BaseJob;
 use PKP\task\FileLoader;
 use SplFileObject;
 
-abstract class PKPProcessUsageStatsLogFile extends BaseJob
+abstract class PKPProcessUsageStatsLogFile extends UsageStatsJob
 {
-    public int $timeout = 600;
-
     /**
      * Create a new job instance.
      *
@@ -87,6 +85,8 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
             throw new JobException(__('admin.job.processLogFile.openFileFailed', ['file' => $dispatchFilePath]), 0, $e);
         }
 
+        $botRegexps = $this->getBotRegexps();
+
         // Make sure we don't have any temporary records associated
         // with the current load ID in database.
         $this->deleteByLoadId();
@@ -122,7 +122,7 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
             }
 
             // Avoid bots.
-            if (Core::isUserAgentBot($entryData->userAgent)) {
+            if (Core::matchesBotRegexps($entryData->userAgent, $botRegexps)) {
                 continue;
             }
 
@@ -130,6 +130,28 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
         }
         //explicitly assign null, so that the file can be deleted
         $splFileObject = null;
+    }
+
+    /**
+     * Get the regular expressions of the bots from the COUNTER list and from the site's own file, if configured.
+     * They are read from the files for each log file, not from the 24-hour cache of Core::isUserAgentBot(),
+     * so that a changed file of the site is used from the next log file on.
+     *
+     * If the site's own file cannot be read, only the COUNTER list is used,
+     * so that a wrong path does not stop the usage stats. The usage stats loader reports it too.
+     */
+    protected function getBotRegexps(): array
+    {
+        $botRegexps = Core::getBotRegexps(COUNTER_USER_AGENTS_FILE);
+        $userAgentsFile = Config::getVar('statistics', 'user_agents_file');
+        if (!$userAgentsFile) {
+            return $botRegexps;
+        }
+        if (!is_readable($userAgentsFile)) {
+            error_log(__('admin.job.processLogFile.userAgentsFileNotReadable', ['file' => $userAgentsFile]));
+            return $botRegexps;
+        }
+        return array_merge($botRegexps, Core::getBotRegexps($userAgentsFile));
     }
 
     /**

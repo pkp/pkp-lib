@@ -21,6 +21,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PKP\components\forms\Field;
 use PKP\components\forms\FieldMetadataSetting;
 use PKP\components\forms\FieldOptions;
+use PKP\components\forms\FieldRadioInput;
+use PKP\components\forms\FieldSelect;
 use PKP\components\forms\FieldSlider;
 use PKP\components\forms\FieldText;
 use PKP\components\forms\FieldUpload;
@@ -34,8 +36,9 @@ class FieldConfigTest extends PKPTestCase
 {
     public function testValueFallsBackToEmptyValue()
     {
+        // A field without a value is sent as null, the way it is stored
         $config = (new FieldText('title'))->getConfig();
-        self::assertSame('', $config['value']);
+        self::assertNull($config['value']);
     }
 
     public function testValueTakesPrecedenceOverDefaultAndEmptyValue()
@@ -80,8 +83,8 @@ class FieldConfigTest extends PKPTestCase
         self::assertSame([], (new FieldOptions('single', ['options' => [['value' => 12, 'label' => 'Section']]]))->getConfig()['value']);
         self::assertSame([], (new FieldOptions('empty'))->getConfig()['value']);
 
-        // A radio holds a scalar
-        self::assertSame('', (new FieldOptions('radios', ['type' => 'radio', 'options' => $toggleOptions]))->getConfig()['value']);
+        // A radio holds a single value and needs no shape
+        self::assertNull((new FieldOptions('radios', ['type' => 'radio', 'options' => $toggleOptions]))->getConfig()['value']);
 
         // Multilingual options are keyed by locale, so the boolean toggle
         // convention cannot be detected there
@@ -136,6 +139,26 @@ class FieldConfigTest extends PKPTestCase
         $field = new FieldUpload('file', ['options' => ['url' => 'http://example.com']]);
         $config = $form->getFieldConfig($field);
         self::assertNull($config['value']);
+    }
+
+    public function testNullOptionMatchesFieldWithoutValue()
+    {
+        // A field can offer null as one of its options (e.g. "None"), which
+        // is saved as no value at all. The field must then reach the client
+        // with null, or that option shows as not selected.
+        $form = $this->getForm();
+        $options = [
+            ['value' => 'all', 'label' => 'All'],
+            ['value' => null, 'label' => 'None'],
+        ];
+        $fields = [
+            new FieldOptions('radios', ['type' => 'radio', 'options' => $options]),
+            new FieldRadioInput('radioInput', ['options' => $options]),
+            new FieldSelect('select', ['options' => $options]),
+        ];
+        foreach ($fields as $field) {
+            self::assertNull($form->getFieldConfig($field)['value'], $field->name);
+        }
     }
 
     public function testFieldConfigFillsEmptyValueWhenSubclassEmitsNull()

@@ -58,12 +58,13 @@ class FieldOptions extends Field
      * its empty value is `false`; any other checkbox is a multi-select group,
      * so its empty value is `[]`. For this detection to work, a boolean
      * toggle's option must declare a real boolean value, e.g.
-     * `'options' => [['value' => true, 'label' => ...]]`.
+     * `'options' => [['value' => true, 'label' => ...]]`. A radio holds a
+     * single value and needs no such shape.
      */
     public function getEmptyValue()
     {
         if ($this->type === 'radio') {
-            return '';
+            return parent::getEmptyValue();
         }
         $option = count($this->options) === 1 ? reset($this->options) : null;
         return is_bool($option['value'] ?? null) ? false : [];

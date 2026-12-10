@@ -104,6 +104,11 @@ msgstr "種別"
 msgid "manager.announcements.form.typeIdValid"
 msgstr "有効な告知種別を選択してください。"
 
+msgid "manager.announcements.notEnabled"
+msgstr ""
+"<a "
+"href=\"#announcements/announcement-settings\">お知らせを有効化</a>する必要があります。"
+
 msgid "manager.announcements.noneCreated"
 msgstr "告知は作成されていません。"
 
@@ -332,11 +337,35 @@ msgstr "DOIの作成を試みましたが、このコンテキストでDOIを作
 msgid "manager.genres.alertDelete"
 msgstr "この構成要素を削除する前に、関連するすべての投稿ファイルを別の構成要素に関連付ける必要があります。"
 
+msgid "manager.highlights.add"
+msgstr "ハイライトを追加"
+
+msgid "manager.highlights.confirmDelete"
+msgstr "{$title} を削除してもよろしいですか？この操作は元に戻せません。"
+
+msgid "manager.highlights.delete"
+msgstr "ハイライトを削除"
+
+msgid "manager.highlights.edit"
+msgstr "ハイライトを編集"
+
+msgid "manager.highlights.image"
+msgstr "画像"
+
+msgid "manager.highlights.url.description"
+msgstr "ハイライトのボタン用の完全な URL（https:// を含む）。"
+
+msgid "manager.highlights.urlText"
+msgstr "ボタンのラベル"
+
+msgid "manager.highlights.urlText.description"
+msgstr "ハイライトのボタン用の「続きを読む」などのラベル。"
+
 msgid "manager.institutions.edit"
 msgstr "機関を編集"
 
 msgid "manager.institutions.form.ror"
-msgstr ""
+msgstr "ROR"
 
 msgid "manager.institutions.form.ror.description"
 msgstr "この機関のResearch Organization Registry IDです。"
@@ -530,17 +559,38 @@ msgstr "ユーザーが見つかりませんでした。"
 msgid "manager.groups.title"
 msgstr "タイトル"
 
+msgid "manager.image"
+msgstr "画像"
+
 msgid "manager.importExport"
 msgstr "データのインポート/エクスポート"
 
+msgid "manager.language.websiteLanguages"
+msgstr "ウェブサイトの言語"
+
+msgid "manager.language.submissionLanguages"
+msgstr "投稿の言語"
+
 msgid "manager.language.ui"
-msgstr ""
+msgstr "UI"
 
 msgid "manager.language.submissions"
 msgstr "投稿物"
 
+msgid "manager.language.gridAction.addLangauage"
+msgstr "言語の追加/削除"
+
 msgid "manager.language.forms"
 msgstr "フォーム"
+
+msgid "manager.language.submissionMetadata"
+msgstr "メタデータ"
+
+msgid "manager.language.submission.form.description"
+msgstr "投稿言語とメタデータ言語を選択してください。"
+
+msgid "manager.language.submission.from.error"
+msgstr "少なくとも1つのロケールを選択する必要があります。"
 
 msgid "manager.language.reloadLocalizedDefaultSettings"
 msgstr "ディフォルトに戻す"
@@ -844,6 +894,9 @@ msgstr "DOIを付与する項目"
 msgid "doi.manager.settings.doiPrefix.required"
 msgstr "DOIプレフィックスは必須です。"
 
+msgid "doi.manager.settings.doiSuffixPattern.required"
+msgstr "DOI サフィックスパターンが必要です。"
+
 msgid "doi.manager.settings.doiSuffix"
 msgstr "DOI形式"
 
@@ -1050,6 +1103,9 @@ msgstr ""
 "あなたはユーザー {$total} にメールを送信しようとしています。このメールを送信"
 "してもよろしいですか？"
 
+msgid "manager.setup.notifyUsers.queued"
+msgstr "メールは送信キューに入れられ、できるだけ早い機会に送信されます。"
+
 msgid "manager.setup.notifyUsers.sendAnother"
 msgstr "別のメールを送る"
 
@@ -1238,14 +1294,23 @@ msgstr "このセクションへの新規投稿に自動的に割り当てる編
 msgid "manager.sections.form.assignEditorAs"
 msgstr "{$name} を {$role} として割り当て"
 
+msgid "manager.sections.noContext"
+msgstr "このセクションのコンテキストが見つかりませんでした。"
+
 msgid "manager.categories.form.assignEditors.description"
 msgstr "このカテゴリーへの新規投稿に自動的に割り当てる編集ユーザーを選択してください。"
+
+msgid "manager.categories.form.removeCoverImageOnDifferentContextNowAllowed"
+msgstr "カテゴリが存在しないか、別のコンテキストに属しています。正しいコンテキストで作業していることを確認して、もう一度お試しください。"
+
+msgid "manager.categories.form.removeCoverImageFileNotFound"
+msgstr "カバー画像とサムネイルファイルが見つかりませんでした。すでに削除されている可能性があります。ページを再読み込みしてみてください。"
 
 msgid "manager.siteAccessOptions.siteAccessOptions"
 msgstr "サイトアクセスオプション"
 
 msgid "manager.statistics.statistics.count.value"
-msgstr ""
+msgstr "{$count} ({$percentage}%)"
 
 msgid "manager.statistics.statistics.totalNewValue"
 msgstr "{$numTotal} (新 {$numNew})"
@@ -1424,6 +1489,9 @@ msgstr "保守管理者"
 msgid "manager.plugins.pluginGallery.version"
 msgstr "{$date} に v{$version} がリリース"
 
+msgid "manager.plugins.pluginGallery.installed"
+msgstr "インストール済みのバージョン： {$version}"
+
 msgid "manager.plugins.pluginGallery.homepage"
 msgstr "ホームページ"
 
@@ -1545,6 +1613,12 @@ msgstr ""
 "言語設定を保存できませんでした。各オプションには、少なくとも1つの言語を有効に"
 "する必要があります"
 
+msgid "notification.defaultLocaleSettingsCannotBeSaved"
+msgstr "言語設定を保存できませんでした。すべてのオプションを有効にする必要があります。"
+
+msgid "notification.submissionLocales"
+msgstr "投稿ロケールが更新されました。"
+
 msgid "notification.editedUser"
 msgstr "ユーザーが編集しました。"
 
@@ -1585,6 +1659,9 @@ msgstr "決済方法"
 msgid "manager.paymentMethod.currency"
 msgstr "通過"
 
+msgid "settings.roles.masthead"
+msgstr "マストヘッド一覧で役割を考慮する"
+
 msgid "settings.roles.roleOptions"
 msgstr "役割オプション"
 
@@ -1593,6 +1670,9 @@ msgstr "投稿者リストに役割名を表示"
 
 msgid "settings.roles.permitSelfRegistration"
 msgstr "ユーザーの自己登録が可能"
+
+msgid "settings.roles.permitSettings"
+msgstr "設定の変更を許可する"
 
 msgid "settings.roles.recommendOnly"
 msgstr ""
@@ -1740,6 +1820,9 @@ msgstr "はい。投稿著者にこれらのファイルを1つ以上アップ�
 
 msgid "manager.setup.genres.submitRequired.no"
 msgstr "いいえ。これらのファイルなしで新規投稿を許可します。"
+
+msgid "manager.setup.appearance.editorialMasthead.description"
+msgstr "公開表示用の編集マストヘッドの役割の順序を定義します。"
 
 msgid "manager.settings.wizard"
 msgstr "設定ウィザード"
@@ -2093,7 +2176,7 @@ msgid "plugins.importexport.common.errorsOccured"
 msgstr "エラー発生:"
 
 msgid "plugins.importexport.common.id"
-msgstr ""
+msgstr "ID： {$id}"
 
 msgid "plugins.importexport.common.error.unknownElement"
 msgstr "不明な要素 {$param}"
@@ -2117,6 +2200,11 @@ msgid "plugins.importexport.common.error.missingGivenName"
 msgstr ""
 "投稿者 {$authorName} は、投稿言語 {$localeName} で下の名前を持っていません。"
 "この情報がないと、投稿をインポートできません。"
+
+msgid "plugins.importexport.common.error.missingAffiliationName"
+msgstr ""
+"著者 {$authorName} には、投稿の言語 {$localeName} "
+"での所属名がありません。この情報がないと投稿を取り込むことはできません。"
 
 msgid "plugins.importexport.common.error.unknownUploader"
 msgstr "不明なアップローダ {$param}"
@@ -2142,6 +2230,20 @@ msgstr ""
 "投稿ファイル {$id} は、査読課題やディスカッションなど、インポートされないレ"
 "コードに添付されているため、スキップされました。"
 
+msgid "plugins.importexport.native.error.submissionFileWithoutRevision"
+msgstr "投稿ファイル {$id} は、有効なリビジョンがないためスキップされました。"
+
+msgid "plugins.importexport.native.error.submissionFileInvalidFileStage"
+msgstr "投稿ファイル {$id} は、有効なファイルステージがないためスキップされました。"
+
+msgid "plugins.importexport.native.error.submissionFileRevisionMissing"
+msgstr ""
+"投稿ファイル {$id} のリビジョン {$revision} は、パス \"{$path}\" "
+"にファイルが見つからなかったためスキップされました。"
+
+msgid "plugins.importexport.common.error.publicationCoverImageMissing"
+msgstr "出版物 {$id} のカバー画像は、パス \"{$path}\" にファイルが見つからなかったため、エクスポートされませんでした。"
+
 msgid "plugins.importexport.user.importExportErrors"
 msgstr "インポート/エクスポートのエラー:"
 
@@ -2165,6 +2267,21 @@ msgid "plugins.importexport.user.error.usernameEmailMismatch"
 msgstr ""
 "ユーザー名「{$username}」とメールアドレス「{$email}」が、同一の既存ユーザーに"
 "一致しません。"
+
+msgid "plugins.importexport.user.error.invalidRoleDate"
+msgstr ""
+"ユーザー \"{$username}\" の役割 \"{$userGroup}\" は、\"{$date}\" "
+"が有効な日付ではないため取り込まれませんでした。"
+
+msgid "plugins.importexport.user.error.invalidRolePeriod"
+msgstr ""
+"ユーザー \"{$username}\" の役割 \"{$userGroup}\" "
+"は、開始日が終了日より前ではないため取り込まれませんでした。"
+
+msgid "plugins.importexport.user.error.roleOverlap"
+msgstr ""
+"ユーザー \"{$username}\" の役割 \"{$userGroup}\" "
+"は、重なる期間にこの役割をすでに持っているため取り込まれませんでした。"
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "テスト"
@@ -2221,7 +2338,7 @@ msgid "manager.navigationMenus.form.menuAssigned"
 msgstr "このところには、すでにナビゲーションメニューが指定されています。"
 
 msgid "manager.navigationMenus.form.url"
-msgstr ""
+msgstr "URL"
 
 msgid "manager.navigationMenus.form.customUrlError"
 msgstr "URLの指定が必要"
@@ -2268,6 +2385,9 @@ msgid "manager.navigationMenus.about.conditionalWarning"
 msgstr ""
 "このリンクは、「設定」→「ジャーナル」の「ジャーナルについて」に記入した場合に"
 "のみ表示されます。"
+
+msgid "manager.navigationMenus.editorialMasthead.description"
+msgstr "アクティブなすべての編集マストヘッドサービスを表示するページへのリンク。"
 
 msgid "manager.navigationMenus.submissions.description"
 msgstr "投稿方法を記載したページへのリンクです。"
@@ -2345,6 +2465,9 @@ msgid "manager.navigationMenus.privacyStatement.conditionalWarning"
 msgstr ""
 "このリンクは、「設定」→「ワークフロー」→「投稿」で個人情報の取り扱いを入力し"
 "た場合にのみ表示されます。"
+
+msgid "manager.navigationMenus.items.form.title.required"
+msgstr "メニュー項目のタイトルは必須です。"
 
 msgid "grid.category.add"
 msgstr "カテゴリーの追加"
@@ -2509,13 +2632,13 @@ msgid "stats.fileViews"
 msgstr "ファイル表示"
 
 msgid "stats.html"
-msgstr ""
+msgstr "HTML"
 
 msgid "stats.monthly"
 msgstr "月次"
 
 msgid "stats.pdf"
-msgstr ""
+msgstr "PDF"
 
 msgid "stats.geographic.ccAttribution"
 msgstr "位置情報は <a href='https://db-ip.com'>DB-IP</a> により提供されています。"
@@ -2661,7 +2784,7 @@ msgid "plugins.importexport.common.error.unknownContext"
 msgstr "指定されたジャーナル・パス\"{$contextPath}\"が存在しません。"
 
 msgid "plugins.importexport.submission.cli.display"
-msgstr ""
+msgstr "\"{$submissionId}\" - \"{$submissionTitle}\""
 
 msgid "plugins.importexport.author.exportFailed"
 msgstr "プロセスが著者を解析できなかった"
@@ -2870,6 +2993,9 @@ msgstr "レポートの年。"
 
 msgid "emailTemplate.variable.statisticsReportNotify.editorialStatsLink"
 msgstr "編集活動ページへのリンク。"
+
+msgid "emailTemplate.variable.activateUrl"
+msgstr "メールアカウントを検証するためのリンク"
 
 msgid "mailable.reviewerReinstate.description"
 msgstr ""
@@ -3367,8 +3493,32 @@ msgstr ""
 msgid "manager.setup.masthead"
 msgstr "マストヘッド"
 
+msgid "manager.setup.editorialMasthead.order.description"
+msgstr "公開表示用のマストヘッドの役割の順序を定義します。"
+
+msgid "manager.setup.editorialMasthead.order.reviewers.description"
+msgstr "前の暦年に査読を完了した査読者は、統一性を保ち、このセクションで見つけやすくするため、標準化された形式で記載されます。"
+
+msgid "manager.setup.editorialMasthead.editorialHistory.description"
+msgstr "編集履歴（各編集者の氏名、所属、開始日と終了日を含む）を入力してください。"
+
+msgid "mailable.changeProfileEmailInvitationNotify.name"
+msgstr "メールアドレス変更の招待"
+
+msgid "mailable.changeProfileEmailInvitationNotify.description"
+msgstr "ユーザープロフィールでメールアドレスの変更をリクエストしたユーザーは、確認のためにこのリクエストを受け取ります。"
+
 msgid "plugins.importexport.common.validation"
 msgstr "エクスポートや登録の前にXMLを検証します。"
+
+msgid "manager.setup.enableEnrollmentMasthead"
+msgstr "登録ベースのマストヘッド"
+
+msgid "manager.setup.enableEnrollmentMasthead.enable"
+msgstr "ユーザー登録に基づくマストヘッドを表示する"
+
+msgid "manager.setup.enableEnrollmentMastheadReviewers.enable"
+msgstr "マストヘッドへの査読者の掲載を有効化する"
 
 msgid "manager.setup.reviewOptions.reviewerSuggestionEnabled"
 msgstr "投稿時の査読者候補"
@@ -3403,6 +3553,10 @@ msgstr "投稿に必要な査読完了の最低数"
 msgid "manager.setup.reviewOptions.reminders"
 msgstr "査読リマインダーを設定"
 
+msgid "manager.setup.reviewOptions.reminders.description"
+msgstr ""
+"査読リクエストへの回答（査読者がまだ回答していない場合）または査読の提出（査読者がまだ査読を提出していない場合）の期限前後に、メールでリマインダーを送信します"
+
 msgid "manager.setup.reviewOptions.reminders.response.before"
 msgstr "査読依頼の応答 - 期限前"
 
@@ -3415,6 +3569,12 @@ msgstr "査読の提出 - 期限前"
 msgid "manager.setup.reviewOptions.reminders.submit.after"
 msgstr "査読の提出 - 期限後"
 
+msgid "manager.setup.reviewOptions.reminders.label.before.days"
+msgstr "期限の {$value} 日前"
+
+msgid "manager.setup.reviewOptions.reminders.label.after.days"
+msgstr "期限の {$value} 日後"
+
 msgid "manager.setup.reviewOptions.reminders.min.label"
 msgstr "なし"
 
@@ -3422,7 +3582,7 @@ msgid "manager.setup.reviewOptions.reminders.disbale.label"
 msgstr "リマインダー設定なし"
 
 msgid "manager.statistics.counterR5"
-msgstr ""
+msgstr "COUNTER R5"
 
 msgid "manager.statistics.counterR5Reports"
 msgstr "Counter R5 レポート"
@@ -3481,4 +3641,3 @@ msgstr "親項目の詳細を含める"
 
 msgid "manager.statistics.counterR5Report.settings.excludeMonthlyDetails"
 msgstr "月別詳細を除外する"
-

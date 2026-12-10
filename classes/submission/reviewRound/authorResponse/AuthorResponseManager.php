@@ -24,6 +24,7 @@ use PKP\mail\Mailable;
 use PKP\mail\mailables\RequestReviewRoundAuthorResponse;
 use PKP\security\Role;
 use PKP\stageAssignment\StageAssignment;
+use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\user\User;
 
@@ -71,22 +72,28 @@ class AuthorResponseManager
         return new RequestReviewRoundAuthorResponse(
             $this->context,
             $this->submission,
-            $this->getCompletedReviewAssignments(),
+            $this->getConfirmedReviewAssignments(),
             $this->reviewRound
         );
     }
 
     /**
-     * Get completed review assignments.
+     * Get accepted, completed, and editor-confirmed review assignments to quote in the email.
+     * Uses the same set and rule as RequestAuthorResponse::passedValidation(),
+     * so the email quotes exactly the reviews that allowed the request.
      */
-    private function getCompletedReviewAssignments(): array
+    private function getConfirmedReviewAssignments(): array
     {
+        // Should not use filterByCompleted() on the review assignment collector
+        // as it excludes published items, which is not intended for a post-publication review process.
         return Repo::reviewAssignment()->getCollector()
             ->filterByReviewRoundIds([$this->reviewRound->getId()])
             ->filterBySubmissionIds([$this->submission->getId()])
             ->filterByStageId($this->reviewRound->getStageId())
-            ->filterByCompleted(true)
+            ->filterByIsAccepted(true)
+            ->filterByIsConfirmedByEditor(true)
             ->getMany()
+            ->filter(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->isCompleteAndConfirmed())
             ->toArray();
     }
 

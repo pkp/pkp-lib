@@ -25,6 +25,65 @@ msgstr "(所属 例: サイモン・フレーザー大学)"
 msgid "user.affiliations"
 msgstr "所属"
 
+msgid "user.affiliations.description"
+msgstr ""
+"以下に機関の正式名称を入力し、略称は避けてください。ドロップダウンから名前を選択し、「追加」をクリックして所属をプロフィールに追加してください（例：「Simon "
+"Fraser University」）。"
+
+msgid "user.affiliations.institution"
+msgstr "機関"
+
+msgid "user.affiliations.translation"
+msgstr "詳細情報"
+
+msgid "user.affiliations.translationEditActionLabel"
+msgstr "機関名を編集"
+
+msgid "user.affiliations.translationDeleteActionLabel"
+msgstr "機関を削除"
+
+msgid "user.affiliations.translationActionsAriaLabel"
+msgstr "クリックして編集または削除"
+
+msgid "user.affiliations.translationsAllAvailable"
+msgstr "すべての翻訳が利用可能です"
+
+msgid "user.affiliations.translationsSomeAvailable"
+msgstr "{$total} 言語中 {$count} 言語が完了"
+
+msgid "user.affiliations.typeTranslationNameInLanguageLabel"
+msgstr "{$language} で機関名を入力してください"
+
+msgid "user.affiliations.translationNameInLanguage"
+msgstr "{$language} での機関名"
+
+msgid "user.affiliations.deleteModal.title"
+msgstr "よろしいですか？"
+
+msgid "user.affiliations.deleteModal.message"
+msgstr "所属 <strong>{$affiliation}</strong> が削除されます。"
+
+msgid "user.affiliations.searchPhraseLabel"
+msgstr "{$language} で機関名を入力してください"
+
+msgid "user.affiliations.searchPhraseNothingFound"
+msgstr "検索フレーズが見つかりませんでした"
+
+msgid "user.affiliations.primaryLocaleRequired"
+msgstr "主要言語 {$primaryLocale} は必須です"
+
+msgid "user.affiliations.error.rorApi"
+msgstr "ROR API エラー"
+
+msgid "user.affiliations.error.rorApiUnavailable"
+msgstr "ROR API サービスは現在利用できません。ページを更新するか、しばらくしてからもう一度お試しください。"
+
+msgid "user.affiliations.error.rorApiDeprecated"
+msgstr "このインストールの ROR API サービスは非推奨です。システム管理者にお問い合わせください。"
+
+msgid "user.affiliations.error.rorApiRateLimited"
+msgstr "ROR API へのリクエストが多すぎます。検索を続ける前に少しお待ちください。"
+
 msgid "user.authorization.accessDenied"
 msgstr "アクセスが拒否されました。"
 
@@ -77,6 +136,9 @@ msgstr "この査読課題にアクセスする権限がありません。"
 
 msgid "user.authorization.submissionQuery"
 msgstr "このディスカッションにアクセスする権限がありません。"
+
+msgid "user.authorization.shouldBeAnonymous"
+msgstr "ユーザーは匿名である必要があります。現在ログインしています。"
 
 msgid "user.biography"
 msgstr "経歴 (例えば、部局と職名)"
@@ -137,6 +199,9 @@ msgstr ""
 "アクティベーションを行ってください。メールを受け取っていない場合は、迷惑メー"
 "ルフォルダを確認してください。サイトの管理者に連絡する必要があるかもしれませ"
 "ん。"
+
+msgid "user.login.activate.description"
+msgstr "アカウントを確認して有効化してください"
 
 msgid "user.login.activate"
 msgstr "アカウントの有効化"
@@ -239,6 +304,12 @@ msgid "user.preferredPublicName.description"
 msgstr "どのように呼べてほしいですか。 "
 "敬称、ミドルネーム、接尾辞をここに追加できます。"
 
+msgid "user.preferredAvatarInitials"
+msgstr "アバターのイニシャル"
+
+msgid "user.preferredAvatarInitials.description"
+msgstr "アバターとして使用したい2文字を入力してください。これらのイニシャルがあなたを表すものとして表示されます。"
+
 msgid "user.profile.changePasswordInstructions"
 msgstr ""
 "パスワードの変更を行う場合は、現在のパスワードと新しいパスワードを以下の該当"
@@ -260,6 +331,9 @@ msgid "user.profile.form.givenNameRequired.locale"
 msgstr ""
 "名が欠落している言語のため姓を記入しました。 この言語のために名を追加してくだ"
 "さい。"
+
+msgid "user.profile.form.affiliationRequired.locale"
+msgstr "投稿言語で所属を追加してください。"
 
 msgid "user.profile.form.mailingAddressRequired"
 msgstr "住所はは必須です。"
@@ -427,6 +501,9 @@ msgstr "レイアウトエディタ"
 msgid "user.role.layoutEditors"
 msgstr "レイアウトエディタ"
 
+msgid "user.role.ended"
+msgstr "役割が終了しました"
+
 msgid "user.roles"
 msgstr "役割"
 
@@ -517,6 +594,11 @@ msgstr "ログインパスワードを更新するための新しいパスワー
 msgid "user.login.resetPassword.passwordUpdated"
 msgstr "パスワードが正常に更新されました。更新したパスワードでログインしてください。"
 
+msgid "user.pendingEmailChange"
+msgstr ""
+"メールアドレスを \"{$pendingEmail}\" "
+"に変更するリクエストを行いました。変更したメールアドレスの検証方法を記載したメールはすでに送信されています。"
+
 msgid "user.usernameOrEmail"
 msgstr "ユーザー名またはメールアドレス"
 
@@ -605,6 +687,9 @@ msgstr "あなたのORCID iDが確認できませんでした。このリンク�
 msgid "orcid.verify.success"
 msgstr "あなたのORCID iDが確認され、投稿との関連付けが完了しました。"
 
+msgid "orcid.verify.success.redirect"
+msgstr "まもなく自動的に {$contextName} に戻ります。"
+
 msgid "orcid.verify.sendSubmissionToOrcid.notpublished"
 msgstr "投稿は、出版時にあなたのORCIDレコードに追加されます。"
 
@@ -619,6 +704,9 @@ msgstr "ORCID 認証"
 
 msgid "orcid.author.unauthenticated"
 msgstr "ORCID iDが認証されていません。投稿者に認証を依頼してください。"
+
+msgid "orcid.unauthenticated"
+msgstr "（未認証）"
 
 msgid "orcid.author.orcidEmptyNotice"
 msgstr "認証されたORCID iDをご希望の方は以下をご覧ください"
@@ -725,6 +813,83 @@ msgstr "クライエントシークリットは有効"
 
 msgid "orcid.verify.hasUnauthenticatedOrcid"
 msgstr "投稿者の認証されていないORCiDが検出されました。"
+
+msgid "orcid.manager.context.enabled"
+msgstr "ORCID 機能を有効化"
+
+msgid "orcid.manager.siteWide.enabled"
+msgstr "ORCID 機能をサイト全体で有効化"
+
+msgid "orcid.manager.siteWide.description"
+msgstr ""
+"ORCID "
+"機能は、必要に応じてサイトレベルで有効化・設定でき、このインストールのすべてのジャーナル/出版社/サーバーに適用できます。有効にすると、コンテキストレベルの認証情報はすべて上書きされ、次の認証情報がこのインストールのすべてのジャーナル/出版社/サーバーに適用されます。"
+
+msgid "orcid.manager.siteWide.orcidCustomRedirectBaseUrl"
+msgstr "カスタムリダイレクトベース URL"
+
+msgid "orcid.manager.siteWide.orcidCustomRedirectBaseUrl.description"
+msgstr ""
+"ORCID リダイレクト URL を構築する際に使用されるカスタムベース "
+"URL。これはサイトレベルでのみ適用できる設定であるため、上記のサイト全体の ORCID "
+"設定の上書きを有効にしなくても、サイト全体に適用できます。"
+
+msgid "orcid.field.verification.request"
+msgstr "検証をリクエスト"
+
+msgid "orcid.field.verification.requested"
+msgstr "ORCID の検証がリクエストされました！"
+
+msgid "orcid.field.verification.resendRequest"
+msgstr "検証メールを再送信"
+
+msgid "orcid.field.authorEmailModal.title"
+msgstr "ORCID 検証のリクエスト"
+
+msgid "orcid.field.authorEmailModal.message"
+msgstr "この著者にメールを送信して、ORCID の検証を依頼しますか？"
+
+msgid "orcid.field.authorEmailModal.message.noAuthor"
+msgstr "メールは著者が作成された後に送信されます。"
+
+msgid "orcid.field.deleteOrcidModal.title"
+msgstr "ORCID を削除"
+
+msgid "orcid.field.deleteOrcidModal.message"
+msgstr "この ORCID を削除してもよろしいですか？"
+
+msgid "orcid.field.unverified.shouldRequest"
+msgstr "この ORCID は検証されていません。この未検証の ORCID を削除し、ユーザー/著者に直接検証をリクエストしてください。"
+
+msgid "user.removeRole.message"
+msgstr "この役割を削除してもよろしいですか？ユーザーはそれに関連するアクセスと権限を失います。"
+
+msgid "user.futureRole.notification.message"
+msgstr "あなたの役割は {$roleStartDate} に開始される予定です"
+
+msgid "user.futureRole.notification.description"
+msgstr "それまでは、プロフィールを確認・更新できます。これが誤りだと思われる場合は、管理者にお問い合わせください。"
+
+msgid "user.disabledModal.description"
+msgstr "現在の役割： {$roles}"
+
+msgid "user.disabledModal.title"
+msgstr "{$fullName} を無効化"
+
+msgid "user.enabledModal.title"
+msgstr "{$fullName} を有効化"
+
+msgid "user.bioStatement"
+msgstr "略歴"
+
+msgid "user.removeRole.roleRemainMessage"
+msgstr "役割を削除できません。ユーザーには少なくとも1つの役割が割り当てられている必要があります。"
+
+msgid "user.masthead.update.title"
+msgstr "マストヘッド表示の変更を確認"
+
+msgid "user.masthead.update.message"
+msgstr "選択した役割について、このユーザーがジャーナルのマストヘッドに表示されるかどうかが更新されます。ユーザーにはこの変更が通知されます。"
 
 msgid "orcid.manager.settings.city"
 msgstr "都市"

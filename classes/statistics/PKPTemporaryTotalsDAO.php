@@ -26,9 +26,8 @@ use APP\core\Application;
 use DateTimeImmutable;
 use Illuminate\Support\Facades\DB;
 use PKP\config\Config;
-use PKP\db\DAORegistry;
 
-abstract class PKPTemporaryTotalsDAO
+abstract class PKPTemporaryTotalsDAO extends PKPTemporaryRecordsDAO
 {
     /**
      * The name of the table. This table contains all usage events.
@@ -79,6 +78,15 @@ abstract class PKPTemporaryTotalsDAO
     }
 
     /**
+     * Check if there are temporary records for the passed load id.
+     * All usage events of a log file are in this table.
+     */
+    public function hasRecords(string $loadId): bool
+    {
+        return DB::table($this->table)->where('load_id', '=', $loadId)->exists();
+    }
+
+    /**
      * Remove Double Clicks according to COUNTER guidelines
      * Remove the potential of over-counting which could occur when a user clicks the same link multiple times.
      * Double-clicks, i.e. two clicks in succession, on a link by the same user within a 30-second period MUST be counted as one action.
@@ -89,6 +97,7 @@ abstract class PKPTemporaryTotalsDAO
      */
     public function removeDoubleClicks(string $loadId, int $counterDoubleClickTimeFilter): void
     {
+        $this->analyzeTable();
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
             DB::statement(
                 "
@@ -100,7 +109,7 @@ abstract class PKPTemporaryTotalsDAO
                         ustt.context_id = ust.context_id AND
                         ustt.ip = ust.ip AND ustt.user_agent = ust.user_agent AND ustt.canonical_url = ust.canonical_url AND
                         EXTRACT(EPOCH FROM (ustt.date - ust.date)) < ? AND
-                        EXTRACT(EPOCH FROM (ustt.date - ust.date)) > 0 AND
+                        EXTRACT(EPOCH FROM (ustt.date - ust.date)) >= 0 AND
                         ust.line_number < ustt.line_number) AS tmp
                 )
                 ",
@@ -119,7 +128,7 @@ abstract class PKPTemporaryTotalsDAO
                 )
                 WHERE ust.load_id = ? AND
                     TIMESTAMPDIFF(SECOND, ust.date, ustt.date) < ? AND
-                    TIMESTAMPDIFF(SECOND, ust.date, ustt.date) > 0 AND
+                    TIMESTAMPDIFF(SECOND, ust.date, ustt.date) >= 0 AND
                     ust.line_number < ustt.line_number
                 ",
                 [$loadId, $counterDoubleClickTimeFilter]
@@ -128,12 +137,22 @@ abstract class PKPTemporaryTotalsDAO
     }
 
     /**
+     * Get the date of the log file, e.g. 2024-01-30 of usage_events_20240130.log.
+     * A string and not a DateTime, which would be compared with the current time of day,
+     * and compared with the date column itself, so that its index is used.
+     */
+    protected function getLogFileDate(string $loadId): string
+    {
+        return DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8))->format('Y-m-d');
+    }
+
+    /**
      * Load usage for context index pages
      */
     public function compileContextMetrics(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_context')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_context')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
         $selectContextMetrics = DB::table($this->table)
             ->select(DB::raw('load_id, context_id, DATE(date) as date, count(*) as metric'))
             ->where('load_id', '=', $loadId)
@@ -147,8 +166,8 @@ abstract class PKPTemporaryTotalsDAO
      */
     public function compileSubmissionMetrics(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_submission')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_submission')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
         $selectSubmissionMetrics = DB::table($this->table)
             ->select(DB::raw('load_id, context_id, submission_id, assoc_type, DATE(date) as date, count(*) as metric'))
             ->where('load_id', '=', $loadId)
@@ -176,18 +195,18 @@ abstract class PKPTemporaryTotalsDAO
     // The total metrics will be loaded here (s. load... functions below), unique metrics are loaded in UnsageStatsUnique... classes
     public function deleteSubmissionGeoDailyByLoadId(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_submission_geo_daily')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_submission_geo_daily')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
     }
     public function deleteCounterSubmissionDailyByLoadId(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_counter_submission_daily')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_counter_submission_daily')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
     }
     public function deleteCounterSubmissionInstitutionDailyByLoadId(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_counter_submission_institution_daily')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_counter_submission_institution_daily')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
     }
 
     /**
@@ -274,7 +293,7 @@ abstract class PKPTemporaryTotalsDAO
                 SELECT ustt.load_id, ustt.context_id, ustt.submission_id, DATE(ustt.date) as date, usit.institution_id, count(*) as metric, 0 as metric_investigations_unique, 0 as metric_requests, 0 as metric_requests_unique
                 FROM {$this->table} ustt
                 JOIN usage_stats_institution_temporary_records usit on (usit.load_id = ustt.load_id AND usit.line_number = ustt.line_number)
-                WHERE ustt.load_id = ? AND submission_id IS NOT NULL AND usit.institution_id = ?
+                WHERE ustt.load_id = ? AND submission_id IS NOT NULL
                 GROUP BY ustt.load_id, ustt.context_id, ustt.submission_id, DATE(ustt.date), usit.institution_id) AS t
             ";
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
@@ -295,7 +314,7 @@ abstract class PKPTemporaryTotalsDAO
                 SELECT ustt.load_id, ustt.context_id, ustt.submission_id, DATE(ustt.date) as date, usit.institution_id, 0 as metric_investigations, 0 as metric_investigations_unique, count(*) as metric, 0 as metric_requests_unique
                 FROM {$this->table} ustt
                 JOIN usage_stats_institution_temporary_records usit on (usit.load_id = ustt.load_id AND usit.line_number = ustt.line_number)
-                WHERE ustt.load_id = ? AND ustt.assoc_type = ? AND usit.institution_id = ?
+                WHERE ustt.load_id = ? AND ustt.assoc_type = ?
                 GROUP BY ustt.load_id, ustt.context_id, ustt.submission_id, DATE(ustt.date), usit.institution_id) AS t
             ";
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
@@ -309,12 +328,8 @@ abstract class PKPTemporaryTotalsDAO
             ';
         }
 
-        /** @var TemporaryInstitutionsDAO */
-        $temporaryInstitutionsDAO = DAORegistry::getDAO('TemporaryInstitutionsDAO');
-        $institutionIds = $temporaryInstitutionsDAO->getInstitutionIdsByLoadId($loadId);
-        foreach ($institutionIds as $institutionId) {
-            DB::statement($metricInvestigationsUpsertSql, [$loadId, (int) $institutionId]);
-            DB::statement($metricRequestsUpsertSql, [$loadId, Application::ASSOC_TYPE_SUBMISSION_FILE, (int) $institutionId]);
-        }
+        // One statement for all institutions of the log file: the rows are grouped by institution
+        DB::statement($metricInvestigationsUpsertSql, [$loadId]);
+        DB::statement($metricRequestsUpsertSql, [$loadId, Application::ASSOC_TYPE_SUBMISSION_FILE]);
     }
 }

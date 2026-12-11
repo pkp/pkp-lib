@@ -20,11 +20,10 @@ use APP\statistics\StatisticsHelper;
 use Exception;
 use PKP\file\FileManager;
 use PKP\job\exceptions\JobException;
-use PKP\jobs\BaseJob;
 use PKP\site\Site;
 use PKP\task\FileLoader;
 
-class ArchiveUsageStatsLogFile extends BaseJob
+class ArchiveUsageStatsLogFile extends UsageStatsJob
 {
     /**
      * The load ID = usage stats log file name
@@ -48,10 +47,15 @@ class ArchiveUsageStatsLogFile extends BaseJob
      */
     public function handle(): void
     {
-        // Move the archived file back to staging
+        // Move the log file from dispatch to archive
         $filename = $this->loadId;
         $archiveFilePath = StatisticsHelper::getUsageStatsDirPath() . '/' . FileLoader::FILE_LOADER_PATH_ARCHIVE . '/' . $filename;
         $dispatchFilePath = StatisticsHelper::getUsageStatsDirPath() . '/' . FileLoader::FILE_LOADER_PATH_DISPATCH . '/' . $filename;
+        // Already archived, e.g. by a later job chain of the same log file when a failed job of an earlier one is retried
+        if ($this->isLogFileArchived($filename)) {
+            error_log(__('admin.job.archiveLogFile.alreadyArchived', ['file' => $filename]));
+            return;
+        }
         if (!rename($dispatchFilePath, $archiveFilePath)) {
             $message = __(
                 'admin.job.archiveLogFile.error',

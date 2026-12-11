@@ -229,18 +229,68 @@ abstract class PKPStatsGeoQueryBuilder extends PKPStatsQueryBuilder
     }
 
     /**
-     * Delete daily usage metrics for a month
+     * Were the daily usage stats of the given month deleted already, while its monthly usage stats exist
      *
      * @param string $month Month in the form YYYYMM
      */
+    public function dailyMetricsDeleted(string $month): bool
+    {
+        return $this->monthExists($month) && !$this->dailyRowsExist('metrics_submission_geo_daily', $month);
+    }
+
+    /**
+     * Delete daily usage metrics for a month
+     *
+     * @param string $month Month in the form YYYYMM
+     *
+     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+     */
     public function deleteDailyMetrics(string $month): void
     {
-        // Construct the SQL part depending on the DB
-        $monthFormatSql = "DATE_FORMAT(date, '%Y%m')";
-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
-            $monthFormatSql = "to_char(date, 'YYYYMM')";
+        $this->whereDateInMonth(DB::table('metrics_submission_geo_daily'), $month)->delete();
+    }
+
+    /**
+     * Compile the monthly usage metrics of a month from its daily usage metrics.
+     * Without daily metrics in a month whose daily metrics can already be deleted, the existing monthly metrics are kept.
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    public function compileMonthlyMetrics(string $month): void
+    {
+        if (!$this->dailyRowsExist('metrics_submission_geo_daily', $month) && $this->dailyRowsMayBeDeleted($month)) {
+            return;
         }
-        DB::table('metrics_submission_geo_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
+        // If the job stops in between, the old monthly metrics remain
+        DB::transaction(function () use ($month) {
+            $this->deleteMonthlyMetrics($month);
+            $this->addMonthlyMetrics($month);
+        });
+    }
+
+    /**
+     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
+     * Otherwise they are needed to compile the monthly usage metrics again.
+     *
+     * @param string $month Month in the form YYYYMM
+     *
+     * @return bool False if the daily usage metrics are kept because they differ from the monthly ones
+     */
+    public function deleteCompiledDailyMetrics(string $month): bool
+    {
+        return $this->deleteCompiledDailyRows('metrics_submission_geo_daily', 'metrics_submission_geo_monthly', ['metric', 'metric_unique'], $month);
+    }
+
+    /**
+     * Get the months that have daily usage metrics before the given date
+     *
+     * @param string $date Date in the form YYYY-MM-DD
+     *
+     * @return string[] Months in the form YYYYMM
+     */
+    public function getDailyMetricsMonthsBefore(string $date): array
+    {
+        return $this->getDailyRowsMonthsBefore('metrics_submission_geo_daily', $date);
     }
 
     /**
@@ -265,9 +315,8 @@ abstract class PKPStatsGeoQueryBuilder extends PKPStatsQueryBuilder
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
             $monthFormatSql = "to_char(gd.date, 'YYYYMM')::integer";
         }
-        $selectSubmissionGeoDaily = DB::table('metrics_submission_geo_daily as gd')
+        $selectSubmissionGeoDaily = $this->whereDateInMonth(DB::table('metrics_submission_geo_daily as gd'), $month, 'gd.date')
             ->select(DB::raw("gd.context_id, gd.submission_id, COALESCE(gd.country, ''), COALESCE(gd.region, ''), COALESCE(gd.city, ''), {$monthFormatSql} as gdmonth, SUM(gd.metric), SUM(gd.metric_unique)"))
-            ->whereRaw("{$monthFormatSql} = ?", [$month])
             ->groupBy(DB::raw('gd.context_id, gd.submission_id, gd.country, gd.region, gd.city, gdmonth'));
         DB::table('metrics_submission_geo_monthly')->insertUsing(['context_id', 'submission_id', 'country', 'region', 'city', 'month', 'metric', 'metric_unique'], $selectSubmissionGeoDaily);
     }

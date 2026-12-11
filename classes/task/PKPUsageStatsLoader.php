@@ -17,10 +17,14 @@
 namespace PKP\task;
 
 use APP\core\Application;
+use APP\facades\Repo;
 use APP\statistics\StatisticsHelper;
+use DateTimeImmutable;
 use Illuminate\Support\Facades\Bus;
+use PKP\config\Config;
 use PKP\file\FileManager;
 use PKP\jobs\statistics\CompileMonthlyMetrics;
+use PKP\jobs\statistics\DeleteCompiledDailyMetrics;
 use PKP\scheduledTask\ScheduledTaskHelper;
 use PKP\site\Site;
 use Throwable;
@@ -40,6 +44,12 @@ abstract class PKPUsageStatsLoader extends FileLoader
     /** List of log files that needs to be processed within this scheduled task, and the jobs needs to be chained for. */
     private array $logFiles = [];
 
+    /** The month to reprocess with the CLI script, in the form YYYYMM */
+    private ?string $reprocessMonth = null;
+
+    /** Was a job chain dispatched */
+    private bool $jobsDispatched = false;
+
     /**
      * Constructor.
      */
@@ -50,8 +60,8 @@ abstract class PKPUsageStatsLoader extends FileLoader
         // if log files for a whole month should be reprocessed,
         // the month is given as parameter
         if (!empty($args)) {
-            $reprocessMonth = current($args);
-            $reprocessFiles = $this->getStagedFilesByMonth($reprocessMonth);
+            $this->reprocessMonth = current($args);
+            $reprocessFiles = $this->getStagedFilesByMonth($this->reprocessMonth);
             $this->setOnlyConsiderFiles($reprocessFiles);
             $this->autoStage = false;
         }
@@ -79,6 +89,14 @@ abstract class PKPUsageStatsLoader extends FileLoader
     }
 
     /**
+     * Did the last run dispatch a job chain
+     */
+    public function areJobsDispatched(): bool
+    {
+        return $this->jobsDispatched;
+    }
+
+    /**
      * Get the jobs needed to process a usage stats log file and compile the stats.
      * The jobs have to be in the right execution order.
      *
@@ -91,15 +109,32 @@ abstract class PKPUsageStatsLoader extends FileLoader
      */
     protected function executeActions(): bool
     {
+        // Reported here too, because the jobs can only write to the PHP error log
+        $userAgentsFile = Config::getVar('statistics', 'user_agents_file');
+        if ($userAgentsFile && !is_readable($userAgentsFile)) {
+            $this->addExecutionLogEntry(__('admin.job.processLogFile.userAgentsFileNotReadable', ['file' => $userAgentsFile]), ScheduledTaskHelper::SCHEDULED_TASK_MESSAGE_TYPE_ERROR);
+        }
+
+        // No new job chain while usage stats jobs are still in the queue: two chains would work on the same tables and months
+        if (Repo::job()->hasUsageStatsJobs()) {
+            $this->addExecutionLogEntry(__('admin.scheduledTask.usageStatsLoader.jobsInQueue'), ScheduledTaskHelper::SCHEDULED_TASK_MESSAGE_TYPE_NOTICE);
+            return true;
+        }
+
+        // Without files of the month, the empty list of files would let all staged files be processed
+        if ($this->reprocessMonth !== null && empty($this->getOnlyConsiderFiles())) {
+            $this->addExecutionLogEntry(__('admin.scheduledTask.usageStatsLoader.noLogFilesOfMonth', ['month' => $this->reprocessMonth, 'directory' => $this->getStagePath()]), ScheduledTaskHelper::SCHEDULED_TASK_MESSAGE_TYPE_ERROR);
+            return false;
+        }
+
         // It's possible that the processing directory has files that
         // were being processed but the php process was stopped before
         // finishing the processing, or there may be a concurrent process running.
         // Warn the user if this is the case.
         $processingDirFiles = glob($this->getProcessingPath() . '/' . '*');
         $processingDirError = is_array($processingDirFiles) && count($processingDirFiles);
-        // If the processing directory is not empty (and this is not the reprocessing of the older log files)
-        // log that message
-        if ($processingDirError && !empty($this->getOnlyConsiderFiles())) {
+        // If the processing directory is not empty log that message
+        if ($processingDirError) {
             $this->addExecutionLogEntry(__('admin.scheduledTask.usageStatsLoader.processingPathNotEmpty', ['directory' => $this->getProcessingPath()]), ScheduledTaskHelper::SCHEDULED_TASK_MESSAGE_TYPE_ERROR);
         }
         if ($this->autoStage) {
@@ -113,17 +148,36 @@ abstract class PKPUsageStatsLoader extends FileLoader
             $jobsPerFile = $this->getFileJobs($filePath, $site);
             $jobs = array_merge($jobs, $jobsPerFile);
         }
+        $lastMonth = date('Ym', strtotime('first day of last month'));
+        $deleteJobs = [];
         foreach ($this->months as $month) {
-            $compileMonthlyMetricsJob = new CompileMonthlyMetrics($month, $site);
-            $jobs = array_merge($jobs, [$compileMonthlyMetricsJob]);
+            $jobs[] = new CompileMonthlyMetrics($month);
+            // Only for a reprocessed older month: the current and last month still get daily usage stats
+            if ($month < $lastMonth) {
+                $deleteJobs = array_merge($deleteJobs, DeleteCompiledDailyMetrics::forMonth($month));
+            }
         }
+        // Last, so that a failed deletion does not stop the compilation of another month
+        $jobs = array_merge($jobs, $deleteJobs);
         // Bus::chain() cannot accept an empty array
         if (!empty($jobs)) {
+            // Only together with the chain that compiles the reprocessed month again: a table without
+            // reprocessed daily usage stats, e.g. without institutions now, would else keep its old monthly ones
+            if ($this->reprocessMonth !== null && in_array($this->reprocessMonth, $this->months)) {
+                app()->get('sushiStats')->deleteMonthlyMetrics($this->reprocessMonth);
+                app()->get('geoStats')->deleteMonthlyMetrics($this->reprocessMonth);
+            }
+            // A failed job stops the whole chain, so all log files of this run can be affected
+            $logFiles = $this->logFiles;
             Bus::chain($jobs)
-                ->catch(function (Throwable $e) {
-                    error_log('Usage stats job chain failed: ' . $e->getMessage());
+                ->catch(static function (Throwable $e) use ($logFiles) {
+                    error_log(__('admin.scheduledTask.usageStatsLoader.jobChainFailed', [
+                        'files' => implode(', ', $logFiles),
+                        'error' => $e->getMessage(),
+                    ]));
                 })
                 ->dispatch();
+            $this->jobsDispatched = true;
 
             $this->addExecutionLogEntry(__(
                 'admin.scheduledTask.usageStatsLoader.jobDispatched'
@@ -131,6 +185,23 @@ abstract class PKPUsageStatsLoader extends FileLoader
         }
 
         return (!$processingDirError && $processFilesResult);
+    }
+
+    /**
+     * Has the log file name a valid date, as in usage_events_YYYYMMDD.log
+     */
+    protected function isLogFileNameValid(string $loadId): bool
+    {
+        $date = substr($loadId, -12, 8);
+        $logFileDate = DateTimeImmutable::createFromFormat('!Ymd', $date);
+        if (!$logFileDate || $logFileDate->format('Ymd') !== $date) {
+            $this->addExecutionLogEntry(__(
+                'admin.scheduledTask.usageStatsLoader.invalidLogFileName',
+                ['file' => $loadId]
+            ), ScheduledTaskHelper::SCHEDULED_TASK_MESSAGE_TYPE_ERROR);
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -158,27 +229,23 @@ abstract class PKPUsageStatsLoader extends FileLoader
     }
 
     /**
-     * Check if stats for the log file's month do not already exist.
-     * Return true if they do not exist, so that log file can be processed.
+     * Check if the log file can be added to the stats of its month.
+     * A month before last month with monthly stats is compiled again from its daily stats,
+     * so they must all still be there: not if they are not kept, or if they were deleted already.
      * Else, return the file to staging and log the error that
      * the CLI script for reprocessing should be called.
-     * If the log files of the month are being reprocessed,
-     * the CLI reprocessing script will first remove all the stats for the month,
-     * so that this function will return true in that case.
+     * Not called for log files reprocessed with the CLI script.
      */
     protected function isMonthValid(string $loadId, string $month): bool
     {
-        $currentMonth = date('Ym');
-        $lastMonth = date('Ym', strtotime('last month'));
-        $site = Application::get()->getRequest()->getSite();
-        // If the daily metrics are not kept, and this is not the current month (which is kept in the DB)
-        // the CLI script to reprocess the whole month should be called.
-        if (!$site->getData('keepDailyUsageStats') && $month != $currentMonth && $month != $lastMonth) {
-            $statsService = app()->get('sushiStats');
-            $counterMonthExists = $statsService->monthExists($month);
-            $geoService = app()->get('geoStats');
-            $geoMonthExists = $geoService->monthExists($month);
-            if ($counterMonthExists || $geoMonthExists) {
+        $lastMonth = date('Ym', strtotime('first day of last month'));
+        if ($month >= $lastMonth) {
+            return true;
+        }
+        $keepDailyUsageStats = Application::get()->getRequest()->getSite()->getData('keepDailyUsageStats');
+        // Each on its own: geo stats can be switched off
+        foreach ([app()->get('sushiStats'), app()->get('geoStats')] as $statsService) {
+            if ($statsService->monthExists($month) && (!$keepDailyUsageStats || $statsService->dailyMetricsDeleted($month))) {
                 $this->addExecutionLogEntry(__(
                     'admin.scheduledTask.usageStatsLoader.monthExists',
                     ['file' => $loadId]
@@ -209,6 +276,10 @@ abstract class PKPUsageStatsLoader extends FileLoader
     {
         $loadId = basename($filePath);
         $month = substr($loadId, -12, 6);
+        // Also when reprocessing: the jobs need the date of the log file
+        if (!$this->isLogFileNameValid($loadId)) {
+            return self::FILE_LOADER_RETURN_TO_STAGING;
+        }
         // if the file is not being reprocessed using the CLI tool
         if (!in_array($loadId, $this->getOnlyConsiderFiles())) {
             // Check if the log file is an old log file and if the stats for the month already exist

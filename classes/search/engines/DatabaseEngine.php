@@ -58,7 +58,7 @@ class DatabaseEngine extends ScoutEngine
     {
         // Handle "where" conditions
         $contextId = $publishedFrom = $publishedTo = null;
-        foreach ($builder->wheres as $field => $value) {
+        foreach (array_column($builder->wheres, 'value', 'field') as $field => $value) {
             $$field = match($field) {
                 'contextId' => (int) $value,
                 'publishedFrom', 'publishedTo' => $value ? new \Carbon\Carbon($value) : null,

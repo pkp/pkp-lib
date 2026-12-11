@@ -15,10 +15,12 @@
 namespace PKP\author\creditRole;
 
 use Eloquence\Behaviours\HasCamelCasing;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['credit_role_id', 'credit_role_identifier'])]
 class CreditRole extends Model
 {
     use HasCamelCasing;

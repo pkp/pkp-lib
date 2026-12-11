@@ -20,8 +20,8 @@ use Exception;
 use Illuminate\Bus\PendingBatch;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Queue;
-use PKP\job\models\Job as PKPJobModel;
 use PKP\config\Config;
+use PKP\job\models\Job as PKPJobModel;
 use PKP\jobs\testJobs\TestJobFailure;
 use PKP\jobs\testJobs\TestJobSuccess;
 use PKP\tests\PKPTestCase;
@@ -31,7 +31,8 @@ class PKPJobTest extends PKPTestCase
     protected $tmpErrorLog;
     protected string $originalErrorLog;
 
-    protected $busInstance, $queueInstance;
+    protected $busInstance;
+    protected $queueInstance;
 
     /**
      * @see PKPTestCase::setUp()
@@ -72,6 +73,7 @@ class PKPJobTest extends PKPTestCase
      */
     public function testJobExceptionOnSync()
     {
+        $this->expectErrorLog();
         $this->expectException(Exception::class);
 
         TestJobFailure::dispatchSync();
@@ -152,6 +154,8 @@ class PKPJobTest extends PKPTestCase
      */
     public function testJobRunnerProcessesJobsWithConstraints()
     {
+        $this->expectErrorLog();
+
         // Dispatch multiple test jobs in test queue
         $jobCount = 3;
         for ($i = 0; $i < $jobCount; $i++) {

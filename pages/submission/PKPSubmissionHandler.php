@@ -617,7 +617,7 @@ abstract class PKPSubmissionHandler extends Handler
     ): ContributorsListPanel {
         return new ContributorsListPanel(
             'contributors',
-            __('publication.contributors'),
+            __('submission.contributors'),
             $submission,
             $request->getContext(),
             $locales,
@@ -637,7 +637,7 @@ abstract class PKPSubmissionHandler extends Handler
     ): ReviewerSuggestionsListPanel {
         return new ReviewerSuggestionsListPanel(
             'reviewerSuggestions',
-            __('submission.reviewerSuggestions'),
+            __('submission.reviewerSuggestions.list'),
             $submission,
             $request->getContext(),
             $locales,

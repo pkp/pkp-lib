@@ -23,11 +23,13 @@ use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\LazyCollection;
 use Masterminds\HTML5;
 use PKP\context\Context;
 use PKP\core\PKPApplication;
 use PKP\db\DAORegistry;
 use PKP\galley\Galley;
+use PKP\plugins\PluginRegistry;
 use PKP\submission\Genre;
 use PKP\submission\Representation;
 use PKP\submissionFile\SubmissionFile;
@@ -36,68 +38,92 @@ use PKP\user\User;
 class Repository
 {
     /**
-     * Map the BodyTextFile to an array including body text content and dependent files
+     * List the journal's enabled citation styles, placing the default one, IEEE, first when enabled
+     * and preserving the plugin's order for the other styles.
+     * For example, [ABNT, APA, IEEE] becomes [IEEE, ABNT, APA], while [ABNT, APA] stays unchanged.
+     * If the plugin is disabled or unavailable, return only default one.
+     *
+     * @return list<string> Citation style IDs used by the body-text editor.
      */
-    public function map(BodyTextFile $bodyTextFile): array
+    public function getCitationStyleIds(int $contextId): array
     {
-        $fileProps = [];
-
-        if ($bodyTextFile->submissionFile) {
-            $submission = Repo::submission()->get($bodyTextFile->submissionFile->getData('submissionId'));
-            $schemaMap = Repo::submissionFile()->getSchemaMap($submission, []);
-
-            $fileProps = $schemaMap->map($bodyTextFile->submissionFile);
+        $plugin = PluginRegistry::getPlugin('generic', 'citationstylelanguageplugin');
+        if (!$plugin?->getEnabled($contextId)) {
+            return [BodyText::DEFAULT_CITATION_STYLE];
         }
 
-        if ($bodyTextFile->bodyTextContent) {
-            $fileProps['bodyTextContent'] = $bodyTextFile->bodyTextContent;
-        }
+        return collect($plugin->getEnabledCitationStyles($contextId))
+            ->pluck('id')
+            ->map($this->mapPluginCitationStyleId(...))
+            ->sortByDesc(static fn (string $id): bool => $id === BodyText::DEFAULT_CITATION_STYLE)
+            ->values()
+            ->all();
+    }
 
-        if ($bodyTextFile->loadingContentError) {
-            $fileProps['loadingContentError'] = $bodyTextFile->loadingContentError;
-        }
-
-        return $fileProps;
+    public function mapPluginCitationStyleId(string $id): string
+    {
+        return BodyText::CITATION_STYLE_ID_MAP[$id] ?? $id;
     }
 
     /**
-     * Returns the SubmissionFile, if any, that corresponds to the body text contents of the given submission/publication
+     * @brief Get body text by publication IDs
+     *
+     * @return LazyCollection<int, BodyText>
      */
-    public function getBodyTextFile(int $publicationId): BodyTextFile
+    public function getByPublicationIds(array $publicationIds): LazyCollection
     {
-        $submissionFile = Repo::submissionFile()
+        return $this->getSubmissionFiles($publicationIds)->map(fn (SubmissionFile $file) => new BodyText([
+            'publication' => Repo::publication()->get($file->getData('assocId')),
+            'submissionFile' => $file,
+        ]));
+    }
+
+    /**
+     * Delete the submission file associated with the body text, if it exists.
+     */
+    public function delete(BodyText $bodyText): void
+    {
+        $file = $bodyText->submissionFile;
+        if ($file !== null) {
+            Repo::submissionFile()->delete($file);
+        }
+    }
+
+    /** @return LazyCollection<int, SubmissionFile> */
+    public function getSubmissionFiles(array $publicationIds): LazyCollection
+    {
+        return Repo::submissionFile()
             ->getCollector()
             ->filterByFileStages([SubmissionFile::SUBMISSION_FILE_BODY_TEXT])
-            ->filterByAssoc(Application::ASSOC_TYPE_PUBLICATION, [$publicationId])
-            ->getMany()
-            ->first();
-
-        return new BodyTextFile(
-            $publicationId,
-            $submissionFile,
-        );
+            ->filterByAssoc(Application::ASSOC_TYPE_PUBLICATION, $publicationIds)
+            ->getMany();
     }
 
     /**
      * Create or update the body text file for a publication
      */
-    public function setBodyText(
-        string $bodyText,
-        int $publicationId,
-    ): BodyTextFile {
-        $publication = Repo::publication()->get($publicationId);
-        $submission = Repo::submission()->get($publication->getData('submissionId'));
+    public function setBodyText(string $bodyText, int $publicationId, ?string $contentLocale = null): BodyText
+    {
+        $input = json_decode($bodyText, flags: JSON_THROW_ON_ERROR);
+        $doc = $input->doc ?? $input;
+        $style = $input->citationStyle ?? null;
 
-        $existingBodyTextFile = $this->getBodyTextFile($publicationId);
+        return DB::transaction(function () use ($publicationId, $contentLocale, $doc, $style) {
+            // Also serialize the first save, before a submission file exists to lock.
+            DB::table('publications')->where('publication_id', $publicationId)->lockForUpdate()->firstOrFail();
+            $publication = Repo::publication()->get($publicationId);
+            $file = new BodyText(['publication' => $publication]);
+            $file->replaceTranslation($contentLocale ?? $file->primaryLocale, $doc, $style);
 
-        if ($existingBodyTextFile->submissionFile) {
-            return $this->updateBodyTextFile($existingBodyTextFile->submissionFile, $bodyText, $submission);
-        }
+            $submission = Repo::submission()->get($publication->getData('submissionId'));
+            if ($file->submissionFile) {
+                $this->updateBodyTextFile($file->submissionFile, $file->bodyTextContent, $submission);
+                return new BodyText(['publication' => $publication]);
+            }
 
-        $context = Application::get()->getRequest()->getContext();
-        $user = Application::get()->getRequest()->getUser();
-
-        return $this->createBodyTextFile($bodyText, $publication, $submission, $context, $user);
+            $request = Application::get()->getRequest();
+            return $this->createBodyTextFile($file->bodyTextContent, $publication, $submission, $request->getContext(), $request->getUser());
+        });
     }
 
     /**
@@ -110,11 +136,11 @@ class Repository
             $submission->getId()
         );
 
-        return app()->get('file')->addFromString(
-            $bodyText,
-            $submissionDir . '/' . uniqid() . '.json',
-            'application/json'
-        );
+        $path = $submissionDir . '/' . uniqid() . '.json';
+        $files = app()->get('file');
+        // A database rollback cannot remove the JSON file written by addFromString().
+        DB::afterRollBack(fn () => $files->fs->delete($path));
+        return $files->addFromString($bodyText, $path, 'application/json');
     }
 
     /**
@@ -124,14 +150,12 @@ class Repository
         SubmissionFile $submissionFile,
         string $bodyText,
         Submission $submission,
-    ): BodyTextFile {
+    ): void {
         $newFileId = $this->storeContent($bodyText, $submission);
 
         $oldFileId = $submissionFile->getData('fileId');
         Repo::submissionFile()->edit($submissionFile, ['fileId' => $newFileId]);
-        app()->get('file')->delete($oldFileId);
-
-        return $this->getBodyTextFile($submissionFile->getData('assocId'));
+        DB::afterCommit(fn () => app()->get('file')->delete($oldFileId));
     }
 
     /**
@@ -143,7 +167,7 @@ class Repository
         Submission $submission,
         Context $context,
         User $user,
-    ): BodyTextFile {
+    ): BodyText {
         $fileId = $this->storeContent($bodyText, $submission);
 
         $primaryLocale = $context->getPrimaryLocale();
@@ -174,7 +198,7 @@ class Repository
         $submissionFile = Repo::submissionFile()->newDataObject($params);
         Repo::submissionFile()->add($submissionFile);
 
-        return $this->getBodyTextFile($publication->getId());
+        return new BodyText(['publication' => $publication]);
     }
 
     /**
@@ -193,9 +217,9 @@ class Repository
      *
      * @throws \Throwable
      */
-    public function createPdfGalley(string $pdf, int $publicationId): Galley
+    public function createPdfGalley(string $pdf, int $publicationId, ?string $locale = null): Galley
     {
-        return $this->createGalleyFile($pdf, $publicationId, 'PDF', 'pdf', 'application/pdf');
+        return $this->createGalleyFile($pdf, $publicationId, 'PDF', 'pdf', 'application/pdf', $locale);
     }
 
     /**
@@ -203,15 +227,15 @@ class Repository
      *
      * @throws \Throwable
      */
-    public function createHtmlFile(string $html, int $publicationId): Galley
+    public function createHtmlFile(string $html, int $publicationId, ?string $locale = null): Galley
     {
-        return $this->createGalleyFile($html, $publicationId, 'HTML', 'html', 'text/html');
+        return $this->createGalleyFile($html, $publicationId, 'HTML', 'html', 'text/html', $locale);
     }
 
     /**
      * Store generated content as a galley, preserving previous revisions.
      */
-    protected function createGalleyFile(string $content, int $publicationId, string $label, string $extension, string $mimeType): Galley
+    protected function createGalleyFile(string $content, int $publicationId, string $label, string $extension, string $mimeType, ?string $locale): Galley
     {
         $publication = Repo::publication()->get($publicationId);
         $submission = Repo::submission()->get($publication->getData('submissionId'));
@@ -230,8 +254,11 @@ class Repository
             $submission->getId()
         );
         $createdPaths = [];
+        $primary = $publication->getData('locale');
+        $locale ??= $primary;
+        $allowedLocales = array_unique([$locale, $primary, ...$context->getSupportedSubmissionLocales()]);
         try {
-            $galleyId = DB::transaction(function () use ($content, $mimeType, $submissionDir, &$createdPaths, $submission, $publication, $user, $context, $publicationId, $label, $extension, $genre) {
+            $galleyId = DB::transaction(function () use ($content, $mimeType, $submissionDir, &$createdPaths, $submission, $publication, $user, $context, $publicationId, $label, $extension, $genre, $locale, $allowedLocales) {
 
                 // Catch the images referenced in the HTML and rewrite their src attributes to point to the new image supplement file.
                 $images = [];
@@ -243,7 +270,6 @@ class Repository
                 $fileId = app()->get('file')->addFromString($content, $path, $mimeType);
 
                 // Check if galley generated from the Editor already exists
-                $locale = $publication->getData('locale');
                 $galleys = Repo::galley()->getCollector()->filterByPublicationIds([$publicationId])->getMany()->collect();
                 $galley = $galleys->first(fn (Galley $galley) =>
                     $galley->getData('label') === $label &&
@@ -286,7 +312,7 @@ class Repository
                     $errors = Repo::galley()->validate(
                         null,
                         $params,
-                        $context->getData('supportedSubmissionLocales'),
+                        $allowedLocales,
                         $context->getPrimaryLocale()
                     );
                     if (!empty($errors)) {
@@ -360,7 +386,7 @@ class Repository
                     $errors = Repo::galley()->validate(
                         $galley,
                         $galleyParams,
-                        $context->getData('supportedSubmissionLocales'),
+                        $allowedLocales,
                         $context->getPrimaryLocale()
                     );
                     if (!empty($errors)) {
@@ -401,14 +427,14 @@ class Repository
     {
         $request = Application::get()->getRequest();
         $baseUrl = $request->getBaseUrl() . '/';
-        $bodyTextFile = $this->getBodyTextFile($publicationId)->submissionFile;
+        $bodyText = Repo::bodyText()->getByPublicationIds([$publicationId])->first();
 
         $sourcesByUrl = []; // ['url' => SubmissionFile]
         $schemaMap = Repo::submissionFile()->getSchemaMap($submission, []);
-        $files = $bodyTextFile
+        $files = $bodyText?->submissionFile
             ? Repo::submissionFile()->getCollector()
                 ->filterBySubmissionIds([$submission->getId()])
-                ->filterByAssoc(Application::ASSOC_TYPE_SUBMISSION_FILE, [$bodyTextFile->getId()])
+                ->filterByAssoc(Application::ASSOC_TYPE_SUBMISSION_FILE, [$bodyText->submissionFile->getId()])
                 ->filterByFileStages([SubmissionFile::SUBMISSION_FILE_DEPENDENT])
                 ->includeDependentFiles()
                 ->getMany()

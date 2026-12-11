@@ -4176,3 +4176,15 @@ msgstr "Competing Interests declared: YES<br>"
 
 msgid "submission.event.review.field.modified.reviewerCompetingInterests"
 msgstr "The following was modified in this review: Reviewer Competing Interests. Select \"View changes\" to see a detailed summary of all modifications."
+
+msgid "publication.bodyText.language"
+msgstr "Body text language:"
+
+msgid "publication.bodyText.saveChangesTitle"
+msgstr "Save your changes?"
+
+msgid "publication.bodyText.switchLanguage"
+msgstr "You have unsaved changes to the {$from} text. Save them before switching to {$to}?"
+
+msgid "publication.bodyText.saveAndSwitch"
+msgstr "Save and switch"

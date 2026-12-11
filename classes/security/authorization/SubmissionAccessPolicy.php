@@ -21,6 +21,7 @@ use PKP\core\PKPRequest;
 use PKP\security\authorization\internal\ContextPolicy;
 use PKP\security\authorization\internal\ReviewAssignmentAccessPolicy;
 use PKP\security\authorization\internal\SubmissionAuthorPolicy;
+use PKP\security\authorization\internal\SubmissionPublishedPolicy;
 use PKP\security\authorization\internal\SubmissionRequiredPolicy;
 use PKP\security\authorization\internal\UserAccessibleWorkflowStageRequiredPolicy;
 use PKP\security\Role;
@@ -126,6 +127,17 @@ class SubmissionAccessPolicy extends ContextPolicy
         if (isset($roleAssignments[Role::ROLE_ID_SITE_ADMIN])) {
             // Site administrators have access to all submissions.
             $submissionAccessPolicy->addPolicy(new RoleBasedHandlerOperationPolicy($request, Role::ROLE_ID_SITE_ADMIN, $roleAssignments[Role::ROLE_ID_SITE_ADMIN]));
+        }
+
+        //
+        // Subscription manager role
+        //
+        if (isset($roleAssignments[Role::ROLE_ID_SUBSCRIPTION_MANAGER])) {
+            //Subscription managers can access whitelisted operations on published submissions
+            $subscriptionManagerPolicy = new PolicySet(PolicySet::COMBINING_DENY_OVERRIDES);
+            $subscriptionManagerPolicy->addPolicy(new RoleBasedHandlerOperationPolicy($request, Role::ROLE_ID_SUBSCRIPTION_MANAGER, $roleAssignments[Role::ROLE_ID_SUBSCRIPTION_MANAGER]));
+            $subscriptionManagerPolicy->addPolicy(new SubmissionPublishedPolicy());
+            $submissionAccessPolicy->addPolicy($subscriptionManagerPolicy);
         }
 
         $this->addPolicy($submissionAccessPolicy);

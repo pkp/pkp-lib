@@ -156,9 +156,9 @@ class Repository
     }
 
     /**
-     * Create or update the body text file for a publication
+     * Save localized body text and, when supplied, the publication's bibliography order.
      *
-     * @param array{doc: stdClass, contentLocale: string, citationStyle?: string} $data
+     * @param array{doc: stdClass, contentLocale: string, citationStyle?: string, citationOrder?: list<int|string>} $data
      */
     public function setBodyText(array $data, int $publicationId): BodyText
     {
@@ -173,6 +173,10 @@ class Repository
                 $localizedContent->citationStyle = $data['citationStyle'];
             }
             $file->bodyTextContent = json_encode($localizedContent, JSON_THROW_ON_ERROR);
+
+            if (isset($data['citationOrder'])) {
+                Repo::citation()->syncBibliographyOrder($publicationId, $data['citationOrder']);
+            }
 
             $submission = $file->submission;
             if ($file->submissionFile) {

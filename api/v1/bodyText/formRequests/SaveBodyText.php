@@ -9,7 +9,7 @@
  *
  * @class SaveBodyText
  *
- * @brief Validate one editor document and its optional shared citation style.
+ * @brief Validate one editor document and its optional shared citation style and bibliography order.
  */
 
 namespace PKP\API\v1\bodyText\formRequests;
@@ -30,6 +30,7 @@ class SaveBodyText extends BodyTextRequest
      * $data = [
      *   'contentLocale' => 'fr_CA',
      *   'citationStyle' => 'apa',
+     *   'citationOrder' => ['42', '17'],
      *   'doc' => (object) [
      *     'type' => 'doc',
      *     'attrs' => (object) [],
@@ -60,6 +61,8 @@ class SaveBodyText extends BodyTextRequest
                     }
                 },
             ],
+            'citationOrder' => ['sometimes', 'list'],
+            'citationOrder.*' => ['bail', 'required', 'integer', 'min:1', 'distinct'],
             'citationStyle' => [
                 'bail',
                 'sometimes',

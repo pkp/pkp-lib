@@ -45,6 +45,8 @@ class BodyTextResource extends JsonResource
         return [
             ...$fileMetadata,
             'citationStyles' => $availableStyles,
+            // Translate the bibliography heading into the language of the selected body text.
+            'bibliographyHeading' => __('submission.citations', locale: $this->contentLocale ?? $this->primaryLocale),
             'savedCitationStyleLabel' => $this->whenNotNull($savedStyleLabel),
             'contentLocales' => $this->when($hasContent, fn () => $this->contentLocaleNames()),
             'bodyTextContent' => $this->when($hasContent, fn () => $this->editorContent),

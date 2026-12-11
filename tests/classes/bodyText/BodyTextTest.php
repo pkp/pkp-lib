@@ -141,6 +141,24 @@ class BodyTextTest extends PKPTestCase
         self::assertSame($styles, $data['citationStyles']);
     }
 
+    public function testBibliographyHeadingFollowsTheSelectedTranslation(): void
+    {
+        $this->mockRequestContext();
+        $submission = new Submission();
+        $submission->setData('contextId', 42);
+        app()->instance(Repository::class, $this->createStub(Repository::class));
+        $bodyText = new BodyText(['publication' => $this->publication('fr_CA'), 'submission' => $submission]);
+
+        // The publication's language is the default, even before the first save.
+        $data = (new BodyTextResource($bodyText))->resolve(new IlluminateRequest());
+        self::assertSame(__('submission.citations', locale: 'fr_CA'), $data['bibliographyHeading']);
+
+        $bodyText->contentLocale = 'en';
+        $translation = (new BodyTextResource($bodyText))->resolve(new IlluminateRequest());
+        self::assertSame(__('submission.citations', locale: 'en'), $translation['bibliographyHeading']);
+        self::assertNotSame($data['bibliographyHeading'], $translation['bibliographyHeading']);
+    }
+
     public function testGetByPublicationIdsLoadsMatchingSubmissions(): void
     {
         $files = [];

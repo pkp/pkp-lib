@@ -23,6 +23,7 @@ use APP\publication\Publication;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\LazyCollection;
 use PKP\citation\enum\CitationProcessingStatus;
 use PKP\citation\filter\CitationListTokenizerFilter;
@@ -203,6 +204,59 @@ class Repository
     public function deleteByPublicationId(int $publicationId): void
     {
         $this->dao->deleteByPublicationId($publicationId);
+    }
+
+    /**
+     * Save cited references in the order they appear in the bibliography.
+     * Keep uncited references at the end, in their original relative order.
+     * Call this within the same transaction that saves the body text.
+     *
+     * @param array<int, int|string> $citedIds Citation IDs in bibliography order.
+     */
+    public function syncBibliographyOrder(int $publicationId, array $citedIds): void
+    {
+        $citations = DB::table($this->dao->table)
+            ->where('publication_id', $publicationId);
+
+        $currentPositions = (clone $citations)
+            ->orderBy('seq')
+            ->lockForUpdate()
+            ->pluck('seq', 'citation_id');
+
+        $remaining = $currentPositions->all();
+        $orderedIds = [];
+        foreach ($citedIds as $id) {
+            if (isset($remaining[$id])) {
+                $orderedIds[] = $id;
+                unset($remaining[$id]);
+            }
+        }
+
+        // Uncited references are still in their original order.
+        $orderedIds = array_merge($orderedIds, array_keys($remaining));
+
+        $changedPositions = [];
+        foreach ($orderedIds as $index => $id) {
+            $newPosition = $index + 1;
+            if ((int) $currentPositions[$id] !== $newPosition) {
+                $changedPositions[$id] = $newPosition;
+            }
+        }
+
+        /**
+         * For example, if Zhang is cited before Adams, IEEE lists Zhang first and Adams second.
+         * Switching to APA puts Adams first alphabetically, but Zhang still occupies position 1.
+         * Each position must be unique within the publication, so move the changed references
+         * to temporary positions before assigning their final positions.
+         */
+        $temporaryOffset = max((int) $currentPositions->max(), count($orderedIds));
+        foreach ($changedPositions as $id => $position) {
+            (clone $citations)->where('citation_id', $id)->update(['seq' => $temporaryOffset + $position]);
+        }
+
+        foreach ($changedPositions as $id => $position) {
+            (clone $citations)->where('citation_id', $id)->update(['seq' => $position]);
+        }
     }
 
     /**

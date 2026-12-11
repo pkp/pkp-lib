@@ -79,25 +79,31 @@ class Repository
     }
 
     /**
-     * Create or update the body text file for a publication
+     * Save the publication's body text and, when supplied, its bibliography order.
      */
     public function setBodyText(
         string $bodyText,
         int $publicationId,
     ): BodyTextFile {
-        $publication = Repo::publication()->get($publicationId);
-        $submission = Repo::submission()->get($publication->getData('submissionId'));
+        return DB::transaction(function () use ($bodyText, $publicationId) {
+            // Serialize saves even before this publication has a body-text file.
+            DB::table('publications')->where('publication_id', $publicationId)->lockForUpdate()->firstOrFail();
 
-        $existingBodyTextFile = $this->getBodyTextFile($publicationId);
+            $publication = Repo::publication()->get($publicationId);
+            $submission = Repo::submission()->get($publication->getData('submissionId'));
+            $existing = $this->getBodyTextFile($publicationId)->submissionFile;
+            $citationOrder = json_decode($bodyText)->citationOrder ?? null;
+            if ($citationOrder !== null) {
+                Repo::citation()->syncBibliographyOrder($publicationId, $citationOrder);
+            }
 
-        if ($existingBodyTextFile->submissionFile) {
-            return $this->updateBodyTextFile($existingBodyTextFile->submissionFile, $bodyText, $submission);
-        }
+            if ($existing) {
+                return $this->updateBodyTextFile($existing, $bodyText, $submission);
+            }
 
-        $context = Application::get()->getRequest()->getContext();
-        $user = Application::get()->getRequest()->getUser();
-
-        return $this->createBodyTextFile($bodyText, $publication, $submission, $context, $user);
+            $request = Application::get()->getRequest();
+            return $this->createBodyTextFile($bodyText, $publication, $submission, $request->getContext(), $request->getUser());
+        });
     }
 
     /**
@@ -110,26 +116,23 @@ class Repository
             $submission->getId()
         );
 
-        return app()->get('file')->addFromString(
-            $bodyText,
-            $submissionDir . '/' . uniqid() . '.json',
-            'application/json'
-        );
+        $path = $submissionDir . '/' . uniqid() . '.json';
+        $fileService = app()->get('file');
+        // Rolling back removes the files row, but not the JSON file on disk.
+        DB::afterRollBack(fn () => $fileService->fs->delete($path));
+        return $fileService->addFromString($bodyText, $path, 'application/json');
     }
 
-    /**
-     * Update existing body text file content
-     */
+    /** Update existing body text file content. */
     protected function updateBodyTextFile(
         SubmissionFile $submissionFile,
         string $bodyText,
         Submission $submission,
     ): BodyTextFile {
         $newFileId = $this->storeContent($bodyText, $submission);
-
         $oldFileId = $submissionFile->getData('fileId');
         Repo::submissionFile()->edit($submissionFile, ['fileId' => $newFileId]);
-        app()->get('file')->delete($oldFileId);
+        DB::afterCommit(fn () => app()->get('file')->delete($oldFileId));
 
         return $this->getBodyTextFile($submissionFile->getData('assocId'));
     }
@@ -145,7 +148,6 @@ class Repository
         User $user,
     ): BodyTextFile {
         $fileId = $this->storeContent($bodyText, $submission);
-
         $primaryLocale = $context->getPrimaryLocale();
         $allowedLocales = $context->getData('supportedSubmissionLocales');
 
@@ -167,7 +169,6 @@ class Repository
         );
 
         if (!empty($errors)) {
-            app()->get('file')->delete($fileId);
             throw new Exception(print_r($errors, true));
         }
 

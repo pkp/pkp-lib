@@ -59,7 +59,7 @@ msgid "userComment.login"
 msgstr "Sign in to leave a comment"
 
 msgid "userComment.commentsOnThisPublication"
-msgstr "Comments on this publication"
+msgstr "Comments on This Publication"
 
 msgid "userComment.allComments"
 msgstr "All Comments ({$commentCount})"

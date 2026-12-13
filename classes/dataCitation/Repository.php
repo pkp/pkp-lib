@@ -112,4 +112,13 @@ class Repository
     {
         return app('maps')->withExtensions($this->schemaMap);
     }
+
+    /**
+     * Get the seq for a new data citation of a publication: 0 for the first one, otherwise the highest seq + 1
+     */
+    public function getNextSeq(int $publicationId): int
+    {
+        $seq = DataCitation::withPublicationIds([$publicationId])->max('seq');
+        return $seq === null ? 0 : (int) $seq + 1;
+    }
 }

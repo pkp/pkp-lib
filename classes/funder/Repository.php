@@ -191,6 +191,15 @@ class Repository
     }
 
     /**
+     * Get the seq for a new funder of a submission: 0 for the first funder, otherwise the highest seq + 1
+     */
+    public function getNextSeq(int $submissionId): int
+    {
+        $seq = Funder::withSubmissionIds([$submissionId])->max('seq');
+        return $seq === null ? 0 : (int) $seq + 1;
+    }
+
+    /**
      * Get the distinct funders attached to submissions in a context, for use as facets in a
      * "browse/search by funder" UI.
      *

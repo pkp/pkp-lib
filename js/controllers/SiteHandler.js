@@ -256,8 +256,8 @@
 	 * tabindex: Tab moves into the toolbar, the arrow keys (and Home/End)
 	 * move between all buttons, and Tab or Shift+Tab move out again.
 	 * Shift+Tab from the content returns to the last used button. Enter and
-	 * Space activate a button while focus stays in the toolbar. TinyMCE's
-	 * Alt+F10 and Escape still work.
+	 * Space activate a button while focus stays in the toolbar. Escape
+	 * returns to the content, and TinyMCE's Alt+F10 still works.
 	 *
 	 * @see https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 	 * @param {Object} tinyMCEObject The tinyMCE object instance.
@@ -270,6 +270,7 @@
 				'.tox-toolbar__group > .tox-split-button:not([disabled])',
 				execCommand = tinyMCEObject.execCommand.bind(tinyMCEObject),
 				lastUsed = null,
+				isUsingKeyboard = false,
 				getItems, setTabStop, refresh;
 
 		if (!toolbar) {
@@ -326,11 +327,20 @@
 			var item = event.target.closest(itemSelector), items, index, target,
 					isRtl;
 
+			isUsingKeyboard = true;
 			if (!item || !toolbar.contains(item)) {
 				return;
 			}
 			if (event.key === 'Tab') {
 				// Let the browser move focus out of the toolbar
+				event.stopImmediatePropagation();
+				return;
+			}
+			if (event.key === 'Escape') {
+				// TinyMCE returns focus to the content, but leaves the key to
+				// others, such as a modal that closes with Escape.
+				tinyMCEObject.focus();
+				event.preventDefault();
 				event.stopImmediatePropagation();
 				return;
 			}
@@ -362,10 +372,15 @@
 		}, true);
 
 		// TinyMCE moves focus to the content when a command runs, unless the
-		// command is called with skip_focus. Mouse clicks do not focus a button.
+		// command is called with skip_focus. Keep focus on a button that was
+		// activated with the keyboard. A click on a button does not move focus
+		// to it, so another button can still have focus then.
+		container.addEventListener('pointerdown', function() {
+			isUsingKeyboard = false;
+		}, true);
 		tinyMCEObject.execCommand = function(command, ui, value, args) {
 			return execCommand(command, ui, value,
-					toolbar.contains(document.activeElement) ?
+					isUsingKeyboard && toolbar.contains(document.activeElement) ?
 					$.extend({}, args, {skip_focus: true}) : args);
 		};
 	};

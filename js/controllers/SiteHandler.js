@@ -259,9 +259,6 @@
 	 * Space activate a button while focus stays in the toolbar. TinyMCE's
 	 * Alt+F10 and Escape still work.
 	 *
-	 * The keydown listener uses the capture phase because TinyMCE handles
-	 * the keys on the same container element.
-	 *
 	 * @see https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 	 * @param {Object} tinyMCEObject The tinyMCE object instance.
 	 */
@@ -271,7 +268,9 @@
 				toolbar = container.querySelector('.tox-toolbar__primary'),
 				itemSelector = '.tox-toolbar__group > .tox-tbtn:not([disabled]), ' +
 				'.tox-toolbar__group > .tox-split-button:not([disabled])',
-				getItems, setTabStop, keepFocusOnButton;
+				execCommand = tinyMCEObject.execCommand.bind(tinyMCEObject),
+				lastUsed = null,
+				getItems, setTabStop, refresh;
 
 		if (!toolbar) {
 			return;
@@ -285,38 +284,47 @@
 			});
 		};
 
+		// One toolbar that holds groups of buttons. TinyMCE makes every group
+		// a toolbar instead.
 		toolbar.setAttribute('role', 'toolbar');
-		setTabStop(getItems()[0]);
+
+		// TinyMCE can render the groups after the editor is initialized,
+		// disable buttons, and move groups to the popup with more buttons and
+		// back when the width changes. Keep the last used button as the tab
+		// stop while it is in the toolbar, the first button otherwise.
+		refresh = function() {
+			var items = getItems();
+			Array.prototype.forEach.call(
+					toolbar.querySelectorAll('.tox-toolbar__group'), function(group) {
+						group.setAttribute('role', 'group');
+					});
+			if (items.length) {
+				setTabStop(items.indexOf(lastUsed) !== -1 ? lastUsed : items[0]);
+			}
+		};
+		refresh();
+		/*global MutationObserver: false */
+		new MutationObserver(refresh).observe(toolbar, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			attributeFilter: ['disabled']
+		});
 
 		// Remember the last used button as the tab stop
 		toolbar.addEventListener('focusin', function(event) {
 			var item = event.target.closest(itemSelector);
 			if (item) {
+				lastUsed = item;
 				setTabStop(item);
 			}
 		});
 
-		// TinyMCE moves focus to the content after a button runs its command.
-		// Keep focus on the button when it was activated with the keyboard,
-		// unless something else, such as a dialog or menu, took the focus.
-		// Buttons execute on keydown for Enter and on keyup for Space.
-		keepFocusOnButton = function(event) {
-			var item = event.target.closest(itemSelector);
-			if (!item || !toolbar.contains(item) ||
-					(event.key !== 'Enter' && event.key !== ' ')) {
-				return;
-			}
-			setTimeout(function() {
-				if (tinyMCEObject.hasFocus()) {
-					item.focus();
-				}
-			}, 0);
-		};
-		container.addEventListener('keydown', keepFocusOnButton, true);
-		container.addEventListener('keyup', keepFocusOnButton, true);
-
+		// The capture phase is used because TinyMCE handles the keys on the
+		// same container element.
 		container.addEventListener('keydown', function(event) {
-			var item = event.target.closest(itemSelector), items, index, target;
+			var item = event.target.closest(itemSelector), items, index, target,
+					isRtl;
 
 			if (!item || !toolbar.contains(item)) {
 				return;
@@ -328,11 +336,15 @@
 			}
 			items = getItems();
 			index = items.indexOf(item);
+			// The buttons are in the reverse visual order in a right-to-left
+			// toolbar
+			/*global getComputedStyle: false */
+			isRtl = getComputedStyle(toolbar).direction === 'rtl';
 			switch (event.key) {
-				case 'ArrowRight':
+				case isRtl ? 'ArrowLeft' : 'ArrowRight':
 					target = items[(index + 1) % items.length];
 					break;
-				case 'ArrowLeft':
+				case isRtl ? 'ArrowRight' : 'ArrowLeft':
 					target = items[(index - 1 + items.length) % items.length];
 					break;
 				case 'Home':
@@ -348,6 +360,14 @@
 			event.preventDefault();
 			event.stopImmediatePropagation();
 		}, true);
+
+		// TinyMCE moves focus to the content when a command runs, unless the
+		// command is called with skip_focus. Mouse clicks do not focus a button.
+		tinyMCEObject.execCommand = function(command, ui, value, args) {
+			return execCommand(command, ui, value,
+					toolbar.contains(document.activeElement) ?
+					$.extend({}, args, {skip_focus: true}) : args);
+		};
 	};
 
 

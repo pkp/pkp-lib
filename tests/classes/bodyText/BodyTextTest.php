@@ -169,7 +169,7 @@ class BodyTextTest extends PKPTestCase
         $content->contentLocale = 'fr_CA';
         self::assertJsonStringEqualsJsonString('{"doc":{"type":"doc","attrs":{}},"citationStyle":"apa"}', $content->editorContent);
         $content->contentLocale = 'de';
-        self::assertJsonStringEqualsJsonString('{"doc":{"type":"doc","content":[]},"citationStyle":"apa"}', $content->editorContent);
+        self::assertJsonStringEqualsJsonString('{"doc":null,"citationStyle":"apa"}', $content->editorContent);
         self::assertSame($json, $content->bodyTextContent);
     }
 

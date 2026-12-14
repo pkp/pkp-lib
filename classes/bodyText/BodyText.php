@@ -131,7 +131,7 @@ class BodyText extends Model
         return Attribute::get(function (): string {
             $locale = $this->contentLocale ?? $this->primaryLocale;
             $payload = $this->localizedContent;
-            $payload->doc = $payload->doc->{$locale} ?? (object) ['type' => 'doc', 'content' => []];
+            $payload->doc = $payload->doc->{$locale} ?? null;
             return json_encode($payload, JSON_THROW_ON_ERROR);
         });
     }

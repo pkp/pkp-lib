@@ -38,6 +38,7 @@ use UnexpectedValueException;
 class BodyText extends Model
 {
     public const DEFAULT_CITATION_STYLE = 'ieee';
+    public const DEFAULT_CITATION_STYLE_LABEL = 'IEEE';
 
     /** Plugin style IDs whose bundled editor CSL files use a different name. */
     public const CITATION_STYLE_ID_MAP = [

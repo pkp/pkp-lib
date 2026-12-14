@@ -43,21 +43,37 @@ class Repository
      * For example, [ABNT, APA, IEEE] becomes [IEEE, ABNT, APA], while [ABNT, APA] stays unchanged.
      * If the plugin is disabled or unavailable, return only default one.
      *
-     * @return list<string> Citation style IDs used by the body-text editor.
+     * @return list<array{id: string, label: string}>
      */
-    public function getCitationStyleIds(int $contextId): array
+    public function getCitationStyles(int $contextId): array
     {
         $plugin = PluginRegistry::getPlugin('generic', 'citationstylelanguageplugin');
         if (!$plugin?->getEnabled($contextId)) {
-            return [BodyText::DEFAULT_CITATION_STYLE];
+            return [[
+                'id' => BodyText::DEFAULT_CITATION_STYLE,
+                'label' => BodyText::DEFAULT_CITATION_STYLE_LABEL,
+            ]];
         }
 
         return collect($plugin->getEnabledCitationStyles($contextId))
-            ->pluck('id')
-            ->map($this->mapPluginCitationStyleId(...))
-            ->sortByDesc(static fn (string $id): bool => $id === BodyText::DEFAULT_CITATION_STYLE)
+            ->map(fn (array $style): array => [
+                'id' => $this->mapPluginCitationStyleId($style['id']),
+                'label' => $style['title'],
+            ])
+            ->sortByDesc(static fn (array $style): bool => $style['id'] === BodyText::DEFAULT_CITATION_STYLE)
             ->values()
             ->all();
+    }
+
+    /**
+     * When saving body text, we check the selected citation style against this journal's list.
+     * The list uses the same IDs as the editor, such as `nlm-citation-sequence` for Vancouver.
+     *
+     * @return list<string> Citation style IDs in the same order as getCitationStyles().
+     */
+    public function getCitationStyleIds(int $contextId): array
+    {
+        return array_column($this->getCitationStyles($contextId), 'id');
     }
 
     public function mapPluginCitationStyleId(string $id): string

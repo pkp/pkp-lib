@@ -56,6 +56,7 @@ class BodyTextTest extends PKPTestCase
             'IEEE enabled' => [[$abnt, 'apa', 'ieee'], ['ieee', $abnt, 'apa']],
             'IEEE already first' => [['ieee', 'apa'], ['ieee', 'apa']],
             'IEEE disabled' => [[$abnt, 'apa'], [$abnt, 'apa']],
+            'renamed CSL file' => [['vancouver'], ['nlm-citation-sequence']],
             'no enabled styles' => [[], []],
         ];
     }
@@ -66,12 +67,24 @@ class BodyTextTest extends PKPTestCase
         $plugin = Mockery::mock(GenericPlugin::class);
         $plugin->shouldReceive('getEnabled')->with(1)->andReturn(true);
         $plugin->shouldReceive('getEnabledCitationStyles')->with(1)->andReturn(
-            array_map(static fn (string $id): array => ['id' => $id], $enabled)
+            array_map(static fn (string $id): array => ['id' => $id, 'title' => "Title for {$id}"], $enabled)
         );
         $plugins = ['generic' => ['citationstylelanguageplugin' => $plugin]];
         Registry::set('plugins', $plugins);
 
-        self::assertSame($expected, (new Repository())->getCitationStyleIds(1));
+        $repository = new Repository();
+        self::assertSame($expected, $repository->getCitationStyleIds(1));
+        $styles = $repository->getCitationStyles(1);
+        foreach ($enabled as $pluginId) {
+            self::assertContains(['id' => $repository->mapPluginCitationStyleId($pluginId), 'label' => "Title for {$pluginId}"], $styles);
+        }
+    }
+
+    public function testMissingCitationStylePluginOffersOnlyIeee(): void
+    {
+        $plugins = ['generic' => []];
+        Registry::set('plugins', $plugins);
+        self::assertSame([['id' => 'ieee', 'label' => 'IEEE']], (new Repository())->getCitationStyles(1));
     }
 
     public static function fileReadScenarios(): array

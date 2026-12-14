@@ -37,7 +37,7 @@ class BodyTextResource extends JsonResource
 
         return [
             ...$fileMetadata,
-            'citationStyleIds' => Repo::bodyText()->getCitationStyleIds($submission->getData('contextId')),
+            'citationStyles' => Repo::bodyText()->getCitationStyles($submission->getData('contextId')),
             'contentLocales' => $this->when($hasContent, fn () => $this->contentLocaleNames()),
             'bodyTextContent' => $this->when($hasContent, fn () => $this->editorContent),
             'loadingContentError' => $this->when((bool) $this->loadingContentError, $this->loadingContentError),

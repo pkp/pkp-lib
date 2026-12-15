@@ -243,6 +243,77 @@
 		$inputElement.trigger('tinyMCEInitialized', [tinyMCEObject]);
 		$.pkp.controllers.SiteHandler.prototype.
 				applyToolbarKeyboardPattern(tinyMCEObject);
+		$.pkp.controllers.SiteHandler.prototype.
+				applyEditorLabel(tinyMCEObject);
+	};
+
+
+	/**
+	 * Name the editor with the label of its form field.
+	 *
+	 * The label's `for` attribute refers to the textarea, which TinyMCE
+	 * hides, and TinyMCE names every editing area "Rich Text Area". The
+	 * editing area and the toolbar get the label instead, and a click on the
+	 * label moves focus to the editor. Screen readers otherwise also announce
+	 * the editing area as a frame.
+	 *
+	 * @param {Object} tinyMCEObject The tinyMCE object instance.
+	 */
+	$.pkp.controllers.SiteHandler.prototype.applyEditorLabel =
+			function(tinyMCEObject) {
+		var textarea = tinyMCEObject.getElement(),
+				toolbar = tinyMCEObject.getContainer()
+						.querySelector('.tox-toolbar__primary'),
+				$field = $(textarea).closest('.localization_popover_container'),
+				firstTextarea = $field.find('textarea')[0],
+				labels = [], ids = [], texts = [], addLabelsFor;
+
+		addLabelsFor = function(id) {
+			if (!id) {
+				return;
+			}
+			$('label').each(function() {
+				if (this.htmlFor === id && labels.indexOf(this) === -1) {
+					labels.push(this);
+				}
+			});
+		};
+
+		// A multilingual field can have a label for the field, one for the
+		// textarea of its first language, and one for every other language.
+		addLabelsFor($field.attr('id'));
+		if (firstTextarea) {
+			addLabelsFor(firstTextarea.id);
+		}
+		addLabelsFor(textarea.id);
+
+		$.each(labels, function(index, label) {
+			var $text = $(label).clone();
+
+			$text.find('[aria-hidden="true"]').remove();
+			label.id = label.id || textarea.id + '-label-' + index;
+			ids.push(label.id);
+			texts.push($text.text().replace(/\s+/g, ' ').trim());
+
+			if (label.htmlFor === textarea.id || textarea === firstTextarea) {
+				$(label).off('click.pkpEditorLabel').on('click.pkpEditorLabel',
+						function() {
+							tinyMCEObject.focus();
+						});
+			}
+		});
+
+		if (ids.length) {
+			// The editing area is in the document of an iframe, from where it
+			// can not refer to the labels.
+			tinyMCEObject.getBody().setAttribute('aria-label', texts.join(' '));
+			if (toolbar) {
+				toolbar.setAttribute('aria-labelledby', ids.join(' '));
+			}
+		}
+		if (tinyMCEObject.iframeElement) {
+			tinyMCEObject.iframeElement.setAttribute('role', 'presentation');
+		}
 	};
 
 

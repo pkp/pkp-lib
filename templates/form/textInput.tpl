@@ -18,6 +18,9 @@
 			);
 	{rdelim});
 	</script>
+	{$FBV_label_content}
+	{if $FBV_fieldDescription}<div class="description" id="{$FBV_id|escape}{$uniqId}-description">{$FBV_fieldDescription|strip_unsafe_html}</div>{/if}
+
 	{* This is a multilingual control. Enable popover display. *}
 	<span id="{$FBV_id|escape}-localization-popover-container{$uniqId}" class="localization_popover_container">
 		<input type="{if $FBV_isPassword}password{elseif $FBV_isTypeURL}url{else}text{/if}"
@@ -31,9 +34,8 @@
 			name="{$FBV_name|escape}[{$formLocale|escape}]"
 			id="{$FBV_id|escape}-{$formLocale|escape}{$uniqId}"
 			{if $FBV_required} required aria-required="true"{/if}
+			{if $FBV_fieldDescription} aria-describedby="{$FBV_id|escape}{$uniqId}-description"{/if}
 		/>
-
-		{$FBV_label_content}
 
 		<div class="localization_popover">
 			{foreach from=$formLocales key=thisFormLocale item=thisFormLocaleName}{if $formLocale != $thisFormLocale}
@@ -56,6 +58,9 @@
 	</span>
 {else}
 	{* This is not a multilingual control or there is only one locale available *}
+	<span>{$FBV_label_content}</span>
+	{if $FBV_fieldDescription}<div class="description" id="{$FBV_id|escape}{$uniqId}-description">{$FBV_fieldDescription|strip_unsafe_html}</div>{/if}
+
 	<input	type="{if $FBV_isPassword}password{elseif $FBV_isTypeURL}url{elseif $FBV_isTypeSearch}search{elseif $FBV_isTypeEmail}email{elseif $FBV_isTypeTel}tel{else}text{/if}"
 		{$FBV_textInputParams}
 		class="field text{if $FBV_class} {$FBV_class|escape}{/if}{if $FBV_validation} {$FBV_validation}{/if}"
@@ -68,6 +73,7 @@
 		{if $FBV_required} required aria-required="true"{/if}
 		{if $FBV_validation} validation="{$FBV_validation|escape}"{/if}
 		{if $FBV_urlValidationErrorMessage} data-msg-url="{$FBV_urlValidationErrorMessage|escape}"{/if}
+		{if $FBV_fieldDescription} aria-describedby="{$FBV_id|escape}{$uniqId}-description"{/if}
 	/>
 
 	{if $FBV_class|default:""|strstr:"datepicker" !== false}
@@ -76,7 +82,5 @@
 		value="{if !empty($FBV_value)}{$FBV_value|date_format:"Y-m-d"|escape}{/if}"
 		id="{$FBV_id|escape}{$uniqId}-altField" />
 	{/if}
-
-	<span>{$FBV_label_content}</span>
 {/if}
 </div>

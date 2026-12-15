@@ -35,14 +35,26 @@
 		}
 	}
 
-	// At the moment we don't really differentiate in the way we use these
-	// elements
-	legend,
+	// Labels of sections and fields. They use the same typography as the
+	// field labels in the Vue.js forms (.pkpFormFieldLabel in the UI Library)
 	label,
 	.section > .label // Prevents it from effecting .label elements in grids
 	{
 		display: block;
-		font-size: 1rem;
+		font-size: @font-sml;
+		line-height: @line-sml;
+		font-weight: @bold;
+	}
+
+	// Titles of a group of fields: a form area, or a section with fields
+	// that have their own labels. They use the same typography as the group
+	// titles in the Vue.js forms (.pkpFormGroup__legend in the UI Library)
+	legend,
+	.section:has(.field_label) > label:not(.description):not(.sub_label):not(.error),
+	.section:has(.field_label) > .label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: @font-base-larger;
 		font-weight: @bold;
 	}
 
@@ -174,9 +186,10 @@
 		background: transparent;
 	}
 
-	// Field descriptions and labels beneath fields
+	// Field descriptions. A .sub_label that is not the label of a field
+	// (.field_label) was written by hand in a template as a hint.
 	.description,
-	.sub_label {
+	.sub_label:not(.field_label) {
 		font-size: @font-sml;
 		line-height: @line-sml;
 		font-weight: @normal;
@@ -188,8 +201,29 @@
 		margin-bottom: 0.5rem;
 	}
 
-	.sub_label {
-		font-style: italic;
+	// Labels of individual fields, shown above the field
+	.field_label {
+		margin-bottom: 0.25rem;
+	}
+
+	// Space between the labelled fields of a section, as between the fields
+	// in the Vue.js forms. Fields in a row (.inline) are left alone.
+	.section > div ~ div:not(.inline):has(.field_label) {
+		margin-top: 1.5rem;
+	}
+
+	// A row of fields (.inline) in which the controls would not line up at
+	// the top: a field has a description, or labelled fields are followed
+	// by a button. Align the controls at the bottom.
+	.section:has(> .inline > .description),
+	.section:has(> .inline .field_label):has(> button) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+
+		> :not(.inline):not(button) {
+			flex: 0 0 100%;
+		}
 	}
 
 	// When a .description element is followed by another .description
@@ -516,8 +550,8 @@ a[id^="publicIdentifiersForm-clearObjectsPubIds-button"] {
 	border: @bg-border;
 	border-top: none;
 	background: @lift;
-	font-size: @font-tiny;
-	line-height: @line-tiny;
+	font-size: @font-sml;
+	line-height: @line-sml;
 	box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 	z-index: 99999;
 	max-height: 20rem;

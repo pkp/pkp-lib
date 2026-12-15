@@ -50,8 +50,8 @@
 		{fbvElement type="text" label="user.familyName" multilingual="true" name="familyName" id="familyName" value=$familyName maxlength="255" inline=true size=$fbvStyles.size.MEDIUM}
 	{/fbvFormSection}
 
-	{fbvFormSection title="user.username" required="true"}
-		{fbvElement type="text" label="user.register.usernameRestriction" id="username" required="true" value=$username size=$fbvStyles.size.MEDIUM inline=true}
+	{fbvFormSection}
+		{fbvElement type="text" label="user.username" description="user.register.usernameRestriction" id="username" required="true" value=$username size=$fbvStyles.size.MEDIUM inline=true}
 		{fbvElement type="button" label="common.suggest" id="suggestUsernameButton" inline=true class="default"}
 	{/fbvFormSection}
 

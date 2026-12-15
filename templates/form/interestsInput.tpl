@@ -33,9 +33,9 @@
 </script>
 
 <div id="{$FBV_id|escape}">
+	{if $FBV_label_content}<span>{$FBV_label_content}</span>{/if}
 	<!-- The container which will be processed by tag-it.js as the interests widget -->
 	<ul class="interests">
 		{if $FBV_interests}{foreach from=$FBV_interests item=interest}<li class="hidden">{$interest|escape}</li>{/foreach}{/if}
 	</ul>
-	{if $FBV_label_content}<span>{$FBV_label_content}</span>{/if}
 </div>

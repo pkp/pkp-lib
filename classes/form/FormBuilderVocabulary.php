@@ -327,6 +327,19 @@ class FormBuilderVocabulary
         // Unset these parameters so they don't get assigned twice
         unset($params['class']);
 
+        // A description of the field, displayed between its label and its control.
+        // It is supported by the text, select and textarea fields, and it is
+        // translated in the same way as the label (see subLabelTranslate).
+        $fieldDescription = null;
+        if (in_array(strtolower($params['type']), ['email', 'search', 'tel', 'text', 'url', 'select', 'textarea'])) {
+            $fieldDescription = $params['description'] ?? null;
+            if (!empty($fieldDescription) && ($params['subLabelTranslate'] ?? true)) {
+                $fieldDescription = __($fieldDescription);
+            }
+            unset($params['description']);
+        }
+        $smarty->assign('FBV_fieldDescription', $fieldDescription);
+
         // Find fields that the form class has marked as required and add the 'required' class to them
         $params = $this->_addClientSideValidation($params);
         $smarty->assign('FBV_validation', $params['validation'] ?? null);

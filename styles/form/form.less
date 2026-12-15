@@ -206,6 +206,21 @@
 		margin-bottom: 0.25rem;
 	}
 
+	// The description of a field uses the width of the section, also when
+	// the field itself is narrower. Not in a row of fields (.inline), where
+	// it would run into the next field.
+	.section > .pkp_helpers_quarter:not(.inline) > .description {
+		width: 400%;
+	}
+
+	.section > .pkp_helpers_half:not(.inline) > .description {
+		width: 200%;
+	}
+
+	.section > .pkp_helpers_threeQuarter:not(.inline) > .description {
+		width: 133.33%;
+	}
+
 	// Space between the labelled fields of a section, as between the fields
 	// in the Vue.js forms. Fields in a row (.inline) are left alone.
 	.section > div ~ div:not(.inline):has(.field_label) {

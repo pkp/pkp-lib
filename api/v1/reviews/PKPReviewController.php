@@ -43,6 +43,7 @@ use PKP\db\DAORegistry;
 use PKP\file\TemporaryFileManager;
 use PKP\log\EmailLogEntry;
 use PKP\log\event\PKPSubmissionEventLogEntry;
+use PKP\log\event\SubmissionGenericFieldChange;
 use PKP\log\SubmissionEmailLogEventType;
 use PKP\mail\EmailData;
 use PKP\reviewForm\ReviewFormElement;
@@ -899,16 +900,16 @@ class PKPReviewController extends PKPBaseController
             'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
             'dateLogged' => Core::getCurrentDate(),
             'data' => json_encode([
-                'changes' => [
-                    [
-                        'labelKey' => 'submission.event.field.authorResponse',
-                        'new' => $reviewResponse->authorResponse,
-                    ],
-                    [
-                        'labelKey' => 'submission.event.field.associatedAuthors',
-                        'new' => $this->authorNames($reviewResponse),
-                        'type' => 'list',
-                    ],
+                SubmissionGenericFieldChange::CHANGES_KEY => [
+                    new SubmissionGenericFieldChange(
+                        labelKey: 'submission.event.field.authorResponse',
+                        new: $reviewResponse->authorResponse,
+                    ),
+                    new SubmissionGenericFieldChange(
+                        labelKey: 'submission.event.field.associatedAuthors',
+                        type: SubmissionGenericFieldChange::TYPE_LIST,
+                        new: $this->authorNames($reviewResponse),
+                    ),
                 ],
             ]),
         ]));
@@ -1005,19 +1006,19 @@ class PKPReviewController extends PKPBaseController
         $changes = [];
 
         if ($oldText != $newText) {
-            $changes[] = [
-                'labelKey' => 'submission.event.field.authorResponse',
-                'old' => $oldText,
-                'new' => $newText,
-            ];
+            $changes[] = new SubmissionGenericFieldChange(
+                labelKey: 'submission.event.field.authorResponse',
+                old: $oldText,
+                new: $newText,
+            );
         }
         if ($oldNames != $newNames) {
-            $changes[] = [
-                'labelKey' => 'submission.event.field.associatedAuthors',
-                'type' => 'list',
-                'old' => $oldNames,
-                'new' => $newNames,
-            ];
+            $changes[] = new SubmissionGenericFieldChange(
+                labelKey: 'submission.event.field.associatedAuthors',
+                type: SubmissionGenericFieldChange::TYPE_LIST,
+                old: $oldNames,
+                new: $newNames,
+            );
         }
 
         if ($changes) {
@@ -1034,7 +1035,7 @@ class PKPReviewController extends PKPBaseController
                 'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
                 'dateLogged' => Core::getCurrentDate(),
                 'editorName' => $user->getFullName(),
-                'data' => json_encode(['changes' => $changes]),
+                'data' => json_encode([SubmissionGenericFieldChange::CHANGES_KEY => $changes]),
             ]));
         }
 
@@ -1172,7 +1173,6 @@ class PKPReviewController extends PKPBaseController
 
         $response = AuthorResponse::withReviewRoundIds([$reviewRoundId])->find($responseId);
 
-
         if (!$response) {
             return response()->json(
                 ['error' => __('api.404.resourceNotFound')],
@@ -1190,22 +1190,20 @@ class PKPReviewController extends PKPBaseController
 
         $user = $this->getRequest()->getUser();
 
-        if ($response) {
-            Repo::eventLog()->add(Repo::eventLog()->newDataObject([
-                'assocType' => Application::ASSOC_TYPE_SUBMISSION,
-                'assocId' => $submission->getId(),
-                'authorResponseId' => $responseId,
-                'reviewRoundNumber' => $reviewRound->getRound(),
-                'reviewRoundId' => $reviewRound->getId(),
-                'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_DELETED,
-                'message' => 'submission.event.review.authorResponse.deleted',
-                'isTranslated' => false,
-                'userId' => Validation::loggedInAs() ?? $user->getId(),
-                'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
-                'dateLogged' => Core::getCurrentDate(),
-                'editorName' => $user->getFullName(),
-            ]));
-        }
+        Repo::eventLog()->add(Repo::eventLog()->newDataObject([
+            'assocType' => Application::ASSOC_TYPE_SUBMISSION,
+            'assocId' => $submission->getId(),
+            'authorResponseId' => $responseId,
+            'reviewRoundNumber' => $reviewRound->getRound(),
+            'reviewRoundId' => $reviewRound->getId(),
+            'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_DELETED,
+            'message' => 'submission.event.review.authorResponse.deleted',
+            'isTranslated' => false,
+            'userId' => Validation::loggedInAs() ?? $user->getId(),
+            'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
+            'dateLogged' => Core::getCurrentDate(),
+            'editorName' => $user->getFullName(),
+        ]));
 
         return response()->json([], Response::HTTP_OK);
     }

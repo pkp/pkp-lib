@@ -281,10 +281,10 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     }
 
     /** Picks the class that loads and renders an entry's data. */
-    protected function genericReviewEventData(EventLogEntry $entry): SubmissionReviewGenericEventLogFormatter
+    protected function genericReviewEventData(EventLogEntry $entry): SubmissionGenericFieldChangedEventLogFormatter
     {
         $class = match ($entry->getEventType()) {
-            default => SubmissionReviewGenericEventLogFormatter::class,
+            default => SubmissionGenericFieldChangedEventLogFormatter::class,
             // If an event requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter class can be used.
             // Example:PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => RecommendationModified::class,
             // The above would load a RecommendationModified class that would fetch the data and return from a `preRenderActions` method.

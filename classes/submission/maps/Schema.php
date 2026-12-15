@@ -749,9 +749,9 @@ class Schema extends \PKP\core\maps\Schema
 
         $roles = $stages[$stageId]['currentUserAssignedRoles'];
 
-        // only managers, sub-editors, or site admins at THIS stage can see
+        // managers, sub-editors, site admins and assistants at THIS stage can see
         // the declined/cancelled assignments for that stage
-        if (array_intersect($roles, [Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_SITE_ADMIN])) {
+        if (array_intersect($roles, [Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_ASSISTANT])) {
             return true;
         }
 

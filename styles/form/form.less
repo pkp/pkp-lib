@@ -37,21 +37,19 @@
 
 	// At the moment we don't really differentiate in the way we use these
 	// elements
-	// Labels use the same font size as the field labels in the Vue.js forms
+	legend,
 	label,
 	.section > .label // Prevents it from effecting .label elements in grids
 	{
 		display: block;
-		font-size: @font-sml;
+		font-size: 1rem;
 		font-weight: @bold;
 	}
 
 	// Titles of form areas use the same font size as the group titles in
 	// the Vue.js forms
 	legend {
-		display: block;
 		font-size: @font-base-larger;
-		font-weight: @bold;
 	}
 
 	// error

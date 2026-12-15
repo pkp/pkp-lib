@@ -35,16 +35,19 @@
 	{/fbvFormSection}
 
 	{if !$disableUserNameSection}
-		{fbvFormSection}
-			{if !$userId}
-				{fbvElement type="text" label="user.username" description="user.register.usernameRestriction" id="username" required="true" value=$username maxlength="32" inline=true size=$fbvStyles.size.MEDIUM}
+		{if !$userId}
+			{fbvFormSection label="user.username" for="username" required="true"}
+				<div class="description" id="usernameDescription">{translate key="user.register.usernameRestriction"}</div>
+				{fbvElement type="text" id="username" required="true" value=$username maxlength="32" inline=true size=$fbvStyles.size.MEDIUM aria-describedby="usernameDescription"}
 				{fbvElement type="button" label="common.suggest" id="suggestUsernameButton" inline=true class="default"}
-			{else}
+			{/fbvFormSection}
+		{else}
+			{fbvFormSection}
 				{fbvFormSection title="user.username" suppressId="true"}
 					{$username|escape}
 				{/fbvFormSection}
-			{/if}
-		{/fbvFormSection}
+			{/fbvFormSection}
+		{/if}
 	{/if}
 
 	{if !$disableEmailSection}

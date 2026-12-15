@@ -20,4 +20,5 @@
 	{/if}
 	{if $FBV_translate}{html_options_translate options=$FBV_from selected=$FBV_selected}{else}{html_options options=$FBV_from selected=$FBV_selected}{/if}
 </select>
+{if $FBV_error}<label class="error" for="{$FBV_id|escape}">{$FBV_error|escape}</label>{/if}
 </div>

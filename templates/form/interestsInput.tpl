@@ -38,4 +38,5 @@
 	<ul class="interests">
 		{if $FBV_interests}{foreach from=$FBV_interests item=interest}<li class="hidden">{$interest|escape}</li>{/foreach}{/if}
 	</ul>
+	{if $FBV_error}<label class="error" for="{$FBV_id|escape}">{$FBV_error|escape}</label>{/if}
 </div>

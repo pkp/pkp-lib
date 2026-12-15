@@ -227,18 +227,16 @@
 		margin-top: 1.5rem;
 	}
 
-	// A row of fields (.inline) in which the controls would not line up at
-	// the top: a field has a description, or labelled fields are followed
-	// by a button. Align the controls at the bottom.
-	.section:has(> .inline > .description),
-	.section:has(> .inline .field_label):has(> button) {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
+	// A button after labelled fields in a row (.inline): keep it level with
+	// the controls, which are under the one line of their labels
+	.section:has(> .inline .field_label) > button {
+		margin-top: 1.75rem;
+	}
 
-		> :not(.inline):not(button) {
-			flex: 0 0 100%;
-		}
+	// The description of a section under the label of the section
+	.section > label:not(.description) + .description,
+	.section > .label + .description {
+		margin-top: 0.25rem;
 	}
 
 	// When a .description element is followed by another .description

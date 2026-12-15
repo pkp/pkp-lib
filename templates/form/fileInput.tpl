@@ -16,4 +16,5 @@
 		<input type="button" value="{translate key='navigation.browse'}..." class="button pkp_form_fakeButton"{if $FBV_disabled} disabled="disabled"{/if}/>
 	</div>
 </div>
+{if $FBV_error}<label class="error" for="{$FBV_id|escape}">{$FBV_error|escape}</label>{/if}
 {if $FBV_submit}<input type="submit" name="{$FBV_submit}" value="{translate key="common.upload"}" class="button pkp_form_uploadFile"{if $FBV_disabled} disabled="disabled"{/if} />{/if}

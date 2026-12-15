@@ -56,6 +56,7 @@
 			{/if}{/foreach}
 		</div>
 	</span>
+	{if $FBV_error}<label class="error" for="{$FBV_id|escape}-{$formLocale|escape}{$uniqId}">{$FBV_error|escape}</label>{/if}
 {else}
 	{* This is not a multilingual control or there is only one locale available *}
 	<span>{$FBV_label_content}</span>
@@ -82,5 +83,6 @@
 		value="{if !empty($FBV_value)}{$FBV_value|date_format:"Y-m-d"|escape}{/if}"
 		id="{$FBV_id|escape}{$uniqId}-altField" />
 	{/if}
+	{if $FBV_error}<label class="error" for="{$FBV_id|escape}{$uniqId}">{$FBV_error|escape}</label>{/if}
 {/if}
 </div>

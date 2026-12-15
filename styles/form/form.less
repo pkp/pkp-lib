@@ -246,6 +246,14 @@
 			padding-inline-end: 2.5rem;
 		}
 
+		// The placeholder names the language of the field, so it has to be
+		// as readable as the other secondary text
+		input::placeholder,
+		textarea::placeholder {
+			color: @text-light;
+			opacity: 1;
+		}
+
 		// Localization globe icon within TinyMce
 		&:after {
 			.fa();

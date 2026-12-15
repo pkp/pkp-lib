@@ -34,10 +34,22 @@ class BodyTextResource extends JsonResource
             ? Repo::submissionFile()->getSchemaMap($submission, [])->map($this->submissionFile)
             : [];
         $hasContent = (bool) $this->bodyTextContent;
+        $contextId = $submission->getData('contextId');
+        $availableStyles = Repo::bodyText()->getCitationStyles($contextId);
+
+        $savedStyleLabel = null;
+        if ($hasContent) {
+            $savedStyleId = $this->localizedContent->citationStyle ?? null;
+            $availableStyleIds = array_column($availableStyles, 'id');
+            if (is_string($savedStyleId) && !in_array($savedStyleId, $availableStyleIds, true)) {
+                $savedStyleLabel = Repo::bodyText()->getSavedCitationStyleLabel($savedStyleId, $contextId);
+            }
+        }
 
         return [
             ...$fileMetadata,
-            'citationStyles' => Repo::bodyText()->getCitationStyles($submission->getData('contextId')),
+            'citationStyles' => $availableStyles,
+            'savedCitationStyleLabel' => $this->whenNotNull($savedStyleLabel),
             'contentLocales' => $this->when($hasContent, fn () => $this->contentLocaleNames()),
             'bodyTextContent' => $this->when($hasContent, fn () => $this->editorContent),
             'loadingContentError' => $this->when((bool) $this->loadingContentError, $this->loadingContentError),

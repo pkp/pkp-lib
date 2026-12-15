@@ -97,6 +97,20 @@ class BodyTextTest extends PKPTestCase
         self::assertSame([['id' => 'ieee', 'label' => 'IEEE']], (new Repository())->getCitationStyles(1));
     }
 
+    public function testDisabledPluginLabelsSavedStylesWithoutOfferingThem(): void
+    {
+        $plugin = Mockery::mock(GenericPlugin::class);
+        $plugin->shouldReceive('getEnabled')->with(1)->andReturn(false);
+        $plugin->shouldReceive('getCitationStyles')->andReturn([['id' => 'vancouver', 'title' => 'Localized Vancouver']]);
+        $plugins = ['generic' => ['citationstylelanguageplugin' => $plugin]];
+        Registry::set('plugins', $plugins);
+
+        $repository = new Repository();
+        self::assertSame(['ieee'], $repository->getCitationStyleIds(1));
+        self::assertSame('Localized Vancouver', $repository->getSavedCitationStyleLabel('nlm-citation-sequence', 1));
+        self::assertNull($repository->getSavedCitationStyleLabel('unknown', 1));
+    }
+
     public static function fileReadScenarios(): array
     {
         return [

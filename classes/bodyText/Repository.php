@@ -77,6 +77,30 @@ class Repository
         return array_column($this->getCitationStyles($contextId), 'id');
     }
 
+    /**
+     * Get a saved citation style's name from CSL plugin. This is needed, for example, when
+     * editor saves `apa` ID but the journal manager later disables this citations style or the plugin.
+     * While the plugin is installed, the UI can still show “APA” as a disabled option.
+     *
+     * @param string $styleId Style ID stored in the body text, e.g. `nlm-citation-sequence` for Vancouver.
+     *
+     * @return string|null Localized label, or null if the plugin is unavailable or the style is unknown.
+     */
+    public function getSavedCitationStyleLabel(string $styleId, int $contextId): ?string
+    {
+        $plugin = PluginRegistry::getPlugin('generic', 'citationstylelanguageplugin');
+        if (!$plugin && is_dir(app()->basePath('plugins/generic/citationStyleLanguage'))) {
+            $plugin = PluginRegistry::loadPlugin('generic', 'citationStyleLanguage', $contextId);
+        }
+
+        foreach ($plugin?->getCitationStyles() ?? [] as $style) {
+            if ($this->mapPluginCitationStyleId($style['id']) === $styleId) {
+                return $style['title'];
+            }
+        }
+        return null;
+    }
+
     public function mapPluginCitationStyleId(string $id): string
     {
         return BodyText::CITATION_STYLE_ID_MAP[$id] ?? $id;

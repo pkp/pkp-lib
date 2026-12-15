@@ -14,12 +14,22 @@
 
 namespace PKP\tests\classes\bodyText;
 
+use APP\core\Application;
+use APP\core\Request;
 use APP\publication\Publication;
+use APP\publication\Repository as PublicationRepository;
+use APP\submission\Repository as SubmissionRepository;
+use APP\submission\Submission;
 use APP\submissionFile\Repository as SubmissionFileRepository;
+use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
+use Illuminate\Pipeline\Pipeline;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\LazyCollection;
 use Mockery;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PKP\API\v1\bodyText\formRequests\SaveBodyText;
 use PKP\bodyText\BodyText;
 use PKP\bodyText\Repository;
 use PKP\core\Registry;
@@ -41,12 +51,12 @@ class BodyTextTest extends PKPTestCase
 
     protected function getMockedContainerKeys(): array
     {
-        return [Repository::class, SubmissionFileRepository::class];
+        return [Repository::class, SubmissionFileRepository::class, PublicationRepository::class, SubmissionRepository::class];
     }
 
     protected function getMockedRegistryKeys(): array
     {
-        return [...parent::getMockedRegistryKeys(), 'plugins'];
+        return [...parent::getMockedRegistryKeys(), 'plugins', 'request'];
     }
 
     public static function citationStyleOrders(): array
@@ -131,8 +141,7 @@ class BodyTextTest extends PKPTestCase
         self::assertSame($unreadable ? null : $json, $model->bodyTextContent);
         self::assertSame($error, $model->loadingContentError);
         if (!$unreadable) {
-            $model->replaceTranslation('fr_CA', (object) ['type' => 'doc']);
-            self::assertSame(['en', 'fr_CA'], $model->locales);
+            self::assertSame(['en'], $model->locales);
         }
     }
 
@@ -173,18 +182,27 @@ class BodyTextTest extends PKPTestCase
         self::assertSame($json, $content->bodyTextContent);
     }
 
-    public function testReplacingATranslationPreservesOtherDocumentsAndMetadata(): void
+    public function testJsonSaveKeepsEditorAttributesAndContent(): void
     {
-        $content = new BodyText(['publication' => $this->publication()]);
-        $content->bodyTextContent = '{"doc":{"fr_CA":{"type":"doc"}},"metadata":{},"citationStyle":"apa"}';
-        $content->replaceTranslation('en', (object) ['type' => 'doc', 'content' => []]);
-        self::assertJsonStringEqualsJsonString(
-            '{"doc":{"fr_CA":{"type":"doc"},"en":{"type":"doc","content":[]}},"metadata":{},"citationStyle":"apa"}',
-            $content->bodyTextContent
-        );
-        $content->replaceTranslation('en', (object) ['type' => 'doc'], 'ieee');
-        $content->contentLocale = 'fr_CA';
-        self::assertJsonStringEqualsJsonString('{"doc":{"type":"doc"},"metadata":{},"citationStyle":"ieee"}', $content->editorContent);
+        $json = '{"doc":{"type":"doc","attrs":{},"content":[{"type":"paragraph","content":[{"type":"text","text":"Hello "}]},{"type":"paragraph","content":[]}]}}';
+        $context = Application::getContextDAO()->newDataObject();
+        $context->setData('supportedSubmissionLocales', ['en']);
+        $pkpRequest = $this->createStub(Request::class);
+        $pkpRequest->method('getContext')->willReturn($context);
+        Registry::set('request', $pkpRequest);
+        $request = SaveBodyText::create('/?contentLocale=en', 'PUT', server: ['CONTENT_TYPE' => 'application/json'], content: $json);
+        $data = app(Pipeline::class)->send($request)
+            ->through([TrimStrings::class, ConvertEmptyStringsToNull::class])
+            ->then(fn ($request) => app('validator')->make($request->validationData(), $request->rules())->validated());
+        self::assertSame('en', $data['contentLocale']);
+        self::assertSame($json, json_encode(['doc' => $data['doc']], JSON_THROW_ON_ERROR));
+    }
+
+    public function testSaveRequiresAQueryLocale(): void
+    {
+        $request = SaveBodyText::create('/', 'PUT', server: ['CONTENT_TYPE' => 'application/json'], content: '{"doc":{"type":"doc"},"contentLocale":"en"}');
+        $validator = app('validator')->make($request->validationData(), $request->rules());
+        self::assertSame(['contentLocale'], $validator->errors()->keys());
     }
 
     public function testUnreadableContentIsNotTreatedAsANewDocument(): void
@@ -192,17 +210,49 @@ class BodyTextTest extends PKPTestCase
         $file = new BodyText(['publication' => $this->publication()]);
         $file->bodyTextContent = null;
         $this->expectException(\JsonException::class);
-        $file->replaceTranslation('en', (object) ['type' => 'doc']);
+        $file->getAttribute('localizedContent');
     }
 
-    public function testFirstTranslationLeavesUnselectedCitationStyleUnset(): void
+    public static function translationSaves(): array
     {
-        $bodyText = new BodyText(['publication' => $this->publication()]);
-        self::assertSame([], $bodyText->locales);
-        $bodyText->replaceTranslation('fr_CA', (object) ['type' => 'doc']);
-        self::assertSame(['fr_CA'], $bodyText->locales);
-        self::assertTrue($bodyText->hasTranslation('fr_CA'));
-        self::assertJsonStringEqualsJsonString('{"doc":{"fr_CA":{"type":"doc"}}}', $bodyText->bodyTextContent);
+        $stored = '{"doc":{"en":{"type":"doc"},"fr_CA":{"type":"doc"}},"metadata":{},"citationStyle":"apa"}';
+        return [
+            'first translation without style' => ['{"doc":{}}', [], '{"doc":{"fr_CA":{"type":"doc","content":[]}}}'],
+            'keep existing style' => [$stored, [], '{"doc":{"en":{"type":"doc"},"fr_CA":{"type":"doc","content":[]}},"metadata":{},"citationStyle":"apa"}'],
+            'change shared style' => [$stored, ['citationStyle' => 'ieee'], '{"doc":{"en":{"type":"doc"},"fr_CA":{"type":"doc","content":[]}},"metadata":{},"citationStyle":"ieee"}'],
+        ];
+    }
+
+    #[DataProvider('translationSaves')]
+    public function testSaveMergesSelectedTranslation(string $stored, array $options, string $expected): void
+    {
+        $publication = $this->publication();
+        $publication->setId(42);
+        $publication->setData('submissionId', 1);
+        $publications = $this->createStub(PublicationRepository::class);
+        $publications->method('get')->willReturn($publication);
+        app()->instance(PublicationRepository::class, $publications);
+        $submissions = $this->createStub(SubmissionRepository::class);
+        $submissions->method('get')->willReturn(new Submission());
+        app()->instance(SubmissionRepository::class, $submissions);
+
+        $file = new SubmissionFile();
+        $files = $this->createStub(SubmissionFileRepository::class);
+        $files->method('getSubmissionFileContent')->willReturn($stored);
+        app()->instance(SubmissionFileRepository::class, $files);
+        $repository = $this->getMockBuilder(Repository::class)->onlyMethods(['getSubmissionFiles', 'updateBodyTextFile'])->getMock();
+        app()->instance(Repository::class, $repository);
+        $repository->method('getSubmissionFiles')->willReturn(new LazyCollection([$file]));
+        $repository->expects($this->once())->method('updateBodyTextFile')->with($file, $expected, $this->isInstanceOf(Submission::class));
+
+        $database = DB::getFacadeRoot();
+        try {
+            DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($save) => $save());
+            DB::shouldReceive('table->where->lockForUpdate->firstOrFail')->once();
+            $repository->setBodyText(['contentLocale' => 'fr_CA', 'doc' => (object) ['type' => 'doc', 'content' => []], ...$options], 42);
+        } finally {
+            DB::swap($database);
+        }
     }
 
     public function testEloquentSaveCannotWriteToATable(): void

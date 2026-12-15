@@ -16,37 +16,62 @@ namespace PKP\API\v1\bodyText\formRequests;
 
 use APP\core\Application;
 use APP\facades\Repo;
-use Illuminate\Validation\Validator;
+use Closure;
 
 class SaveBodyText extends BodyTextRequest
 {
-    public function rules(): array
-    {
-        return [...parent::rules(), 'bodyText' => ['required', 'string']];
-    }
+    protected bool $requiresContentLocale = true;
 
     /**
-     * @return array{bodyText: string, contentLocale: string, citationStyle?: string}
-     * report errors after BodyText validation, including the document structure and citation style.
-     * TODO - validate the SciFlow document structure and content according to ProseMirror schema.
+     * Read the editor document from the raw JSON so spaces in text nodes and
+     * empty objects like `"attrs": {}` survive the trip through validation.
+     *
+     * The validated data would then have the following shape
+     * $data = [
+     *   'contentLocale' => 'fr_CA',
+     *   'citationStyle' => 'apa',
+     *   'doc' => (object) [
+     *     'type' => 'doc',
+     *     'attrs' => (object) [],
+     *     'content' => [],
+     *   ],
+     * ];
      */
-    public function after(): array
+    public function validationData(): array
     {
-        return [function (Validator $validator) {
-            if ($validator->errors()->has('bodyText')) {
-                return;
-            }
-            $input = json_decode($this->input('bodyText'));
-            $doc = $input->doc ?? $input;
-            if (($doc->type ?? null) !== 'doc' || (isset($doc->content) && !is_array($doc->content))) {
-                $validator->errors()->add('bodyText', __('api.400.invalidValue', ['param' => 'bodyText']));
-            }
-            if (isset($input->citationStyle)) {
-                $context = Application::get()->getRequest()->getContext();
-                if (!in_array($input->citationStyle, Repo::bodyText()->getCitationStyleIds($context->getId()), true)) {
-                    $validator->errors()->add('citationStyle', __('api.400.invalidValue', ['param' => 'citationStyle']));
-                }
-            }
-        }];
+        $data = parent::validationData();
+        $data['contentLocale'] = $this->query('contentLocale');
+        $body = $this->isJson() ? json_decode($this->getContent()) : null;
+        $data['doc'] = $body->doc ?? null;
+        return $data;
+    }
+
+    public function rules(): array
+    {
+        return [
+            ...parent::rules(),
+            // TODO - validate the SciFlow document structure and content according to ProseMirror schema
+            'doc' => [
+                'bail',
+                'required',
+                function (string $attribute, mixed $doc, Closure $fail) {
+                    if (($doc->type ?? null) !== 'doc' || (property_exists($doc, 'content') && !is_array($doc->content))) {
+                        $fail(__('api.400.invalidValue', ['param' => $attribute]));
+                    }
+                },
+            ],
+            'citationStyle' => [
+                'bail',
+                'sometimes',
+                'required',
+                'string',
+                function (string $attribute, string $style, Closure $fail) {
+                    $context = Application::get()->getRequest()->getContext();
+                    if (!in_array($style, Repo::bodyText()->getCitationStyleIds($context->getId()), true)) {
+                        $fail(__('api.400.invalidValue', ['param' => $attribute]));
+                    }
+                },
+            ],
+        ];
     }
 }

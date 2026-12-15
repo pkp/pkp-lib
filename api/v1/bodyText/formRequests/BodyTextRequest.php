@@ -22,11 +22,17 @@ use PKP\bodyText\BodyText;
 
 class BodyTextRequest extends FormRequest
 {
+    protected bool $requiresContentLocale = false;
+
     public function rules(): array
     {
         return [
             'contentLocale' => [
-                'bail', 'sometimes', 'required', 'string', 'max:28',
+                'bail',
+                ...($this->requiresContentLocale ? [] : ['sometimes']),
+                'required',
+                'string',
+                'max:28',
                 function (string $attribute, string $locale, Closure $fail) {
                     $context = Application::get()->getRequest()->getContext();
                     if (in_array($locale, $context->getSupportedSubmissionLocales(), true)) {

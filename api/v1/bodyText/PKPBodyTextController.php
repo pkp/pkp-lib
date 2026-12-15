@@ -163,13 +163,8 @@ class PKPBodyTextController extends PKPBaseController
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
         $data = $illuminateRequest->validated();
-        $locale = $data['contentLocale'] ?? null;
-        $bodyTextFile = Repo::bodyText()->setBodyText(
-            $data['bodyText'],
-            $publication->getId(),
-            $locale,
-        );
-        $bodyTextFile->contentLocale = $locale;
+        $bodyTextFile = Repo::bodyText()->setBodyText($data, $publication->getId());
+        $bodyTextFile->contentLocale = $data['contentLocale'];
 
         return response()->json(
             new BodyTextResource($bodyTextFile, data: ['submission' => $submission]),

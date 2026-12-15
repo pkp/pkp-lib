@@ -141,16 +141,6 @@ class BodyText extends Model
         return isset($this->localizedContent->doc->{$locale});
     }
 
-    public function replaceTranslation(string $locale, stdClass $document, ?string $citationStyle = null): void
-    {
-        $stored = $this->localizedContent;
-        $stored->doc->{$locale} = $document;
-        if ($citationStyle !== null) {
-            $stored->citationStyle = $citationStyle;
-        }
-        $this->bodyTextContent = json_encode($stored, JSON_THROW_ON_ERROR);
-    }
-
     protected function newBaseQueryBuilder()
     {
         throw new LogicException('Body text is stored in a submission file, not a database table.');

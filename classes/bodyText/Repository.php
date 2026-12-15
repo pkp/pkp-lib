@@ -34,6 +34,7 @@ use PKP\submission\Genre;
 use PKP\submission\Representation;
 use PKP\submissionFile\SubmissionFile;
 use PKP\user\User;
+use stdClass;
 
 class Repository
 {
@@ -117,19 +118,22 @@ class Repository
 
     /**
      * Create or update the body text file for a publication
+     *
+     * @param array{doc: stdClass, contentLocale: string, citationStyle?: string} $data
      */
-    public function setBodyText(string $bodyText, int $publicationId, ?string $contentLocale = null): BodyText
+    public function setBodyText(array $data, int $publicationId): BodyText
     {
-        $input = json_decode($bodyText, flags: JSON_THROW_ON_ERROR);
-        $doc = $input->doc ?? $input;
-        $style = $input->citationStyle ?? null;
-
-        return DB::transaction(function () use ($publicationId, $contentLocale, $doc, $style) {
+        return DB::transaction(function () use ($publicationId, $data) {
             // Also serialize the first save, before a submission file exists to lock.
             DB::table('publications')->where('publication_id', $publicationId)->lockForUpdate()->firstOrFail();
             $publication = Repo::publication()->get($publicationId);
             $file = new BodyText(['publication' => $publication]);
-            $file->replaceTranslation($contentLocale ?? $file->primaryLocale, $doc, $style);
+            $localizedContent = $file->localizedContent;
+            $localizedContent->doc->{$data['contentLocale']} = $data['doc'];
+            if (isset($data['citationStyle'])) {
+                $localizedContent->citationStyle = $data['citationStyle'];
+            }
+            $file->bodyTextContent = json_encode($localizedContent, JSON_THROW_ON_ERROR);
 
             $submission = Repo::submission()->get($publication->getData('submissionId'));
             if ($file->submissionFile) {

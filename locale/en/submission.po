@@ -1275,6 +1275,9 @@ msgstr "There are no files for you to revise at this time."
 msgid "submission.reviewerSuggestions"
 msgstr "Reviewer Suggestions"
 
+msgid "submission.reviewerSuggestions.list"
+msgstr "List of Reviewer Suggestions"
+
 msgid "editor.submission.roundStatus.revisionsRequested"
 msgstr "Revisions have been requested."
 

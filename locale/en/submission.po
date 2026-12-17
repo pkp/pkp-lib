@@ -4116,7 +4116,7 @@ msgid "submission.reviewRound.authorResponse.delete.title.publiclyVisible"
 msgstr "Delete this public response?"
 
 msgid "submission.reviewRound.authorResponse.delete.message.publiclyVisible"
-msgstr "This will delete the response and remove it from the article page. It will also clear the request, so the editor will need to request a response again. This action cannot be undone."
+msgstr "This will delete the response, and it will not appear on the article page. It will also clear the request, so the editor will need to request a response again. This action cannot be undone."
 
 msgid "submission.reviewRound.authorResponse.delete.button"
 msgstr "Delete response"

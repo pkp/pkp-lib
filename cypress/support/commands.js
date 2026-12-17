@@ -149,7 +149,7 @@ Cypress.Commands.add('install', function() {
 	// Complete the installation; the installer downloads and imports the ROR dataset synchronously
 	Cypress.config('pageLoadTimeout', 720000);
 	cy.get('button[id^=submitFormButton-]').click();
-	cy.get('p:contains("has completed successfully.")');
+	cy.get('p:contains("has completed successfully.")', {timeout: Cypress.config('pageLoadTimeout')});
 });
 
 Cypress.Commands.add('login', (username, password, context) => {
@@ -1064,4 +1064,3 @@ Cypress.Commands.add('toggleSubCategories', (hierarchy) => {
 			.click();
 	});
 });
-

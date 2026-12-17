@@ -112,7 +112,7 @@ msgid "installer.form.usernameRequired"
 msgstr "管理者アカウントのユーザ名は必須です。"
 
 msgid "installer.form.timeZoneRequired"
-msgstr ""
+msgstr "タイムゾーンを選択してください。"
 
 msgid "installer.installationWrongPhp"
 msgstr ""
@@ -155,10 +155,12 @@ msgstr ""
 "UNSUPPORTED を参照してください。"
 
 msgid "installer.timezoneInstructions"
-msgstr ""
+msgstr "このシステムで使用するタイムゾーン。"
 
 msgid "installer.additionalLocalesInstructions"
 msgstr ""
+"このシステムでサポートする追加の言語を選択してください。追加の言語は、サイト管理画面からいつでもインストールできます。<br>* = "
+"完全に翻訳されていない言語を示します（用語の90%以上が翻訳済み）"
 
 msgid "installer.locale"
 msgstr "言語"
@@ -221,10 +223,44 @@ msgstr ""
 "統計情報およびセキュリティ警告のみを目的とした一意のサイト ID と OAI ベース "
 "URL をPKP に提供してください。"
 
+msgid "installer.miscSettings"
+msgstr "その他の設定"
+
 msgid "installer.unsupportedPhpError"
 msgstr ""
 "ご使用のサーバーの PHP バージョンは、このソフトウェアではサポートされていませ"
 "ん。 インストール要件については、docs/README を参照してください。"
+
+msgid "installer.appKey.keyVariable.missing.instruction"
+msgstr ""
+"`general` セクションの下に `app_key` という名前の設定変数を手動で追加するか、コマンド `php "
+"lib/pkp/tools/appKey.php configure` を実行して CLI から設定してください。"
+
+msgid "installer.appKey.keyVariable.missing.error"
+msgstr "`general` セクションに `app_key` という名前の設定変数が定義されていません。"
+
+msgid "installer.appKey.keyVariable.alreadyExist.notice"
+msgstr "`general` セクションに `app_key` という名前の設定変数は既に定義されています。"
+
+msgid "installer.appKey.keyVariable.configFile.read.error"
+msgstr "設定ファイルを読み取れないか、想定されたパスにファイルが存在しません。"
+
+msgid "installer.appKey.keyVariable.configFile.parse.error"
+msgstr "設定ファイルを解析できません。"
+
+msgid "installer.appKey.keyVariable.configFile.write.error"
+msgstr "設定ファイルにアプリキー変数を書き込めません。"
+
+msgid "installer.appKey.validate.error"
+msgstr "サポートされていない暗号化方式か、キーの長さが正しくありません。サポートされる暗号化方式: {$ciphers}。"
+
+msgid "installer.appKey.write.error"
+msgstr "設定ファイルにアプリキーを書き込めません。"
+
+msgid "installer.appKey.set.value"
+msgstr ""
+"`config.inc.php` ファイルの `general` セクションの `app_key` の値を {$key} "
+"に設定してください。"
 
 #~ msgid "installer.clientCharsetInstructions"
 #~ msgstr "ブラウザとデータを送受信する際に使用するエンコーディング。"

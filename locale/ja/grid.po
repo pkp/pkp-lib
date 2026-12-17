@@ -569,6 +569,9 @@ msgstr "ユーザー詳細"
 msgid "grid.user.userRoles"
 msgstr "ユーザー役割"
 
+msgid "grid.user.userRoles.masthead"
+msgstr "マストヘッドに表示"
+
 msgid "grid.user.userNoRoles"
 msgstr "このユーザーには役割がありません。"
 
@@ -716,6 +719,18 @@ msgstr "リストで表示"
 
 msgid "grid.action.editContributor"
 msgstr "寄稿者を編集"
+
+msgid "grid.user.remove"
+msgstr "ユーザーを削除"
+
+msgid "grid.user.logInAs"
+msgstr "このユーザーとしてログイン"
+
+msgid "grid.user.enableReasonDescription"
+msgstr "ユーザーが有効化されると、サイトへのアクセスが回復し、必要に応じて役割に招待できるようになります。"
+
+msgid "grid.user.disableReasonDescription"
+msgstr "ユーザーが無効化されると、再度有効化されるまで、そのユーザーをどの役割にも追加できなくなることにご注意ください。"
 
 msgid "grid.action.deleteReviewerSuggestion.confirmationMessage"
 msgstr "この候補を削除してもよろしいですか。この操作は取り消せません。"

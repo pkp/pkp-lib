@@ -19,6 +19,7 @@ namespace PKP\controllers\grid\eventLog;
 use APP\core\Application;
 use APP\facades\Repo;
 use APP\submission\Submission;
+use Exception;
 use PKP\controllers\grid\DateGridCellProvider;
 use PKP\controllers\grid\GridColumn;
 use PKP\controllers\grid\GridHandler;
@@ -56,7 +57,7 @@ class SubmissionEventLogGridHandler extends GridHandler
         parent::__construct();
         $this->addRoleAssignment(
             [Role::ROLE_ID_MANAGER, Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_SUB_EDITOR],
-            ['fetchGrid', 'fetchRow', 'viewEmail']
+            ['fetchGrid', 'fetchRow', 'viewEmail', 'viewGenericSubmissionChange']
         );
     }
 
@@ -232,9 +233,41 @@ class SubmissionEventLogGridHandler extends GridHandler
     }
 
     /**
+     * Get the changes recorded by a generic submission log entry.
+     */
+    public function viewGenericSubmissionChange(array $args, PKPRequest $request): JSONMessage
+    {
+        $submissionId = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION)->getId();
+        $logId = (int) ($args['logEntryId'] ?? 0);
+        $log = $logId ? Repo::eventLog()->get($logId) : null;
+
+        if (!$log || $log->getAssocType() !== Application::ASSOC_TYPE_SUBMISSION || $log->getAssocId() !== $submissionId) {
+            return new JSONMessage(false, __('api.404.resourceNotFound'));
+        }
+
+        try {
+            $formatter = match ($log->getEventType()) {
+                default => SubmissionGenericFieldChangedEventLogFormatter::class,
+                // You can add other case-specific formatters here.
+
+                // Additionally, if an event handled by a formatter requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter class can be used.
+                // Example:PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => RecommendationModified::class,
+                // The above would load a RecommendationModified which extends SubmissionGenericFieldChangedEventLogFormatter class that would fetch the data and return from a `preRenderActions` method.
+                // See SubmissionGenericEventLogFormatter::preRenderActions() for more details.
+
+            };
+
+            return new JSONMessage(true, $formatter::fromEntry($log)->toHtml());
+        } catch (Exception $e) {
+            error_log("Could not render log entry {$log->getId()}: " . $e);
+            return new JSONMessage(false, __('common.unknownError'));
+        }
+    }
+
+    /**
      * Get the contents of an email
      */
-    public function viewEmail(array $args, PKPRequest $request) : JSONMessage
+    public function viewEmail(array $args, PKPRequest $request): JSONMessage
     {
         $emailLogEntry = EmailLogEntry::withAssocType(Application::ASSOC_TYPE_SUBMISSION)
             ->withAssocId($this->getSubmission()->getId())

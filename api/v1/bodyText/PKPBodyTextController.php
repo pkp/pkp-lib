@@ -151,18 +151,16 @@ class PKPBodyTextController extends PKPBaseController
 
     /**
      * Save body text content for a publication
+     *
+     * TODO after body text refactoring is merged, add citation ordering validation to the FormRequest
      */
     public function save(Request $illuminateRequest): JsonResponse
     {
-        $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
-
-        Repo::bodyText()->setBodyText(
-            $_POST['bodyText'],
+        $bodyTextFile = Repo::bodyText()->setBodyText(
+            $illuminateRequest->input('bodyText'),
             $publication->getId(),
         );
-
-        $bodyTextFile = Repo::bodyText()->getBodyTextFile($publication->getId());
 
         return response()->json(
             Repo::bodyText()->map($bodyTextFile),

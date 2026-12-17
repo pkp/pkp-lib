@@ -20,6 +20,7 @@ namespace PKP\API\v1\dois;
 use APP\core\Application;
 use APP\facades\Repo;
 use APP\submission\Submission;
+use LibXMLError;
 use PKP\context\Context;
 use PKP\core\APIResponse;
 use PKP\doi\Doi;
@@ -414,9 +415,36 @@ class PKPDoiHandler extends APIHandler
         // Invoke IDoiRegistrationAgency::exportSubmissions
         $responseData = $agency->exportSubmissions($submissions, $context);
         if (!empty($responseData['xmlErrors'])) {
-            return $response->withStatus(400)->withJsonError('api.dois.400.xmlExportFailed');
+            return $response->withStatus(400)->withJson($this->getXmlExportFailedError($responseData['xmlErrors'], $responseData['temporaryFileId'] ?? null));
         }
         return $response->withJson(['temporaryFileId' => $responseData['temporaryFileId']], 200);
+    }
+
+    /**
+     * Get the XML export failure response data. The message lists the validation errors
+     * and contains a link to download the invalid XML.
+     *
+     * @param array $xmlErrors LibXMLError objects or strings
+     * @param ?int $temporaryFileId The file with the invalid XML
+     */
+    protected function getXmlExportFailedError(array $xmlErrors, ?int $temporaryFileId = null): array
+    {
+        $messages = array_unique(array_map(
+            fn ($error) => trim($error instanceof LibXMLError ? $error->message : (string) $error),
+            $xmlErrors
+        ));
+        $items = array_map(fn (string $message) => '<li>' . htmlspecialchars($message) . '</li>', $messages);
+        $errorMessage = __('api.dois.400.xmlExportFailed') . '<ul>' . implode('', $items) . '</ul>';
+        if ($temporaryFileId) {
+            $request = $this->getRequest();
+            $url = $request->getDispatcher()->url($request, Application::ROUTE_API, $request->getContext()->getPath(), 'dois/exports/' . $temporaryFileId);
+            $errorMessage .= '<p><a href="' . htmlspecialchars($url) . '">' . __('manager.dois.actions.export.downloadInvalid') . '</a></p>';
+        }
+        return [
+            'error' => 'api.dois.400.xmlExportFailed',
+            'errorMessage' => $errorMessage,
+            'temporaryFileId' => $temporaryFileId,
+        ];
     }
 
     /**

@@ -15,11 +15,13 @@
 namespace PKP\author\creditContributorRole;
 
 use Eloquence\Behaviours\HasCamelCasing;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 
+#[Fillable(['contributor_id', 'credit_role_id', 'credit_degree', 'contributor_role_id'])]
 class CreditContributorRole extends Model
 {
     use HasCamelCasing;
@@ -33,14 +35,6 @@ class CreditContributorRole extends Model
      * @copydoc \Illuminate\Database\Eloquent\Model::$primaryKey
      */
     protected $primaryKey = 'credit_contributor_role_id';
-
-    /**
-     * @copydoc \Illuminate\Database\Eloquent\Concerns\GuardsAttributes::$guarded
-     */
-    protected $guarded = [
-        'creditRoleId',
-        'contributorRoleId',
-    ];
 
     /**
      * @copydoc \Illuminate\Database\Eloquent\Concerns\HasTimestamps::$timestamps

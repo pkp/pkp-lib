@@ -15,6 +15,7 @@
 namespace PKP\tests\classes\core;
 
 use Exception;
+use FilesystemIterator;
 use Illuminate\Contracts\Log\ContextLogProcessor as ContextLogProcessorContract;
 use Illuminate\Log\Context\ContextLogProcessor;
 use Illuminate\Log\Logger;
@@ -25,10 +26,9 @@ use PKP\core\PKPExceptionHandler;
 use PKP\scheduledTask\ScheduledTask;
 use PKP\scheduledTask\ScheduledTaskHelper;
 use PKP\tests\PKPTestCase;
-use ReflectionProperty;
-use RecursiveIteratorIterator;
 use RecursiveDirectoryIterator;
-use FilesystemIterator;
+use RecursiveIteratorIterator;
+use ReflectionProperty;
 
 class PKPLoggingTest extends PKPTestCase
 {
@@ -50,12 +50,6 @@ class PKPLoggingTest extends PKPTestCase
         $this->originalSinglePath = config('logging.channels.single.path');
         $this->originalLog = Log::getFacadeRoot();
 
-        // Redirect PHP's error_log to a per-test temp file
-        $this->originalErrorLog = ini_get('error_log');
-        $this->tmpErrorLog = tmpfile();
-        $this->errorLogPath = stream_get_meta_data($this->tmpErrorLog)['uri'];
-        ini_set('error_log', $this->errorLogPath);
-
         // Snapshot config keys the new tests mutate; restored in tearDown().
         $this->originalFilesDir = Config::getVar('files', 'files_dir');
         $this->originalLogChannel = Config::getVar('logs', 'log_channel');
@@ -65,12 +59,6 @@ class PKPLoggingTest extends PKPTestCase
 
     protected function tearDown(): void
     {
-        // Restore PHP's error_log destination + any redirected channel config
-        ini_set('error_log', $this->originalErrorLog);
-        if (is_resource($this->tmpErrorLog)) {
-            fclose($this->tmpErrorLog);
-        }
-
         // Restore the Log facade FIRST (a report() test may have swapped in a
         // mock) so the channel/config cleanup below runs on the real LogManager.
         Log::swap($this->originalLog);
@@ -87,6 +75,28 @@ class PKPLoggingTest extends PKPTestCase
 
         $this->removeDirectory($this->tmpDir);
         parent::tearDown();
+    }
+
+    /**
+     * Redirect PHP's error_log to a per-test temp file.
+     */
+    private function setupErrorLog()
+    {
+        $this->originalErrorLog = ini_get('error_log');
+        $this->tmpErrorLog = tmpfile();
+        $this->errorLogPath = stream_get_meta_data($this->tmpErrorLog)['uri'];
+        ini_set('error_log', $this->errorLogPath);
+    }
+
+    /**
+     * Restore PHP's error_log destination.
+     */
+    private function teardownErrorLog()
+    {
+        ini_set('error_log', $this->originalErrorLog);
+        if (is_resource($this->tmpErrorLog)) {
+            fclose($this->tmpErrorLog);
+        }
     }
 
     /**
@@ -180,6 +190,8 @@ class PKPLoggingTest extends PKPTestCase
      */
     public function testStackChannelFansOutToSingleAndErrorlog(): void
     {
+        $this->setupErrorLog();
+
         $singlePath = $this->tmpDir . '/stack-single.log';
 
         // Redirect the 'single' channel's file and rebuild it (error_log is redirected in setUp).
@@ -190,6 +202,8 @@ class PKPLoggingTest extends PKPTestCase
 
         self::assertStringContainsString('stack-fan-out-check', file_get_contents($singlePath));
         self::assertStringContainsString('stack-fan-out-check', file_get_contents($this->errorLogPath));
+
+        $this->teardownErrorLog();
     }
 
     /**
@@ -259,6 +273,8 @@ class PKPLoggingTest extends PKPTestCase
      */
     public function testExceptionHandlerReportSwallowsLoggingFailure(): void
     {
+        $this->setupErrorLog();
+
         $exception = new Exception('boom');
 
         // The error_log() fallback writes to the temp file redirected in setUp().
@@ -272,6 +288,8 @@ class PKPLoggingTest extends PKPTestCase
         $fallback = file_get_contents($this->errorLogPath);
         self::assertStringContainsString('boom', $fallback);
         self::assertStringContainsString('Logging failed', $fallback);
+
+        $this->teardownErrorLog();
     }
 
     /**
@@ -365,6 +383,8 @@ class PKPLoggingTest extends PKPTestCase
      */
     public function testExceptionReportGoesToErrorLogNotLogFileWhenErrorlogChannel(): void
     {
+        $this->setupErrorLog();
+
         // report() routes Log::error() through the default channel; make it errorlog.
         config(['logging.default' => 'errorlog']);
         Log::forgetChannel('errorlog');
@@ -379,6 +399,8 @@ class PKPLoggingTest extends PKPTestCase
         // The errorlog channel writes via PHP error_log(), redirected to a temp file in setUp().
         self::assertStringContainsString('exception-goes-to-errorlog', file_get_contents($this->errorLogPath));
         self::assertFileDoesNotExist($singlePath);
+
+        $this->teardownErrorLog();
     }
 }
 
@@ -398,7 +420,7 @@ class LoggingTestScheduledTask extends ScheduledTask
 
     public function getHelper(): ScheduledTaskHelper
     {
-        return new class('noreply@example.com', 'Scheduled Task Test') extends ScheduledTaskHelper {
+        return new class ('noreply@example.com', 'Scheduled Task Test') extends ScheduledTaskHelper {
             public function notifyExecutionResult(string $id, string $name, bool $result, string $executionLogFile = ''): bool
             {
                 return false;

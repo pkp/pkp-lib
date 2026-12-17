@@ -19,7 +19,7 @@ use APP\publication\DAO;
 use APP\publication\Publication;
 use Mockery;
 use Mockery\MockInterface;
-use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PKP\context\Context;
 use PKP\core\Registry;
 use PKP\publication\HasContextIdentityMetadata;
@@ -27,7 +27,7 @@ use PKP\services\PKPSchemaService;
 use PKP\site\Site;
 use PKP\tests\PKPTestCase;
 
-#[CoversClass(HasContextIdentityMetadata::class)]
+#[CoversTrait(HasContextIdentityMetadata::class)]
 class HasContextIdentityMetadataTest extends PKPTestCase
 {
     private Publication $publication;

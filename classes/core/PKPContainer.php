@@ -204,7 +204,7 @@ class PKPContainer extends Container
         $this->register(new \Illuminate\Pipeline\PipelineServiceProvider($this));
         $this->register(new \Illuminate\Cache\CacheServiceProvider($this));
         $this->register(new \Illuminate\Filesystem\FilesystemServiceProvider($this));
-        $this->register(new \ElcoBvg\Opcache\ServiceProvider($this));
+        $this->register(new \PKP\cache\OpcacheServiceProvider($this));
         $this->register(new LaravelEventServiceProvider($this));
         $this->register(new EventServiceProvider($this));
         $this->register(new \Illuminate\Database\DatabaseServiceProvider($this));

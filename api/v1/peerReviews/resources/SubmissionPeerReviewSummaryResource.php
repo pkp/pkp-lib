@@ -20,11 +20,7 @@ use APP\publication\Publication;
 use APP\submission\Submission;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
-use PKP\peerReview\enums\OpenReviewStatus;
-use PKP\peerReview\OpenPeerReviewVersionRules;
-use PKP\peerReview\OpenReviewStatusData;
 use PKP\peerReview\OpenReviewSubmissionData;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 
@@ -43,59 +39,8 @@ class SubmissionPeerReviewSummaryResource extends JsonResource
             'submissionPublishedVersionsCount' => count($resource->submission->getPublishedPublications()),
             'reviewerCount' => $this->getReviewerCount($resource->reviewAssignments),
             'submissionCurrentVersion' => $this->getSubmissionLatestPublishedPublication($resource->submission),
-            'reviewStatus' => $this->getReviewStatus($resource->reviewAssignments),
+            'reviewStatus' => $resource->reviewStatus()->toArray(),
         ];
-    }
-
-    /**
-     * Gets aggregated review round status for submission as a whole.
-     *
-     * Rounds are derived from assignments, not ReviewRound objects.
-     * Rounds with no public, accepted assignments do not affect the status.
-     *
-     * For submissions with a published PMUR (see OpenPeerReviewVersionRules):
-     * - rounds on a PMUR version are included even when they have no valid review assignments yet
-     * - rounds on a VoR version do not affect the status
-     *
-     * For all submissions, a published VoR overrides the rounds once review has started:
-     * the status is "complete," dated with the latest completed and editor-confirmed review,
-     * or the VoR's publication date if there is none.
-     *
-     * @param Collection<int, ReviewAssignment> $reviewAssignments
-     *
-     * @return array{dateStarted: ?string, dateInProgress: ?string, dateCompleted: ?string}
-     */
-    private function getReviewStatus(Collection $reviewAssignments): array
-    {
-        /** @var OpenReviewSubmissionData $resource */
-        $resource = $this->resource;
-
-        /** @var Collection<int, Collection<int, ReviewAssignment>> $roundsWithAssignments keyed by review round ID */
-        $roundsWithAssignments = $reviewAssignments
-            ->filter(
-                fn (ReviewAssignment $reviewAssignment) =>
-                    OpenPeerReviewVersionRules::countsTowardStatus($reviewAssignment->getReviewRoundId(), $resource->finalVersionReviewRoundIds)
-            )
-            ->groupBy(fn (ReviewAssignment $reviewAssignment) => $reviewAssignment->getReviewRoundId());
-
-        foreach ($resource->pmurReviewRoundIds as $pmurReviewRoundId) {
-            if (!$roundsWithAssignments->has($pmurReviewRoundId)) {
-                $roundsWithAssignments->put($pmurReviewRoundId, collect());
-            }
-        }
-
-        $reviewStatus = OpenReviewStatusData::combine(
-            $roundsWithAssignments->map(
-                fn (Enumerable $roundAssignments) =>
-                    OpenReviewStatusData::forRound($roundAssignments, $resource->context->getNumReviewsPerSubmission())
-            )
-        );
-
-        if (OpenPeerReviewVersionRules::isEndedByFinalVersion($resource->submission) && $reviewStatus->status !== OpenReviewStatus::NotStarted) {
-            $reviewStatus = $reviewStatus->completedBy($resource->finalVersionDatePublished, $roundsWithAssignments->flatten(1));
-        }
-
-        return $reviewStatus->toArray();
     }
 
     /**

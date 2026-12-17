@@ -14,6 +14,7 @@ namespace PKP\search\engines;
 
 use APP\core\Application;
 use APP\facades\Repo;
+use APP\publication\enums\VersionStage;
 use Illuminate\Database\Query\Builder as DatabaseBuilder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -21,11 +22,14 @@ use Illuminate\Support\Facades\DB;
 use Laravel\Scout\Builder as SearchBuilder;
 use Laravel\Scout\Engines\Engine as ScoutEngine;
 use PKP\config\Config;
+use PKP\context\Context;
 use PKP\controlledVocab\ControlledVocab;
 use PKP\facades\Locale;
 use PKP\identity\Identity;
+use PKP\peerReview\enums\OpenReviewStatus;
 use PKP\publication\PKPPublication;
 use PKP\submission\PKPSubmission;
+use PKP\submission\reviewAssignment\DAO as ReviewAssignmentDAO;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 
 class DatabaseEngine extends ScoutEngine
@@ -67,10 +71,10 @@ class DatabaseEngine extends ScoutEngine
         };
 
         // Handle "whereIn" conditions
-        $sectionIds = $categoryIds = $keywords = $subjects = $funders = null;
+        $sectionIds = $categoryIds = $keywords = $subjects = $funders = $peerReviewStatuses = $versionStages = null;
         foreach ($builder->whereIns as $field => $list) {
             $$field = match($field) {
-                'sectionIds', 'categoryIds', 'keywords', 'subjects', 'funders', 'reviewers' => is_null($list) ? null : (array) $list,
+                'sectionIds', 'categoryIds', 'keywords', 'subjects', 'funders', 'reviewers', 'peerReviewStatuses', 'versionStages' => is_null($list) ? null : (array) $list,
             };
         };
 
@@ -152,6 +156,14 @@ class DatabaseEngine extends ScoutEngine
                     ->whereIn('us.setting_name', [Identity::IDENTITY_SETTING_GIVENNAME, Identity::IDENTITY_SETTING_FAMILYNAME, 'affiliation'])
                     ->where('us.setting_value', 'like', '%' . addcslashes($reviewer, '%_') . '%')
             ))
+            // Version stage of the current (latest published) version
+            ->when(is_array($versionStages), fn ($q) => $q->whereIn(
+                's.current_publication_id',
+                DB::table('publications')->whereIn('version_stage', $versionStages)->select('publication_id')
+            ))
+            ->when(is_array($peerReviewStatuses), fn ($q) => $q->where(
+                fn ($q) => $this->filterByPeerReviewStatuses($q, $peerReviewStatuses)
+            ))
             ->when($publishedFrom || $publishedTo || is_array($sectionIds) || is_array($categoryIds) || is_array($keywords) || is_array($subjects), fn ($q) => $q->whereExists(
                 fn ($q) => $q->selectRaw(1)
                     ->from('publications AS p')
@@ -219,6 +231,104 @@ class DatabaseEngine extends ScoutEngine
             ->when(!empty($author), fn ($q) => $q->whereFullText(['authors'], $author))
             ->when(!empty($body), fn ($q) => $q->whereFullText(['body'], $body))
             ->groupBy('s.submission_id');
+    }
+
+    /**
+     * Restrict the query to submissions with one of the given public review statuses.
+     *
+     * SQL equivalent of OpenReviewSubmissionData::reviewStatus() (keep them in step), based on
+     * the review rounds of the submission's versions and the publicly visible reviews that a reviewer accepted:
+     * - rounds that count: rounds of published versions with such a review, and (when the submission has a
+     *   published PMUR) rounds of PMUR versions even without one; VoR rounds do not count then
+     * - not started: no counted round has such a review yet
+     * - complete: every counted round is complete, i.e. all its reviews are completed and confirmed by an editor
+     *   or the context's minimum number of such reviews is met; or a VoR is published and review has started
+     * - in progress: review has started, but is not complete
+     *
+     * @param string[] $statuses OpenReviewStatus values; unknown values match nothing
+     */
+    protected function filterByPeerReviewStatuses(DatabaseBuilder $q, array $statuses): void
+    {
+        $statuses = array_filter(array_map(fn ($status) => OpenReviewStatus::tryFrom((string) $status), $statuses));
+        if (empty($statuses)) {
+            $q->whereRaw('1 = 0'); // Only unknown statuses were requested
+            return;
+        }
+
+        $pmurStage = VersionStage::tryFrom('PMUR'); // OPS has no PMUR
+        $finalStage = VersionStage::finalVersionStage();
+
+        // Publicly visible, accepted reviews in the review round with the alias $round
+        $reviewsOf = fn (string $round, string $alias = 'pra') => fn (DatabaseBuilder $q) => $q->from("review_assignments AS {$alias}")
+            ->whereColumn("{$alias}.review_round_id", "{$round}.review_round_id")
+            ->where("{$alias}.is_review_publicly_visible", 1)
+            ->whereNotNull("{$alias}.date_confirmed")
+            ->where("{$alias}.declined", '<>', 1)
+            ->where("{$alias}.cancelled", '<>', 1);
+        // ... which are not completed and confirmed by an editor yet
+        $unfinishedReviewsOf = fn (string $round) => fn (DatabaseBuilder $q) => $reviewsOf($round)($q)->where(
+            fn ($q) => $q->whereNull('pra.date_completed')->orWhere(fn ($q) => ReviewAssignmentDAO::whereConfirmedByEditor($q, 'pra', false))
+        );
+        // ... which are completed and confirmed by an editor
+        $finishedReviewsOf = fn (string $round) => fn (DatabaseBuilder $q) => ReviewAssignmentDAO::whereConfirmedByEditor(
+            $reviewsOf($round)($q)->whereNotNull('pra.date_completed'),
+            'pra'
+        );
+
+        // The submission has a published version at the given stage
+        $hasPublished = fn (VersionStage $stage) => fn (DatabaseBuilder $q) => $q->from('publications AS hp')
+            ->whereColumn('hp.submission_id', 's.submission_id')
+            ->where('hp.status', PKPPublication::STATUS_PUBLISHED)
+            ->where('hp.version_stage', $stage->value);
+
+        // Review rounds that count towards the status of the submission, with the alias 'cr'
+        $countedRounds = fn (DatabaseBuilder $q) => $q->from('review_rounds AS cr')
+            ->join('publications AS cp', 'cp.publication_id', 'cr.publication_id')
+            ->whereColumn('cr.submission_id', 's.submission_id')
+            ->where(fn ($q) => $q->where('cp.version_stage', '<>', $finalStage->value)->orWhereNull('cp.version_stage')
+                ->orWhere(fn ($q) => $pmurStage ? $q->whereNotExists($hasPublished($pmurStage)) : $q))
+            ->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('cp.status', PKPPublication::STATUS_PUBLISHED)->whereExists($reviewsOf('cr')))
+                ->when($pmurStage, fn ($q) => $q->orWhere(
+                    fn ($q) => $q->where('cp.version_stage', $pmurStage->value)->whereExists($hasPublished($pmurStage))
+                )));
+        $startedRounds = fn (DatabaseBuilder $q) => $countedRounds($q)->whereExists($reviewsOf('cr'));
+
+        // The minimum number of reviews that completes a round is configured per context (0: none)
+        $minimumReviews = collect(Application::get()->getContextDAO()->getAll()->toIterator())
+            ->mapWithKeys(fn ($context) => [$context->getId() => $context->getNumReviewsPerSubmission()])
+            ->filter(fn (int $minimum) => $minimum > Context::REVIEWS_DEFAULT_COUNT);
+        $meetsMinimum = fn (DatabaseBuilder $q) => $minimumReviews->isEmpty()
+            ? $q->whereRaw('1 = 0')
+            : $q->where(function ($q) use ($minimumReviews, $finishedReviewsOf) {
+                foreach ($minimumReviews as $contextId => $minimum) {
+                    $q->orWhere(fn ($q) => $q->where('s.context_id', $contextId)->where(
+                        fn ($q) => $finishedReviewsOf('cr')($q->selectRaw('COUNT(*)')),
+                        '>=',
+                        $minimum
+                    ));
+                }
+            });
+
+        // A counted round is incomplete when it has no review, or unfinished ones and the minimum is not met
+        $incompleteRounds = fn (DatabaseBuilder $q) => $countedRounds($q)->where(
+            fn ($q) => $q->whereNotExists($reviewsOf('cr'))->orWhere(
+                fn ($q) => $q->whereExists($unfinishedReviewsOf('cr'))->whereNot($meetsMinimum)
+            )
+        );
+
+        $isStarted = fn (DatabaseBuilder $q) => $q->whereExists($startedRounds);
+        $isComplete = fn (DatabaseBuilder $q) => $q->whereExists($startedRounds)->where(
+            fn ($q) => $q->whereExists($hasPublished($finalStage))->orWhereNotExists($incompleteRounds)
+        );
+
+        foreach ($statuses as $status) {
+            match ($status) {
+                OpenReviewStatus::NotStarted => $q->orWhereNot($isStarted),
+                OpenReviewStatus::InProgress => $q->orWhere(fn ($q) => $isStarted($q)->whereNot($isComplete)),
+                OpenReviewStatus::Complete => $q->orWhere($isComplete),
+            };
+        }
     }
 
     public function search(SearchBuilder $builder): array

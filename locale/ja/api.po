@@ -1,3 +1,18 @@
+msgid "api.400.errorUploadingImage"
+msgstr "この画像のアップロード中にエラーが発生しました。"
+
+msgid "api.400.invalidAuthorFriendlyParameter"
+msgstr "著者フレンドリーパラメータが無効です。"
+
+msgid "api.400.routeNotDefined"
+msgstr "API ルートが指定されていません。"
+
+msgid "api.417.routeResponseIsNull"
+msgstr "期待されるレスポンスを受信できませんでした。"
+
+msgid "api.422.routeRequestUnableToProcess"
+msgstr "API リクエストを処理できません。"
+
 msgid ""
 msgstr ""
 "PO-Revision-Date: 2021-04-16 05:46+0000\n"
@@ -15,7 +30,7 @@ msgid "api.400.paramNotSupported"
 msgstr "{$param} パラメーターはサポートされていません。"
 
 msgid "api.400.propReadOnly"
-msgstr ""
+msgstr "{$prop} プロパティは変更できません。"
 
 msgid "api.400.invalidApiToken"
 msgstr ""
@@ -26,13 +41,19 @@ msgid "api.400.tokenCouldNotBeDecoded"
 msgstr "次のエラーのため、 apiToken をデコードできませんでした： {$error}"
 
 msgid "api.400.requireEmailSubjectBody"
-msgstr ""
+msgstr "メールの件名と本文を入力してください。"
+
+msgid "api.400.invalidMastheadParameter"
+msgstr "マストヘッドパラメータが無効です。"
+
+msgid "api.400.reviewerMastheadCannotBeChanged"
+msgstr "査読者ロールのマストヘッド表示は変更できません。"
 
 msgid "api.files.400.notAllowedCreatedAt"
 msgstr "作成時刻を変更することはできません。"
 
 msgid "api.dois.403.prefixRequired"
-msgstr ""
+msgstr "DOI を生成するには DOI プレフィックスが必要です。"
 
 msgid "api.403.unauthorized"
 msgstr "要求されたリソースにアクセスする権限がありません。"
@@ -52,55 +73,58 @@ msgid "api.announcements.404.announcementNotFound"
 msgstr "要求されたお知らせが見つかりませんでした。"
 
 msgid "api.institutions.404.institutionNotFound"
-msgstr ""
+msgstr "リクエストされた機関が見つかりませんでした。"
 
 msgid "api.contexts.400.localesNotSupported"
 msgstr "次の言語のみがサポートされていません: {$locales}。"
 
 msgid "api.dois.403.editItemOutOfContext"
-msgstr ""
+msgstr "このコンテキストに属さないアイテムの DOI は編集できません。"
+
+msgid "api.dois.403.editItemDoiCantBeAssigned"
+msgstr "このアイテムには DOI を割り当てられません。"
 
 msgid "api.dois.403.pubTypeNotRecognized"
-msgstr ""
+msgstr "出版タイプが認識されませんでした。"
 
 msgid "api.dois.404.contextNotFound"
-msgstr ""
+msgstr "このエンドポイントはサイト全体の名前空間からは利用できず、特定のコンテキストに対してリクエストする必要があります。"
 
 msgid "api.dois.404.doiNotFound"
-msgstr ""
+msgstr "リクエストされた DOI が見つかりませんでした。"
 
 msgid "api.dois.404.pubObjectNotFound"
-msgstr ""
+msgstr "リクエストされた出版オブジェクトが見つかりませんでした。"
 
 msgid "api.dois.404.submissionNotFound"
-msgstr ""
+msgstr "リクエストされた投稿が見つかりませんでした。"
 
 msgid "api.dois.400.noUnpublishedItems"
-msgstr ""
+msgstr "未公開のアイテムはエクスポート/登録できません。未公開のアイテムの選択を解除して、もう一度お試しください。"
 
 msgid "api.dois.400.creationFailed"
-msgstr ""
+msgstr "エラーが発生し、DOI オブジェクトを作成できませんでした。"
 
 msgid "api.dois.400.xmlExportFailed"
-msgstr ""
+msgstr "XML 検証エラーが発生し、XML をエクスポートできませんでした。"
 
 msgid "api.dois.400.markRegisteredFailed"
-msgstr ""
+msgstr "エラーが発生し、送信されたアイテムの一部が登録済みとしてマークされませんでした。"
 
 msgid "api.dois.400.depositFailed"
-msgstr ""
+msgstr "一部のアイテムが正常に登録されませんでした。各アイテムのエラーメッセージを確認してください。"
 
 msgid "api.dois.404.noPubObjectIncluded"
-msgstr ""
+msgstr "リクエストに有効な出版オブジェクトが含まれていませんでした。"
 
 msgid "api.dois.400.invalidPubObjectIncluded"
-msgstr ""
+msgstr "リクエストに1つ以上の無効な出版オブジェクトが含まれていました。"
 
 msgid "api.dois.400.invalidPluginType"
-msgstr ""
+msgstr "現在設定されているプラグインは、登録機関プラグインである必要があります。"
 
 msgid "api.decisions.403.alreadyPublished"
-msgstr ""
+msgstr "この投稿は既に公開されているため、決定の記録や推奨はできません。"
 
 msgid "api.emails.400.missingBody"
 msgstr "送信するメールを含める必要があります。"
@@ -116,13 +140,16 @@ msgstr ""
 "選択した 1 つまたは複数のロールのユーザーにメールを送信することはできません。"
 
 msgid "api.emailTemplates.400.invalidAlternateTo"
-msgstr ""
+msgstr "これは既知のメールに対するデフォルトのメールテンプレートではありません。"
 
 msgid "api.emailTemplates.400.invalidContext"
-msgstr ""
+msgstr "これは有効なコンテキストではありません。"
 
 msgid "api.emailTemplates.404.templateNotFound"
 msgstr "要求されたメールテンプレートが見つかりませんでした。"
+
+msgid "api.emailLogs.400.unrecognisedAuthorEmailEventType"
+msgstr "著者メールに対して無効な \"eventType\"（{$eventType}）が指定されました。"
 
 msgid "api.files.400.noUpload"
 msgstr "アップロードするファイルが要求で見つかりませんでした。"
@@ -137,6 +164,33 @@ msgid "api.files.400.config"
 msgstr ""
 "サーバー設定エラーのため、ファイルをアップロードできませんでした。 システム管"
 "理者にお問い合わせください。"
+
+msgid "api.highlights.400.noOrderData"
+msgstr "並び順の情報が見つからなかったため、ハイライトの並び順を保存できませんでした。"
+
+msgid "api.highlights.400.orderHighlightNotFound"
+msgstr "1つ以上のハイライトが見つからなかったため、ハイライトの並び順を保存できませんでした。"
+
+msgid "api.highlights.404.highlightNotFound"
+msgstr "リクエストされたハイライトが見つかりませんでした。"
+
+msgid "api.orcid.403.orcidNotEnabled"
+msgstr "ORCID 機能が無効なため、この操作は実行できません。"
+
+msgid "api.orcid.403.cannotUpdateAuthorOrcid"
+msgstr ""
+"著者の ORCID iD を「著者の編集/追加」エンドポイントから割り当てることは許可されていません。著者に ORCID iD "
+"の更新を依頼する場合は、\"orcid/requestAuthorVerification/{authorId}\" "
+"エンドポイントを使用してください。"
+
+msgid "api.orcid.404.authorNotFound"
+msgstr "リクエストされた著者が見つかりませんでした"
+
+msgid "api.orcid.403.editWithoutPermission"
+msgstr "担当していない投稿の著者を変更することはできません。"
+
+msgid "api.orcid.404.contextRequired"
+msgstr "このエンドポイントはサイト全体の名前空間からは利用できず、特定のコンテキストに対してリクエストする必要があります。"
 
 msgid "api.publication.403.alreadyPublished"
 msgstr "発行しようとした出版物は既に発行されています。"
@@ -180,6 +234,12 @@ msgstr ""
 "公開ファイルディレクトリが見つからなかったか、ファイルを保存できません。 この"
 "問題を解決するには、管理者にお問い合わせください。"
 
+msgid "api.sections.400.contextsNotMatched"
+msgstr "リクエストされたセクションはこのコンテキストに属していません。"
+
+msgid "api.sections.404.sectionNotFound"
+msgstr "リクエストされたセクションが見つかりませんでした。"
+
 msgid "api.stats.400.wrongDateFormat"
 msgstr "日付は YYYY-MM-DD の形式にする必要があります。"
 
@@ -203,7 +263,7 @@ msgstr ""
 "ります。"
 
 msgid "api.stats.400.invalidTimelineInterval"
-msgstr ""
+msgstr "リクエストが有効ではありません。timelineInterval は `day` または `month` でなければなりません。"
 
 msgid "api.submissionFiles.400.assocTypeAndIdRequired"
 msgstr ""
@@ -232,13 +292,13 @@ msgid "api.submissionFiles.400.noFileStageId"
 msgstr "ファイル段階を指定する必要があります。"
 
 msgid "api.submissionFiles.400.invalidFileStage"
-msgstr ""
+msgstr "指定されたファイルステージは有効ではありません。"
 
 msgid "api.submissionsFiles.400.noParams"
 msgstr "このファイルを編集するリクエストに変更が見つかりませんでした。"
 
 msgid "api.submissionFiles.400.reviewRoundIdRequired"
-msgstr ""
+msgstr "ファイルをこのファイルステージに移動するには、査読ラウンド ID を指定する必要があります。"
 
 msgid "api.submissionFiles.400.reviewRoundSubmissionNotMatch"
 msgstr "入力された査読ラウンドは、この投稿の一部ではありません。"
@@ -260,7 +320,10 @@ msgid "api.submissions.400.invalidIssueIdentifiers"
 msgstr "要求された巻号または年が無効です。"
 
 msgid "api.submissions.400.invalidSubmitAs"
-msgstr ""
+msgstr "このユーザーロールでは投稿できません。"
+
+msgid "api.submission.403.cantChangeSubmissionLanguage"
+msgstr "この投稿には複数の出版バージョンまたは公開済みの出版物が既にあるため、言語を変更できません。"
 
 msgid "api.submissions.403.csrfTokenFailure"
 msgstr ""
@@ -293,28 +356,64 @@ msgid "api.vocabs.400.localeNotSupported"
 msgstr "{$locale}言語はサポートされていません。"
 
 msgid "api.mailables.404.mailableNotFound"
-msgstr ""
+msgstr "リクエストされたメールが見つかりませんでした。"
 
 msgid "api.jobs.404.failedJobNotFound"
-msgstr ""
+msgstr "失敗ジョブが失敗一覧に見つかりません。"
 
 msgid "api.jobs.406.failedJobPayloadMissing"
-msgstr ""
+msgstr "失敗ジョブに再ディスパッチ用のペイロードがありません。"
 
 msgid "api.jobs.406.failedJobEmpty"
-msgstr ""
+msgstr "一覧に失敗ジョブがありません。"
 
 msgid "api.jobs.400.failedJobRedispatchedFailed"
-msgstr ""
+msgstr "失敗ジョブを再ディスパッチできませんでした。"
 
 msgid "api.jobs.200.failedJobRedispatchedSucceed"
-msgstr ""
+msgstr "失敗ジョブが正常に再ディスパッチされました。"
 
 msgid "api.jobs.200.allFailedJobRedispatchedSucceed"
-msgstr ""
+msgstr "有効なペイロードを持つ再ディスパッチ可能なすべての失敗ジョブが正常に再キューされました。"
 
 msgid "api.jobs.400.failedJobDeleteFailed"
-msgstr ""
+msgstr "失敗ジョブを失敗一覧から削除できませんでした。"
 
 msgid "api.jobs.200.failedJobDeleteSucceed"
-msgstr ""
+msgstr "失敗ジョブが失敗一覧から正常に削除されました。"
+
+msgid "api.reviews.assignments.invalidSubmission"
+msgstr "この査読割り当ての投稿が見つかりませんでした。"
+
+msgid "api.reviews.assignments.invalidReviewer"
+msgstr "この割り当ての査読者が見つかりませんでした"
+
+msgid "api.review.assignments.invalidInvitationResponse"
+msgstr "'accept' と 'decline' のみが有効な値です"
+
+msgid "api.submission.400.sectionDoesNotExist"
+msgstr "指定されたセクションは存在しません。"
+
+msgid "api.submission.400.missingQueryParam"
+msgstr "リクエストに必須のクエリパラメータ `ids` がありません。削除する投稿の `ids` を指定してください。"
+
+msgid "api.submission.400.invalidId"
+msgstr "無効な ID: \"{$id}\" が指定されました。"
+
+msgid "api.publications.403.noEnabledIdentifiers"
+msgstr "有効な識別子がないため、出版識別子フォームは利用できません。"
+
+msgid "api.rors.404.rorNotFound"
+msgstr "リクエストされた ROR が見つかりませんでした。"
+
+msgid "api.rors.429.tooManyRequests"
+msgstr "ROR 検索リクエストが多すぎます。しばらく待ってからもう一度お試しください。"
+
+msgid "api.rors.429.globalRateLimited"
+msgstr "現在、ROR 検索リクエストが大量に処理されています。しばらく待ってからもう一度お試しください。"
+
+msgid "api.rors.429.rorApiRateLimited"
+msgstr "ROR レジストリ（ror.org）が現在、リクエストを制限しています。数分待ってからもう一度お試しください。"
+
+msgid "api.409.resourceActionConflict"
+msgstr "リソースに対する意図したアクションを完了できませんでした。"

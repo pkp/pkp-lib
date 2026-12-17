@@ -4022,6 +4022,21 @@ msgstr "You can still modify this response after marking it as complete."
 msgid "submission.reviewRound.authorResponse.markAsComplete.message.publiclyVisible"
 msgstr "This response will be made publicly visible alongside the reviews."
 
+msgid "submission.reviewRound.authorResponse.delete.title"
+msgstr "Delete this response?"
+
+msgid "submission.reviewRound.authorResponse.delete.message"
+msgstr "This will delete the response and clear the request. The editor will need to request a response again. This action cannot be undone."
+
+msgid "submission.reviewRound.authorResponse.delete.title.publiclyVisible"
+msgstr "Delete this public response?"
+
+msgid "submission.reviewRound.authorResponse.delete.message.publiclyVisible"
+msgstr "This will delete the response, and it will not appear on the article page. It will also clear the request, so the editor will need to request a response again. This action cannot be undone."
+
+msgid "submission.reviewRound.authorResponse.delete.button"
+msgstr "Delete response"
+
 msgid "submission.reviewRound.authorResponse.markAsComplete.success"
 msgstr "The author response has been marked as complete."
 

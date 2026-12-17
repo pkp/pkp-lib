@@ -153,20 +153,29 @@ abstract class BasePid
             return '';
         }
 
-        return trim($class::removePrefix(static::trimTrailingPunctuation($match)), $class::defaultTrimCharacters);
+        return trim($class::removePrefix(static::trimTrailingPunctuation($class::decodeMatch($match))), $class::defaultTrimCharacters);
+    }
+
+    /**
+     * Decode a matched identifier, including its prefix, if the way it is written requires it.
+     */
+    protected static function decodeMatch(string $match): string
+    {
+        return $match;
     }
 
     /**
      * Remove the punctuation that follows an identifier in running text: ".", ",", ";" or ":",
-     * and a ")" that closes a parenthesis opened before the identifier. Identifiers may contain
+     * and a ")" or "]" that closes a bracket opened before the identifier. Identifiers may contain
      * all of these (e.g. SICI DOIs), so one that really ends in them cannot be told apart.
      */
     public static function trimTrailingPunctuation(string $string): string
     {
+        $brackets = [')' => '(', ']' => '['];
         while ($string !== '') {
             $char = substr($string, -1);
-            $closesOuterParenthesis = $char === ')' && substr_count($string, ')') > substr_count($string, '(');
-            if (!in_array($char, ['.', ',', ';', ':']) && !$closesOuterParenthesis) {
+            $closesOuterBracket = isset($brackets[$char]) && substr_count($string, $char) > substr_count($string, $brackets[$char]);
+            if (!in_array($char, ['.', ',', ';', ':']) && !$closesOuterBracket) {
                 break;
             }
             $string = substr($string, 0, -1);

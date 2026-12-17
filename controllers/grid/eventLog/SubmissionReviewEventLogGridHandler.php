@@ -72,15 +72,6 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
      */
     protected function formatReviewChange(EventLogEntry $logEntry): string
     {
-        // Currently, only a subset of review related logs are rendered using the generic formatter.
-        if (in_array($logEntry->getEventType(), [
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
-            PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED,
-        ])) {
-            $data = $this->genericReviewEventData($logEntry);
-            return $data->toHtml();
-        }
-
         $results = '';
         if ($logEntry->getEventType() === PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED) {
             $results = '<form class="pkp_form">' . $this->formatReviewerRecommendationChange($logEntry) . '</form>';
@@ -278,19 +269,5 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
 
         return '<div class="' . ($elementType === ReviewFormElement::REVIEW_FORM_ELEMENT_TYPE_SMALL_TEXT_FIELD ? 'pkp_helpers_quarter' : '') . '">'
             . '<input class="field text" disabled type="text" value="' . PKPString::html2text($answer) . '"></div>';
-    }
-
-    /** Picks the class that loads and renders an entry's data. */
-    protected function genericReviewEventData(EventLogEntry $entry): SubmissionGenericFieldChangedEventLogFormatter
-    {
-        $class = match ($entry->getEventType()) {
-            default => SubmissionGenericFieldChangedEventLogFormatter::class,
-            // If an event requires extra steps to fetch and fully prepare the data to be displayed, a custom formatter class can be used.
-            // Example:PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_REVIEWER_RECOMMENDATION_MODIFIED => RecommendationModified::class,
-            // The above would load a RecommendationModified class that would fetch the data and return from a `preRenderActions` method.
-            // See SubmissionGenericEventLogFormatter::preRenderActions() for more details.
-        };
-
-        return $class::fromEntry($entry);
     }
 }

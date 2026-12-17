@@ -92,6 +92,66 @@ msgstr ""
 "元の査読用ァイルの改訂版を含む、編集者または著者に相談してほしいファイルを"
 "アップロードしてください。"
 
+msgid "reviewer.submission.reviewRound.info"
+msgstr "以前の査読"
+
+msgid "reviewer.submission.reviewRound.info.submittedOn"
+msgstr "ラウンド {$round} の査読が {$submittedOn} に提出されました"
+
+msgid "reviewer.submission.reviewRound.info.read"
+msgstr "ラウンド {$round} の査読を読む"
+
+msgid "reviewer.submission.reviewRound.info.modal.title"
+msgstr "あなたが提出したラウンド {$round} の査読（対象："
+
+msgid "reviewer.submission.reviewRound.comments"
+msgstr "査読者コメント"
+
+msgid "reviewer.submission.reviewRound.comments.authorAndEditor"
+msgstr "編集者と著者向け"
+
+msgid "reviewer.submission.reviewRound.comments.editorOnly"
+msgstr "編集者のみ"
+
+msgid "reviewer.submission.reviewRound.comments.prefix"
+msgstr "コメント {$index}： "
+
+msgid "reviewer.submission.reviewRound.emailLog"
+msgstr "辞退理由がメールで送信されました"
+
+msgid "reviewer.submission.reviewRound.emailLog.defaultMessage"
+msgstr "査読招待の辞退理由は示されませんでした。"
+
+msgid "reviewer.submission.reviewRound.reviewDeclineDate"
+msgstr "辞退日"
+
+msgid "reviewer.submission.reviewRound.metadata"
+msgstr "記事のメタデータ"
+
+msgid "reviewer.submission.reviewRound.metadata.type"
+msgstr "タイプ"
+
+msgid "reviewer.submission.reviewRound.metadata.abstract"
+msgstr "抄録"
+
+msgid "reviewer.submission.reviewRound.metadata.keywords"
+msgstr "キーワード"
+
+msgid "reviewer.submission.reviewRound.general"
+msgstr "一般情報"
+
+msgid "reviewer.submission.reviewRound.attachments"
+msgstr "添付ファイル"
+
+msgid "reviewer.submission.reviewRound.attachments.description"
+msgstr "これらは査読と一緒に添付したファイルです"
+
+msgid "reviewer.submission.reviewRound.files"
+msgstr "査読用ファイル"
+
+msgid "reviewer.submission.reviewRound.files.description"
+msgstr "これらのファイルは査読用にあなたに送られたものです"
+
 msgid "reviewer.complete"
 msgstr "査読を提出した"
 
@@ -128,3 +188,9 @@ msgid "user.authorization.submissionReviewer"
 msgstr ""
 "現在のユーザーは、要求されたドキュメントの査読者として割り当てられていませ"
 "ん。"
+
+msgid "reviewer.submission.reviewRound.reviewNotCompleted"
+msgstr "査読は完了しませんでした。"
+
+msgid "reviewer.submission.reviewFormResponse.form.notFilledIn"
+msgstr "必須項目の一部が入力されていません。査読を提出する前に完了してください。"

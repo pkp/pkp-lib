@@ -14,7 +14,7 @@ msgstr ""
 "X-Generator: Weblate 4.18.2\n"
 
 msgid "common.publicKnowledgeProject"
-msgstr ""
+msgstr "Public Knowledge Project"
 
 msgid "common.currentStyleSheet"
 msgstr "現在のスタイルシート"
@@ -152,10 +152,10 @@ msgid "common.all"
 msgstr "すべて"
 
 msgid "common.alphaList"
-msgstr ""
+msgstr "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
 
 msgid "common.titleSmallWords"
-msgstr ""
+msgstr "の に は が を と も へ で から まで より や など および または"
 
 msgid "common.alreadyAssigned"
 msgstr "任命済"
@@ -346,7 +346,7 @@ msgid "common.details"
 msgstr "詳細"
 
 msgid "common.dimensionsInches"
-msgstr ""
+msgstr "{$width}&Prime;&times;{$height}&Prime;（{$dpi} DPI/PPI）"
 
 msgid "common.dimensionsPixels"
 msgstr "{$width}&times;{$height} ピクセル"
@@ -432,10 +432,10 @@ msgid "common.file"
 msgstr "ファイル"
 
 msgid "common.file.namingPattern"
-msgstr ""
+msgstr "{$username}, {$originalFilename}"
 
 msgid "common.file.anonymousNamingPattern"
-msgstr ""
+msgstr "{$genre}, {$originalFilename}"
 
 msgid "common.fileName"
 msgstr "ファイル名"
@@ -486,7 +486,7 @@ msgid "common.hour"
 msgstr "時"
 
 msgid "common.id"
-msgstr ""
+msgstr "ID"
 
 msgid "common.import"
 msgstr "インポート"
@@ -543,7 +543,7 @@ msgid "common.commaListSeparator"
 msgstr "、 "
 
 msgid "common.semicolonListSeparator"
-msgstr ""
+msgstr "; "
 
 msgid "common.manage"
 msgstr "管理"
@@ -597,7 +597,7 @@ msgid "common.notApplicable"
 msgstr "適用しない"
 
 msgid "common.notApplicableShort"
-msgstr ""
+msgstr "N/A"
 
 msgid "common.notAvailable"
 msgstr "利用できません"
@@ -635,7 +635,7 @@ msgid "common.on"
 msgstr "オン"
 
 msgid "common.ok"
-msgstr ""
+msgstr "OK"
 
 msgid "common.options"
 msgstr "オプション"
@@ -683,7 +683,7 @@ msgid "common.pageNumber"
 msgstr "{$pageNumber}ページ"
 
 msgid "common.percentage"
-msgstr ""
+msgstr "{$percentage}%"
 
 msgid "common.plugin"
 msgstr "プラグイン"
@@ -713,10 +713,10 @@ msgid "common.queue.long.active"
 msgstr "処理中の投稿物"
 
 msgid "common.range"
-msgstr ""
+msgstr "{$min}-{$max}"
 
 msgid "common.re"
-msgstr ""
+msgstr "Re:"
 
 msgid "common.readMore"
 msgstr "もっと読む"
@@ -866,7 +866,7 @@ msgid "common.title"
 msgstr "タイトル"
 
 msgid "common.titleSeparator"
-msgstr ""
+msgstr " | "
 
 msgid "common.top"
 msgstr "トップ"
@@ -949,13 +949,13 @@ msgid "common.upload.dragFile"
 msgstr "ここにファイルをドラッグアンドドロップしてアップロードを開始します"
 
 msgid "common.url"
-msgstr ""
+msgstr "URL"
 
 msgid "common.user"
 msgstr "ユーザー"
 
 msgid "common.user.nonexistent"
-msgstr ""
+msgstr "[存在しないユーザー]"
 
 msgid "common.view"
 msgstr "閲覧"
@@ -976,7 +976,7 @@ msgid "common.width"
 msgstr "幅"
 
 msgid "common.withParenthesis"
-msgstr ""
+msgstr "{$item} ({$inParenthesis})"
 
 msgid "common.year"
 msgstr "年"
@@ -1070,7 +1070,7 @@ msgid "email.attachmentNotFound"
 msgstr "ファイル {$fileName} を添付できませんでした。"
 
 msgid "email.bcc"
-msgstr ""
+msgstr "BCC"
 
 msgid "email.bccSender"
 msgstr "このメールを自分のメールアドレス（{$address}）にコピーする"
@@ -1079,7 +1079,7 @@ msgid "email.body"
 msgstr "本文"
 
 msgid "email.cc"
-msgstr ""
+msgstr "CC"
 
 msgid "email.confirmSwitchLocale"
 msgstr "このメールを作成するために {$localeName} に変更してもよろしいでしょうか。メー"
@@ -1144,7 +1144,7 @@ msgid "email.bodyRequired"
 msgstr "メールの本文を入力してください。"
 
 msgid "email.to"
-msgstr ""
+msgstr "宛先"
 
 msgid "form.url.invalid"
 msgstr "指定された URL は無効です。 確認して、もう一度やり直してください。"
@@ -1440,7 +1440,7 @@ msgid "navigation.breadcrumbLabel"
 msgstr "現在のページ:"
 
 msgid "navigation.breadcrumbSeparator"
-msgstr ""
+msgstr "/"
 
 msgid "navigation.tools"
 msgstr "ツール"
@@ -1488,13 +1488,13 @@ msgid "navigation.login"
 msgstr "ログイン"
 
 msgid "navigation.nextPage"
-msgstr ""
+msgstr "&gt;&gt;"
 
 msgid "navigation.nextStep"
 msgstr "次のステップ"
 
 msgid "navigation.previousPage"
-msgstr ""
+msgstr "&lt;&lt;"
 
 msgid "navigation.previousStep"
 msgstr "前のステップ"
@@ -1708,13 +1708,13 @@ msgid "search.noResults"
 msgstr "該当なし"
 
 msgid "search.operator.and"
-msgstr ""
+msgstr "および"
 
 msgid "search.operator.not"
-msgstr ""
+msgstr "でない"
 
 msgid "search.operator.or"
-msgstr ""
+msgstr "または"
 
 msgid "search.SearchFor"
 msgstr "を検索する"
@@ -2243,10 +2243,10 @@ msgid "plugins.importexport.common.error.unknownCommand"
 msgstr "不明なコマンド {$command}"
 
 msgid "common.withForwardSlash"
-msgstr ""
+msgstr "{$item}/{$afterSlash}"
 
 msgid "common.categorySeparator"
-msgstr ""
+msgstr "{$parent} > {$child}"
 
 msgid "notification.addedAuthor"
 msgstr "著者が追加されました。"
@@ -2276,34 +2276,34 @@ msgid "showAll"
 msgstr "すべて表示"
 
 msgid "about.editorialMasthead.linkToEditorialHistory"
-msgstr ""
+msgstr "<a href=\"{$url}\">編集履歴</a>を表示"
 
 msgid "common.moreActions"
 msgstr "その他の操作"
 
 msgid "common.editorialMasthead"
-msgstr ""
+msgstr "編集マストヘッド"
 
 msgid "common.editorialMasthead.peerReviewers"
-msgstr ""
+msgstr "前年の査読者"
 
 msgid "common.editorialHistory.peerReviewers"
-msgstr ""
+msgstr "過去の年の査読者"
 
 msgid "common.editorialMasthead.peerReviewers.description"
-msgstr ""
+msgstr "編集者は、以下に記載された {$year} 年の査読者の皆様に感謝申し上げます。"
 
 msgid "common.editorialHistory"
-msgstr ""
+msgstr "編集履歴"
 
 msgid "common.editorialHistory.page"
-msgstr ""
+msgstr "編集履歴ページ"
 
 msgid "common.editorialHistory.page.description"
-msgstr ""
+msgstr "このセクションには過去の貢献者が一覧表示されます。"
 
 msgid "common.editorialHistory.page.orcidLink"
-msgstr ""
+msgstr "{$name} の ORCID プロフィールを表示"
 
 msgid "common.assignments"
 msgstr "割り当て"
@@ -2321,16 +2321,16 @@ msgid "common.showingXofX"
 msgstr "<strong>{$start}〜{$finish}</strong>件目 / 全{$total}件"
 
 msgid "common.inParenthesis"
-msgstr ""
+msgstr "({$text})"
 
 msgid "common.loaded"
 msgstr "読み込み済み"
 
 msgid "form.errorSummaryOne"
-msgstr ""
+msgstr "エラーが1件検出されました！続行する前に、以下のエラーを修正してください。"
 
 msgid "form.errorSummaryMany"
-msgstr ""
+msgstr "エラーが {$count} 件検出されました！続行する前に、以下のエラーを修正してください。"
 
 msgid "navigation.dashboards"
 msgstr "編集ダッシュボード"
@@ -2342,19 +2342,19 @@ msgid "navigation.mySubmissions"
 msgstr "著者としての投稿"
 
 msgid "reviewer.submission.acceptedOn"
-msgstr ""
+msgstr "査読を受諾した日"
 
 msgid "reviewer.submission.submittedOn"
-msgstr ""
+msgstr "査読を提出した日"
 
 msgid "validator.date.comparison"
-msgstr ""
+msgstr "比較用に指定された日付が無効です。"
 
 msgid "validator.multilingual"
-msgstr ""
+msgstr "このフィールドの多言語要件が満たされていません。"
 
 msgid "common.fromUntil"
-msgstr ""
+msgstr "{$from} &ndash; {$until}"
 
 msgid "common.numero"
 msgstr "No."
@@ -2367,4 +2367,3 @@ msgstr "詳細を表示"
 
 msgid "common.openLinkNewTab"
 msgstr "新しいタブでリンクを開く"
-

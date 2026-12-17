@@ -186,7 +186,11 @@ class Collector implements CollectorInterface
                 ->where('category_settings.locale', '=', $locale)
         );
 
-        $qb->orderByRaw('COALESCE(category_settings.setting_value) ASC');
+        // Categories with a title in the current locale come first, sorted alphabetically by title.
+        // Untitled ones (NULL title in current locale) are placed last, and the category ID keeps ties in a stable order.
+        $qb->orderByRaw('category_settings.setting_value IS NULL ASC')
+            ->orderBy('category_settings.setting_value')
+            ->orderBy('c.category_id');
 
         if (isset($this->count)) {
             $qb->limit($this->count);

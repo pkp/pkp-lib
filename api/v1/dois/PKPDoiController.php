@@ -25,6 +25,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
+use LibXMLError;
 use PKP\context\Context;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
@@ -428,13 +429,37 @@ class PKPDoiController extends PKPBaseController
 
         if (!empty($responseData['xmlErrors'])) {
             return response()->json([
-                'error' => __('api.dois.400.xmlExportFailed')
+                'error' => $this->getXmlExportFailedMessage($responseData['xmlErrors'], $responseData['temporaryFileId'] ?? null),
+                'temporaryFileId' => $responseData['temporaryFileId'] ?? null,
             ], Response::HTTP_BAD_REQUEST);
         }
 
         return response()->json([
             'temporaryFileId' => $responseData['temporaryFileId']
         ], Response::HTTP_OK);
+    }
+
+    /**
+     * Get the XML export failure message. It lists the validation errors and
+     * contains a link to download the invalid XML.
+     *
+     * @param array $xmlErrors LibXMLError objects or strings
+     * @param ?int $temporaryFileId The file with the invalid XML
+     */
+    protected function getXmlExportFailedMessage(array $xmlErrors, ?int $temporaryFileId = null): string
+    {
+        $messages = array_unique(array_map(
+            fn ($error) => trim($error instanceof LibXMLError ? $error->message : (string) $error),
+            $xmlErrors
+        ));
+        $items = array_map(fn (string $message) => '<li>' . htmlspecialchars($message) . '</li>', $messages);
+        $errorMessage = __('api.dois.400.xmlExportFailed') . '<ul>' . implode('', $items) . '</ul>';
+        if ($temporaryFileId) {
+            $request = $this->getRequest();
+            $url = $request->getDispatcher()->url($request, Application::ROUTE_API, $request->getContext()->getPath(), 'dois/exports/' . $temporaryFileId);
+            $errorMessage .= '<p><a href="' . htmlspecialchars($url) . '">' . __('manager.dois.actions.export.downloadInvalid') . '</a></p>';
+        }
+        return $errorMessage;
     }
 
     /**
@@ -689,6 +714,7 @@ class PKPDoiController extends PKPBaseController
 
     /**
      * Download exported DOI XML from temporary file ID
+     *
      * @throws BindingResolutionException
      */
     public function getExportedFile(Request $illuminateRequest): Response

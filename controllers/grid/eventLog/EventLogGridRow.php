@@ -21,6 +21,7 @@ use APP\facades\Repo;
 use APP\submission\Submission;
 use PKP\controllers\api\file\linkAction\DownloadFileLinkAction;
 use PKP\controllers\grid\eventLog\linkAction\EmailLinkAction;
+use PKP\controllers\grid\eventLog\linkAction\GenericSubmissionChangeLinkAction;
 use PKP\controllers\grid\eventLog\linkAction\ReviewChangeLinkAction;
 use PKP\controllers\grid\GridRow;
 use PKP\log\EmailLogEntry;
@@ -88,7 +89,7 @@ class EventLogGridRow extends GridRow
                     if (!$isRevision) {
                         break;
                     }
-                    
+
                     $filename = $logEntry->getLocalizedData('filename') ?? $submissionFile->getLocalizedData('name');
                     if ($submissionFile) {
                         $anonymousAuthor = false;
@@ -121,6 +122,22 @@ class EventLogGridRow extends GridRow
                                 __('submission.event.viewReview'),
                                 [
                                     'submissionId' => $this->_submission->getId(),
+                                    'logEntryId' => $logEntry->getId(),
+                                ]
+                            )
+                        );
+                    }
+                    break;
+                case PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_SUBMITTED:
+                case PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED:
+                    if (!$this->_isCurrentUserAssignedAuthor) {
+                        $this->addAction(
+                            new GenericSubmissionChangeLinkAction(
+                                $request,
+                                __('common.viewChanges'),
+                                __('common.viewChanges'),
+                                [
+                                    'submissionId' => $logEntry->getAssocId(),
                                     'logEntryId' => $logEntry->getId(),
                                 ]
                             )

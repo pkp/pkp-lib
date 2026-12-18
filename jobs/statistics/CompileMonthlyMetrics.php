@@ -16,24 +16,24 @@
 
 namespace PKP\jobs\statistics;
 
-use PKP\jobs\BaseJob;
 use PKP\site\Site;
 
-class CompileMonthlyMetrics extends BaseJob
+class CompileMonthlyMetrics extends UsageStatsJob
 {
     /**
      * The month the usage metrics should be aggregated by, in format YYYYMM.
      */
     protected string $month;
 
-    protected Site $site;
+    /** @deprecated 3.5 Not used any more, kept for the jobs queued before the update */
+    protected ?Site $site = null;
 
     /**
      * Create a new job instance.
      *
      * @param string $month In format YYYYMM
      */
-    public function __construct(string $month, Site $site)
+    public function __construct(string $month, ?Site $site = null)
     {
         parent::__construct();
         $this->month = $month;
@@ -45,21 +45,8 @@ class CompileMonthlyMetrics extends BaseJob
      */
     public function handle(): void
     {
-        $currentMonth = date('Ym');
-        $lastMonth = date('Ym', strtotime('last month'));
-
-        $geoService = app()->get('geoStats');
-        $geoService->deleteMonthlyMetrics($this->month);
-        $geoService->addMonthlyMetrics($this->month);
-        if (!$this->site->getData('keepDailyUsageStats') && $this->month != $currentMonth && $this->month != $lastMonth) {
-            $geoService->deleteDailyMetrics($this->month);
-        }
-
-        $counterService = app()->get('sushiStats');
-        $counterService->deleteMonthlyMetrics($this->month);
-        $counterService->addMonthlyMetrics($this->month);
-        if (!$this->site->getData('keepDailyUsageStats') && $this->month != $currentMonth && $this->month != $lastMonth) {
-            $counterService->deleteDailyMetrics($this->month);
-        }
+        // The daily metrics are deleted by DeleteCompiledDailyMetrics, only once they are compiled here
+        app()->get('geoStats')->compileMonthlyMetrics($this->month);
+        app()->get('sushiStats')->compileMonthlyMetrics($this->month);
     }
 }

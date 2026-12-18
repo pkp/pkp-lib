@@ -62,6 +62,11 @@ class LogUsageEvent
             return false;
         }
 
+        // Checked here, because the log only contains the IP hashed with a daily salt
+        if (StatisticsHelper::isIpExcluded($usageEvent->request->getRemoteAddr())) {
+            return false;
+        }
+
         if (in_array($usageEvent->assocType, [
             Application::ASSOC_TYPE_SUBMISSION,
             Application::ASSOC_TYPE_SUBMISSION_FILE,

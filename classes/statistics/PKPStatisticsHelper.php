@@ -20,6 +20,7 @@ namespace PKP\statistics;
 use APP\facades\Repo;
 use GeoIp2\Database\Reader;
 use InvalidArgumentException;
+use PKP\config\Config;
 use PKP\context\Context;
 use PKP\file\PrivateFileManager;
 use PKP\site\Site;
@@ -157,6 +158,91 @@ abstract class PKPStatisticsHelper
         }
         file_put_contents($saltFileName, $newSalt, LOCK_EX);
         return $newSalt;
+    }
+
+    /**
+     * Is the usage from this IP not counted, because the IP is excluded in config.inc.php,
+     * e.g. the IP of a monitoring service
+     */
+    public static function isIpExcluded(string $ip): bool
+    {
+        // A dual-stack server can report an IPv4 client as ::ffff:a.b.c.d
+        if (str_starts_with(strtolower($ip), '::ffff:') && filter_var(substr($ip, 7), FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            $ip = substr($ip, 7);
+        }
+        $excludedIps = (string) Config::getVar('statistics', 'excluded_ips', '');
+        // Not split at spaces: a range can contain them
+        foreach (array_filter(array_map('trim', preg_split('/[,\n]+/', $excludedIps))) as $excludedIp) {
+            if (static::isIpInRange($ip, $excludedIp)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Is the IPv4 or IPv6 address the given address or in the given range,
+     * in the notations used for institutions too: CIDR (198.51.100.0/24),
+     * wildcards (192.0.2.*, IPv4 only) and from - to (192.0.2.1 - 192.0.2.50)
+     */
+    public static function isIpInRange(string $ip, string $range): bool
+    {
+        $range = trim($range);
+        if (str_contains($range, '-') || str_contains($range, '*')) {
+            return static::isIpBetween($ip, $range);
+        }
+        [$rangeIp, $prefixLength] = array_pad(explode('/', $range, 2), 2, null);
+        if (!filter_var($ip, FILTER_VALIDATE_IP) || !filter_var($rangeIp, FILTER_VALIDATE_IP)) {
+            return false;
+        }
+        $ipBytes = inet_pton($ip);
+        $rangeBytes = inet_pton($rangeIp);
+        // IPv4 and IPv6 do not match each other
+        if (strlen($ipBytes) !== strlen($rangeBytes)) {
+            return false;
+        }
+        $bits = strlen($ipBytes) * 8;
+        if ($prefixLength !== null) {
+            if (!ctype_digit($prefixLength) || (int) $prefixLength > $bits) {
+                return false;
+            }
+            $bits = (int) $prefixLength;
+        }
+        $fullBytes = intdiv($bits, 8);
+        if (substr($ipBytes, 0, $fullBytes) !== substr($rangeBytes, 0, $fullBytes)) {
+            return false;
+        }
+        $restBits = $bits % 8;
+        if ($restBits === 0) {
+            return true;
+        }
+        $mask = chr((0xff << (8 - $restBits)) & 0xff);
+        return ($ipBytes[$fullBytes] & $mask) === ($rangeBytes[$fullBytes] & $mask);
+    }
+
+    /**
+     * Is the IP address in a range of the form from - to and/or with wildcards
+     */
+    protected static function isIpBetween(string $ip, string $range): bool
+    {
+        // Without "-" the range is one address with wildcards, e.g. 192.0.2.*
+        [$start, $end] = array_map('trim', array_pad(explode('-', $range, 2), 2, $range));
+        // Wildcards only in IPv4 addresses, as for institutions
+        if (!str_contains($start . $end, ':')) {
+            $start = str_replace('*', '0', $start);
+            $end = str_replace('*', '255', $end);
+        }
+        if (!filter_var($ip, FILTER_VALIDATE_IP) || !filter_var($start, FILTER_VALIDATE_IP) || !filter_var($end, FILTER_VALIDATE_IP)) {
+            return false;
+        }
+        $ipBytes = inet_pton($ip);
+        $startBytes = inet_pton($start);
+        $endBytes = inet_pton($end);
+        if (strlen($ipBytes) !== strlen($startBytes) || strlen($ipBytes) !== strlen($endBytes)) {
+            return false;
+        }
+        // Byte strings of the same length compare like the addresses
+        return strcmp($startBytes, $ipBytes) <= 0 && strcmp($ipBytes, $endBytes) <= 0;
     }
 
     /**

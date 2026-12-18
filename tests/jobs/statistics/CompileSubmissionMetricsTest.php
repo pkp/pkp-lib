@@ -13,11 +13,11 @@
 namespace PKP\tests\jobs\statistics;
 
 use Mockery;
-use PKP\db\DAORegistry;
-use PKP\tests\PKPTestCase;
-use PKP\jobs\statistics\CompileSubmissionMetrics;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PKP\db\DAORegistry;
+use PKP\jobs\statistics\CompileSubmissionMetrics;
+use PKP\tests\PKPTestCase;
 
 #[RunTestsInSeparateProcesses]
 #[CoversClass(CompileSubmissionMetrics::class)]
@@ -52,7 +52,7 @@ class CompileSubmissionMetricsTest extends PKPTestCase
         $temporaryTotalsDAOMock = Mockery::mock(\APP\statistics\TemporaryTotalsDAO::class)
             ->makePartial()
             ->shouldReceive([
-                'removeDoubleClicks' => null,
+                'compileSubmissionMetrics' => null,
             ])
             ->withAnyArgs()
             ->getMock();

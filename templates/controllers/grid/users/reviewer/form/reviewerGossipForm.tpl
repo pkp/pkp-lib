@@ -17,7 +17,7 @@
 	{csrf}
 
 	{fbvFormSection}
-		{fbvElement type="textarea" name="gossip" id="gossip" label="user.gossip.description" rich=true value=$gossip}
+		{fbvElement type="textarea" name="gossip" id="gossip" label="user.gossip" description="user.gossip.description" rich=true value=$gossip}
 	{/fbvFormSection}
 
 	{fbvFormButtons}

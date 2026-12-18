@@ -28,7 +28,7 @@
 		"moxiecode/plupload": "2.*",
 		"mpdf/mpdf": "^8.2",
 		"opensearch-project/opensearch-php": "^2.4",
-		"phpmailer/phpmailer": "6.*",
+		"phpmailer/phpmailer": "7.*",
 		"ralouphie/getallheaders": "*",
 		"sentry/sentry": "^4.16",
 		"smarty/smarty": "4.*",

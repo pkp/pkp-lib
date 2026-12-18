@@ -56,9 +56,9 @@ class DatabaseEngine extends ScoutEngine
 
     protected function buildQuery(SearchBuilder $builder): DatabaseBuilder
     {
-        // Handle "where" conditions
+        // Handle "where" conditions (a list of ['field' => ..., 'operator' => ..., 'value' => ...] since Scout 11)
         $contextId = $publishedFrom = $publishedTo = null;
-        foreach ($builder->wheres as $field => $value) {
+        foreach ($builder->wheres as ['field' => $field, 'value' => $value]) {
             $$field = match($field) {
                 'contextId' => (int) $value,
                 'publishedFrom', 'publishedTo' => $value ? new \Carbon\Carbon($value) : null,

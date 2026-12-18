@@ -16,8 +16,8 @@ namespace PKP\author\creditContributorRole;
 
 use Eloquence\Behaviours\HasCamelCasing;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 
 class CreditContributorRole extends Model
@@ -38,8 +38,8 @@ class CreditContributorRole extends Model
      * @copydoc \Illuminate\Database\Eloquent\Concerns\GuardsAttributes::$guarded
      */
     protected $guarded = [
-        'creditRoleId',
-        'contributorRoleId',
+        'credit_contributor_role_id',
+        'id',
     ];
 
     /**

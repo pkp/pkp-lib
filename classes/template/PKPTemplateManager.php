@@ -295,7 +295,12 @@ class PKPTemplateManager extends Smarty
                         $page = $router->getRequestedPage($request);
                         $op = $router->getRequestedOp($request);
                         $path = $router->getRequestedArgs($request);
-                        $url = fn (string $locale = ''): string => $router->url($request, null, $page, $op, $path, urlLocaleForPage: $locale);
+                        // Without arguments, the default operation (and page) is left out, as in the
+                        // address the page is served at: /<journal>/<locale>/about, not .../about/index
+                        $url = function (string $locale = '') use ($request, $router, $page, $op, $path): string {
+                            $url = $router->url($request, null, $page, $op, $path, urlLocaleForPage: $locale);
+                            return $path ? $url : preg_replace('#(/index){1,2}$#', '', $url);
+                        };
                         collect($supportedLocales)
                             ->each(fn (string $l) => $this->addHeader("language-{$l}", "<link rel='alternate' hreflang='" . LocaleConversion::toBcp47($l) . "' href='" . $url($l) . "' />"));
                         $this->addHeader('language-xdefault', "<link rel='alternate' hreflang='x-default' href='" . $url() . "' />");

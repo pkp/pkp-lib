@@ -23,6 +23,7 @@ use APP\submission\Submission;
 use APP\submissionFile\Repository as SubmissionFileRepository;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
+use Illuminate\Http\Request as IlluminateRequest;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\LazyCollection;
@@ -30,6 +31,7 @@ use Mockery;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PKP\API\v1\bodyText\formRequests\SaveBodyText;
+use PKP\API\v1\bodyText\resources\BodyTextResource;
 use PKP\bodyText\BodyText;
 use PKP\bodyText\Repository;
 use PKP\core\Registry;
@@ -39,6 +41,7 @@ use PKP\submissionFile\SubmissionFile;
 use PKP\tests\PKPTestCase;
 
 #[CoversClass(BodyText::class)]
+#[CoversClass(BodyTextResource::class)]
 #[CoversClass(Repository::class)]
 class BodyTextTest extends PKPTestCase
 {
@@ -47,6 +50,15 @@ class BodyTextTest extends PKPTestCase
         $publication = new Publication();
         $publication->setData('locale', $locale);
         return $publication;
+    }
+
+    private function mockRequestContext(): void
+    {
+        $context = Application::getContextDAO()->newDataObject();
+        $context->setData('supportedSubmissionLocales', ['en']);
+        $request = $this->createStub(Request::class);
+        $request->method('getContext')->willReturn($context);
+        Registry::set('request', $request);
     }
 
     protected function getMockedContainerKeys(): array
@@ -109,6 +121,58 @@ class BodyTextTest extends PKPTestCase
         self::assertSame(['ieee'], $repository->getCitationStyleIds(1));
         self::assertSame('Localized Vancouver', $repository->getSavedCitationStyleLabel('nlm-citation-sequence', 1));
         self::assertNull($repository->getSavedCitationStyleLabel('unknown', 1));
+    }
+
+    public function testResourceUsesSubmissionContextForCitationStylesBeforeFirstSave(): void
+    {
+        $this->mockRequestContext();
+        $submission = new Submission();
+        $submission->setData('contextId', 42);
+        $styles = [['id' => 'apa', 'label' => 'APA']];
+        $repository = $this->createMock(Repository::class);
+        $repository->expects($this->once())
+            ->method('getCitationStyles')
+            ->with(42)
+            ->willReturn($styles);
+        app()->instance(Repository::class, $repository);
+
+        $bodyText = new BodyText(['publication' => $this->publication(), 'submission' => $submission]);
+        $data = (new BodyTextResource($bodyText))->resolve(new IlluminateRequest());
+        self::assertSame($styles, $data['citationStyles']);
+    }
+
+    public function testGetByPublicationIdsLoadsMatchingSubmissions(): void
+    {
+        $files = [];
+        $publications = [];
+        $expected = [];
+        foreach ([41 => 1, 42 => 2] as $publicationId => $submissionId) {
+            $publications[$publicationId] = $this->publication();
+            $publications[$publicationId]->setData('submissionId', $submissionId);
+            $file = new SubmissionFile();
+            $file->setData('assocId', $publicationId);
+            $file->setData('submissionId', $submissionId);
+            $files[] = $file;
+            $expected[$submissionId] = new Submission();
+            $expected[$submissionId]->setId($submissionId);
+        }
+
+        $publicationRepository = $this->createStub(PublicationRepository::class);
+        $publicationRepository->method('get')->willReturnCallback(fn (int $id) => $publications[$id]);
+        app()->instance(PublicationRepository::class, $publicationRepository);
+        $submissions = $this->createMock(SubmissionRepository::class);
+        $submissions->expects($this->exactly(2))
+            ->method('get')
+            ->willReturnCallback(fn (int $id) => $expected[$id]);
+        app()->instance(SubmissionRepository::class, $submissions);
+        $repository = $this->getMockBuilder(Repository::class)
+            ->onlyMethods(['getSubmissionFiles'])
+            ->getMock();
+        $repository->method('getSubmissionFiles')->willReturn(new LazyCollection($files));
+
+        [$first, $second] = $repository->getByPublicationIds([41, 42])->all();
+        self::assertSame($expected[1], $first->submission);
+        self::assertSame($expected[2], $second->submission);
     }
 
     public static function fileReadScenarios(): array
@@ -199,11 +263,7 @@ class BodyTextTest extends PKPTestCase
     public function testJsonSaveKeepsEditorAttributesAndContent(): void
     {
         $json = '{"doc":{"type":"doc","attrs":{},"content":[{"type":"paragraph","content":[{"type":"text","text":"Hello "}]},{"type":"paragraph","content":[]}]}}';
-        $context = Application::getContextDAO()->newDataObject();
-        $context->setData('supportedSubmissionLocales', ['en']);
-        $pkpRequest = $this->createStub(Request::class);
-        $pkpRequest->method('getContext')->willReturn($context);
-        Registry::set('request', $pkpRequest);
+        $this->mockRequestContext();
         $request = SaveBodyText::create('/?contentLocale=en', 'PUT', server: ['CONTENT_TYPE' => 'application/json'], content: $json);
         $data = app(Pipeline::class)->send($request)
             ->through([TrimStrings::class, ConvertEmptyStringsToNull::class])
@@ -246,24 +306,33 @@ class BodyTextTest extends PKPTestCase
         $publications = $this->createStub(PublicationRepository::class);
         $publications->method('get')->willReturn($publication);
         app()->instance(PublicationRepository::class, $publications);
-        $submissions = $this->createStub(SubmissionRepository::class);
-        $submissions->method('get')->willReturn(new Submission());
+        $submission = new Submission();
+        $submissions = $this->createMock(SubmissionRepository::class);
+        $submissions->expects($this->once())
+            ->method('get')
+            ->with(1)
+            ->willReturn($submission);
         app()->instance(SubmissionRepository::class, $submissions);
 
         $file = new SubmissionFile();
         $files = $this->createStub(SubmissionFileRepository::class);
         $files->method('getSubmissionFileContent')->willReturn($stored);
         app()->instance(SubmissionFileRepository::class, $files);
-        $repository = $this->getMockBuilder(Repository::class)->onlyMethods(['getSubmissionFiles', 'updateBodyTextFile'])->getMock();
+        $repository = $this->getMockBuilder(Repository::class)
+            ->onlyMethods(['getSubmissionFiles', 'updateBodyTextFile'])
+            ->getMock();
         app()->instance(Repository::class, $repository);
         $repository->method('getSubmissionFiles')->willReturn(new LazyCollection([$file]));
-        $repository->expects($this->once())->method('updateBodyTextFile')->with($file, $expected, $this->isInstanceOf(Submission::class));
+        $repository->expects($this->once())
+            ->method('updateBodyTextFile')
+            ->with($file, $expected, $this->isInstanceOf(Submission::class));
 
         $database = DB::getFacadeRoot();
         try {
             DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($save) => $save());
             DB::shouldReceive('table->where->lockForUpdate->firstOrFail')->once();
-            $repository->setBodyText(['contentLocale' => 'fr_CA', 'doc' => (object) ['type' => 'doc', 'content' => []], ...$options], 42);
+            $saved = $repository->setBodyText(['contentLocale' => 'fr_CA', 'doc' => (object) ['type' => 'doc', 'content' => []], ...$options], 42);
+            self::assertSame($submission, $saved->submission);
         } finally {
             DB::swap($database);
         }

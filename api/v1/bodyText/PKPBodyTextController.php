@@ -145,13 +145,10 @@ class PKPBodyTextController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $bodyTextFile = new BodyText(['publication' => $publication]);
+        $bodyTextFile = new BodyText(['publication' => $publication, 'submission' => $submission]);
         $bodyTextFile->contentLocale = $illuminateRequest->validated('contentLocale');
 
-        return response()->json(
-            new BodyTextResource($bodyTextFile, data: ['submission' => $submission]),
-            Response::HTTP_OK
-        );
+        return response()->json(new BodyTextResource($bodyTextFile), Response::HTTP_OK);
     }
 
     /**
@@ -159,17 +156,13 @@ class PKPBodyTextController extends PKPBaseController
      */
     public function save(SaveBodyText $illuminateRequest): JsonResponse
     {
-        $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
         $data = $illuminateRequest->validated();
         $bodyTextFile = Repo::bodyText()->setBodyText($data, $publication->getId());
         $bodyTextFile->contentLocale = $data['contentLocale'];
 
-        return response()->json(
-            new BodyTextResource($bodyTextFile, data: ['submission' => $submission]),
-            Response::HTTP_OK
-        );
+        return response()->json(new BodyTextResource($bodyTextFile), Response::HTTP_OK);
     }
 
     /**
@@ -177,7 +170,6 @@ class PKPBodyTextController extends PKPBaseController
      */
     public function delete(Request $illuminateRequest): JsonResponse
     {
-        $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
 
         $bodyText = Repo::bodyText()->getByPublicationIds([$publication->getId()])->first();
@@ -188,8 +180,7 @@ class PKPBodyTextController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $data = (new BodyTextResource($bodyText, data: ['submission' => $submission]))
-            ->resolve($illuminateRequest);
+        $data = (new BodyTextResource($bodyText))->resolve($illuminateRequest);
 
         Repo::bodyText()->delete($bodyText);
 

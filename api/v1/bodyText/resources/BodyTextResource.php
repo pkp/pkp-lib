@@ -19,22 +19,18 @@ use APP\facades\Repo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use PKP\bodyText\BodyText;
-use PKP\core\traits\ResourceWithData;
 use PKP\facades\Locale;
 
 /** @mixin BodyText */
 class BodyTextResource extends JsonResource
 {
-    use ResourceWithData;
-
     public function toArray(Request $request): array
     {
-        [$submission] = $this->getData('submission');
         $fileMetadata = $this->submissionFile
-            ? Repo::submissionFile()->getSchemaMap($submission, [])->map($this->submissionFile)
+            ? Repo::submissionFile()->getSchemaMap($this->submission, [])->map($this->submissionFile)
             : [];
         $hasContent = (bool) $this->bodyTextContent;
-        $contextId = $submission->getData('contextId');
+        $contextId = $this->submission->getData('contextId');
         $availableStyles = Repo::bodyText()->getCitationStyles($contextId);
 
         $savedStyleLabel = null;
@@ -71,13 +67,5 @@ class BodyTextResource extends JsonResource
             $names[$locale] ??= $locale;
         }
         return $names;
-    }
-
-    /**
-     * Require the submission so the schema mapper can retrieve the body text file's metadata.
-     */
-    protected static function requiredKeys(): array
-    {
-        return ['submission'];
     }
 }

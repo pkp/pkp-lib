@@ -115,6 +115,7 @@ class Repository
     {
         return $this->getSubmissionFiles($publicationIds)->map(fn (SubmissionFile $file) => new BodyText([
             'publication' => Repo::publication()->get($file->getData('assocId')),
+            'submission' => Repo::submission()->get($file->getData('submissionId')),
             'submissionFile' => $file,
         ]));
     }
@@ -159,10 +160,10 @@ class Repository
             }
             $file->bodyTextContent = json_encode($localizedContent, JSON_THROW_ON_ERROR);
 
-            $submission = Repo::submission()->get($publication->getData('submissionId'));
+            $submission = $file->submission;
             if ($file->submissionFile) {
                 $this->updateBodyTextFile($file->submissionFile, $file->bodyTextContent, $submission);
-                return new BodyText(['publication' => $publication]);
+                return new BodyText(['publication' => $publication, 'submission' => $submission]);
             }
 
             $request = Application::get()->getRequest();
@@ -242,7 +243,7 @@ class Repository
         $submissionFile = Repo::submissionFile()->newDataObject($params);
         Repo::submissionFile()->add($submissionFile);
 
-        return new BodyText(['publication' => $publication]);
+        return new BodyText(['publication' => $publication, 'submission' => $submission]);
     }
 
     /**

@@ -16,6 +16,7 @@ namespace PKP\bodyText;
 
 use APP\facades\Repo;
 use APP\publication\Publication;
+use APP\submission\Submission;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
@@ -26,6 +27,7 @@ use UnexpectedValueException;
 
 /**
  * @property Publication $publication
+ * @property Submission $submission
  * @property-read string $primaryLocale
  * @property string|null $bodyTextContent Raw file contents; null if the read failed.
  * @property-read stdClass $localizedContent All translations and shared metadata.
@@ -49,17 +51,25 @@ class BodyText extends Model
 
     protected $fillable = [
         'publication',
+        'submission',
         'submissionFile'
     ];
 
     protected $hidden = [
         'publication',
+        'submission',
         'submissionFile'
     ];
 
     protected function primaryLocale(): Attribute
     {
         return Attribute::get(fn (): string => $this->publication->getData('locale'));
+    }
+
+    protected function submission(): Attribute
+    {
+        return Attribute::get(fn (?Submission $submission): Submission => $submission
+            ?? Repo::submission()->get($this->publication->getData('submissionId')))->shouldCache();
     }
 
     protected function submissionFile(): Attribute

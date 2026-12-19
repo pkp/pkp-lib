@@ -18,7 +18,6 @@ use APP\core\Application;
 use APP\facades\Repo;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
-use PKP\bodyText\BodyText;
 
 class BodyTextRequest extends FormRequest
 {
@@ -49,7 +48,7 @@ class BodyTextRequest extends FormRequest
                      * If locale isn't supported, check if the body text file has content for that locale.
                      * This allows for legacy content to be retrieved even if the locale is no longer supported.
                      */
-                    $bodyText = new BodyText(['publication' => $publication]);
+                    $bodyText = Repo::bodyText()->newBodyTextFromPublication($publication);
                     if (!$bodyText->hasTranslation($locale)) {
                         $fail(__('api.400.invalidValue', ['param' => $attribute]));
                     }

@@ -24,7 +24,6 @@ use Illuminate\Support\Facades\Route;
 use PKP\API\v1\bodyText\formRequests\BodyTextRequest;
 use PKP\API\v1\bodyText\formRequests\SaveBodyText;
 use PKP\API\v1\bodyText\resources\BodyTextResource;
-use PKP\bodyText\BodyText;
 use PKP\bodyText\ConversionException;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
@@ -145,7 +144,7 @@ class PKPBodyTextController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        $bodyTextFile = new BodyText(['publication' => $publication, 'submission' => $submission]);
+        $bodyTextFile = Repo::bodyText()->newBodyTextFromPublication($publication, $submission);
         $bodyTextFile->contentLocale = $illuminateRequest->validated('contentLocale');
 
         return response()->json(new BodyTextResource($bodyTextFile), Response::HTTP_OK);

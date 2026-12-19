@@ -171,7 +171,11 @@ class BodyTextTest extends PKPTestCase
         $repository->method('getSubmissionFiles')->willReturn(new LazyCollection($files));
 
         [$first, $second] = $repository->getByPublicationIds([41, 42])->all();
+        self::assertSame($publications[41], $first->publication);
+        self::assertSame($files[0], $first->submissionFile);
         self::assertSame($expected[1], $first->submission);
+        self::assertSame($publications[42], $second->publication);
+        self::assertSame($files[1], $second->submissionFile);
         self::assertSame($expected[2], $second->submission);
     }
 

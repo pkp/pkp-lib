@@ -106,6 +106,18 @@ class Repository
         return BodyText::CITATION_STYLE_ID_MAP[$id] ?? $id;
     }
 
+    public function newBodyTextFromPublication(
+        Publication $publication,
+        ?Submission $submission = null,
+        ?SubmissionFile $submissionFile = null,
+    ): BodyText {
+        return new BodyText([
+            'publication' => $publication,
+            'submission' => $submission,
+            'submissionFile' => $submissionFile,
+        ]);
+    }
+
     /**
      * @brief Get body text by publication IDs
      *
@@ -113,11 +125,13 @@ class Repository
      */
     public function getByPublicationIds(array $publicationIds): LazyCollection
     {
-        return $this->getSubmissionFiles($publicationIds)->map(fn (SubmissionFile $file) => new BodyText([
-            'publication' => Repo::publication()->get($file->getData('assocId')),
-            'submission' => Repo::submission()->get($file->getData('submissionId')),
-            'submissionFile' => $file,
-        ]));
+        return $this->getSubmissionFiles($publicationIds)->map(
+            fn (SubmissionFile $file) => $this->newBodyTextFromPublication(
+                Repo::publication()->get($file->getData('assocId')),
+                Repo::submission()->get($file->getData('submissionId')),
+                $file
+            )
+        );
     }
 
     /**
@@ -152,7 +166,7 @@ class Repository
             // Also serialize the first save, before a submission file exists to lock.
             DB::table('publications')->where('publication_id', $publicationId)->lockForUpdate()->firstOrFail();
             $publication = Repo::publication()->get($publicationId);
-            $file = new BodyText(['publication' => $publication]);
+            $file = $this->newBodyTextFromPublication($publication);
             $localizedContent = $file->localizedContent;
             $localizedContent->doc->{$data['contentLocale']} = $data['doc'];
             if (isset($data['citationStyle'])) {
@@ -163,7 +177,7 @@ class Repository
             $submission = $file->submission;
             if ($file->submissionFile) {
                 $this->updateBodyTextFile($file->submissionFile, $file->bodyTextContent, $submission);
-                return new BodyText(['publication' => $publication, 'submission' => $submission]);
+                return $this->newBodyTextFromPublication($publication, $submission);
             }
 
             $request = Application::get()->getRequest();
@@ -243,7 +257,7 @@ class Repository
         $submissionFile = Repo::submissionFile()->newDataObject($params);
         Repo::submissionFile()->add($submissionFile);
 
-        return new BodyText(['publication' => $publication, 'submission' => $submission]);
+        return $this->newBodyTextFromPublication($publication, $submission);
     }
 
     /**

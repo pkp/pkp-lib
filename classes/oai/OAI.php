@@ -78,7 +78,8 @@ abstract class OAI
      */
     public function execute(): void
     {
-        switch ($this->getParam('verb')) {
+        $verb = $this->params['verb'] ?? null;
+        switch (is_array($verb) ? null : $verb) {
             case 'GetRecord':
                 $this->getRecord();
                 break;
@@ -764,7 +765,7 @@ abstract class OAI
             if (!$this->paramExists($k)) {
                 $this->error('badArgument', "Missing {$k} parameter");
                 return false;
-            } elseif (is_array($this->getParam($k))) {
+            } elseif (is_array($this->params[$k])) {
                 $this->error('badArgument', "Multiple values are not allowed for the {$k} parameter");
                 return false;
             }
@@ -772,7 +773,7 @@ abstract class OAI
 
         // Check for duplicate optional parameters
         foreach ($optional as $k) {
-            if ($this->paramExists($k) && is_array($this->getParam($k))) {
+            if ($this->paramExists($k) && is_array($this->params[$k])) {
                 $this->error('badArgument', "Multiple values are not allowed for the {$k} parameter");
                 return false;
             }

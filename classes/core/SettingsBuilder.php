@@ -81,8 +81,14 @@ class SettingsBuilder extends Builder
             // as that can change which rows the query matches
             $modelIds = $this->getTargetModelIds();
 
+            // Update the primary values of the resolved models only, as the update statement
+            // of some databases ignores the limit, the offset or the order of the query
             if ($primaryValues->isNotEmpty()) {
-                $count = parent::update($primaryValues->toArray());
+                $count = 0;
+                $primaryAttributes = $primaryValues->all();
+                foreach (array_chunk($modelIds, static::ID_CHUNK_SIZE) as $ids) {
+                    $count += $this->model->newModelQuery()->whereKey($ids)->update($primaryAttributes);
+                }
             }
 
             $this->updateModelSettings($settingValues, $modelIds);
@@ -453,9 +459,17 @@ class SettingsBuilder extends Builder
                 ->map(fn (Collection $columns) => $columns->values());
             $settingColumns = $settingColumns->map(fn (string $column) => Str::afterLast($column, '.'));
             if ($settingColumns->isNotEmpty()) {
-                // Use an alias, as a selected column of a joined table can have the name of the primary key
+                // A selected column of a joined table with the name of the primary key would become the key of the model,
+                // and saving the model would write its settings to another model
+                $modelKey = $this->model->getQualifiedKeyName();
+                foreach ($primaryColumns as $column) {
+                    if (Str::afterLast($column, '.') === $primaryKey && $column !== $primaryKey && $column !== $modelKey) {
+                        throw new LogicException("Cannot select {$column} with model settings: it would replace the model key {$modelKey}.");
+                    }
+                }
+
                 $rowKey = 'settings_model_id';
-                $primaryColumns->push($this->model->getQualifiedKeyName() . ' as ' . $rowKey);
+                $primaryColumns->push($modelKey . ' as ' . $rowKey);
             }
             $query->columns = $primaryColumns->all();
         }

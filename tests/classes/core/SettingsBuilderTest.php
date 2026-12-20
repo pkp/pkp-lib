@@ -658,6 +658,52 @@ class SettingsBuilderTest extends PKPTestCase
         $this->assertSame('Unmatched', $this->getSettingRows('test_settings_schema_entity_settings', $unmatchedId, 'title')[0]->setting_value);
     }
 
+    public function testQueryUpdateOfSettingsAndPrimaryValuesWithLimitAndOffsetUpdatesTheSameModels(): void
+    {
+        $this->seedSchemaModel(['en' => 'First']);
+        $this->seedSchemaModel(['en' => 'Second']);
+        $this->seedSchemaModel(['en' => 'Last']);
+
+        // MySQL ignores the offset of an update statement
+        $count = TestSettingsSchemaModel::query()
+            ->orderBy('test_id')
+            ->offset(1)
+            ->limit(1)
+            ->update(['parent_id' => 2, 'title' => ['en' => 'Updated']]);
+
+        $this->assertSame(1, $count);
+        $this->assertUpdatedModels([1, 2, 1], ['First', 'Updated', 'Last']);
+    }
+
+    public function testQueryUpdateOfSettingsAndPrimaryValuesWithOffsetUpdatesTheSameModels(): void
+    {
+        if (DB::getDriverName() === 'mysql') {
+            $this->markTestSkipped('MySQL does not support an offset without a limit.');
+        }
+
+        $this->seedSchemaModel(['en' => 'First']);
+        $this->seedSchemaModel(['en' => 'Second']);
+        $this->seedSchemaModel(['en' => 'Last']);
+
+        // PostgreSQL ignores the offset of an update statement without a limit
+        $count = TestSettingsSchemaModel::query()
+            ->orderBy('test_id')
+            ->offset(1)
+            ->update(['parent_id' => 2, 'title' => ['en' => 'Updated']]);
+
+        $this->assertSame(2, $count);
+        $this->assertUpdatedModels([1, 2, 2], ['First', 'Updated', 'Updated']);
+    }
+
+    /**
+     * Assert the parent IDs and the English titles of the models, ordered by ID
+     */
+    protected function assertUpdatedModels(array $parentIds, array $titles): void
+    {
+        $this->assertSame($parentIds, DB::table('test_settings_schema_entity')->orderBy('test_id')->pluck('parent_id')->map(intval(...))->all());
+        $this->assertSame($titles, DB::table('test_settings_schema_entity_settings')->where('setting_name', 'title')->where('locale', 'en')->orderBy('test_id')->pluck('setting_value')->all());
+    }
+
     public function testNonSchemaQueryUpdateOfSettings(): void
     {
         $matchedId = $this->seedPureModel(['en' => 'English']);
@@ -1019,7 +1065,22 @@ class SettingsBuilderTest extends PKPTestCase
         $this->assertSame(1, (int) $models->first()->getAttribute('parent_id'));
     }
 
-    public function testSelectSettingWithTheKeyOfAJoinedTable(): void
+    public function testSelectSettingWithTheKeyOfAJoinedTableThrows(): void
+    {
+        $modelId = $this->seedSchemaModel(['en' => 'Base']);
+        $joinedId = $this->seedSchemaModel(['en' => 'Joined']);
+
+        // The model would get the key of the joined row, and saving it would write the settings to that row
+        $this->expectException(LogicException::class);
+        TestSettingsSchemaModel::query()
+            ->join('test_settings_schema_entity as other', 'other.parent_id', '=', 'test_settings_schema_entity.parent_id')
+            ->where('test_settings_schema_entity.test_id', $modelId)
+            ->where('other.test_id', $joinedId)
+            ->select(['other.test_id', 'title'])
+            ->first();
+    }
+
+    public function testSelectSettingWithTheQualifiedKeyOfTheModelAndAJoin(): void
     {
         $modelId = $this->seedSchemaModel(['en' => 'Base']);
         $joinedId = $this->seedSchemaModel(['en' => 'Joined']);
@@ -1028,11 +1089,11 @@ class SettingsBuilderTest extends PKPTestCase
             ->join('test_settings_schema_entity as other', 'other.parent_id', '=', 'test_settings_schema_entity.parent_id')
             ->where('test_settings_schema_entity.test_id', $modelId)
             ->where('other.test_id', $joinedId)
-            ->select(['other.test_id', 'title'])
+            ->select(['test_settings_schema_entity.test_id', 'title'])
             ->first();
 
+        $this->assertSame($modelId, (int) $model->getKey());
         $this->assertSame(['en' => 'Base'], $model->getAttribute('title'));
-        $this->assertSame(['test_id', 'title'], array_keys($model->getAttributes()));
     }
 
     public function testSelectWithTheColumnsOfTheGetCallStillFiltersAttributes(): void

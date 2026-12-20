@@ -4224,3 +4224,15 @@ msgstr "Author Response"
 
 msgid "submission.event.field.associatedAuthors"
 msgstr "Associated Authors"
+
+msgid "publication.bodyText.language"
+msgstr "Body text language:"
+
+msgid "publication.bodyText.saveChangesTitle"
+msgstr "Save your changes?"
+
+msgid "publication.bodyText.switchLanguage"
+msgstr "You have unsaved changes to the {$from} text. Save them before switching to {$to}?"
+
+msgid "publication.bodyText.saveAndSwitch"
+msgstr "Save and switch"

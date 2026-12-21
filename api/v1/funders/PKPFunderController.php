@@ -177,7 +177,6 @@ class PKPFunderController extends PKPBaseController
                 $input['grants'] ?? [],
                 fn ($g) => !empty($g['grantNumber']) || !empty($g['grantDoi']) || !empty($g['grantName'])
             )),
-            'seq' => 0,
         ];
 
         $params = $this->convertStringsToSchema(PKPSchemaService::SCHEMA_FUNDER, $params);
@@ -188,6 +187,7 @@ class PKPFunderController extends PKPBaseController
 
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $params['submissionId'] = (int) $submission->getId();
+        $params['seq'] = Repo::funder()->getNextSeq($params['submissionId']);
 
         $errors = Repo::funder()->validate(null, $params);
         if (!empty($errors)) {
@@ -298,7 +298,7 @@ class PKPFunderController extends PKPBaseController
         foreach ($sequence as $index => $funderId) {
             Funder::where('funder_id', (int) $funderId)
                 ->where('submission_id', $submissionId)
-                ->update(['seq' => $index + 1]);
+                ->update(['seq' => $index]);
         }
 
         return response()->json(['status' => true], Response::HTTP_OK);

@@ -73,7 +73,7 @@ msgid "submission.submit.submissionComplete"
 msgstr "Innlevering fullført"
 
 msgid "submission.submit.submissionCompleteThanks"
-msgstr "Takk for at du vil publisere i <i>{$contextName}<i>."
+msgstr "Takk for at du vil publisere i <i>{$contextName}</i>."
 
 msgid "submission.submit.copyrightNoticeAgreementLabel"
 msgstr "Bekreft «Erklæring om opphavsrett»"

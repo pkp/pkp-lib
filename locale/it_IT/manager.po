@@ -2272,7 +2272,7 @@ msgstr ""
 "Il numero di giorni necessari affinché la maggior parte dei manoscritti "
 "inviati riceva la prima decisione, come il rifiuto immediato o l'invio per "
 "la revisione. <br> <br> Questi dati indicano che l'80% degli invii raggiunge "
-"la decisione entro un determinato numero di giorni. < br> <br> Questa "
+"la decisione entro un determinato numero di giorni. <br> <br> Questa "
 "statistica ha lo scopo di identificare il tempo nel quale gli autori possono "
 "aspettarsi una prima decisione."
 

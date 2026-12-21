@@ -60,7 +60,7 @@ msgstr "Innholdet i konfigurasjonsfilen"
 
 msgid "admin.contexts.confirmDelete"
 msgstr ""
-"Er du sikker på at du vil slette <i>{$contextName}<i> og alt innholdet i "
+"Er du sikker på at du vil slette <i>{$contextName}</i> og alt innholdet i "
 "den? Slettingen er permanent."
 
 msgid "admin.currentVersion"

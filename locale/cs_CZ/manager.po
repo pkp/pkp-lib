@@ -2205,7 +2205,7 @@ msgid "stats.description.daysToDecision"
 msgstr ""
 "Počet dní, po které většina návrhů obdrží první redakční rozhodnutí, "
 "například odmítnutí nebo odeslání ke kontrole. <br> <br> Tato čísla ukazují, "
-"že 80% příspěvků dosáhne rozhodnutí v daném počtu dní. < br> <br> Tato "
+"že 80% příspěvků dosáhne rozhodnutí v daném počtu dní. <br> <br> Tato "
 "statistika se pokouší popsat, kdy většina autorů, kteří se do časopisu "
 "zasílají, může očekávat rozhodnutí."
 

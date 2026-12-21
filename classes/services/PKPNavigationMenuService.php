@@ -20,6 +20,7 @@ use APP\core\Application;
 use APP\core\PageRouter;
 use APP\template\TemplateManager;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\HtmlString;
 use PKP\core\PKPApplication;
 use PKP\db\DAORegistry;
 use PKP\facades\Locale;
@@ -218,7 +219,7 @@ class PKPNavigationMenuService
                     $templateMgr->assign('navigationMenuItem', $navigationMenuItem);
                     if ($currentUser->hasRole([Role::ROLE_ID_MANAGER, Role::ROLE_ID_ASSISTANT, Role::ROLE_ID_REVIEWER, Role::ROLE_ID_AUTHOR], $contextId) || $currentUser->hasRole([Role::ROLE_ID_SITE_ADMIN], PKPApplication::SITE_CONTEXT_ID)) {
                         $displayTitle = $templateMgr->fetch('frontend/components/navigationMenus/dashboardMenuItem.tpl');
-                        $navigationMenuItem->setTitle($displayTitle, Locale::getLocale());
+                        $navigationMenuItem->setTitle(new HtmlString($displayTitle), Locale::getLocale());
                     }
                     break;
             }
@@ -727,6 +728,7 @@ class PKPNavigationMenuService
      *
      * @param int $navigationMenuId The navigation menu ID
      * @param NavigationMenu $navigationMenu The navigation menu object
+     *
      * @return array Hierarchical tree of assigned items
      */
     public function getAssignedItemsTree(int $navigationMenuId, NavigationMenu $navigationMenu): array
@@ -752,7 +754,7 @@ class PKPNavigationMenuService
 
         // Sort each group by sequence
         foreach ($byParentId as $parentId => $children) {
-            usort($children, fn($a, $b) => $a->getSequence() - $b->getSequence());
+            usort($children, fn ($a, $b) => $a->getSequence() - $b->getSequence());
             $byParentId[$parentId] = $children;
         }
 
@@ -767,6 +769,7 @@ class PKPNavigationMenuService
      * @param int $parentId Current parent ID to process
      * @param NavigationMenu $navigationMenu The navigation menu object
      * @param NavigationMenuItemDAO $menuItemDao The menu item DAO
+     *
      * @return array Tree of menu items
      */
     protected function buildAssignmentTree(array $byParentId, int $parentId, NavigationMenu $navigationMenu, NavigationMenuItemDAO $menuItemDao): array
@@ -799,6 +802,7 @@ class PKPNavigationMenuService
      * @param ?int $contextId The context ID (null for the site)
      * @param int $navigationMenuId The navigation menu ID
      * @param NavigationMenu $navigationMenu The navigation menu object
+     *
      * @return array List of unassigned menu items
      */
     public function getUnassignedItems(?int $contextId, int $navigationMenuId, NavigationMenu $navigationMenu): array
@@ -837,6 +841,7 @@ class PKPNavigationMenuService
      * Get all menu items for a context (for new menu creation)
      *
      * @param ?int $contextId The context ID (null for the site)
+     *
      * @return array List of all menu items mapped for API response
      */
     public function getAllMenuItems(?int $contextId): array
@@ -846,7 +851,7 @@ class PKPNavigationMenuService
 
         $allItems = $menuItemDao->getByContextId($contextId)->toArray();
         return array_map(
-            fn($item) => (new NavigationMenuItemResource($item))->toArray(null),
+            fn ($item) => (new NavigationMenuItemResource($item))->toArray(null),
             $allItems
         );
     }
@@ -855,6 +860,7 @@ class PKPNavigationMenuService
      * Get navigation menu areas for the active theme
      *
      * @param \PKP\context\Context|null $context The context (null for site-level)
+     *
      * @return array List of area names
      */
     public function getNavigationAreas($context): array
@@ -897,7 +903,7 @@ class PKPNavigationMenuService
 
         // Sort each group by seq
         foreach ($itemsByParent as $key => $items) {
-            usort($items, fn($a, $b) => ($a['seq'] ?? 0) - ($b['seq'] ?? 0));
+            usort($items, fn ($a, $b) => ($a['seq'] ?? 0) - ($b['seq'] ?? 0));
             $itemsByParent[$key] = $items;
         }
 

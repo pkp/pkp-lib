@@ -35,6 +35,7 @@ use APP\view\MetadataBlocksRegistry;
 use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Less_Parser;
@@ -818,6 +819,8 @@ class PKPTemplateManager extends Smarty
      * Smarty usage: {load_vue_component_styles}
      *
      * @see self::loadVueComponentStyles()
+     *
+     * @param null|mixed $smarty
      */
     public function smartyLoadVueComponentStyles(array $params, $smarty = null): string
     {
@@ -2460,10 +2463,18 @@ class PKPTemplateManager extends Smarty
     }
     /**
      * Override the built-in smarty escape modifier to
-     * add the jqselector escaping method.
+     * add the jqselector escaping method and add HtmlString support.
      */
     public function smartyEscape($string, $esc_type = 'html', $char_set = 'ISO-8859-1')
     {
+        if ($string instanceof HtmlString) {
+            if ($esc_type != 'html') {
+                throw new \InvalidArgumentException('HtmlString is not supported outside of $esc_type = \'html\'!');
+            }
+            // To mimic Blade (and ease migration): If an HtmlString object is passed into the escape
+            // modified, trust that its contents have already been escaped and pass its string form through.
+            return $string->toHtml();
+        }
         $pattern = "/(:|\.|\[|\]|,|=|@)/";
         $replacement = '\\\\\\\$1';
         switch ($esc_type) {

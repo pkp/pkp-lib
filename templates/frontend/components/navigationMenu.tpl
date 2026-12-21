@@ -24,7 +24,7 @@
 			{assign var=navigationMenuItemPath value=$navigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 			<li class="{$liClass|escape}">
 				<a href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 				</a>
 				{if $navigationMenuItemAssignment->navigationMenuItem->getIsChildVisible()}
 					<ul>
@@ -34,7 +34,7 @@
 								{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 								<li class="{$liClass|escape}">
 									<a href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 									</a>
 								</li>
 							{/if}

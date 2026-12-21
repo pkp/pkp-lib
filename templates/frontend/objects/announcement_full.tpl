@@ -21,8 +21,8 @@
 	{if $announcement->image}
 		<img
 			class="obj_announcement_full_image"
-			src="{$announcement->imageUrl}"
-			alt="{$announcement->imageAltText}"
+			src="{$announcement->imageUrl|escape}"
+			alt="{$announcement->imageAltText|escape}"
 		/>
 	{/if}
 	<div class="description">

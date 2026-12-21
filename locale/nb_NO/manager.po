@@ -1758,7 +1758,7 @@ msgstr "Brukerdefinerte tagger"
 msgid "manager.distribution.customHeaders.description"
 msgstr ""
 "Legg til brugerdefinerte HTML-tagger, også kjent som meta-tagger, som du "
-"gjerne vil ha lagt til i <HEAD>-seksjonen på hver nettside. Kontakt en "
+"gjerne vil ha lagt til i &lt;HEAD&gt;-seksjonen på hver nettside. Kontakt en "
 "teknisk rådgiver, før du legger til tagger her."
 
 msgid "manager.paymentMethod"

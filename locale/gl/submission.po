@@ -2268,7 +2268,7 @@ msgid "submission.list.dualWorkflowLinks"
 msgstr ""
 "Asignaronlle varias funcións para este envío. Queres acceder ao <a href="
 "\"{$urlAuthorWorkflow}\">fluxo de traballo do autor</a> ou ao <a href="
-"\"$urlEditorialWorkflow}\"> fluxo de traballo editorial </a>?"
+"\"{$urlEditorialWorkflow}\"> fluxo de traballo editorial </a>?"
 
 msgid "submission.list.reviewerWorkflowLink"
 msgstr ""

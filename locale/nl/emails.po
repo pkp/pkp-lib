@@ -586,7 +586,7 @@ msgstr ""
 "verzoek heeft gedaan, wordt u vriendelijk verzocht <a href=\""
 "{$acceptInvitationUrl}\"> de e-mailwijziging </a> te bevestigen.</p><p>U "
 "kunt altijd <a href=\"{$declineInvitationUrl}\"> deze e-mailwijziging "
-"afwijzen.</p><p>"
+"afwijzen</a>.</p>"
 
 #, fuzzy
 msgid "emails.orcidRequestUpdateScope.description"

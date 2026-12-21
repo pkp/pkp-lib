@@ -214,7 +214,7 @@ msgstr ""
 "Edição de Texto.</li><li>Utilize a área de Discussões para notificar o(s) "
 "editor(es) de que todos os ficheiros foram preparados e que o processo de "
 "Produção pode começar.</li></ol><p>Caso não consiga realizar este trabalho "
-"neste momento ou tenha alguma dúvida, por favor contacte-nos.</p> Obrigado "
+"neste momento ou tenha alguma dúvida, por favor contacte-nos. Obrigado "
 "pela sua contribuição para o "
 "{$contextName}.</p><p>Atenciosamente,</p>{$signature}"
 

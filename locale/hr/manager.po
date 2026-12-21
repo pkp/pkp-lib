@@ -2651,7 +2651,7 @@ msgid "stats.description.daysToDecision"
 msgstr ""
 "Broj dana koji je potreban da većina podnesaka dobije prvu uredničku odluku, "
 "kao što je odbijanje ili slanje na pregled.<br><br>Ove brojke pokazuju da "
-"80% podnesaka uspiju doći do odluke unutar zadanog broja dana.< br <br>Ova "
+"80% podnesaka uspiju doći do odluke unutar zadanog broja dana.<br><br>Ova "
 "statistika prikazuje kada većina autora koji podnose za vaš časopis može "
 "očekivati odluku."
 

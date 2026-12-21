@@ -2547,7 +2547,7 @@ msgstr ""
 "Số ngày cần để hầu hết các bài gửi nhận được quyết định biên tập đầu tiên, "
 "chẳng hạn như từ chối bàn hoặc gửi để đánh giá (phản biện) tiếp. <br> <br> "
 "Những con số này cho thấy rằng 80% số bài gửi đi đến quyết định trong một số "
-"ngày nhất định. < br> <br> Thống kê này cố gắng mô tả thời điểm phần lớn các "
+"ngày nhất định. <br> <br> Thống kê này cố gắng mô tả thời điểm phần lớn các "
 "tác giả gửi đến tạp chí của bạn sẽ có thể nhận được một quyết định."
 
 msgid "stats.description.submissionsSkipped"

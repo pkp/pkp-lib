@@ -137,7 +137,7 @@ msgstr "Recomendação Editorial"
 #, fuzzy
 msgid "emails.editorRecommendation.body"
 msgstr ""
-"Caro {$editors}:<br />\n"
+"<p>Caro {$editors}:<br />\n"
 "<br />\n"
 "Após considerar os comentários dos revisores, envio a minha recomendação "
 "relativamente à submissão {$submissionTitle}.</p><p>A minha recomendação é:"

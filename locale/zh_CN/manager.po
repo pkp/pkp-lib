@@ -1916,7 +1916,7 @@ msgstr ""
 msgid "manager.setup.metadata.type.description"
 msgstr ""
 "提交主要内容的性质或类型。 该类型通常为“文本”，但也可以为“数据集”，“图像”或任"
-"何都柏林核心类型</a>。"
+"何<a target=\"_blank\" href=\"https://www.dublincore.org/specifications/dublin-core/dcmi-terms/\">都柏林核心类型</a>。"
 
 msgid "manager.setup.metadata.type.enable"
 msgstr ""

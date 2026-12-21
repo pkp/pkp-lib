@@ -126,7 +126,7 @@ msgid "installer.installationWrongPhp"
 msgstr ""
 "<br/><strong>ATTENZIONE: La tua versione attuale di PHP non soddisfa i "
 "requisiti minimi per l'installazione. È raccomandato aggionare a una "
-"versione più recente di PHP.<strong>"
+"versione più recente di PHP.</strong>"
 
 msgid "installer.installErrorsOccurred"
 msgstr "Errori avvenuti durante l'installazione"

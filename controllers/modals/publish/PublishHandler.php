@@ -26,7 +26,7 @@ use APP\template\TemplateManager;
 use PKP\core\JSONMessage;
 use PKP\core\PKPApplication;
 use PKP\core\PKPRequest;
-use PKP\security\authorization\PublicationAccessPolicy;
+use PKP\security\authorization\PublicationPublishPolicy;
 use PKP\security\authorization\SubmissionAccessPolicy;
 use PKP\security\Role;
 
@@ -45,7 +45,7 @@ class PublishHandler extends Handler
     {
         parent::__construct();
         $this->addRoleAssignment(
-            [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_MANAGER, Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_ASSISTANT],
+            [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_MANAGER, Role::ROLE_ID_SITE_ADMIN],
             ['publish']
         );
     }
@@ -71,7 +71,8 @@ class PublishHandler extends Handler
     public function authorize($request, &$args, $roleAssignments)
     {
         $this->addPolicy(new SubmissionAccessPolicy($request, $args, $roleAssignments));
-        $this->addPolicy(new PublicationAccessPolicy($request, $args, $roleAssignments));
+        $allowAuthors = array_key_exists(Role::ROLE_ID_AUTHOR, $roleAssignments);
+        $this->addPolicy(new PublicationPublishPolicy($request, $args, $roleAssignments, $allowAuthors));
         return parent::authorize($request, $args, $roleAssignments);
     }
 

@@ -10,6 +10,33 @@
 import 'cypress-file-upload';
 import 'cypress-wait-until';
 
+// The TinyMCE commands of @foreachbe/cypress-tinymce, which looks editors up
+// in tinymce.editors: TinyMCE 6+ has no such list, use tinymce.get(id)
+Cypress.Commands.add('getTinyMce', (tinyMceId) => {
+	cy.window().then((win) => {
+		return win.tinymce.get(tinyMceId);
+	});
+});
+
+Cypress.Commands.add('setContent', {prevSubject: true}, (subject, content) => {
+	subject.setContent(content);
+	return subject;
+});
+
+Cypress.Commands.add('setTinyMceContent', (tinyMceId, content) => {
+	cy.window().then((win) => {
+		const editor = win.tinymce.get(tinyMceId);
+		editor.setContent(content);
+	});
+});
+
+Cypress.Commands.add('getTinyMceContent', (tinyMceId, content) => {
+	cy.window().then((win) => {
+		const editor = win.tinymce.get(tinyMceId);
+		return editor.getContent();
+	});
+});
+
 Cypress.Commands.add('install', function() {
 	cy.visit('/');
 

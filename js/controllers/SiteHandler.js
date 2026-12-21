@@ -117,6 +117,15 @@
 	$.pkp.controllers.SiteHandler.prototype.unsavedFormElements_ = null;
 
 
+	/**
+	 * The "init" params for tinymce, shared by the legacy editors. Each
+	 * editor gets its own copy (see Handler.initializeTinyMCE()).
+	 * @private
+	 * @type {Object}
+	 */
+	$.pkp.controllers.SiteHandler.prototype.tinymceParams_ = null;
+
+
 	//
 	// Public static methods.
 	//
@@ -131,6 +140,10 @@
 					'/plugins/generic/tinymce/plugins/pkpTags/plugin.js');
 			tinyMCE.PluginManager.load('pkpwordcount', $.pkp.app.baseUrl +
 					'/plugins/generic/tinymce/plugins/pkpWordcount/plugin.js');
+			// TinyMCE 6+ no longer cleans pasted Word and Google Docs markup;
+			// this plugin runs TinyMCE 5's Word filter on paste.
+			tinyMCE.PluginManager.load('pkpPasteFromWord', $.pkp.app.baseUrl +
+					'/plugins/generic/tinymce/plugins/pkpPasteFromWord/plugin.js');
 
 
 			var contentCSS = $.pkp.app.tinyMceContentCSS,
@@ -141,13 +154,12 @@
 				width: '100%',
 				resize: 'both',
 				entity_encoding: 'raw',
-				plugins: 'paste,fullscreen,link,lists,code,' +
-						'image,-pkpTags,noneditable',
+				plugins: ['fullscreen', 'link', 'lists', 'code', 'image', '-pkpTags',
+					'-pkpPasteFromWord'],
 				convert_urls: false,
 				forced_root_block: 'p',
 				paste_auto_cleanup_on_paste: true,
 				apply_source_formatting: false,
-				theme: 'modern',
 				toolbar: 'copy paste | bold italic underline | link unlink ' +
 						'code fullscreen | image | pkpTags',
 				richToolbar: 'copy paste | bold italic underline | bullist numlist | ' +
@@ -155,7 +167,15 @@
 						'image | pkpTags',
 				statusbar: false,
 				content_css: contentCSS,
-				browser_spellcheck: true
+				browser_spellcheck: true,
+				contextmenu: false,
+				skin: 'tinymce-5',
+				license_key: 'gpl',
+				// No "Get all features" link in the menu row
+				promotion: false,
+				sandbox_iframes: false,
+				// Keep column widths on the cells, as TinyMCE 4 did
+				table_use_colgroups: false
 			};
 
 			// Support image uploads
@@ -166,26 +186,27 @@
 				tinymceParamDefaults.remove_script_host = false;
 				// https://www.tiny.cloud/docs/general-configuration-guide/upload-images/
 				tinymceParamDefaults.images_upload_handler = function(
-						blobInfo, success, failure) {
-
-					/*global FormData: false */
-					var data = new FormData();
-					data.append('file', blobInfo.blob(), blobInfo.filename());
-					$.ajax({
-						method: 'POST',
-						url: $.pkp.plugins.generic.tinymceplugin.uploadUrl,
-						data: data,
-						processData: false,
-						contentType: false,
-						headers: {
-							'X-Csrf-Token': pkp.currentUser.csrfToken
-						},
-						success: function(r) {
-							success(r.url);
-						},
-						error: function(r) {
-							failure(r.responseJSON.errorMessage);
-						}
+						blobInfo, progress) {
+					return new Promise(function(resolve, reject) {
+						/*global FormData: false */
+						var data = new FormData();
+						data.append('file', blobInfo.blob(), blobInfo.filename());
+						$.ajax({
+							method: 'POST',
+							url: $.pkp.plugins.generic.tinymceplugin.uploadUrl,
+							data: data,
+							processData: false,
+							contentType: false,
+							headers: {
+								'X-Csrf-Token': pkp.currentUser.csrfToken
+							},
+							success: function(r) {
+								resolve(r.url);
+							},
+							error: function(r) {
+								reject(r.responseJSON.errorMessage);
+							}
+						});
 					});
 				};
 			}
@@ -204,6 +225,10 @@
 					$.pkp.controllers.SiteHandler.prototype.triggerTinyMCEInitialized;
 			tinymceParams.setup =
 					$.pkp.controllers.SiteHandler.prototype.triggerTinyMCESetup;
+
+			// TinyMCE 6+ has no tinyMCE.EditorManager.settings: keep the params
+			// for Handler.initializeTinyMCE(), which creates the editors.
+			$.pkp.controllers.SiteHandler.prototype.tinymceParams_ = tinymceParams;
 
 			tinyMCE.init(tinymceParams);
 		}
@@ -226,35 +251,62 @@
 
 
 	/**
+	 * The TinyMCE options that come from one textarea's attributes.
+	 * TinyMCE 6+ reads an editor's options when the editor is created, before
+	 * its setup callback runs, so these are passed to createEditor.
+	 * @param {jQueryObject} $textarea The textarea the editor replaces.
+	 * @return {Object} The options to add to the shared ones for this editor.
+	 */
+	$.pkp.controllers.SiteHandler.prototype.getTinyMCEFieldParams =
+			function($textarea) {
+		var params = {},
+				sharedParams = $.pkp.controllers.SiteHandler.prototype.tinymceParams_,
+				plugins = sharedParams ? sharedParams.plugins : [],
+				height;
+
+		// Each editor gets its own plugins list. TinyMCE 6+ splits no array
+		// item, and has no paste or noneditable plugin (both are in its core).
+		if (typeof plugins === 'string') {
+			plugins = plugins.split(/[ ,]+/);
+		}
+		params.plugins = $.grep($.isArray(plugins) ? plugins : [],
+				function(plugin) {
+					return plugin !== '' && plugin !== 'paste' &&
+							plugin !== 'noneditable';
+				});
+
+		// For read-only controls, set up TinyMCE read-only mode.
+		if ($textarea.attr('readonly')) {
+			params.readonly = true;
+		}
+
+		if ($textarea.attr('wordCount') && $textarea.attr('wordCount') > 0) {
+			params.plugins.push('pkpwordcount');
+			params.statusbar = true;
+			// The status bar shows the word count only, as with TinyMCE 4
+			params.elementpath = false;
+		}
+
+		if ($textarea.attr('dir')) {
+			params.directionality = $textarea.attr('dir');
+		}
+
+		// Set height based on textarea rows
+		height = $textarea.attr('rows') || 10; // default: 10
+		height *= 20; // 20 pixels per row
+		params.height = height.toString() + 'px';
+
+		return params;
+	};
+
+
+	/**
 	 * Callback used by the tinyMCE plugin upon setup.
 	 * @param {Object} tinyMCEObject The tinyMCE object instance being
 	 * set up.
 	 */
 	$.pkp.controllers.SiteHandler.prototype.triggerTinyMCESetup =
 			function(tinyMCEObject) {
-		var target = $('#' +
-				$.pkp.classes.Helper.escapeJQuerySelector(tinyMCEObject.id)),
-				height;
-
-		// For read-only controls, set up TinyMCE read-only mode.
-		if (target.attr('readonly')) {
-			tinyMCEObject.settings.readonly = true;
-		}
-
-		if (target.attr('wordCount') && target.attr('wordCount') > 0) {
-			tinyMCEObject.settings.plugins =
-					tinyMCEObject.settings.plugins + ',pkpwordcount';
-			tinyMCEObject.settings.statusbar = true;
-		}
-
-		if (target.attr('dir')) {
-			tinyMCEObject.settings.directionality = target.attr('dir');
-		}
-
-		// Set height based on textarea rows
-		height = target.attr('rows') || 10; // default: 10
-		height *= 20; // 20 pixels per row
-		tinyMCEObject.settings.height = height.toString() + 'px';
 
 		// Add a fake HTML5 placeholder when the editor is intitialized
 		tinyMCEObject.on('init', function(tinyMCEObject) {
@@ -292,12 +344,16 @@
 		});
 
 		tinyMCEObject.on('deactivate', function(tinyMCEObject) {
-			// Show the placholder when the editor is deactivated
-			if (!tinyMCEObject.target.getContent().length) {
+			// Show the placholder when the editor is deactivated. The editor may
+			// not be initialized yet: TinyMCE makes every new editor the active one.
+			if (tinyMCEObject.target.initialized &&
+					!tinyMCEObject.target.getContent().length) {
 				$('#mcePlaceholder-' + tinyMCEObject.id).show();
 			}
-			tinyMCEObject.target.dom.addClass(
-					tinyMCEObject.target.dom.select('li'), 'show');
+			if (tinyMCEObject.target.initialized) {
+				tinyMCEObject.target.dom.addClass(
+						tinyMCEObject.target.dom.select('li'), 'show');
+			}
 		});
 
 		tinyMCEObject.on('BeforeSetContent', function(e) {
@@ -315,23 +371,8 @@
 					});
 		});
 
-		// Normalize content before it is set in the editor
-		tinyMCEObject.on('BeforeSetContent', function(e) {
-			if (typeof e.content !== 'string' || e.format === 'raw' ||
-					(e.selection && !e.paste)) {
-				return;
-			}
-			e.content = e.content
-					.replace(/\uFEFF/g, '')
-					.replace(/(data)-(mce-)/gi, '$1&#45;$2')
-					.replace(/mce:protected /g, 'mce&#58;protected ')
-					.replace(/s(?=rcdoc)/gi, function(s) {
-						return '&#' + s.charCodeAt(0) + ';';
-					});
-		});
-
-		// When the field is being saved, replace any tag placeholders
-		tinyMCEObject.on('SaveContent', function(e) {
+		// When the content is read, replace any tag placeholders
+		tinyMCEObject.on('GetContent', function(e) {
 			/*global DOMParser: false */
 			var doc, $content;
 
@@ -353,14 +394,16 @@
 			e.content = $content.html();
 		});
 
-		// In fullscreen mode, also present the toolbar.
+		// In fullscreen mode, also present the toolbar. The menu row (the menubar
+		// and the empty promotion area TinyMCE 6+ puts beside it) is hidden
+		// otherwise.
 		tinyMCEObject.on('FullscreenStateChanged init', function(e) {
 			var target = e.target, $container = $(target.editorContainer);
 			if (target.plugins.fullscreen) {
 				if (target.plugins.fullscreen.isFullscreen()) {
-					$container.find('.mce-toolbar[role=\'menubar\']').show();
+					$container.find('.tox-menubar, .tox-promotion').show();
 				} else {
-					$container.find('.mce-toolbar[role=\'menubar\']').hide();
+					$container.find('.tox-menubar, .tox-promotion').hide();
 				}
 			}
 		});

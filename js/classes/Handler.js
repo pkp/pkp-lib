@@ -686,25 +686,29 @@
 	$.pkp.classes.Handler.prototype.initializeTinyMCE =
 			function() {
 
-		if (typeof tinyMCE !== 'undefined') {
+		if (typeof tinyMCE !== 'undefined' &&
+				$.pkp.controllers.SiteHandler.prototype.tinymceParams_) {
 			var $element = this.getHtmlElement(),
 					elementId = $element.attr('id'),
-					settings = tinyMCE.EditorManager.settings;
-
-			settings.defaultToolbar = settings.toolbar;
+					params = $.pkp.controllers.SiteHandler.prototype.tinymceParams_;
 
 			$('#' + elementId).find('.richContent').each(function() {
 				var id = /** @type {string} */ ($(this).attr('id')),
 						icon = $('<div></div>'),
 						iconParent = $('<div></div>'),
 						classes, i, editor,
-						settings = tinyMCE.EditorManager.settings;
+						// Each editor gets its own copy of the options: TinyMCE 6+
+						// reads them when the editor is created, before its setup
+						// callback runs, and has no per-editor settings to change.
+						settings = $.extend({}, params,
+								$.pkp.controllers.SiteHandler.prototype.getTinyMCEFieldParams(
+										$(this)));
 
 				// Set the extended toolbar, if requested
 				if ($(this).hasClass('extendedRichContent')) {
-					settings.toolbar = settings.richToolbar;
+					settings.toolbar = params.richToolbar;
 				} else {
-					settings.toolbar = settings.defaultToolbar;
+					settings.toolbar = params.toolbar;
 				}
 
 				editor = tinyMCE.EditorManager.createEditor(id, settings).render();

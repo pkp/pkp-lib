@@ -36,6 +36,7 @@ class Collector implements CollectorInterface
     public ?string $versionStage = null;
     public ?int $versionMajor = null;
     public ?array $statuses = null;
+    public ?bool $jatsPublicVisibility = null;
     public bool $orderByVersion = false;
     public ?int $count;
     public ?int $offset;
@@ -121,6 +122,15 @@ class Collector implements CollectorInterface
         return $this;
     }
 
+    /**
+     * Filter by whether the JATS XML is publicly available for download
+     */
+    public function filterByJatsPublicVisibility(?bool $jatsPublicVisibility): self
+    {
+        $this->jatsPublicVisibility = $jatsPublicVisibility;
+        return $this;
+    }
+
     public function orderByVersion(): self
     {
         $this->orderByVersion = true;
@@ -183,6 +193,17 @@ class Collector implements CollectorInterface
         if (isset($this->statuses)) {
             $qb->whereIn('p.status', $this->statuses);
         }
+
+        $qb->when($this->jatsPublicVisibility !== null, function (Builder $qb) {
+            $qb->whereExists(
+                fn (Builder $qb) => $qb->selectRaw('1')
+                    ->from('publication_settings AS psj')
+                    ->whereColumn('psj.publication_id', '=', 'p.publication_id')
+                    ->where('psj.setting_name', '=', 'jatsPublicVisibility')
+                    ->where('psj.setting_value', '=', '1'),
+                not: !$this->jatsPublicVisibility
+            );
+        });
 
         if (isset($this->count)) {
             $qb->limit($this->count);

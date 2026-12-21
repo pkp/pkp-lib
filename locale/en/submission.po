@@ -1653,6 +1653,9 @@ msgstr "There are no files for you to revise at this time."
 msgid "submission.reviewerSuggestions"
 msgstr "Reviewer Suggestions"
 
+msgid "submission.reviewerSuggestions.list"
+msgstr "List of Reviewer Suggestions"
+
 msgid "editor.submission.roundStatus.revisionsRequested"
 msgstr "Revisions have been requested."
 
@@ -4103,6 +4106,21 @@ msgstr "You can still modify this response after marking it as complete."
 msgid "submission.reviewRound.authorResponse.markAsComplete.message.publiclyVisible"
 msgstr "This response will be made publicly visible alongside the reviews."
 
+msgid "submission.reviewRound.authorResponse.delete.title"
+msgstr "Delete this response?"
+
+msgid "submission.reviewRound.authorResponse.delete.message"
+msgstr "This will delete the response and clear the request. The editor will need to request a response again. This action cannot be undone."
+
+msgid "submission.reviewRound.authorResponse.delete.title.publiclyVisible"
+msgstr "Delete this public response?"
+
+msgid "submission.reviewRound.authorResponse.delete.message.publiclyVisible"
+msgstr "This will delete the response, and it will not appear on the article page. It will also clear the request, so the editor will need to request a response again. This action cannot be undone."
+
+msgid "submission.reviewRound.authorResponse.delete.button"
+msgstr "Delete response"
+
 msgid "submission.reviewRound.authorResponse.markAsComplete.success"
 msgstr "The author response has been marked as complete."
 
@@ -4176,3 +4194,45 @@ msgstr "Competing Interests declared: YES<br>"
 
 msgid "submission.event.review.field.modified.reviewerCompetingInterests"
 msgstr "The following was modified in this review: Reviewer Competing Interests. Select \"View changes\" to see a detailed summary of all modifications."
+
+msgid "submission.event.review.authorResponse.requested"
+msgstr "An author response was requested for review round {$reviewRoundNumber}."
+
+msgid "submission.event.review.authorResponse.submitted"
+msgstr "An author response was submitted for review round {$reviewRoundNumber}. Select \"View changes\" to see the response."
+
+msgid "submission.event.review.authorResponse.modified"
+msgstr "The author response was modified for review round {$reviewRoundNumber}. Select \"View changes\" to see a detailed summary of all modifications."
+
+msgid "submission.event.review.authorResponse.confirmed"
+msgstr "The author response for review round {$reviewRoundNumber} was confirmed by an editor."
+
+msgid "submission.event.review.authorResponse.reverted"
+msgstr "The author response confirmation was reverted for review round {$reviewRoundNumber}."
+
+msgid "submission.event.review.authorResponse.deleted"
+msgstr "The author response for review round {$reviewRoundNumber} was deleted."
+
+msgid "submission.event.field.previous"
+msgstr "Previous Value"
+
+msgid "submission.event.field.updated"
+msgstr "Updated Value"
+
+msgid "submission.event.field.authorResponse"
+msgstr "Author Response"
+
+msgid "submission.event.field.associatedAuthors"
+msgstr "Associated Authors"
+
+msgid "publication.bodyText.language"
+msgstr "Body text language:"
+
+msgid "publication.bodyText.saveChangesTitle"
+msgstr "Save your changes?"
+
+msgid "publication.bodyText.switchLanguage"
+msgstr "You have unsaved changes to the {$from} text. Save them before switching to {$to}?"
+
+msgid "publication.bodyText.saveAndSwitch"
+msgstr "Save and switch"

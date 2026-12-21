@@ -240,6 +240,9 @@ class OpenSearchEngine extends ScoutEngine
         $builder = clone $builder;
         $builder->wheres = array_column($builder->wheres, 'value', 'field');
 
+        // The "where" conditions by field (Scout 11 lists them as ['field' => ..., 'operator' => ..., 'value' => ...])
+        $wheres = array_column($builder->wheres, 'value', 'field');
+
         $filter = [];
         $sort = [];
         $query = [
@@ -253,20 +256,20 @@ class OpenSearchEngine extends ScoutEngine
                                 'fields' => ['titles.*^4', 'abstracts.*^3', 'bodies.*', 'authors.name.*^5', 'authors.affiliation.*^2'],
                             ],
                         ]] : []),
-                        ...(isset($builder->wheres['title']) ? [[
-                            'multi_match' => ['query' => $builder->wheres['title'], 'fields' => ['titles.*']],
+                        ...(isset($wheres['title']) ? [[
+                            'multi_match' => ['query' => $wheres['title'], 'fields' => ['titles.*']],
                         ]] : []),
-                        ...(isset($builder->wheres['abstract']) ? [[
-                            'multi_match' => ['query' => $builder->wheres['abstract'], 'fields' => ['abstracts.*']],
+                        ...(isset($wheres['abstract']) ? [[
+                            'multi_match' => ['query' => $wheres['abstract'], 'fields' => ['abstracts.*']],
                         ]] : []),
-                        ...(isset($builder->wheres['author']) ? [[
-                            'multi_match' => ['query' => $builder->wheres['author'], 'fields' => ['authors.*']],
+                        ...(isset($wheres['author']) ? [[
+                            'multi_match' => ['query' => $wheres['author'], 'fields' => ['authors.*']],
                         ]] : []),
                         ...(!empty($builder->whereIns['reviewers']) ? array_map(fn ($reviewer) => [
                             'multi_match' => ['query' => $reviewer, 'fields' => ['reviewers.*']],
                         ], $builder->whereIns['reviewers']) : []),
-                        ...(isset($builder->wheres['body']) ? [[
-                            'multi_match' => ['query' => $builder->wheres['body'], 'fields' => ['bodies.*']],
+                        ...(isset($wheres['body']) ? [[
+                            'multi_match' => ['query' => $wheres['body'], 'fields' => ['bodies.*']],
                         ]] : []),
                     ], 'filter' => &$filter],
                 ],
@@ -278,7 +281,7 @@ class OpenSearchEngine extends ScoutEngine
 
         // Handle "where" conditions
         $publishedFrom = $publishedTo = null;
-        foreach ($builder->wheres as $field => $value) {
+        foreach ($builder->wheres as $index => ['field' => $field, 'value' => $value]) {
             switch ($field) {
                 case 'contextId':
                     if ($value) {
@@ -299,7 +302,7 @@ class OpenSearchEngine extends ScoutEngine
                     break;
                 default: continue 2;
             }
-            unset($builder->wheres[$field]);
+            unset($builder->wheres[$index]);
         }
         if ($publishedFrom || $publishedTo) {
             $filter[] = ['range' => ['datePublished' => ['gte' => $publishedFrom, 'lte' => $publishedTo]]];

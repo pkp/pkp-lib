@@ -90,8 +90,7 @@ class LocaleMetadata
         ?string $locale = null,
         bool $qualified = false,
         int $langLocaleStatus = self::LANGUAGE_LOCALE_WITHOUT
-    ): string
-    {
+    ): string {
         if (!in_array($langLocaleStatus, static::getLanguageLocaleStatuses())) {
             throw new Exception(
                 sprintf(
@@ -161,7 +160,7 @@ class LocaleMetadata
      */
     public function getCountry(?string $locale = null): ?string
     {
-        return \Locale::getDisplayRegion($locale) ?: null;
+        return \Locale::getDisplayRegion($this->locale, $locale) ?: null;
     }
 
     /**
@@ -169,7 +168,7 @@ class LocaleMetadata
      */
     public function getScript(?string $locale = null): ?string
     {
-        return \Locale::getDisplayScript($locale) ?: null;
+        return \Locale::getDisplayScript($this->locale, $locale) ?: null;
     }
 
     /**

@@ -28,10 +28,10 @@ use APP\template\TemplateManager;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
-use PKP\components\forms\FormComponent;
-use PKP\components\forms\publication\PKPCitationsForm;
 use PKP\components\forms\dataCitation\DataCitationEditForm;
+use PKP\components\forms\FormComponent;
 use PKP\components\forms\funder\FunderEditForm;
+use PKP\components\forms\publication\PKPCitationsForm;
 use PKP\components\forms\publication\PKPDataAvailabilityForm;
 use PKP\components\forms\publication\PKPFundingStatementForm;
 use PKP\components\forms\publication\TitleAbstractForm;
@@ -42,9 +42,9 @@ use PKP\components\forms\submission\PKPSubmissionFileForm;
 use PKP\components\listPanels\ContributorsListPanel;
 use PKP\components\listPanels\ReviewerSuggestionsListPanel;
 use PKP\context\Context;
+use PKP\db\DAORegistry;
 use PKP\facades\Locale;
 use PKP\i18n\LocaleMetadata;
-use PKP\db\DAORegistry;
 use PKP\security\authorization\SubmissionAccessPolicy;
 use PKP\security\authorization\UserRequiredPolicy;
 use PKP\security\Role;
@@ -617,7 +617,7 @@ abstract class PKPSubmissionHandler extends Handler
     ): ContributorsListPanel {
         return new ContributorsListPanel(
             'contributors',
-            __('publication.contributors'),
+            __('submission.contributors'),
             $submission,
             $request->getContext(),
             $locales,
@@ -637,7 +637,7 @@ abstract class PKPSubmissionHandler extends Handler
     ): ReviewerSuggestionsListPanel {
         return new ReviewerSuggestionsListPanel(
             'reviewerSuggestions',
-            __('submission.reviewerSuggestions'),
+            __('submission.reviewerSuggestions.list'),
             $submission,
             $request->getContext(),
             $locales,

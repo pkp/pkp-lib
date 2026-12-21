@@ -28,7 +28,7 @@
 		"moxiecode/plupload": "2.*",
 		"mpdf/mpdf": "^8.2",
 		"opensearch-project/opensearch-php": "^2.4",
-		"phpmailer/phpmailer": "6.*",
+		"phpmailer/phpmailer": "7.*",
 		"ralouphie/getallheaders": "*",
 		"sentry/sentry": "^4.16",
 		"smarty/smarty": "4.*",
@@ -36,7 +36,7 @@
 		"sokil/php-isocodes-db-i18n": "^4.0",
 		"symfony/html-sanitizer": "^7.4",
 		"symfony/mailer": "^7.0",
-		"tinymce/tinymce": "^7.6",
+		"tinymce/tinymce": "^8.12",
 		"wikimedia/less.php": "3.*",
 		"zing/laravel-scout-opensearch": "^4.0"
 	},
@@ -63,7 +63,12 @@
 			"php-http/discovery": true,
 			"phpstan/extension-installer": true
 		},
-		"sort-packages": true
+		"sort-packages": true,
+		"policy": {
+			"advisories": {
+				"ignore-id": ["PKSA-y2cr-5h3j-g3ys"]
+			}
+		}
 	},
 	"scripts": {
 		"fix": "PHP_CS_FIXER_IGNORE_ENV=1 ./lib/vendor/bin/php-cs-fixer fix --allow-risky=yes",

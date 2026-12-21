@@ -43,6 +43,9 @@ class DataCitationIdentifierValidationTest extends PKPTestCase
         $this->assertValid('DOI', 'doi:10.1234/5a6b-7c8d');
         $this->assertValid('DOI', 'https://doi.org/10.1234/5a6b-7c8d');
         $this->assertValid('DOI', 'https://dx.doi.org/10.1234/5a6b-7c8d');
+        $this->assertValid('DOI', '10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2');
+        $this->assertValid('DOI', '10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2');
+        $this->assertInvalid('DOI', '10.1234/abc<b>');
         $this->assertInvalid('DOI', '10.123/too-short-prefix');
         $this->assertInvalid('DOI', 'just-random-text');
     }

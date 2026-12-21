@@ -46,13 +46,25 @@ class SubmissionReviewEventLogGridHandler extends SubmissionEventLogGridHandler
     {
         $submissionId = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION)->getId();
         $logEntry = Repo::eventLog()->get((int)$args['logEntryId']);
-        $submissionIdForLoggedResource = $logEntry?->getData('submissionId');
+        $loggedSubmissionId = (int)$logEntry?->getData('submissionId');
 
-        if (!$logEntry || (int)$submissionIdForLoggedResource !== $submissionId) {
+        // Return a 404 message if the log entry does not exist or if the log entry is not associated with the submission.
+        // Note: logs with an assocType of Application::ASSOC_TYPE_SUBMISSION may not have a `submissionId` field stored in the data, so for those logs we check the assocId instead.
+        $belongsToSubmission = $logEntry && (
+            $loggedSubmissionId === $submissionId ||
+                ($logEntry->getAssocType() === Application::ASSOC_TYPE_SUBMISSION && $logEntry->getAssocId() === $submissionId)
+        );
+
+        if (!$belongsToSubmission) {
             return new JSONMessage(false, __('api.404.resourceNotFound'));
         }
 
-        return new JSONMessage(true, $this->formatReviewChange($logEntry));
+        try {
+            return new JSONMessage(true, $this->formatReviewChange($logEntry));
+        } catch (Exception $e) {
+            error_log("Could not render review log entry {$logEntry->getId()}: " . $e);
+            return new JSONMessage(false, __('common.unknownError'));
+        }
     }
 
     /**

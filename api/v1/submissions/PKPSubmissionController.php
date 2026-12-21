@@ -63,6 +63,7 @@ use PKP\security\authorization\ContextAccessPolicy;
 use PKP\security\authorization\DecisionWritePolicy;
 use PKP\security\authorization\internal\SubmissionCompletePolicy;
 use PKP\security\authorization\PublicationAccessPolicy;
+use PKP\security\authorization\PublicationPublishPolicy;
 use PKP\security\authorization\PublicationWritePolicy;
 use PKP\security\authorization\StageRolePolicy;
 use PKP\security\authorization\SubmissionAccessPolicy;
@@ -133,10 +134,14 @@ class PKPSubmissionController extends PKPBaseController
     /** @var array Handlers that must be authorized to access a submission's production stage */
     public $requiresProductionStageAccess = [
         'addPublication',
+        'deletePublication',
+    ];
+
+    /** @var array Handlers that must be authorized to publish, unpublish or version a publication */
+    public $requiresPublishAccess = [
         'versionPublication',
         'publishPublication',
         'unpublishPublication',
-        'deletePublication',
     ];
 
     /** @var array Roles that can access a submission's production stage */
@@ -390,6 +395,11 @@ class PKPSubmissionController extends PKPBaseController
 
         if (in_array($actionName, $this->requiresProductionStageAccess)) {
             $this->addPolicy(new StageRolePolicy($this->productionStageAccessRoles, WORKFLOW_STAGE_ID_PRODUCTION, false));
+        }
+
+        if (in_array($actionName, $this->requiresPublishAccess)) {
+            $allowAuthors = in_array(Role::ROLE_ID_AUTHOR, $this->productionStageAccessRoles);
+            $this->addPolicy(new PublicationPublishPolicy($request, $args, $roleAssignments, $allowAuthors));
         }
 
         if ($actionName === 'addDecision') {

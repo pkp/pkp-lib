@@ -31,7 +31,7 @@
 		"sokil/php-isocodes": "^4.1",
 		"sokil/php-isocodes-db-i18n": "^4.0",
 		"symfony/mailer": "^6.0",
-		"tinymce/tinymce": "^5.7",
+		"tinymce/tinymce": "^8.12",
 		"voku/stringy": "^6.5",
 		"wikimedia/less.php": "3.*"
 	},

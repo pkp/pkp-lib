@@ -526,6 +526,30 @@ abstract class PKPBaseController extends Controller
     }
 
     /**
+     * Validate an optional range of days, given as YYYY-MM-DD
+     *
+     * Either day can be left out. When both are given, the start can not be after the end.
+     *
+     * @param array $params The params to validate
+     * @param string $startParam The name of the param with the first day
+     * @param string $endParam The name of the param with the last day
+     *
+     * @return bool True if the range is valid
+     */
+    protected function isValidDateRange(array $params, string $startParam, string $endParam): bool
+    {
+        $rules = [
+            $startParam => ['nullable', 'date_format:Y-m-d'],
+            $endParam => ['nullable', 'date_format:Y-m-d'],
+        ];
+        if (!empty($params[$startParam]) && !empty($params[$endParam])) {
+            $rules[$endParam][] = 'after_or_equal:' . $startParam;
+        }
+
+        return !ValidatorFactory::make($params, $rules)->fails();
+    }
+
+    /**
      * A helper method to validate start and end date params for stats in API controllers
      *
      * 1. Checks the date formats

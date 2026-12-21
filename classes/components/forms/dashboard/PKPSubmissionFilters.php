@@ -20,6 +20,7 @@ use APP\core\Application;
 use APP\facades\Repo;
 use Illuminate\Support\LazyCollection;
 use PKP\components\forms\FieldAutosuggestPreset;
+use PKP\components\forms\FieldDate;
 use PKP\components\forms\FieldOptions;
 use PKP\components\forms\FieldSelectUsers;
 use PKP\components\forms\FieldSlider;
@@ -44,6 +45,7 @@ class PKPSubmissionFilters extends FormComponent
             ->addSectionFields()
             ->addAssignedTo()
             ->addCategories()
+            ->addDateSubmitted()
             ->addDaysSinceLastActivity()
         ;
     }
@@ -150,6 +152,20 @@ class PKPSubmissionFilters extends FormComponent
         ];
 
         return $this->addField(new FieldAutosuggestPreset('categoryIds', $props));
+    }
+
+    protected function addDateSubmitted(): static
+    {
+        foreach (['dateSubmittedStart' => 'submission.list.dateSubmittedStart', 'dateSubmittedEnd' => 'submission.list.dateSubmittedEnd'] as $name => $label) {
+            $this->addField(new FieldDate($name, [
+                'groupId' => 'default',
+                'label' => __($label),
+                'max' => 'today',
+                'value' => '',
+            ]));
+        }
+
+        return $this;
     }
 
     protected function addDaysSinceLastActivity(): static

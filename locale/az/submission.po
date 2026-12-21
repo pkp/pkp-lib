@@ -1358,8 +1358,8 @@ msgstr "Açıq müzakirələr"
 
 msgid "submission.list.reviewerWorkflowLink"
 msgstr ""
-"Bu məqalə üçün bir redaktor rolu təyin olundunuz. <a href=\" $"
-"rüdyorialorialworkflow }\"> Məzmun iş axını </a>na giriş etmək "
+"Bu məqalə üçün bir redaktor rolu təyin olundunuz. <a href=\"{$u"
+"rlEditorialWorkflow}\"> Məzmun iş axını </a>na giriş etmək "
 "istəyirsinizmi?"
 
 msgid "submission.list.daysSinceLastActivity"
@@ -2151,7 +2151,7 @@ msgstr "Bir təqdim etmək üçün addımları doldurun"
 
 msgid "submission.wizard.confirmSubmit"
 msgstr ""
-"Məqalə,<strong>{$title} </strong>, redaktor baxışı üçün<strong>{$context} < /"
+"Məqalə,<strong>{$title} </strong>, redaktor baxışı üçün<strong>{$context} </"
 "strong> - a göndəriləcək. Bu ərizəni doldurmaq istədiyinizə əminsinizmi?"
 
 msgid "submission.wizard.errors"
@@ -2218,14 +2218,14 @@ msgid "author.submit.confirmation"
 msgstr "Təsdiq"
 
 msgid "submission.wizard.submittingInLanguage"
-msgstr "<Strong> {$language} </ strong> təqdim etmək."
+msgstr "<Strong> {$language} </strong> təqdim etmək."
 
 msgid "submission.wizard.submittingToSection"
-msgstr "<Strong> {$section} </ strong> bölməsinə təqdim etmək."
+msgstr "<Strong> {$section} </strong> bölməsinə təqdim etmək."
 
 msgid "submission.wizard.submittingToSectionInLanguage"
 msgstr ""
-"<Strong> {$section} </ strong> bölməsinə <strong> {$language} </ strong> "
+"<Strong> {$section} </strong> bölməsinə <strong> {$language} </strong> "
 "bölməsinə təqdim etmək."
 
 msgid "submission.source.tip"

@@ -217,7 +217,7 @@ msgstr ""
 "</ul>\n"
 "\n"
 "<p> 2. A feltöltött fájlok tárolására szolgáló könyvtárat létre kell hozni "
-"és írhatóvá kell tenni (lásd alább: \"Fájlbeállítások\"). </ p>\n"
+"és írhatóvá kell tenni (lásd alább: \"Fájlbeállítások\"). </p>\n"
 "\t"
 
 msgid "installer.configureXSLMessage"

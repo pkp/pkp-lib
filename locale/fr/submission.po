@@ -2724,7 +2724,7 @@ msgstr ""
 
 msgid "submission.submit.metadataForm.tip"
 msgstr ""
-"Ajouter des mots-clés. Appuyer sur la touche « <strong>Entrée</stong> » "
+"Ajouter des mots-clés. Appuyer sur la touche « <strong>Entrée</strong> » "
 "après chaque terme."
 
 msgid "submission.submit.selectPrincipalContact"

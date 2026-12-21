@@ -455,7 +455,7 @@ msgstr "تقديم ORCID"
 
 msgid "emails.orcidCollectAuthorId.body"
 msgstr ""
-">عزيزنا {$recipientName}،<br/>\n"
+"عزيزنا {$recipientName}،<br/>\n"
 "<br/>\n"
 "لقد تم إدراجك بمثابة مؤلف مشارك في عمل مقدم إلى {$contextName}.<br/>\n"
 "لتأكيد مصادقتك، لطفاً، أضف رمزك التعريفي في ORCID إلى طلب التقديم هذا عبر "

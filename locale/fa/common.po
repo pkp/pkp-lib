@@ -230,7 +230,7 @@ msgstr ""
 "\"Creative Commons License\" style=\"border-width:0\" src=\"http://i."
 "creativecommons.org/l/by-nc/3.0/80x15.png\" /></a>  <br />  کار حاضر تحت "
 "مجوز   <a rel=\"license\" target=\"_new\" href=\"https://creativecommons.org/"
-"licenses/by-nc/3.0/\">  Creative Commons Attribution 3.0  </a>  می‌باشد."
+"licenses/by-nc/3.0/\">  Creative Commons Attribution 3.0  </a>  می‌باشد.</div>"
 
 msgid "common.changesSaved"
 msgstr "تغییرات ذخیره شد"

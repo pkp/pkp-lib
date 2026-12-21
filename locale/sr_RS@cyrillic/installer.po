@@ -36,7 +36,7 @@ msgstr "Енкодинг који се користи за слање и при�
 
 msgid "installer.configFileError"
 msgstr ""
-"Конфигурациони фајл <тт>цонфиг.инц.пхп</тт> не постоји или је нечитљив."
+"Конфигурациони фајл <tt>config.inc.php</tt> не постоји или је нечитљив."
 
 msgid "installer.connectionCharset"
 msgstr "Скуп знакова конекције"

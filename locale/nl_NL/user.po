@@ -340,7 +340,7 @@ msgstr ""
 msgid "user.register.form.privacyConsent"
 msgstr ""
 "Ja, ik stem ermee in dat mijn gegevens worden verzameld en verwerkt volgens "
-"de  <a href=\"{$privacyUrl}\" target=\"_blank\">privacy verklaring<a>."
+"de  <a href=\"{$privacyUrl}\" target=\"_blank\">privacy verklaring</a>."
 
 msgid "user.register.form.emailConsent"
 msgstr ""

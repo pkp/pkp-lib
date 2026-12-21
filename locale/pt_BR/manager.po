@@ -2703,7 +2703,7 @@ msgstr ""
 "O número de dias que leva para a maioria das submissões receber a primeira "
 "decisão editorial, como rejeição na entrada ou envio para avaliação. "
 "<br><br> Esses números indicam que 80% das submissões chegam à decisão "
-"dentro do número determinado de dias. < br><br> Esta estatística tenta "
+"dentro do número determinado de dias. <br><br> Esta estatística tenta "
 "descrever em que momento a maioria dos autores que submetem ao seu periódico "
 "pode esperar uma decisão."
 

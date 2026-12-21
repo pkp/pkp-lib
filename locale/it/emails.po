@@ -102,7 +102,7 @@ msgstr "Decisione dell'editor"
 #, fuzzy
 msgid "emails.editorDecisionRevisions.body"
 msgstr ""
-"&lt;![CDATA[{$authors}:<br />\n"
+"{$authors}:<br />\n"
 "<br />\n"
 "Abbiamo raggiunto una decisione sulla Sua proposta a {$contextName}, &quot;"
 "{$submissionTitle}&quot;.<br />\n"

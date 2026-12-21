@@ -3109,7 +3109,7 @@ msgstr "Əlavə fayl"
 
 #, fuzzy
 msgid "stats.geographic.ccAttribution"
-msgstr "<a href='https://db-ip.com 'tərəfindən verilən geolokasiya, db-ip </a>"
+msgstr "tərəfindən verilən geolokasiya, <a href='https://db-ip.com'>db-ip </a>"
 
 #, fuzzy
 msgid "stats.geographic.tooltip.label"
@@ -3758,8 +3758,8 @@ msgstr "E-poçtları idarə edin"
 #, fuzzy
 msgid "manager.manageEmailTemplates.description"
 msgstr ""
-"<p> <a href=\"{$url}\"_ sistem tərəfindən göndərilən bütün e-poçtlar üçün "
-"şablonları əlavə edin və redaktə edin. </ p>"
+"<p>sistem tərəfindən göndərilən bütün e-poçtlar üçün <a href=\"{$url}\">"
+"şablonları əlavə edin və redaktə edin</a>. </p>"
 
 #, fuzzy
 msgid "manager.mailables.addTemplates"
@@ -3782,7 +3782,7 @@ msgstr "Şablonu çıxarın"
 
 #, fuzzy
 msgid "manager.mailables.removeTemplate.confirm"
-msgstr "Şablonu <strong> {$template} </ strong> silmək istədiyinizə əminsiniz?"
+msgstr "Şablonu <strong> {$template} </strong> silmək istədiyinizə əminsiniz?"
 
 #, fuzzy
 msgid "manager.mailables.resetTemplate"
@@ -3791,7 +3791,7 @@ msgstr "Şablonu yenidən qurun"
 #, fuzzy
 msgid "manager.mailables.resetTemplate.confirm"
 msgstr ""
-"Şablon üçün <strong> {$template} </ strong> üçün standartlarına tabe olan "
+"Şablon üçün <strong> {$template} </strong> üçün standartlarına tabe olan "
 "mövzunu və bədəni yenidən qurmaq istədiyinizə əminsiniz?"
 
 #, fuzzy

@@ -2592,7 +2592,7 @@ msgstr ""
 "O número de días que tarda a maioría dos envíos en recibir a primeira "
 "decisión editorial, como o rexeitamento ou o envío a revisión. <br> <br> "
 "Estas cifras indican que o 80% dos envíos alcanzan a decisión dentro do "
-"número de días indicado. < br> <br> Esta estatística intenta describir o "
+"número de días indicado. <br> <br> Esta estatística intenta describir o "
 "prazo no que a maioría dos autores que envían á súa revista poden esperar "
 "unha decisión."
 

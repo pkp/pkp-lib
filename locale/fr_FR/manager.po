@@ -2803,7 +2803,7 @@ msgstr ""
 "Le nombre de jours nécessaires à la plupart des soumissions pour recevoir "
 "une première décision éditoriale, comme le rejet en pré-évaluation ou "
 "l'envoi pour évaluation. <br> <br> Ces chiffres indiquent que 80% des "
-"soumissions parviennent à la décision dans ce délai imparti. < br> <br> "
+"soumissions parviennent à la décision dans ce délai imparti. <br> <br> "
 "Cette statistique tente de chiffrer le délai dans lequel la majorité des "
 "personnes soumettant à votre revue peuvent recevoir une décision."
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a1b9de15fc52963c7439436c4c31b902",
+    "content-hash": "ca4ab1c830b1992e8c41e2b1f003048d",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -813,67 +813,6 @@
                 }
             ],
             "time": "2026-11-22T16:52:20+00:00"
-        },
-        {
-            "name": "elcobvg/laravel-opcache",
-            "version": "0.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elcobvg/laravel-opcache.git",
-                "reference": "cd6d1d3759d40864fee34262dcba909d28aee07d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elcobvg/laravel-opcache/zipball/cd6d1d3759d40864fee34262dcba909d28aee07d",
-                "reference": "cd6d1d3759d40864fee34262dcba909d28aee07d",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.0.0"
-            },
-            "require-dev": {
-                "mockery/mockery": "1.0",
-                "orchestra/testbench": "3.5",
-                "phpunit/phpunit": "6.5",
-                "squizlabs/php_codesniffer": "3.2"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "ElcoBvg\\Opcache\\ServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "ElcoBvg\\Opcache\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Elco Brouwer von Gonzenbach",
-                    "email": "elco.brouwer@gmail.com"
-                }
-            ],
-            "description": "Custom OPcache Cache Driver for Laravel. Faster than Redis or memcached.",
-            "homepage": "https://github.com/elcobvg/laravel-opcache",
-            "keywords": [
-                "Opcache",
-                "cache",
-                "driver",
-                "laravel",
-                "webprofiler"
-            ],
-            "support": {
-                "issues": "https://github.com/elcobvg/laravel-opcache/issues",
-                "source": "https://github.com/elcobvg/laravel-opcache/tree/0.5.0"
-            },
-            "time": "2021-11-28T08:30:08+00:00"
         },
         {
             "name": "ezimuel/guzzlestreams",

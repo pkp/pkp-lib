@@ -18,8 +18,8 @@
 	{if $announcement->image}
 		<img
 			class="obj_announcement_summary_image"
-			src="{$announcement->imageUrl}"
-			alt="{$announcement->imageAltText}"
+			src="{$announcement->imageUrl|escape}"
+			alt="{$announcement->imageAltText|escape}"
 		/>
 	{/if}
 	<div class="obj_announcement_summary_details">

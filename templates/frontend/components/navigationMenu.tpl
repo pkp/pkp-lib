@@ -20,16 +20,16 @@
 				{continue}
 			{/if}
 			<li class="{$liClass|escape}">
-				<a href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}">
-					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+				<a href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}">
+					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 				</a>
 				{if $navigationMenuItemAssignment->navigationMenuItem->getIsChildVisible()}
 					<ul>
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
 							{if $childNavigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
 								<li class="{$liClass|escape}">
-									<a href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}">
-										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+									<a href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}">
+										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 									</a>
 								</li>
 							{/if}

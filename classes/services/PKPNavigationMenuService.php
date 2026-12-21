@@ -20,6 +20,7 @@ use APP\core\Application;
 use APP\core\PageRouter;
 use APP\template\TemplateManager;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\HtmlString;
 use PKP\core\PKPApplication;
 use PKP\db\DAORegistry;
 use PKP\facades\Locale;
@@ -212,7 +213,7 @@ class PKPNavigationMenuService
                     $templateMgr->assign('navigationMenuItem', $navigationMenuItem);
                     if ($currentUser->hasRole([Role::ROLE_ID_MANAGER, Role::ROLE_ID_ASSISTANT, Role::ROLE_ID_REVIEWER, Role::ROLE_ID_AUTHOR], $contextId) || $currentUser->hasRole([Role::ROLE_ID_SITE_ADMIN], PKPApplication::SITE_CONTEXT_ID)) {
                         $displayTitle = $templateMgr->fetch('frontend/components/navigationMenus/dashboardMenuItem.tpl');
-                        $navigationMenuItem->setTitle($displayTitle, Locale::getLocale());
+                        $navigationMenuItem->setTitle(new HtmlString($displayTitle), Locale::getLocale());
                     }
                     break;
             }

@@ -16,6 +16,8 @@
 
 namespace PKP\navigationMenu;
 
+use Illuminate\Support\HtmlString;
+
 class NavigationMenuItem extends \PKP\core\DataObject
 {
     // Types for all default navigationMenuItems
@@ -114,7 +116,7 @@ class NavigationMenuItem extends \PKP\core\DataObject
     /**
      * Get the title of the navigation Menu.
      */
-    public function getLocalizedTitle(): ?string
+    public function getLocalizedTitle(): string|HtmlString|null
     {
         return $this->getLocalizedData('title');
     }
@@ -122,7 +124,7 @@ class NavigationMenuItem extends \PKP\core\DataObject
     /**
      * Get the title of the navigation menu item.
      */
-    public function getTitle(?string $locale = null): null|string|array
+    public function getTitle(?string $locale = null): null|string|array|HtmlString
     {
         return $this->getData('title', $locale);
     }
@@ -130,7 +132,7 @@ class NavigationMenuItem extends \PKP\core\DataObject
     /**
      * Set the title of the navigation menu item.
      */
-    public function setTitle(null|array|string $title, ?string $locale): void
+    public function setTitle(null|array|string|HtmlString $title, ?string $locale): void
     {
         $this->setData('title', $title, $locale);
     }

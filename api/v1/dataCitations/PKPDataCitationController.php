@@ -171,6 +171,7 @@ class PKPDataCitationController extends PKPBaseController
 
         $publication = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_PUBLICATION);
         $params['publicationId'] = (int) $publication->getId();
+        $params['seq'] = Repo::dataCitation()->getNextSeq($params['publicationId']);
 
         $errors = Repo::dataCitation()->validate(null, $params);
         if (!empty($errors)) {
@@ -266,7 +267,7 @@ class PKPDataCitationController extends PKPBaseController
         foreach ($sequence as $index => $dataCitationId) {
             DataCitation::where('data_citation_id', (int) $dataCitationId)
                 ->where('publication_id', $publicationId)
-                ->update(['seq' => $index + 1]);
+                ->update(['seq' => $index]);
         }
 
         return response()->json(['status' => true], Response::HTTP_OK);

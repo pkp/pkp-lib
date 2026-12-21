@@ -104,6 +104,6 @@ class DataCitation extends Model
      */
     protected function scopeOrderBySeq(EloquentBuilder $builder): EloquentBuilder
     {
-        return $builder->orderBy('seq');
+        return $builder->orderBy('seq')->orderBy('data_citation_id');
     }
 }

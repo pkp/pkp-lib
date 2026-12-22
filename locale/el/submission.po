@@ -630,7 +630,7 @@ msgstr "Η πρωτότυπη Υποβολή ολοκληρώθηκε."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) αποδέχτηκε τους όρους πνευματικών δικαιωμάτων για "
+"{$userFullName} ({$username}) αποδέχτηκε τους όρους πνευματικών δικαιωμάτων για "
 "την υποβολή."
 
 msgid "submission.event.fileRevised"
@@ -2105,7 +2105,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Το αίτημα για αξιολόγηση από τον γύρο {$round} για την υποβολή "
-"{$submissionid} ξαναπήγε στον/στην {$reviewerName}."
+"{$submissionId} ξαναπήγε στον/στην {$reviewerName}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

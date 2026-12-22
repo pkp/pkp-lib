@@ -143,7 +143,7 @@ msgstr "Редакциялық шешім"
 #, fuzzy
 msgid "emails.editorDecisionResubmit.body"
 msgstr ""
-"Сәлеметсіз бе {$authorName}! <br />\n"
+"Сәлеметсіз бе {$recipientName}! <br />\n"
 "\n"
 "<br />\n"
 "\n"
@@ -182,7 +182,7 @@ msgstr ""
 "\n"
 "<br />\n"
 "\n"
-"«{$submitTitle}» «{$contextName}» ұсынысына мен келесіні ұсынамын: "
+"«{$submissionTitle}» «{$contextName}» ұсынысына мен келесіні ұсынамын: "
 "{$recommendation}"
 
 #, fuzzy

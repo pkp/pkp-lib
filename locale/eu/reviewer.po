@@ -201,7 +201,7 @@ msgid "reviewer.submission.reviewRound.files.description"
 msgstr "Fitxategi hauek ebaluatzeko bidali zitzaizkizun"
 
 msgid "reviewer.submission.reviewRound.info.modal.title"
-msgstr "Erronda {$round} Ebaluazioa bidalita honentzat: {$submittedOn}"
+msgstr "Erronda {$round} Ebaluazioa bidalita honentzat:"
 
 msgid "reviewer.submission.reviewFormResponse.form.notFilledIn"
 msgstr ""

@@ -282,7 +282,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Zadanie w tle, które przetworzy plik dziennika {$file} i zapisze dane "
+"Zadanie w tle, które przetworzy plik dziennika i zapisze dane "
 "statystyczne, zostało zadysponowane."
 
 msgid "admin.server.apacheVersion"

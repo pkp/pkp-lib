@@ -634,7 +634,7 @@ msgstr "Soumission initiale complétée."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) a accepté les termes du droit d'auteur pour la "
+"{$userFullName} ({$username}) a accepté les termes du droit d'auteur pour la "
 "soumission."
 
 msgid "submission.event.fileRevised"
@@ -2132,7 +2132,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Renvoyer la demande d'évaluation au cycle {$round} à {$reviewerName} pour la "
-"soumission {$submissionid}."
+"soumission {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

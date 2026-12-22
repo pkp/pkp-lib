@@ -3667,7 +3667,7 @@ msgstr "Materiāla datne {$id} tika izlaista, jo tai nav derīga datnes posma."
 msgid "manager.statistics.counterR5Report.settings.date.endDate.description"
 msgstr ""
 "Datumam jābūt formātā GGGG-MM-DD vai GGGG-MM. Pēdējais iespējamais datums ir "
-"{$earliestDate}."
+"{$lastDate}."
 
 msgid "manager.statistics.counterR5Reports.description"
 msgstr ""

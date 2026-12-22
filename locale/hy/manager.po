@@ -2291,7 +2291,7 @@ msgstr "Բովանդակությունը կոդավորված չէ որպես {$
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
 msgstr ""
-"Ներմուծման ֆայլը ներառում է «{$ authorName}» հեղինակ, «{$ userGroupName}» "
+"Ներմուծման ֆայլը ներառում է «{$authorName}» հեղինակ, «{$userGroupName}» "
 "օգտվողների խմբի հետ: Այս անունով օգտատերերի խմբի մեջ սահմանված օգտատերերի "
 "խումբ չկա:"
 
@@ -3750,7 +3750,7 @@ msgstr "COUNTER R5-ի օգտագործման վիճակագրություն դե
 msgid "manager.statistics.counterR5Report.settings.date.startDate.description"
 msgstr ""
 "Ամսաթիվը պետք է լինի ՏՏՏՏ-ԱԱ-ՕՕ կամ ՏՏՏՏ-ԱԱ ձևաչափով: Ամենավաղ հնարավոր "
-"ամսաթիվն է {$earliest Date}."
+"ամսաթիվն է {$earliestDate}."
 
 msgid "manager.statistics.counterR5Report.settings.customerId"
 msgstr "Հաճախորդի ID"

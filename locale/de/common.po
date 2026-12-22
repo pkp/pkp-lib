@@ -2255,7 +2255,7 @@ msgid "validator.size.string"
 msgstr "Dies muss {$size} Zeichen enthalten."
 
 msgid "validator.size.array"
-msgstr "Dies muss {$min} Elemente enthalten."
+msgstr "Dies muss {$size} Elemente enthalten."
 
 msgid "validator.string"
 msgstr "Dies ist keine gültige Zeichenkette."

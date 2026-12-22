@@ -108,7 +108,7 @@ msgstr "ID prijave nije cijeli broj."
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Pozadinski posao koji će obraditi datoteku dnevnika {$file} i sačuvati "
+"Pozadinski posao koji će obraditi datoteku dnevnika i sačuvati "
 "statističke podatke je poslan."
 
 msgid "admin.server.platform"

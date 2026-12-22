@@ -2217,7 +2217,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "El contingut no està codificat com a {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Grup d'usuari desconegut {$param}"
+msgstr "Grup d'usuari desconegut {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "Falta el grup d'usuari/ària per al nom de l'autor/a {$param}"

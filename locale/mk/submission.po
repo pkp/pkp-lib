@@ -616,7 +616,7 @@ msgstr "Првобитниот поднесок е завршен."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$name} ({$username}) се согласи со условите за авторски права за "
+"{$userFullName} ({$username}) се согласи со условите за авторски права за "
 "поднесување."
 
 msgid "submission.event.fileRevised"
@@ -2046,7 +2046,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Повторно испратете го барањето за рецензија во кругот {$round} до "
-"{$reviewerName} за поднесување {$submissionid}."
+"{$reviewerName} за поднесување {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

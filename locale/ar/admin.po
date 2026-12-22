@@ -284,7 +284,7 @@ msgstr "رافع الملفات"
 
 msgid "admin.error.gzDecompressFile.gzread"
 msgstr ""
-"تعذر فك ضغط الملف. تعذرت الملف المصدري الذي بصيغة gz {$filePath} باستعمال "
+"تعذر فك ضغط الملف. تعذرت الملف المصدري الذي بصيغة gz {$file} باستعمال "
 "gzread."
 
 msgid "admin.error.gzDecompressFile.fclose"
@@ -450,7 +450,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"المهمة التي في الخلفية التي ستعالج ملف الوقوعات {$file} وتخزن بيانات "
+"المهمة التي في الخلفية التي ستعالج ملف الوقوعات وتخزن بيانات "
 "الإحصائيات قد تم إطلاقها."
 
 msgid "admin.fileLoader.wrongBasePathLocation"

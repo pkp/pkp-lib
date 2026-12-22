@@ -599,7 +599,7 @@ msgstr ""
 "घेतलेल्या इतर भूमिका अजूनही सक्रिय आहेत.</p>        <p>या प्रक्रियेबद्दल काही"
 " प्रश्न असल्यास माझ्याशी संपर्क साधा.</p>        <p>विनम्र अभिवादन,</"
 "p>        <p>{$contextName}</p>    "
-"</div></div><style>{$emailTemplateStyle}</style>"
+"</div></div>"
 
 msgid "emails.changeProfileEmailInvitationNotify.subject"
 msgstr "संपर्क ई-मेल खाते बदलण्याच्या विनंतीला दुजोरा द्या"

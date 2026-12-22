@@ -796,7 +796,7 @@ msgstr "प्रारंभिक सादरीकरण पूर्ण झ
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) ने सादरीकरणासाठी कॉपीराइट अटींशी सहमती दर्शवली."
+"{$userFullName} ({$username}) ने सादरीकरणासाठी कॉपीराइट अटींशी सहमती दर्शवली."
 
 msgid "submission.event.fileRevised"
 msgstr ""
@@ -1548,7 +1548,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$submissionid} या सादरीकरणासाठी {$reviewerName} ना {$round} फेरीदरम्यान "
+"{$submissionId} या सादरीकरणासाठी {$reviewerName} ना {$round} फेरीदरम्यान "
 "पुन्हा समीक्षणाची विनंती केली आहे."
 
 msgid "log.review.reviewConfirmed"

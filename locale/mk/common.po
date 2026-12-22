@@ -2104,10 +2104,10 @@ msgid "validator.date_format"
 msgstr "Ова не се совпаѓа со форматот {$format}."
 
 msgid "validator.different"
-msgstr "{$attribute}} и {$other} мора да бидат различни."
+msgstr "{$attribute} и {$other} мора да бидат различни."
 
 msgid "validator.digits"
-msgstr "Ова мора да биде долга { $digits} цифри."
+msgstr "Ова мора да биде долга {$digits} цифри."
 
 msgid "validator.digits_between"
 msgstr "Ова мора да биде помеѓу {$min} и {$max} цифри."
@@ -2162,7 +2162,7 @@ msgid "validator.max.string"
 msgstr "Не може да биде повеќе од {$max} знаци."
 
 msgid "validator.max.array"
-msgstr "Не може да има повеќе од {$ max} ставки."
+msgstr "Не може да има повеќе од {$max} ставки."
 
 msgid "validator.mimes"
 msgstr "Ова мора да биде датотека од типот {$values}."
@@ -2368,7 +2368,7 @@ msgid "common.sandbox"
 msgstr "Апликацијата работи во режим на песок."
 
 msgid "common.inParenthesis"
-msgstr "({$текст})"
+msgstr "({$text})"
 
 msgid "form.errorSummaryMany"
 msgstr ""
@@ -2384,7 +2384,7 @@ msgid "validator.multilingual"
 msgstr "Условот за повеќејазичност не е исполнет за ова поле."
 
 msgid "common.fromUntil"
-msgstr "{$од} &ndash; {$до}"
+msgstr "{$from} &ndash; {$until}"
 
 msgid "common.numero"
 msgstr "Не"

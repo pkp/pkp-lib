@@ -2300,7 +2300,7 @@ msgstr "File sementara {$dest} tidak dapat dibuat dari {$source}"
 msgid "plugins.importexport.common.error.filesizeMismatch"
 msgstr ""
 "Ukuran file yang disediakan \"{$expected}\" dan ukuran file yang aktual "
-"\"{$aktual}\" tidak cocok"
+"\"{$actual}\" tidak cocok"
 
 msgid "plugins.importexport.common.error.duplicateRevisionForSubmission"
 msgstr ""

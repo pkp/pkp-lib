@@ -166,7 +166,7 @@ msgid "editor.submissionReview.sendEmail"
 msgstr "著者（ら）に通知メールを送る: {$authorName}"
 
 msgid "editor.submissionReview.sendEmail.editors"
-msgstr "編集者（ら）に通知メールを送る: {$authorName}"
+msgstr "編集者（ら）に通知メールを送る: {$editorNames}"
 
 msgid "editor.submissionReview.skipEmail"
 msgstr "通知メールを送信しない"

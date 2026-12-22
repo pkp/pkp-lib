@@ -148,7 +148,7 @@ msgid "reviewer.submission.reviewRound.info"
 msgstr "Poprzednie recenzje"
 
 msgid "reviewer.submission.reviewRound.info.modal.title"
-msgstr "Runda {$runda} Recenzja przesłana przez użytkownika dla"
+msgstr "Runda {$round} Recenzja przesłana przez użytkownika dla"
 
 msgid "reviewer.submission.reviewRound.comments.authorAndEditor"
 msgstr "Dla redaktorów i autorów"

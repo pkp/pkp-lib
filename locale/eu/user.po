@@ -807,7 +807,7 @@ msgstr ""
 
 msgid "user.pendingEmailChange"
 msgstr ""
-"Zure posta elektronikoa aldatzeko eskatu duzu: \"{$kontsumitzailearEmail}\". "
+"Zure posta elektronikoa aldatzeko eskatu duzu: \"{$pendingEmail}\". "
 "Mezu elektroniko bat bidali dizugu, aldatutako helbide elektronikoa "
 "baliozkotzeko jarraibideak dituena."
 

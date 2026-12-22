@@ -692,7 +692,7 @@ msgstr ""
 "<p>{$sectionMastheadAppear}</p> </div></div>"
 
 msgid "emails.userRoleAssignmentInvitationNotify.userGroupSectionWillNotAppear"
-msgstr "{$dateEnd} tarihinde sona eriyor."
+msgstr "Adınız, {$contextName} künyesinde {$sectionName} olarak görünmeyecektir."
 
 msgid "emailTemplate.variable.invitation.rolesAdded"
 msgstr "Bu bölüm, davet kabul edildiğinde kullanıcıya eklenecek rolleri açıklar"

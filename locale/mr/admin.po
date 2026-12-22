@@ -355,7 +355,7 @@ msgstr ""
 
 msgid "admin.job.processLogFile.wrongLoglineFormat"
 msgstr ""
-"लॉग फाईल {$file} मधील {$line Number} ही ओळ चुकीच्या स्वरूपात आहे आणि त्यामुळे"
+"लॉग फाईल {$file} मधील {$lineNumber} ही ओळ चुकीच्या स्वरूपात आहे आणि त्यामुळे"
 " ती वगळली जाईल."
 
 msgid "admin.job.processLogFile.invalidLogEntry.time"
@@ -712,7 +712,7 @@ msgstr ""
 
 msgid "admin.job.processLogFile.invalidLogEntry"
 msgstr ""
-"लॉग फाईल {$file} मधील {$line Number} या ओळीवर अशी अवैध लॉग नोंद आहे : "
+"लॉग फाईल {$file} मधील {$lineNumber} या ओळीवर अशी अवैध लॉग नोंद आहे : "
 "{$error}"
 
 msgid "admin.job.processLogFile.invalidLogEntry.assocType"

@@ -647,7 +647,7 @@ msgstr ""
 "{$contextName} masih aktif dan peran lain yang sebelumnya ada masih tetap "
 "aktif.</p>        <p>Jangan sungkan untuk menghubungi kami jika ada "
 "pertanyaan mengenai proses ini.</p>        <p>Hormat kami,</p>        "
-"<p>{$contextName}</p>    </div></div><style>{$emailTemplateStyle}</style>"
+"<p>{$contextName}</p>    </div></div>"
 
 msgid "emails.orcidRequestUpdateScope.description"
 msgstr "Email ini dikirimkan untuk meminta anggota API OAuth scope untuk ORCID."

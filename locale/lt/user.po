@@ -102,7 +102,7 @@ msgid "user.affiliations.deleteModal.title"
 msgstr "Ar tikrai?"
 
 msgid "user.affiliations.deleteModal.message"
-msgstr "Priskyrimas <strong>{$affiliation</strong> bus ištrintas."
+msgstr "Priskyrimas <strong>{$affiliation}</strong> bus ištrintas."
 
 #, fuzzy
 msgid "user.affiliations.searchPhraseLabel"

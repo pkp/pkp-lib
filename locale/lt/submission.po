@@ -110,7 +110,7 @@ msgstr ""
 
 msgid "submission.wizard.confirmSubmit"
 msgstr ""
-"Pateiktas darbas, <strong>{$title</strong>, bus pateiktas <strong>{$context</"
+"Pateiktas darbas, <strong>{$title}</strong>, bus pateiktas <strong>{$context}</"
 "strong> redakcinei peržiūrai. Ar tikrai norite užbaigti šį pateikimą?"
 
 msgid "submission.wizard.validating"
@@ -707,10 +707,10 @@ msgstr "Elektroninio pašto žurnalas"
 
 msgid "submission.event.participantAdded"
 msgstr ""
-"{$name} ({$username}) paskirtas prie šio straipsnio kaip „{$userGroupName}“."
+"{$userFullName} ({$username}) paskirtas prie šio straipsnio kaip „{$userGroupName}“."
 
 msgid "submission.event.participantRemoved"
-msgstr "{$name} ({$username}) pašalintas iš grupės „{$userGroupName}“."
+msgstr "{$userFullName} ({$username}) pašalintas iš grupės „{$userGroupName}“."
 
 msgid "submission.event.backToEventLog"
 msgstr "Grįžti į įvykių žurnalą"
@@ -733,10 +733,10 @@ msgid "submission.event.submissionSubmitted"
 msgstr "Pradinis straipsnis pateiktas."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) sutiko su pateikimo autorių teisių sąlygomis."
+msgstr "{$userFullName} ({$username}) sutiko su pateikimo autorių teisių sąlygomis."
 
 msgid "submission.event.fileRevised"
-msgstr "Įkeltas pataisytas „{$name}“ (failo ID {$fileId}-{$fileRevision})."
+msgstr "Įkeltas pataisytas „{$filename}“ (failo ID {$submissionFileId})."
 
 msgid "submission.event.general.metadataUpdated"
 msgstr "Straipsnio metaduomenys atnaujinti"
@@ -867,7 +867,7 @@ msgid "submission.versions"
 msgstr "Versijos"
 
 msgid "submission.versionIdentity"
-msgstr "{$datePublication} ({$version})"
+msgstr "{$datePublished} ({$version})"
 
 msgid "submission.outdatedVersion"
 msgstr ""
@@ -1936,7 +1936,7 @@ msgid "editor.submission.recommendation.display"
 msgstr "Pasiūlymas: {$recommendation}"
 
 msgid "editor.submission.allRecommendations.display"
-msgstr "Pasiūlymai: {$recommendation}"
+msgstr "Pasiūlymai: {$recommendations}"
 
 msgid "editor.submission.recommendation.noDecidingEditors"
 msgstr ""
@@ -1978,24 +1978,24 @@ msgstr "Failo \"{$filename}\" metaduomenis redagavo {$username}."
 
 msgid "submission.event.fileUploaded"
 msgstr ""
-"{$username} įkėlė straipsnio „{$submissionId}“ failą „{$originalFileName}“."
+"{$username} įkėlė straipsnio „{$submissionId}“ failą „{$filename}“."
 
 msgid "submission.event.fileDeleted"
 msgstr ""
-"{$username} ištrynė straipsnio „{$submissionId}“ failą „{$originalFileName}“."
+"{$username} ištrynė straipsnio „{$submissionId}“ failą „{$filename}“."
 
 msgid "submission.event.revisionUploaded"
 msgstr ""
 "{$username} įkėlė pataisytą straipsnio „{$submissionId}“ failą "
-"„{$originalFileName}“."
+"„{$filename}“."
 
 msgid "submission.event.revisionDeleted"
 msgstr ""
 "{$username} ištrynė pataisytą straipsnio „{$submissionId}“ failą "
-"„{$originalFileName}“."
+"„{$filename}“."
 
 msgid "submission.event.lastRevisionDeleted"
-msgstr "{$username} ištrynė paskutinius failo „{$title}“ pataisymus."
+msgstr "{$username} ištrynė paskutinius failo „{$filename}“ pataisymus."
 
 msgid "submission.event.fileAuditorCleared"
 msgstr ""
@@ -2003,13 +2003,13 @@ msgstr ""
 "auditorius"
 
 msgid "submission.event.fileAuditUploaded"
-msgstr "„{$name}“ ({$username}) patikrino ir įkėlė failą „{$file}“"
+msgstr "„{$userFullName}“ ({$username}) patikrino ir įkėlė failą „{$filename}“"
 
 msgid "submission.event.signoffSignoff"
-msgstr "„{$name}“ ({$username}) atsijungė nuo failo „{$file}“"
+msgstr "„{$userFullName}“ ({$username}) atsijungė nuo failo „{$filename}“"
 
 msgid "submission.event.proofsApproved"
-msgstr "„{$name}“ ({$username}) patvirtino formato „{$formatName}“ korektūrą"
+msgstr "„{$userFullName}“ ({$username}) patvirtino formato „{$publicationFormatName}“ korektūrą"
 
 msgid "submission.overview"
 msgstr "Straipsnio apžvalga"
@@ -2108,7 +2108,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Pakartotinai išsiųskite {$reviewerName} užklausą peržiūrėti {$round} etape "
-"dėl pateikto darbo {$submissionid}."
+"dėl pateikto darbo {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
@@ -2690,14 +2690,14 @@ msgid "author.submit.confirmation"
 msgstr "Patvirtinimas"
 
 msgid "submission.wizard.submittingInLanguage"
-msgstr "Pateikiama <strong>{$language</strong> kalba."
+msgstr "Pateikiama <strong>{$language}</strong> kalba."
 
 msgid "submission.wizard.submittingToSection"
-msgstr "Pateikiama į <strong>{$section</strong> skyrių."
+msgstr "Pateikiama į <strong>{$section}</strong> skyrių."
 
 msgid "submission.wizard.submittingToSectionInLanguage"
 msgstr ""
-"Pateikiama <strong>{$section</strong> skiltyje <strong>{$language</strong> "
+"Pateikiama <strong>{$section}</strong> skiltyje <strong>{$language}</strong> "
 "kalba."
 
 msgid "submission.type.tip"
@@ -2960,7 +2960,7 @@ msgid "dashboard.reviewAssignment.statusDeclined.title"
 msgstr "Peržiūros užklausa atmesta {$date}"
 
 msgid "dashboard.reviewAssignment.statusDeclined.description"
-msgstr "Recenzentas atmetė peržiūros užklausą <b>{$date</b>"
+msgstr "Recenzentas atmetė peržiūros užklausą <b>{$date}</b>"
 
 msgid "dashboard.reviewAssignment.statusResponseOverdue.title"
 msgstr "Peržiūros užklausa vėluoja {$days} dienas"
@@ -2968,7 +2968,7 @@ msgstr "Peržiūros užklausa vėluoja {$days} dienas"
 msgid "dashboard.reviewAssignment.statusResponseOverdue.description"
 msgstr ""
 "Šis recenzentas neatsakė į peržiūros užklausą. Atsakyti reikėjo iki "
-"<b>{$date</b>"
+"<b>{$date}</b>"
 
 msgid "dashboard.reviewAssignment.statusAccepted.title"
 msgstr "Vykdoma peržiūra – prašymas priimtas"
@@ -2992,7 +2992,7 @@ msgstr "Peržiūra baigta {$date}"
 
 msgid "dashboard.reviewAssignment.statusReceived.description"
 msgstr ""
-"Peržiūra buvo baigta {$date} su šia rekomendacija: <b>{$recommendation</b>"
+"Peržiūra buvo baigta {$date} su šia rekomendacija: <b>{$recommendation}</b>"
 
 msgid "dashboard.reviewAssignment.statusReceived.withoutRecommendation.description"
 msgstr "Peržiūra baigta {$date}"
@@ -3001,7 +3001,7 @@ msgid "dashboard.reviewAssignment.statusComplete.title"
 msgstr "Atsiliepimą patvirtino redaktorius"
 
 msgid "dashboard.reviewAssignment.statusComplete.description"
-msgstr "Recenziją redaktorius patvirtino <b>{$date</b>."
+msgstr "Recenziją redaktorius patvirtino <b>{$date}</b>."
 
 #, fuzzy
 msgid "dashboard.reviewAssignment.statusCancelled.title"

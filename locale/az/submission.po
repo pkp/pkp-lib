@@ -1056,23 +1056,23 @@ msgstr "Qaralama dosyelər"
 
 msgid "submission.event.fileAuditorAdded"
 msgstr ""
-"\"{$name}\" ({$username}), \"{$file}\" faylı üçün müfəttiş kimi əlavə edildi."
+"\"{$userFullName}\" ({$username}), \"{$filename}\" faylı üçün müfəttiş kimi əlavə edildi."
 
 msgid "submission.event.fileAuditorCleared"
 msgstr ""
-"\"{$name}\" ({$username}), \"{$file}\" faylının müfəttişliyindən çıxarıldı."
+"\"{$userFullName}\" ({$username}), \"{$filename}\" faylının müfəttişliyindən çıxarıldı."
 
 msgid "submission.event.fileAuditUploaded"
 msgstr ""
-"\"{$name}\" ({$username}) bir nəzarəti başa çatdırdı və \"{$file}\" adlı "
+"\"{$userFullName}\" ({$username}) bir nəzarəti başa çatdırdı və \"{$filename}\" adlı "
 "faylı yüklədi."
 
 msgid "submission.event.signoffSignoff"
-msgstr "{$name}\" ({$username}), \"{$file}\" üçün imzaladı."
+msgstr "\"{$userFullName}\" ({$username}), \"{$filename}\" üçün imzaladı."
 
 msgid "submission.event.proofsApproved"
 msgstr ""
-"\"{$name}\" ({$username}), \"{$formatName}.\" üçün düzəlişləri təsdiq etdi."
+"\"{$userFullName}\" ({$username}), \"{$publicationFormatName}.\" üçün düzəlişləri təsdiq etdi."
 
 msgid "submission.overview"
 msgstr "Məqaləyə ümumi baxış"
@@ -2039,7 +2039,7 @@ msgid "notification.type.editorAssign"
 msgstr "\"{$title}\" adlı məqaləyə redaktor olaraq təyin edildiniz"
 
 msgid "notification.type.copyeditorRequest"
-msgstr "\"{$file}\" üçün səhifə tərtibatını gözdən keçirməniz tələb edildi"
+msgstr "\"{$title}\" üçün səhifə tərtibatını gözdən keçirməniz tələb edildi"
 
 msgid "notification.type.editorDecisionTitle"
 msgstr "Axırıncı redaktor qərarı"
@@ -2098,7 +2098,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$round} Yoxlama sorğusunu {$reviewerName} göndərmək üçün {$submissionid} - "
+"{$round} Yoxlama sorğusunu {$reviewerName} göndərmək üçün {$submissionId} - "
 "A yenidən göndərin."
 
 msgid "log.review.reviewConfirmed"
@@ -2396,7 +2396,7 @@ msgstr ""
 
 msgid "submission.event.participantRemoved"
 msgstr ""
-"\"{$name}\" ({$username}) bu Məqalə üçün {$userGroupName}'dan çıxarıldı."
+"\"{$userFullName}\" ({$username}) bu Məqalə üçün {$userGroupName}'dan çıxarıldı."
 
 msgid "submission.event.decisionReviewerEmailSent"
 msgstr ""
@@ -2406,12 +2406,12 @@ msgstr "Məqalə göndərildi"
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$name} ({$username}) təqdim etmək üçün müəllif hüququ şərtlərinə razılıq "
+"{$userFullName} ({$username}) təqdim etmək üçün müəllif hüququ şərtlərinə razılıq "
 "verdi."
 
 msgid "submission.event.fileRevised"
 msgstr ""
-"\"{$name}\" adlı yenidən baxış (Fayl ID {$submissionFileId}) kimi yükləndi."
+"\"{$filename}\" adlı yenidən baxış (Fayl ID {$submissionFileId}) kimi yükləndi."
 
 msgid "submission.event.reviewer.reviewerReminded"
 msgstr ""

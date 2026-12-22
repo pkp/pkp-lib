@@ -285,7 +285,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Фоновая задача, которая будет обрабатывать файл журнала событий {$file} и "
+"Фоновая задача, которая будет обрабатывать файл журнала событий и "
 "сохранять статистические данные, была обработана."
 
 msgid "admin.server.apacheVersion"

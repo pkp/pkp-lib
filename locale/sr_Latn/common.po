@@ -2221,7 +2221,7 @@ msgid "validator.timezone"
 msgstr "Ovo nije važeća vremenska zona."
 
 msgid "validator.unique"
-msgstr "$attribute} je već zauzet."
+msgstr "{$attribute} je već zauzet."
 
 msgid "validator.url"
 msgstr "Ovo nije validan URL."

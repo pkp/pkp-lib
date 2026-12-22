@@ -131,26 +131,22 @@ class PKPSubmissionController extends PKPBaseController
         'versionPublication',
         'publishPublication',
         'unpublishPublication',
+        'deletePublication',
     ];
 
     /** @var array Handlers that must be authorized to access a submission's production stage */
     public $requiresProductionStageAccess = [
         'addPublication',
-        'deletePublication',
-    ];
-
-    /** @var array Handlers that must be authorized to publish, unpublish or version a publication */
-    public $requiresPublishAccess = [
         'versionPublication',
         'publishPublication',
         'unpublishPublication',
+        'deletePublication',
     ];
 
     /** @var array Roles that can access a submission's production stage */
     public $productionStageAccessRoles = [
         Role::ROLE_ID_MANAGER,
         Role::ROLE_ID_SUB_EDITOR,
-        Role::ROLE_ID_ASSISTANT
     ];
 
     /** @var string[] ORCID properties that should not be written or edited as part of contributor editor process */
@@ -397,12 +393,6 @@ class PKPSubmissionController extends PKPBaseController
 
         if (in_array($actionName, $this->requiresProductionStageAccess)) {
             $this->addPolicy(new StageRolePolicy($this->productionStageAccessRoles, WORKFLOW_STAGE_ID_PRODUCTION, false));
-        }
-
-        if (in_array($actionName, $this->requiresPublishAccess)) {
-            // Assistants with access to the production stage may not publish
-            $publishRoles = array_diff($this->productionStageAccessRoles, [Role::ROLE_ID_ASSISTANT]);
-            $this->addPolicy(new StageRolePolicy($publishRoles, WORKFLOW_STAGE_ID_PRODUCTION, false));
         }
 
         if ($actionName === 'addDecision') {

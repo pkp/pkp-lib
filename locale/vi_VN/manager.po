@@ -1767,7 +1767,7 @@ msgstr ""
 "Bản chất hoặc thể loại của nội dung chính của bài nộp. Loại thường là \"Văn "
 "bản\", nhưng cũng có thể là \"Tập dữ liệu\", \"Hình ảnh\" hoặc bất kỳ <a "
 "target = \"_ blank\" href=\"http://dublincore.org/documents/dcmi-type-"
-"vocabulary/#section-7-dcmi-type-words\"> Các loại Dublin Core </a>."
+"vocabulary/#section-7-dcmi-type-vocabulary\"> Các loại Dublin Core </a>."
 
 msgid "manager.setup.metadata.type.enable"
 msgstr "Bật siêu dữ liệu loại"

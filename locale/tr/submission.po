@@ -602,7 +602,7 @@ msgstr "İlk gönderi tamamlandı."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) gönderimi için telif hakkı koşullarını kabul etti."
+"{$userFullName} ({$username}) gönderimi için telif hakkı koşullarını kabul etti."
 
 msgid "submission.event.fileRevised"
 msgstr ""
@@ -2003,7 +2003,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$submissionid} numaralı aday makale için {$reviewerName} isimli hakeme "
+"{$submissionId} numaralı aday makale için {$reviewerName} isimli hakeme "
 "{$round}. turda yeniden değerlendirme talebi gönderin."
 
 msgid "log.review.reviewConfirmed"

@@ -509,7 +509,7 @@ msgid "user.login.lostPassword.invalidUser"
 msgstr "Žádný uživatel se zadanou e-mailovou adresou neexistuje."
 
 msgid "user.login.lostPassword.confirmationSentFailedWithReason"
-msgstr "Nelze dokončit požadavek na obnovení hesla, protože {$důvod}."
+msgstr "Nelze dokončit požadavek na obnovení hesla, protože {$reason}."
 
 msgid "user.login.passwordResetProcessInstructions"
 msgstr "Pro aktualizaci přihlašovacího hesla zadejte nové heslo."

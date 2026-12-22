@@ -179,7 +179,7 @@ msgstr "Oznacz jako zarejestrowane"
 
 msgid "manager.dois.actions.markRegistered.prompt"
 msgstr ""
-"Oznaczysz metadane DOI dla {$count} obiektów w {$registrationAgency} jako "
+"Oznaczysz metadane DOI dla {$count} obiektów jako "
 "zarejestrowane. Czy jesteś pewien?"
 
 msgid "manager.dois.actions.markUnregistered.label"
@@ -187,7 +187,7 @@ msgstr "Oznacz jako niezarejestrowane"
 
 msgid "manager.dois.actions.markUnregistered.prompt"
 msgstr ""
-"Oznaczysz metadane DOI dla {$count} obiektów w {$registrationAgency} jako "
+"Oznaczysz metadane DOI dla {$count} obiektów jako "
 "niezarejestrowane. Czy jesteś pewien?"
 
 msgid "manager.dois.actions.markStale.label"
@@ -195,7 +195,7 @@ msgstr "Oznacz jako przedawniony"
 
 msgid "manager.dois.actions.markStale.prompt"
 msgstr ""
-"Oznaczysz metadane DOI dla {$count} obiektów w {$registrationAgency} jako "
+"Oznaczysz metadane DOI dla {$count} obiektów jako "
 "przedawniony. To może dotyczyć tylko DOI uprzednio zgłoszonych do "
 "rejestracji. Czy jesteś pewien?"
 
@@ -212,7 +212,7 @@ msgstr "Przydziel DOI"
 
 msgid "manager.dois.actions.assign.prompt"
 msgstr ""
-"Przydzielisz DOI dla {$count} obiektów w {$registrationAgency}. Czy jesteś "
+"Przydzielisz DOI dla {$count} obiektów. Czy jesteś "
 "pewien?"
 
 msgid "manager.dois.actions.depositAll.label"
@@ -2261,7 +2261,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "Zawartość nie jest zakodowana jako {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Nieznana grupa użytkowników {$param}"
+msgstr "Nieznana grupa użytkowników {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "W nazwie autora brakuje UserGroup {$param}"
@@ -2292,7 +2292,7 @@ msgstr "Plik tekstu nie został zaimportowany"
 
 msgid "plugins.importexport.native.error.submissionFileSkipped"
 msgstr ""
-"Plik zgłoszenia {#id} został pominięty gdyż zawiera informacje które nie "
+"Plik zgłoszenia {$id} został pominięty gdyż zawiera informacje które nie "
 "dadzą się importować takie jak dyskusja czy zaproszeni recenzenci."
 
 msgid "plugins.importexport.user.importExportErrors"

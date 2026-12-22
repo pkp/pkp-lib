@@ -175,7 +175,7 @@ msgstr "Identificiranje urednika za podsjećanje u kontekstu {$contextId}"
 msgid "admin.scheduledTask.editorialReminder.logEnd"
 msgstr ""
 "Poslano {$count} poslova za slanje podsjetnika uredničke e-pošte korisnicima "
-"{$users} u kontekstu {$contextId}"
+"{$userIds} u kontekstu {$contextId}"
 
 msgid "admin.scheduledTask.confirmClearLogs"
 msgstr ""
@@ -287,7 +287,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Pozadinski posao koji će obraditi datoteku zapisa {$file} i pohraniti "
+"Pozadinski posao koji će obraditi datoteku zapisa i pohraniti "
 "statističke podatke je poslan."
 
 msgid "admin.server.apacheVersion"

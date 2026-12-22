@@ -539,7 +539,7 @@ msgstr ""
 
 msgid "emails.orcidCollectAuthorId.body"
 msgstr ""
-"Հարգելի {$authorName},<br/>\n"
+"Հարգելի {$recipientName},<br/>\n"
 "<br/>\n"
 "Դուք նշվել եք որպես հեղինակ {$contextName} -ի նյութի ներկայացման մեջ.<br/>\n"
 "Ձեր հեղինակային իրավունքը հաստատելու համար խնդրում ենք ավելացնել ձեր ORCID "

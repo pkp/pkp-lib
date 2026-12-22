@@ -2343,7 +2343,7 @@ msgstr ""
 
 msgid "plugins.importexport.user.error.usernameEmailMismatch"
 msgstr ""
-"O nome de utilizador \"{$username}\" e o e-mail \"{$username}\" não "
+"O nome de utilizador \"{$username}\" e o e-mail \"{$email}\" não "
 "correspondem ao mesmo utilizador."
 
 msgid "plugins.importexport.common.settings.form.testMode.label"

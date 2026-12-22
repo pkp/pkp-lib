@@ -331,11 +331,11 @@ msgid "invitation.searchForm.emptyError"
 msgstr "Indique pelo menos um critério de pesquisa."
 
 msgid "invitation.wizard.viewPageTitleDescription"
-msgstr "Está a consultar os detalhes do utilizador {$nome}"
+msgstr "Está a consultar os detalhes do utilizador {$name}"
 
 msgid "invitation.cancelInvite.message"
 msgstr ""
-"Ao cancelar o convite enviado para {$given Name} {$family Name} irá "
+"Ao cancelar o convite enviado para {$givenName} {$familyName} irá "
 "desativar o link de aceitação enviado por e-mail. Eis os detalhes do convite:"
 " "
 

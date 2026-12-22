@@ -600,7 +600,7 @@ msgid "submission.event.submissionSubmitted"
 msgstr "طلب النشر الأساسي إكتمل."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) قد وافق على شروط الحقوق الفكرية لطلب التقديم."
+msgstr "{$userFullName} ({$username}) قد وافق على شروط الحقوق الفكرية لطلب التقديم."
 
 msgid "submission.event.fileRevised"
 msgstr "التنقيح \"{$filename}\" قد رُفع للملف {$submissionFileId}."
@@ -1972,7 +1972,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "إعادة إرسال إلتماس التحكيم في الجولة {$round} إلى {$reviewerName} لطلب "
-"التقديم {$submissionid}."
+"التقديم {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
@@ -2363,8 +2363,8 @@ msgstr "أكمل الخطوات لتقديم طلب النشر"
 
 msgid "submission.wizard.confirmSubmit"
 msgstr ""
-"سيتم إرسال طلب النشر ، <strong> {$ title} </strong> ، إلى <strong> {$ "
-"Context} </strong> لمراجعته من قبل المحرر. هل أنت متأكد أنك تريد إكمال هذا "
+"سيتم إرسال طلب النشر ، <strong> {$title} </strong> ، إلى <strong> {$c"
+"ontext} </strong> لمراجعته من قبل المحرر. هل أنت متأكد أنك تريد إكمال هذا "
 "الطلب؟"
 
 msgid "submission.wizard.errors"
@@ -2392,7 +2392,7 @@ msgid "submission.wizard.noContributors"
 msgstr "لم تتم إضافة مساهمين لطلب النشر هذا."
 
 msgid "submission.wizard.missingContributorLanguage"
-msgstr "الاسم المعطى مفقود في {$ language} لواحد أو أكثر من المساهمين."
+msgstr "الاسم المعطى مفقود في {$language} لواحد أو أكثر من المساهمين."
 
 msgid "submission.wizard.notAllowed"
 msgstr "غير مسموح"
@@ -2573,10 +2573,10 @@ msgstr ""
 "فأين وكيف يمكن الوصول إليه"
 
 msgid "submission.files.required.genre"
-msgstr "يجب عليك تحميل ملف {$ genre} واحد على الأقل."
+msgstr "يجب عليك تحميل ملف {$genre} واحد على الأقل."
 
 msgid "submission.files.required.genres"
-msgstr "يجب تحميل واحد على الأقل من أنواع الملفات التالية: {$ genres}."
+msgstr "يجب تحميل واحد على الأقل من أنواع الملفات التالية: {$genres}."
 
 msgid "publication.version"
 msgstr "إصدار {$version}"

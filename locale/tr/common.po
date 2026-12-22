@@ -2244,7 +2244,7 @@ msgid "filter.import.error.couldNotImportNode"
 msgstr "XML Düğümü içe aktarılamadı"
 
 msgid "plugins.importexport.common.error.unknownCommand"
-msgstr "Bilinmeyen komut {$komut}"
+msgstr "Bilinmeyen komut {$command}"
 
 msgid "common.withForwardSlash"
 msgstr "{$item}/{$afterSlash}"
@@ -2345,7 +2345,7 @@ msgstr "Diğer İşlemler"
 
 msgid "common.editorialMasthead.peerReviewers.description"
 msgstr ""
-"Editörler, aşağıdaki listelenen hakemlere {$yıl} yılında yaptıkları "
+"Editörler, aşağıdaki listelenen hakemlere {$year} yılında yaptıkları "
 "hakemlikler için teşekkürlerini sunar."
 
 msgid "common.showingXofX"

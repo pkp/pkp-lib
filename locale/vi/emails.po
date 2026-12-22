@@ -626,7 +626,7 @@ msgstr ""
 "{$contextName} vẫn đang hoạt động và bất kỳ vai trò nào khác bạn đã giữ "
 "trước đây vẫn đang hoạt động.</p>        <p>Vui lòng liên hệ với tôi nếu có "
 "bất kỳ câu hỏi nào về quy trình.</p>        <p>Trân trọng,</p>        "
-"<p>{$contextName}</p>    </div></div><style>{$emailTemplateStyle}</style>"
+"<p>{$contextName}</p>    </div></div>"
 
 msgid "emailTemplate.variable.userRoleEnd.roleRemoved"
 msgstr "Đây là tên của vai trò người dùng đã bị xóa"

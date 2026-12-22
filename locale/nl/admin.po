@@ -242,7 +242,7 @@ msgstr ""
 
 msgid "admin.job.processLogFile.invalidLogEntry"
 msgstr ""
-"Ongeldige inlog in regel {$lineNumber} in het logbestand {$file}: {error}"
+"Ongeldige inlog in regel {$lineNumber} in het logbestand {$file}: {$error}"
 
 msgid "admin.job.processLogFile.invalidLogEntry.time"
 msgstr "De aangegeven tijd is geen geldige datum."
@@ -752,7 +752,7 @@ msgid "admin.jobs.list.actions"
 msgstr "Acties"
 
 msgid "admin.jobs.failedAt"
-msgstr "Aangemaakt onder $failedAt}"
+msgstr "Aangemaakt onder {$failedAt}"
 
 msgid "admin.jobs.createdAt"
 msgstr "Aangemaakt onder {$createdAt}"

@@ -410,13 +410,13 @@ msgid "submission.authorBiographies"
 msgstr "Tiểu sử tác giả"
 
 msgid "submission.authorWithAffiliation"
-msgstr "{affiliation}"
+msgstr "{$affiliation}"
 
 msgid "submission.shortAuthor"
 msgstr "{$author} và cộng sự."
 
 msgid "submission.representationOfTitle"
-msgstr "{title}"
+msgstr "{$title}"
 
 msgid "submission.mySubmissions"
 msgstr "Đã viết bởi tôi"
@@ -574,10 +574,10 @@ msgstr "Nhật ký Email"
 
 msgid "submission.event.participantAdded"
 msgstr ""
-"{username}) đã được chỉ định cho bài nộp này với vai trò {$userGroupName}."
+"{$userFullName} ({$username}) đã được chỉ định cho bài nộp này với vai trò {$userGroupName}."
 
 msgid "submission.event.participantRemoved"
-msgstr "\"{username}) đã bị xóa khỏi vai trò {$userGroupName}."
+msgstr "{$userFullName} ({$username}) đã bị xóa khỏi vai trò {$userGroupName}."
 
 msgid "submission.event.backToEventLog"
 msgstr "Quay lại Nhật ký Sự kiện"
@@ -592,16 +592,16 @@ msgid "submission.event.deleteLogEntry"
 msgstr "Xóa mục nhật ký"
 
 msgid "submission.event.decisionReviewerEmailSent"
-msgstr "Một email về quyết định đã được gửi đến {subject}."
+msgstr "Một email về quyết định đã được gửi đến {$subject}."
 
 msgid "submission.event.submissionSubmitted"
 msgstr "Hoàn thành nộp bài ban đầu."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{username}) đã đồng ý với các điều khoản bản quyền cho bài nộp."
+msgstr "{$userFullName} ({$username}) đã đồng ý với các điều khoản bản quyền cho bài nộp."
 
 msgid "submission.event.fileRevised"
-msgstr "Bản sửa đổi \"{submissionFileId}."
+msgstr "Bản sửa đổi \"{$submissionFileId}."
 
 msgid "submission.event.general.metadataUpdated"
 msgstr "Metadata bài nộp đã cập nhật"
@@ -649,7 +649,7 @@ msgid "submission.event.reviewer.reviewRevision"
 msgstr "Tệp sửa đổi của người đánh giá đã cập nhật"
 
 msgid "submission.event.reviewer.reviewerReminded"
-msgstr "{recipientName} về chỉ định đánh giá của họ"
+msgstr "{$recipientName} về chỉ định đánh giá của họ"
 
 msgid "submission.event.reviewer.reviewerRemindedAuto"
 msgstr ""
@@ -728,13 +728,13 @@ msgid "submission.initiated"
 msgstr "Đã bắt đầu"
 
 msgid "submission.updatedOn"
-msgstr "{dateUpdated}"
+msgstr "{$dateUpdated}"
 
 msgid "submission.versions"
 msgstr "Phiên bản"
 
 msgid "submission.versionIdentity"
-msgstr "{version})"
+msgstr "{$version})"
 
 msgid "submission.outdatedVersion"
 msgstr ""
@@ -1242,7 +1242,7 @@ msgstr "Đã phát hiện trùng lặp hoặc sửa đổi tiềm ẩn"
 msgid "submission.upload.possibleRevisionDescription"
 msgstr ""
 "Tên của tệp đã tải lên giống với tên của tệp đã tải lên trước đó, \""
-"{revisedFileName}\" không? Nếu vậy, chọn tệp bên dưới. Nếu không, chọn \"Đây "
+"{$revisedFileName}\" không? Nếu vậy, chọn tệp bên dưới. Nếu không, chọn \"Đây "
 "không phải là bản sửa đổi của tệp hiện có\" trước khi tiếp tục."
 
 msgid "submission.upload.selectMandatoryFileToRevise"
@@ -1338,7 +1338,7 @@ msgid "editor.submission.roundStatus.recommendationsCompleted"
 msgstr "Tất cả các đề xuất đã có và cần có quyết định."
 
 msgid "editor.submission.status.inactiveDaysInStage"
-msgstr "Không hoạt động hơn {stage}."
+msgstr "Không hoạt động hơn {$stage}."
 
 msgid "editor.submission.status.waitingInitialReview"
 msgstr "Bài nộp mới đang chờ gửi đi đánh giá hoặc bị từ chối."
@@ -1864,37 +1864,37 @@ msgid "editor.submission.addAuditorError"
 msgstr "Đã xảy ra lỗi khi cố gắng chỉ định người kiểm tra. Vui lòng thử lại."
 
 msgid "submission.event.fileEdited"
-msgstr "Metadata cho tệp {username}."
+msgstr "Metadata cho tệp {$username}."
 
 msgid "submission.event.fileUploaded"
-msgstr "Một tệp {submissionId} bởi {$username}."
+msgstr "Một tệp {$submissionId} bởi {$username}."
 
 msgid "submission.event.fileDeleted"
-msgstr "Một tệp {submissionId} bởi {$username}."
+msgstr "Một tệp {$submissionId} bởi {$username}."
 
 msgid "submission.event.revisionUploaded"
-msgstr "Một bản sửa đổi tệp {submissionId} bởi {$username}."
+msgstr "Một bản sửa đổi tệp {$submissionId} bởi {$username}."
 
 msgid "submission.event.revisionDeleted"
-msgstr "Một bản sửa đổi tệp {submissionId} bởi {$username}."
+msgstr "Một bản sửa đổi tệp {$submissionId} bởi {$username}."
 
 msgid "submission.event.lastRevisionDeleted"
-msgstr "Tệp {username}."
+msgstr "Tệp {$username}."
 
 msgid "submission.event.fileAuditorAdded"
-msgstr "{username} đã được thêm làm người kiểm tra cho tệp \"{$filename}.\""
+msgstr "{$username} đã được thêm làm người kiểm tra cho tệp \"{$filename}.\""
 
 msgid "submission.event.fileAuditorCleared"
-msgstr "{username} đã bị xóa làm người kiểm tra cho tệp \"{$filename}.\""
+msgstr "{$username} đã bị xóa làm người kiểm tra cho tệp \"{$filename}.\""
 
 msgid "submission.event.fileAuditUploaded"
-msgstr "{username} đã hoàn thành việc kiểm tra và tải lên \"{$filename}.\""
+msgstr "{$username} đã hoàn thành việc kiểm tra và tải lên \"{$filename}.\""
 
 msgid "submission.event.signoffSignoff"
-msgstr "{username} đã ký xác nhận cho việc ký xác nhận cho \"{$filename}.\""
+msgstr "{$username} đã ký xác nhận cho việc ký xác nhận cho \"{$filename}.\""
 
 msgid "submission.event.proofsApproved"
-msgstr "{username} đã phê duyệt bản in thử cho \"{$publicationFormatName}.\""
+msgstr "{$username} đã phê duyệt bản in thử cho \"{$publicationFormatName}.\""
 
 msgid "submission.overview"
 msgstr "Tổng quan bài nộp"
@@ -1971,30 +1971,30 @@ msgid "submission.review.uploadRevisionToRound"
 msgstr "Tải lên tệp đã sửa đổi"
 
 msgid "log.review.reviewerAssigned"
-msgstr "{submissionId} cho vòng đánh giá {$round}."
+msgstr "{$submissionId} cho vòng đánh giá {$round}."
 
 msgid "log.review.reviewCleared"
 msgstr ""
-"Việc đánh giá vòng {reviewerName} cho bài nộp {$submissionId} đã bị hủy."
+"Việc đánh giá vòng {$reviewerName} cho bài nộp {$submissionId} đã bị hủy."
 
 msgid "log.review.reviewUnconsidered"
-msgstr "{round} cho bài nộp {$submissionId} là không được xem xét."
+msgstr "{$round} cho bài nộp {$submissionId} là không được xem xét."
 
 msgid "log.review.reviewReinstated"
 msgstr ""
-"Việc đánh giá vòng {reviewerName} cho bài nộp {$submissionId} đã được bắt "
+"Việc đánh giá vòng {$reviewerName} cho bài nộp {$submissionId} đã được bắt "
 "đầu lại."
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"Đã gửi lại yêu cầu đánh giá ở vòng {reviewerName} cho bài nộp "
-"{$submissionid}."
+"Đã gửi lại yêu cầu đánh giá ở vòng {$round} tới {$reviewerName} cho bài nộp "
+"{$submissionId}."
 
 msgid "log.review.reviewConfirmed"
-msgstr "Biên tập viên {round} cho bài nộp {$submissionId}."
+msgstr "Biên tập viên {$round} cho bài nộp {$submissionId}."
 
 msgid "log.review.reviewReady"
-msgstr "{round} cho bài nộp {$submissionId}."
+msgstr "{$round} cho bài nộp {$submissionId}."
 
 msgid "submission.review.status.awaitingResponse"
 msgstr "Đang chờ phản hồi từ người đánh giá."
@@ -2100,7 +2100,7 @@ msgid "submission.copyrightYear"
 msgstr "Năm bản quyền"
 
 msgid "submission.copyrightStatement"
-msgstr "Bản quyền (c) {copyrightHolder}"
+msgstr "Bản quyền (c) {$copyrightHolder}"
 
 msgid "submission.licenseURLValid"
 msgstr "Vui lòng cung cấp URL từ xa hợp lệ (bao gồm http://)."
@@ -2274,7 +2274,7 @@ msgid "submission.query.new"
 msgstr "{$creatorName} bắt đầu một thảo luận: {$noteTitle}: {$noteContents}"
 
 msgid "submission.query.activity.contents"
-msgstr "Có hoạt động mới trong cuộc thảo luận có tiêu đề \"{submissionTitle}\"."
+msgstr "Có hoạt động mới trong cuộc thảo luận có tiêu đề \"{$submissionTitle}\"."
 
 msgid "submission.query.new.contents"
 msgstr ""
@@ -2529,10 +2529,10 @@ msgid "publication.version.confirm"
 msgstr "Bạn có chắc chắn muốn tạo phiên bản mới không?"
 
 msgid "publication.wordCountLong"
-msgstr "Tóm tắt quá dài. Nó nên có {count} từ."
+msgstr "Tóm tắt quá dài. Nó nên có {$count} từ."
 
 msgid "publication.wordCount"
-msgstr "Số từ: {limit}"
+msgstr "Số từ: {$limit}"
 
 msgid "doi.incorrectStaleStatus"
 msgstr ""
@@ -3158,7 +3158,7 @@ msgid "dashboard.declinedDuringStage"
 msgstr "Đã bị từ chối trong giai đoạn {$stageName}."
 
 msgid "dashboard.reviewAssignment.statusReceived.withoutRecommendation.description"
-msgstr "Phản biện đã được hoàn thành vào {$ date}"
+msgstr "Phản biện đã được hoàn thành vào {$date}"
 
 msgid "reviewer.competingInterests"
 msgstr "Xung đột lợi ích"

@@ -82,7 +82,7 @@ msgid "editor.review.reinstateReviewer"
 msgstr "Rəyçini təkrar təyin edin"
 
 msgid "editor.submissionReview.sendEmail.editors"
-msgstr "{$authorName} adlı redaktor(lar)a bir email bildirişi göndər"
+msgstr "{$editorNames} adlı redaktor(lar)a bir email bildirişi göndər"
 
 msgid "editor.submissionReview.skipEmail"
 msgstr "Email bildirişi göndərməyin"
@@ -591,7 +591,7 @@ msgstr ""
 "bilər."
 
 msgid "editor.submission.workflowDecision.invalidRecipients"
-msgstr "Aşağıdakı alıcılara bir e-poçt göndərə bilməzsiniz: {$adlar}."
+msgstr "Aşağıdakı alıcılara bir e-poçt göndərə bilməzsiniz: {$names}."
 
 #, fuzzy
 msgid "editor.submission.workflowDecision.invalidReviewRound"

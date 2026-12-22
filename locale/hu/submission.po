@@ -619,7 +619,7 @@ msgstr "Eredeti fájl beküldése kész."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) elfogadta a kézirat beküldésére vonatkozó szerzői "
+"{$userFullName} ({$username}) elfogadta a kézirat beküldésére vonatkozó szerzői "
 "jogi feltételeket."
 
 msgid "submission.event.fileRevised"
@@ -2073,7 +2073,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"A(z) {$submissionid} azonosítójú kézirat {$round}. lektorálási fordulójára "
+"A(z) {$submissionId} azonosítójú kézirat {$round}. lektorálási fordulójára "
 "szóló felkérést újra elküldtük {$reviewerName} részére."
 
 msgid "log.review.reviewConfirmed"

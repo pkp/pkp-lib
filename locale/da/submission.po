@@ -614,7 +614,7 @@ msgstr "Første indsendelse afsluttet."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) accepterede betingelserne for ophavsret for "
+"{$userFullName} ({$username}) accepterede betingelserne for ophavsret for "
 "indsendelsen."
 
 msgid "submission.event.fileRevised"
@@ -2063,7 +2063,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Sendte anmodningen om at bedømme i bedømmelsesrunde {$round} til "
-"{$reviewerName} for indsendelsen {$submissionid} igen."
+"{$reviewerName} for indsendelsen {$submissionId} igen."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

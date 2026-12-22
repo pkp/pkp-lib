@@ -2211,7 +2211,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "Контенттің коды сәйкес келмейді {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Белгісіз қолданушы тобы {$param}"
+msgstr "Белгісіз қолданушы тобы {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "\"{$param}\" атты автор үшін арнаулы топ көрсетілмеген"

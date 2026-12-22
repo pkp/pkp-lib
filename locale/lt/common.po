@@ -150,7 +150,7 @@ msgid "announcement.posted"
 msgstr "Paskelbta"
 
 msgid "announcement.postedOn"
-msgstr "Paskelbta {$postData}"
+msgstr "Paskelbta {$postDate}"
 
 msgid "announcement.view"
 msgstr "Žiūrėti pranešimą"

@@ -317,7 +317,7 @@ msgstr ""
 "инсталирана."
 
 msgid "api.vocabs.400.localeNotSupported"
-msgstr "Локализацијата { {$locale} не е поддржана."
+msgstr "Локализацијата {$locale} не е поддржана."
 
 msgid "api.mailables.404.mailableNotFound"
 msgstr "Емаил адресата што ја побаравте не беше пронајдена."

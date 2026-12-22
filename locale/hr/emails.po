@@ -530,7 +530,7 @@ msgstr ""
 "ste ranije imali.</p>        <p>Slobodno nas kontaktirajte ako imate bilo "
 "kakvih pitanja u vezi s ovim postupkom.</p>        <p>Srdačan pozdrav,</"
 "p>        <p>{$contextName}</p>    "
-"</div></div><style>{$emailTemplateStyle}</style>"
+"</div></div>"
 
 msgid "mailable.userRoleEndNotify.name"
 msgstr "Obavijest o ukidanju korisničke uloge"

@@ -614,7 +614,7 @@ msgstr "Hasierako bidalketa burutua."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username})-k onartu ditu bidalketaren egile-eskubideen "
+"{$userFullName} ({$username})-k onartu ditu bidalketaren egile-eskubideen "
 "baldintzak."
 
 msgid "submission.event.fileRevised"
@@ -2036,7 +2036,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$reviewerName}-ri  {$submissionid} bidalketako {$round} errondako ebaluazio-"
+"{$reviewerName}-ri  {$submissionId} bidalketako {$round} errondako ebaluazio-"
 "eskaera birbidali."
 
 msgid "log.review.reviewConfirmed"

@@ -38,7 +38,7 @@ msgid "invitation.api.error.operationFailed"
 msgstr "Deze uitnodigingswerkzaamheid is niet gelukt"
 
 msgid "invitation.userRoleAssignment.validation.error.addUserRoles.userGroupNotExisting"
-msgstr "De vereiste gebruikersgroep-ID {$userGroupId bestaat niet"
+msgstr "De vereiste gebruikersgroep-ID {$userGroupId} bestaat niet"
 
 msgid "invitation.api.error.invitationCantBeCanceled"
 msgstr "Deze uitnodiging kan niet worden geannuleerd"

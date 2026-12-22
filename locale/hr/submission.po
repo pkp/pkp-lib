@@ -424,7 +424,7 @@ msgid "submission.shortAuthor"
 msgstr "{$author} et al."
 
 msgid "submission.representationOfTitle"
-msgstr "{srepresentation} of {$title}"
+msgstr "{$representation} of {$title}"
 
 msgid "submission.mySubmissions"
 msgstr "Moj Autor"
@@ -608,7 +608,7 @@ msgstr "Početno podnošenje dovršeno."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) prihvatio/la je uvjete autorskih prava vezanih uz "
+"{$userFullName} ({$username}) prihvatio/la je uvjete autorskih prava vezanih uz "
 "prijavu."
 
 msgid "submission.event.fileRevised"
@@ -1633,7 +1633,7 @@ msgstr "Poslano u produkcijsku fazu"
 
 msgid "editor.submission.decision.sendToProduction.completed.description"
 msgstr ""
-"Rad, {$ title}, je poslan u fazu proizvodnje. Autor je obaviješten, osim ako "
+"Rad, {$title}, je poslan u fazu proizvodnje. Autor je obaviješten, osim ako "
 "niste odlučili preskočiti tu e-poruku."
 
 msgid "editor.submission.decision.sendToProduction.notifyAuthorsDescription"
@@ -2006,7 +2006,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Ponovno pošaljite zahtjev za recenziju u krugu {$round} za {$reviewerName} "
-"za predaju {$submissionid}."
+"za predaju {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
@@ -2303,7 +2303,7 @@ msgstr ""
 "\"{$submissionTitle}\"."
 
 msgid "submission.query.participantTitle"
-msgstr "{$fullName}, {$usergrupa}"
+msgstr "{$fullName}, {$userGroup}"
 
 msgid "submission.query.noParticipantOptions"
 msgstr ""

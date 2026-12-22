@@ -108,10 +108,10 @@ msgid "submission.layout"
 msgstr "Maquetación"
 
 msgid "submission.page.summary"
-msgstr "#{$iz} Resumen"
+msgstr "#{$id} Resumen"
 
 msgid "submission.page.citations"
-msgstr "#{$iz} Citas"
+msgstr "#{$id} Citas"
 
 msgid "submission.peerReview"
 msgstr "Revisión per pars"
@@ -868,7 +868,7 @@ msgstr "Ninvio inicial completau."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) ha acceptau los termins de dreitos de autoría pa "
+"{$userFullName} ({$username}) ha acceptau los termins de dreitos de autoría pa "
 "lo ninvio."
 
 msgid "submission.event.fileRevised"
@@ -1155,13 +1155,13 @@ msgid "submission.originalFile"
 msgstr "Fichero orichinal"
 
 msgid "submission.page.editing"
-msgstr "#{$iz} Editar"
+msgstr "#{$id} Editar"
 
 msgid "submission.page.history"
-msgstr "#{$iz} Historial"
+msgstr "#{$id} Historial"
 
 msgid "submission.page.review"
-msgstr "#{$iz} Revisión"
+msgstr "#{$id} Revisión"
 
 msgid "submission.production"
 msgstr "Producción"
@@ -2169,7 +2169,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Reninviar la solicitut de revisión en a ronda {$round} a {$reviewerName} pa "
-"lo ninvio {$submissionid}."
+"lo ninvio {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

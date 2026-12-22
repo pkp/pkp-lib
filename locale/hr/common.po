@@ -2218,7 +2218,7 @@ msgid "validator.size.string"
 msgstr "Ovo mora sadržavati {$size} znakova."
 
 msgid "validator.size.array"
-msgstr "Ovo mora sadržavati {$min} elemenata."
+msgstr "Ovo mora sadržavati {$size} elemenata."
 
 msgid "validator.string"
 msgstr "Ovo nije važeći niz."

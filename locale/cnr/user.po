@@ -144,7 +144,7 @@ msgid "user.group"
 msgstr "Korisnička grupa"
 
 msgid "user.login.accountDisabledWithReason"
-msgstr "Vaš korisnički račun je onemogućen zbog sljedećeg razloga: {$razlog}"
+msgstr "Vaš korisnički račun je onemogućen zbog sljedećeg razloga: {$reason}"
 
 msgid "user.login.accountDisabled"
 msgstr ""
@@ -355,7 +355,7 @@ msgid "user.logOut"
 msgstr "Odjava"
 
 msgid "user.logOutAs"
-msgstr "Odjavite se kao {$korisničko ime}"
+msgstr "Odjavite se kao {$username}"
 
 msgid "user.hello"
 msgstr "Zdravo, "

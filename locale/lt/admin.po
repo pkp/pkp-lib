@@ -523,10 +523,10 @@ msgid "admin.cli.tool.jobs.mean.those"
 msgstr "Ar turėjote omenyje vieną iš šių?"
 
 msgid "admin.jobs.totalCount"
-msgstr "Eilėje iš viso yra <strong>{$total</strong> užduotis(-ų)"
+msgstr "Eilėje iš viso yra <strong>{$total}</strong> užduotis(-ų)"
 
 msgid "admin.jobs.failed.totalCount"
-msgstr "Iš viso yra <strong>{$total</strong> nepavykusių užduočių."
+msgstr "Iš viso yra <strong>{$total}</strong> nepavykusių užduočių."
 
 msgid "admin.jobs.viewQueuedJobs"
 msgstr "Peržiūrėti eilėje laukiančius darbus"
@@ -923,7 +923,7 @@ msgstr ""
 msgid "admin.settings.statistics.compressStatsLogs.description"
 msgstr ""
 "Statistika generuojama iš prieigos žurnalo failų, kurie apdoroti perkeliami "
-"į <code>{$path</code>. Ar apdoroti žurnalo failai turėtų būti suspausti į "
+"į <code>{$path}</code>. Ar apdoroti žurnalo failai turėtų būti suspausti į "
 "<code>.gz</code> failus? Žurnalo failų glaudinimas gali sutaupyti vietos "
 "serveryje."
 

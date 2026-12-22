@@ -215,7 +215,7 @@ msgid "user.logOut"
 msgstr "Logg ut"
 
 msgid "user.logOutAs"
-msgstr "Logg ut som {username}"
+msgstr "Logg ut som {$username}"
 
 msgid "user.hello"
 msgstr "Hei, "

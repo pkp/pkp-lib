@@ -2013,7 +2013,7 @@ msgid "validator.min.string"
 msgstr "Πρέπει να περιέχει τουλάχιστον {$min} χαρακτήρες."
 
 msgid "validator.min.array"
-msgstr "Πρέπει να υπάρχουν τουλάχιστον {$max} στοιχεία."
+msgstr "Πρέπει να υπάρχουν τουλάχιστον {$min} στοιχεία."
 
 msgid "validator.not_in"
 msgstr "Το επιλεγμένο χαρακτηριστικό {$attribute} δεν είναι έγκυρο."

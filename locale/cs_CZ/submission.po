@@ -1662,7 +1662,7 @@ msgstr ""
 
 msgid "log.review.reviewUnconsidered"
 msgstr ""
-"{$editorName} označil kolo {$round} hodnocení k příspěvku {$submitId} za "
+"{$editorName} označil kolo {$round} hodnocení k příspěvku {$submissionId} za "
 "nezohledněné."
 
 msgid "log.review.reviewReinstated"
@@ -1673,12 +1673,12 @@ msgstr ""
 msgid "log.review.reviewConfirmed"
 msgstr ""
 "Editor {$userName} potvrdil recenzi pro {$round}. recenzní kolo příspěvku "
-"{$submitId}."
+"{$submissionId}."
 
 msgid "log.review.reviewReady"
 msgstr ""
 "{$reviewerName} dokončil recenzi pro {$round}. recenzní kolo příspěvku "
-"{$submitId}."
+"{$submissionId}."
 
 msgid "submission.review.status.awaitingResponse"
 msgstr "Čeká se na odpověď recenzenta."

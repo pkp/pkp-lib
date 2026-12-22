@@ -1845,8 +1845,8 @@ msgstr "Innihaldið er ekki kóðað sem {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
 msgstr ""
-"Innlestrar skráin inniheldur höfund: '{$authorName}', með notendahóp: "
-"'{$userGroupName} Notendahópurinn er ekki til."
+"Óþekktur notendahópur "
+"{$param}"
 
 msgid "plugins.importexport.common.error.missingGivenName"
 msgstr ""

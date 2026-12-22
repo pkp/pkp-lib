@@ -788,7 +788,7 @@ msgstr "Bara laterală"
 
 msgid "manager.setup.layout.sidebar.invalidBlock"
 msgstr ""
-"Blocul {$nume} nu poate fi găsit. Vă rugăm să vă asigurați că pluginul este "
+"Blocul {$name} nu poate fi găsit. Vă rugăm să vă asigurați că pluginul este "
 "instalat și activat."
 
 msgid "manager.setup.loggingAndAuditing"

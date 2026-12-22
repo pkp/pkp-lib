@@ -1878,7 +1878,7 @@ msgstr ""
 
 msgid "plugins.importexport.common.error.duplicateRevisionForSubmission"
 msgstr ""
-"Bản sửa đổi \"{$reviseId}\" cho tệp gửi \"{$fileId}\" sẽ tạo một bản ghi "
+"Bản sửa đổi \"{$revisionId}\" cho tệp gửi \"{$fileId}\" sẽ tạo một bản ghi "
 "trùng lặp"
 
 msgid "plugins.importexport.native.error.submissionFileImportFailed"

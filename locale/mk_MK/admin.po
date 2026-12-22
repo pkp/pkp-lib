@@ -311,7 +311,7 @@ msgstr ""
 "Основна патека path  {$path} мора да биде во директориумот на јавни датотеки."
 
 msgid "admin.fileLoader.pathNotAccessible"
-msgstr "Фолдерот path{$path не е директориум или не може да се чита."
+msgstr "Фолдерот path{$path} не е директориум или не може да се чита."
 
 msgid "admin.fileLoader.moveFileFailed"
 msgstr ""

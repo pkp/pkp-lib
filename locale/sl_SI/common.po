@@ -1983,7 +1983,7 @@ msgid "validator.required_if"
 msgstr "To polje je obvezno, če ima {$other} vrednost {$value}."
 
 msgid "validator.required_unless"
-msgstr "To polje je obvezno, razen če ima {$other} eno od vrednosti {$value}."
+msgstr "To polje je obvezno, razen če ima {$other} eno od vrednosti {$values}."
 
 msgid "validator.required_with"
 msgstr "To polje je obvezno kadar je določeno  {$values}."

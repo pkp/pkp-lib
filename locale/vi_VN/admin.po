@@ -355,11 +355,11 @@ msgid "admin.copyAccessLogFileTool.success"
 msgstr "Thành công: {$filePath} đến {$destinationPath}"
 
 msgid "admin.error.utilExecutionProblem"
-msgstr "Việc thực thi chương trình \"{$usingPath}\" trả lại lỗi sau: {$output}"
+msgstr "Việc thực thi chương trình \"{$utilPath}\" trả lại lỗi sau: {$output}"
 
 msgid "admin.error.executingUtil"
 msgstr ""
-"Lỗi: không thể thực thi \"{$usingPath}\". Kiểm tra cài đặt {$usingVar} của "
+"Lỗi: không thể thực thi \"{$utilPath}\". Kiểm tra cài đặt {$utilVar} của "
 "bạn trong config.inc.php."
 
 msgid "admin.languages.noLocalesToDownload"

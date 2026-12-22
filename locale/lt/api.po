@@ -24,7 +24,7 @@ msgid "api.submission.400.sectionDoesNotExist"
 msgstr "Pateikto skyriaus nėra."
 
 msgid "api.submission.400.invalidId"
-msgstr "Neteisingas ID: pateiktas \\\"{$id}\\\"."
+msgstr "Neteisingas ID: pateiktas \"{$id}\"."
 
 msgid "api.400.errorUploadingImage"
 msgstr "Įkeliant šį paveikslėlį įvyko klaida."
@@ -174,7 +174,7 @@ msgstr "Jūsų prašomo el. laiško šablono nerasta."
 
 msgid "api.emailLogs.400.unrecognisedAuthorEmailEventType"
 msgstr ""
-"Autorių el. pašto adresams nurodėte neteisingą \\\"eventType\\\", "
+"Autorių el. pašto adresams nurodėte neteisingą \"eventType\", "
 "{$eventType}."
 
 msgid "api.files.400.noUpload"

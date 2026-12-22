@@ -430,7 +430,7 @@ msgstr ""
 
 msgid "user.register.form.privacyConsent"
 msgstr ""
-"Sutinku teikti <a href=\"../journalPolicies#19-privacy-statement\" target="
+"Sutinku teikti <a href=\"{$privacyUrl}\" target="
 "\"_blank\">privatumo nuostatoje</a> nurodytus duomenis."
 
 msgid "user.register.form.emailConsent"

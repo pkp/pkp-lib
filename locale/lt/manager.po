@@ -2792,7 +2792,7 @@ msgid "plugins.importexport.common.cliError"
 msgstr "KLAIDA:"
 
 msgid "plugins.importexport.common.error.unknownContext"
-msgstr "Nurodytas žurnalo kelias, \\\"{$contextPath}\\\", neegzistuoja."
+msgstr "Nurodytas žurnalo kelias, \"{$contextPath}\", neegzistuoja."
 
 msgid "plugins.importexport.submission.cli.display"
 msgstr "„{$submissionId}“ – „{$submissionTitle}“"

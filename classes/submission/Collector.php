@@ -58,6 +58,8 @@ abstract class Collector implements CollectorInterface, ViewsCount
     public ?array $submissionIds = null;
     public ?int $count = null;
     public ?int $daysInactive = null;
+    public ?string $dateSubmittedStart = null;
+    public ?string $dateSubmittedEnd = null;
     public bool $isIncomplete = false;
     public bool $isOverdue = false;
     public ?int $offset = null;
@@ -259,6 +261,19 @@ abstract class Collector implements CollectorInterface, ViewsCount
     public function filterByOverdue(bool $isOverdue): AppCollector
     {
         $this->isOverdue = $isOverdue;
+        return $this;
+    }
+
+    /**
+     * Limit results to submissions submitted within a date range
+     *
+     * @param ?string $start The first day of the range, YYYY-MM-DD, or null for no start
+     * @param ?string $end The last day of the range, YYYY-MM-DD, or null for no end
+     */
+    public function filterByDateSubmitted(?string $start, ?string $end): AppCollector
+    {
+        $this->dateSubmittedStart = $start;
+        $this->dateSubmittedEnd = $end;
         return $this;
     }
 
@@ -565,6 +580,14 @@ abstract class Collector implements CollectorInterface, ViewsCount
 
         if ($this->isIncomplete) {
             $q->where('s.submission_progress', '<>', '');
+        }
+
+        // Both days are included, and the end is compared with the start of the next day to include its times
+        if (isset($this->dateSubmittedStart)) {
+            $q->where('s.date_submitted', '>=', $this->dateSubmittedStart);
+        }
+        if (isset($this->dateSubmittedEnd)) {
+            $q->where('s.date_submitted', '<', date('Y-m-d', strtotime($this->dateSubmittedEnd . ' +1 day')));
         }
 
         if (isset($this->daysInactive)) {

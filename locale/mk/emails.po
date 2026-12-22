@@ -374,7 +374,7 @@ msgstr ""
 msgid "emails.footer.unsubscribe.discussion"
 msgstr ""
 "<br><br>—<br>Одговорете на овој коментар на <a href=\"{$submissionUrl}\""
-">#{$submissionId} {$authorsShort}</a> или <a href=\"{$unsubmissionUrl}\" "
+">#{$submissionId} {$authorsShort}</a> или <a href=\"{$unsubscribeUrl}\" "
 ">отпишете се</a> од е-пораките испратени од <a href=\"{$contextUrl}\""
 ">{$contextName}</a>."
 

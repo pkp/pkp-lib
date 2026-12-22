@@ -1982,7 +1982,7 @@ msgid "editor.submission.addAuditorError"
 msgstr "Įvyko klaida priskiriant autorių. Pabaidykite dar kartą."
 
 msgid "submission.event.fileEdited"
-msgstr "Failo \\\"{$filename}\\\" metaduomenis redagavo {$username}."
+msgstr "Failo \"{$filename}\" metaduomenis redagavo {$username}."
 
 msgid "submission.event.fileUploaded"
 msgstr ""
@@ -3075,12 +3075,12 @@ msgstr "Gautos visos redakcinės rekomendacijos, reikia priimti sprendimą."
 msgid "dashboard.noAccessBeingAuthor"
 msgstr ""
 "Jūs negalite pasiekti šio pateikto darbo kaip žurnalo tvarkytojas, nes esate "
-"autorius. Norėdami jį peržiūrėti, eikite į \\„Mano pateikti darbai\\“"
+"autorius. Norėdami jį peržiūrėti, eikite į „Mano pateikti darbai“"
 
 msgid "dashboard.noAccessBeingReviewer"
 msgstr ""
 "Jūs negalite pasiekti šio pateikto darbo kaip žurnalo vadovas, nes esate "
-"recenzentas. Norėdami jį peržiūrėti, eikite į \\„Recenzuoti užduotis\\“"
+"recenzentas. Norėdami jį peržiūrėti, eikite į „Recenzuoti užduotis“"
 
 msgid "dashboard.minimumReviewsConfirmedDecisionNeeded"
 msgstr ""

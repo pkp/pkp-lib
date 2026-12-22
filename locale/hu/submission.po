@@ -3566,7 +3566,7 @@ msgstr "Ezek a szerkesztett fájlok kerülnek tovább a tördelési szakaszba"
 msgid "dashboard.reviewAssignment.statusReceived.description"
 msgstr ""
 "A lektorálás {$date} napján fejeződött be, a következő javaslattal: "
-"<b>{$recommendation}\\</b>"
+"<b>{$recommendation}</b>"
 
 msgid "dashboard.reviewAssignment.statusComplete.description"
 msgstr "A lektori véleményt a szerkesztő elfogadta: <b>{$date}</b>."

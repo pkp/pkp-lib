@@ -16,8 +16,7 @@
  * Managers and administrators may. An editor assigned to the production stage may when they
  * are allowed to edit the publication and the assignment is not "recommend only". Assistants
  * may not. The workflow page offers its publishing buttons by the same rule, in
- * useWorkflowPermissions() of the UI Library, except that it offers them to an administrator
- * only when they also have a manager role in the context.
+ * useWorkflowPermissions() of the UI Library.
  */
 
 namespace PKP\security\authorization;

@@ -218,7 +218,7 @@ msgstr "Tarefa carregador de ficheiros de estatísticas de utilização"
 
 msgid "admin.scheduledTask.usageStatsLoader.processingPathNotEmpty"
 msgstr ""
-"O directório {$directório} não está vazio. Isto poderá indicar um processo "
+"O directório {$directory} não está vazio. Isto poderá indicar um processo "
 "anteriormente falhado, ou um processo em curso em simultâneo. Este ficheiro "
 "será automaticamente reprocessado."
 
@@ -282,7 +282,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"A tarefa em segundo plano que processará o ficheiro de log {$file} e "
+"A tarefa em segundo plano que processará o ficheiro de log e "
 "armazenará os dados estatísticos foi despachada."
 
 msgid "admin.server.apacheVersion"
@@ -420,7 +420,7 @@ msgstr "Versão"
 
 msgid "admin.fileLoader.wrongBasePathLocation"
 msgstr ""
-"O caminho base {$caminho} deve estar dentro do diretório de ficheiros "
+"O caminho base {$path} deve estar dentro do diretório de ficheiros "
 "públicos."
 
 msgid "admin.fileLoader.pathNotAccessible"

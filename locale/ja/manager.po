@@ -2130,7 +2130,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "コンテンツは {$param} としてエンコードされていない"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "不明なユーザーグループ {$param}"
+msgstr "不明なユーザーグループ {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "著者名 {$param} の入力がないユーザーグループ"

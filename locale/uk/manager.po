@@ -2307,7 +2307,7 @@ msgstr "Тимчасовий файл {$dest} не може бути створ�
 msgid "plugins.importexport.common.error.filesizeMismatch"
 msgstr ""
 "Вказаний розмір файлу \"{$expected}\" та фактичний розмір файлу "
-"\"($actual)\" не співпадають"
+"\"({$actual})\" не співпадають"
 
 msgid "plugins.importexport.common.error.duplicateRevisionForSubmission"
 msgstr ""

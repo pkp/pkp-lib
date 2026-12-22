@@ -282,7 +282,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Відправлено фонове завдання, яке оброблятиме файл журналу \"{$file}\" та "
+"Відправлено фонове завдання, яке оброблятиме файл журналу та "
 "зберігатиме статистичні дані."
 
 msgid "admin.server.apacheVersion"

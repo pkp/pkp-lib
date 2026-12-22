@@ -166,7 +166,7 @@ msgstr ""
 "4. Tahririyatga barcha fayllar tayyorlangani va ishlab chiqarish jarayoni "
 "boshlanishi haqida xabar bering. <br />\n"
 "<br/>\n"
-"{$ contextName} URL manzili: {$contextUrl} <br />\n"
+"{$contextName} URL manzili: {$contextUrl} <br />\n"
 "Yuborish URL manzili: {$submissionUrl} <br />\n"
 "Foydalanuvchi nomi: {$recipientUsername}"
 
@@ -249,7 +249,7 @@ msgid "emailTemplate.variable.unsubscribe"
 msgstr ""
 
 msgid "emails.discussion.subject"
-msgstr "{$ ContextName} haqida xabar"
+msgstr "{$contextName} haqida xabar"
 
 msgid "emails.discussion.body"
 msgstr "Xabaringizni kiriting."

@@ -280,7 +280,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Il lavoro in background che elaborerà il file di registro {$file} e "
+"Il lavoro in background che elaborerà il file di registro e "
 "memorizzerà i dati statistici è stato inviato."
 
 msgid "admin.server.apacheVersion"

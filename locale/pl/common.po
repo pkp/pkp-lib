@@ -439,7 +439,7 @@ msgid "common.file"
 msgstr "Plik"
 
 msgid "common.file.namingPattern"
-msgstr "{$username}, {$userGroup}, {$originalFilename}"
+msgstr "{$username}, {$originalFilename}"
 
 msgid "common.file.anonymousNamingPattern"
 msgstr "{$genre} - {$originalFilename}"
@@ -1213,7 +1213,7 @@ msgid "form.errorOne"
 msgstr "Proszę poprawić błąd jeden po drugim."
 
 msgid "form.errorMany"
-msgstr "Proszę poprawić {count} błędów."
+msgstr "Proszę poprawić {$count} błędów."
 
 msgid "form.errors"
 msgstr ""
@@ -2157,10 +2157,10 @@ msgid "validator.required_if"
 msgstr "Pole wymagane kiedy {$other} ma wartość {$value}."
 
 msgid "validator.required_unless"
-msgstr "Pole wymagane chyba że {$other} ma wartość {$value}."
+msgstr "Pole wymagane chyba że {$other} ma wartość {$values}."
 
 msgid "validator.required_with"
-msgstr "Pole wymagane kiedy {$value} jest dana."
+msgstr "Pole wymagane kiedy {$values} jest dana."
 
 msgid "validator.required_with_all"
 msgstr "Pole wymagane kiedy {$values} są dane."

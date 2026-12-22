@@ -2160,7 +2160,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "Nội dung không được mã hóa dưới dạng {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Nhóm người dùng không xác định {$param}"
+msgstr "Nhóm người dùng không xác định {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr ""
@@ -2183,7 +2183,7 @@ msgstr ""
 
 msgid "plugins.importexport.common.error.duplicateRevisionForSubmission"
 msgstr ""
-"Bản sửa đổi \"{$reviseId}\" cho tệp gửi \"{$fileId}\" sẽ tạo một bản ghi "
+"Bản sửa đổi \"{$revisionId}\" cho tệp gửi \"{$fileId}\" sẽ tạo một bản ghi "
 "trùng lặp"
 
 msgid "plugins.importexport.native.error.submissionFileImportFailed"
@@ -2229,7 +2229,7 @@ msgstr "Điều hướng"
 
 msgid "manager.navigationMenus.form.viewInstructions"
 msgstr ""
-"<p> Bạn có thể truy cập trang này tại: <blockquote> {$ pagesPath} </"
+"<p> Bạn có thể truy cập trang này tại: <blockquote> {$pagesPath} </"
 "blockquote> ... trong đó%PATH% là đường dẫn đã nhập ở trên. <strong> Lưu ý: "
 "</strong> Không có hai trang nào có thể có cùng một đường dẫn. Việc sử dụng "
 "các đường dẫn được tích hợp sẵn trong hệ thống có thể khiến bạn mất quyền "

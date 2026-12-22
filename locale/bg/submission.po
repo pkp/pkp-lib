@@ -616,7 +616,7 @@ msgstr "Първоначалното подаване на материали е
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) се съгласи с условията за авторски права за "
+"{$userFullName} ({$username}) се съгласи с условията за авторски права за "
 "изпращане."
 
 msgid "submission.event.fileRevised"
@@ -2061,7 +2061,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Изпратете повторно заявката за рецензия в кръг {$round} до {$reviewerName} "
-"за подадени материали {$submissionid}."
+"за подадени материали {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
@@ -2617,7 +2617,7 @@ msgstr "Наистина ли искате да създадете нова ве
 
 msgid "publication.wordCountLong"
 msgstr ""
-"Резюмето (абстракт) е твърде дълго. Трябва да бъде {$count} думи или по-"
+"Резюмето (абстракт) е твърде дълго. Трябва да бъде {$limit} думи или по-"
 "малко. В момента съдържа {$count} думи."
 
 msgid "publication.wordCount"

@@ -235,7 +235,7 @@ msgstr ""
 
 msgid "admin.job.processLogFile.wrongLoglineFormat"
 msgstr ""
-"{$file} günlük dosyasındaki {$line Number} satırı yanlış formatta ve bu "
+"{$file} günlük dosyasındaki {$lineNumber} satırı yanlış formatta ve bu "
 "atlanacak."
 
 msgid "admin.job.processLogFile.invalidLogEntry"
@@ -276,7 +276,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"{$file} günlük dosyasını işleyecek ve istatistik verilerini depolayacak arka "
+"Günlük dosyasını işleyecek ve istatistik verilerini depolayacak arka "
 "plan işi gönderildi."
 
 msgid "admin.server.apacheVersion"

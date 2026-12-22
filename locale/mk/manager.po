@@ -1372,7 +1372,7 @@ msgid "manager.siteAccessOptions.siteAccessOptions"
 msgstr "Опции за пристап до страницата"
 
 msgid "manager.statistics.statistics.count.value"
-msgstr "{$број} ({$процент}%)"
+msgstr "{$count} ({$percentage}%)"
 
 msgid "manager.statistics.statistics.totalNewValue"
 msgstr "{$numTotal} ({$numNew} нов)"
@@ -1627,7 +1627,7 @@ msgstr ""
 "приклучокот е компресиран како датотека .tar.gz."
 
 msgid "manager.plugins.upgradeFailed"
-msgstr "Ажурирањето не успеа. $errorString}"
+msgstr "Ажурирањето не успеа. {$errorString}"
 
 msgid "manager.plugins.upgradeSuccessful"
 msgstr "Успешно ажурирано до верзија {$versionString}"
@@ -1660,7 +1660,7 @@ msgid "notification.localeUninstalled"
 msgstr "Деинсталирано е локално {$locale}."
 
 msgid "notification.localeReloaded"
-msgstr "{$locale} локацијата е повторно вчитана за {$textName}."
+msgstr "{$locale} локацијата е повторно вчитана за {$contextName}."
 
 msgid "notification.localeSettingsSaved"
 msgstr "Поставките за локација се зачувани."
@@ -2615,7 +2615,7 @@ msgid "stats.downloads.timelineInterval"
 msgstr "Вкупно преземања по датум"
 
 msgid "stats.countWithYearlyAverage"
-msgstr "{$број} ({$средно}/година)"
+msgstr "{$count} ({$average}/година)"
 
 msgid "stats.daily"
 msgstr "Дневно"
@@ -2879,7 +2879,7 @@ msgid "plugins.importexport.common.error.unknownContext"
 msgstr "Назначената патека на списание, \"{$contextPath}\", не постои."
 
 msgid "plugins.importexport.submission.cli.display"
-msgstr "\"{$ПоднесокИд}\" - \"{$ПоднесокНаслов}\""
+msgstr "\"{$submissionId}\" - \"{$submissionTitle}\""
 
 msgid "plugins.importexport.author.exportFailed"
 msgstr "Процесот не успеа да ги парсира авторите"

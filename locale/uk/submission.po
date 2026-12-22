@@ -622,7 +622,7 @@ msgstr "Початкове надсилання подання завершен�
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) погодився з умовами авторського права для подання."
+"{$userFullName} ({$username}) погодився з умовами авторського права для подання."
 
 msgid "submission.event.fileRevised"
 msgstr "Версія \"{$filename}\" була завантажена для файлу {$submissionFileId}."
@@ -1937,7 +1937,7 @@ msgstr ""
 
 msgid "submission.event.fileAuditorAdded"
 msgstr ""
-"\"{$filename}\" ({$username}) був доданий як аудитор для файлу \"{$filename}.\""
+"\"{$userFullName}\" ({$username}) був доданий як аудитор для файлу \"{$filename}.\""
 
 msgid "submission.event.fileAuditorCleared"
 msgstr ""
@@ -2049,7 +2049,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Повторно надіслати запит на розгляд у раунді {$round} до {$reviewerName} для "
-"подання {$submissionid}."
+"подання {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

@@ -252,7 +252,7 @@ msgstr ""
 msgid "admin.job.processLogFile.invalidLogEntry"
 msgstr ""
 "Ungültiger Protokolleintrag in Zeile {$lineNumber} in der Protokolldatei "
-"{$file}: {$Fehler}"
+"{$file}: {$error}"
 
 msgid "admin.job.processLogFile.invalidLogEntry.time"
 msgstr "Die Zeit ist kein gültiges Datum."
@@ -290,7 +290,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Der Hintergrundauftrag, der die Protokolldatei {$file} verarbeitet und die "
+"Der Hintergrundauftrag, der die Protokolldatei verarbeitet und die "
 "Statistikdaten speichert, wurde eingeleitet."
 
 msgid "admin.server.apacheVersion"

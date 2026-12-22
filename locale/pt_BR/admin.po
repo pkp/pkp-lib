@@ -281,7 +281,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"A tarefa em segundo plano que processará o arquivo de log {$file} e "
+"A tarefa em segundo plano que processará o arquivo de log e "
 "armazenará os dados estatísticos foi despachada."
 
 msgid "admin.server.apacheVersion"

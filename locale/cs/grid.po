@@ -413,7 +413,7 @@ msgstr "Smazat autora"
 
 msgid "grid.action.deleteContributor.confirmationMessage"
 msgstr ""
-"Jste si jisti, že chcete odebrat {$jméno} jako přispěvatele? Tuto akci nelze "
+"Jste si jisti, že chcete odebrat {$name} jako přispěvatele? Tuto akci nelze "
 "vzít zpět."
 
 msgid "grid.action.newVersion"

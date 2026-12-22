@@ -140,8 +140,8 @@ msgstr "Ավանդադրեք DOI-ներ կազմաձևված գրանցման գ
 
 msgid "admin.scheduledTask.downloadLog"
 msgstr ""
-"Ձեր {$ softwareName} տեղադրումը ավտոմատ կերպով կատարվեց և ավարտեց այս "
-"առաջադրանքը, և գրանցամատյանի ֆայլը կարող եք ներբեռնել այստեղ ՝ {$ url}"
+"Ձեր {$softwareName} տեղադրումը ավտոմատ կերպով կատարվեց և ավարտեց այս "
+"առաջադրանքը, և գրանցամատյանի ֆայլը կարող եք ներբեռնել այստեղ ՝ {$url}"
 
 msgid "admin.scheduledTask.editorialReminder"
 msgstr ""
@@ -263,12 +263,12 @@ msgstr "Հաստատությունների ID-ները զանգված չեն:"
 
 msgid "admin.job.processLogFile.insertError"
 msgstr ""
-"Սխալ է տեղի ունեցել {$file} մատյան նիշքը {$line Number} տողում մշակելիս՝ "
+"Սխալ է տեղի ունեցել {$file} մատյան նիշքը {$lineNumber} տողում մշակելիս՝ "
 "{$msg}"
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Ետնամասային աշխատանքը, որը կմշակի գրանցամատյանի {$file} նիշքը և կպահի "
+"Ետնամասային աշխատանքը, որը կմշակի գրանցամատյանի նիշքը և կպահի "
 "վիճակագրության տվյալները, ուղարկվել է:"
 
 msgid "admin.server.apacheVersion"
@@ -405,10 +405,10 @@ msgid "admin.version"
 msgstr "Տարբերակ"
 
 msgid "admin.fileLoader.wrongBasePathLocation"
-msgstr "{$ Path} հիմնական ուղին պետք է լինի հանրային ֆայլերի ուղեցույցում:"
+msgstr "{$path} հիմնական ուղին պետք է լինի հանրային ֆայլերի ուղեցույցում:"
 
 msgid "admin.fileLoader.pathNotAccessible"
-msgstr "{$ Path} պանակը ուղեցույց չէ կամ ընթերցելի չէ:"
+msgstr "{$path} պանակը ուղեցույց չէ կամ ընթերցելի չէ:"
 
 msgid "admin.fileLoader.moveFileFailed"
 msgstr ""

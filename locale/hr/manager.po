@@ -233,7 +233,7 @@ msgid "manager.dois.publicationStatus"
 msgstr "Status publikacije"
 
 msgid "manager.dois.registration.submittedDescription"
-msgstr "Metapodaci za ovu stavku predani su {$registration Agency}."
+msgstr "Metapodaci za ovu stavku predani su {$registrationAgency}."
 
 msgid "manager.dois.registration.manuallyMarkedRegistered"
 msgstr "Ova stavka ručno je registrirana kod agencije za registraciju."
@@ -1042,7 +1042,7 @@ msgstr "Logotip"
 
 msgid "manager.setup.noTemporaryFile"
 msgstr ""
-"Blok {$name} nije pronađen. Provjerite je li dodatak instaliran i aktiviran."
+"Datoteka koju ste učitali nije pronađena. Pokušajte je ponovno učitati."
 
 msgid "manager.setup.notifications"
 msgstr "Potvrda predaje priloga od strane autora"
@@ -1339,7 +1339,7 @@ msgstr ""
 "svim novim podnescima u ovom odjeljku."
 
 msgid "manager.sections.form.assignEditorAs"
-msgstr "Dodijeli {$ime} kao {$uloga}"
+msgstr "Dodijeli {$name} kao {$role}"
 
 msgid "manager.categories.form.assignEditors.description"
 msgstr ""

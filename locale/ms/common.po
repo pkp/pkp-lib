@@ -1173,7 +1173,7 @@ msgstr "Sila gunakan borang sandaran di bawah untuk memuat naik fail anda."
 
 msgid "form.dropzone.dictFileTooBig"
 msgstr ""
-"Fail terlalu besar ({{saiz fail}}mb). Fail yang lebih besar daripada "
+"Fail terlalu besar ({{filesize}}mb). Fail yang lebih besar daripada "
 "{{maxFilesize}}mb tidak boleh dimuat naik."
 
 msgid "form.dropzone.dictInvalidFileType"

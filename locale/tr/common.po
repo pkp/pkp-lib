@@ -2242,7 +2242,7 @@ msgid "filter.import.error.couldNotImportNode"
 msgstr "XML Düğümü içe aktarılamadı"
 
 msgid "plugins.importexport.common.error.unknownCommand"
-msgstr "Bilinmeyen komut {$komut}"
+msgstr "Bilinmeyen komut {$command}"
 
 msgid "common.withForwardSlash"
 msgstr "{$item}/{$afterSlash}"

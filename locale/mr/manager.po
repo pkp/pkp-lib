@@ -1157,7 +1157,7 @@ msgid "manager.siteAccessOptions.siteAccessOptions"
 msgstr "संकेतस्थळ प्रवेश (access) पर्याय"
 
 msgid "manager.statistics.statistics.totalNewValue"
-msgstr "{$numTotal} ({$numBer} नवे)"
+msgstr "{$numTotal} ({$numNew} नवे)"
 
 msgid "manager.statistics.statistics.count.value"
 msgstr "{$count} ({$percentage} टक्के)"

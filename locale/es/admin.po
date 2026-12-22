@@ -288,7 +288,7 @@ msgstr ""
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
 "Se ha enviado el trabajo a segundo plano para procesar el archivo de "
-"registro {$file} y almacenar los datos estadísticos."
+"registro y almacenar los datos estadísticos."
 
 msgid "admin.server.apacheVersion"
 msgstr "Versión Apache"

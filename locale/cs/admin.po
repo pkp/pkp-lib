@@ -275,7 +275,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Úloha na pozadí, která zpracuje soubor protokolu {$file} a uloží statistická "
+"Úloha na pozadí, která zpracuje soubor protokolu a uloží statistická "
 "data, byla odeslána."
 
 msgid "admin.server.apacheVersion"

@@ -602,7 +602,7 @@ msgid "submission.event.submissionSubmitted"
 msgstr "ثبت اولیه دست نوشته، تکمیل شد."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) با شرایط حق نشر برای ارسال موافقت کرد."
+msgstr "{$userFullName} ({$username}) با شرایط حق نشر برای ارسال موافقت کرد."
 
 msgid "submission.event.fileRevised"
 msgstr "اصلاحات \"{$filename}\" برای فایل {$submissionFileId} آپلود شد."

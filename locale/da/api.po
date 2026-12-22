@@ -28,7 +28,7 @@ msgstr ""
 "eller at API-token ikke længere er gyldigt."
 
 msgid "api.400.tokenCouldNotBeDecoded"
-msgstr "ApiToken kunne ikke afkodes på grund af følgende fejl: {$ error}"
+msgstr "ApiToken kunne ikke afkodes på grund af følgende fejl: {$error}"
 
 msgid "api.400.requireEmailSubjectBody"
 msgstr "Du skal angive et emne og en beskedtekst i e-mailen."

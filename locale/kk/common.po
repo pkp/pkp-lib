@@ -1006,7 +1006,7 @@ msgid "debug.notes.localeListLoad"
 msgstr "XMLден \"{$localeList}\" тіл тізімі жүктелді"
 
 msgid "debug.notes.localeLoad"
-msgstr "XMLден \"{$localeList}\" тіл тізімі жүктелді"
+msgstr "XMLден \"{$localeFile}\" тіл тізімі жүктелді"
 
 msgid "debug.notes.missingLocaleKey"
 msgstr "\"{$key}\" тіл кілті жоқ."

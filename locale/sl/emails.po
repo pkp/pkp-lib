@@ -186,7 +186,7 @@ msgstr ""
 "proces produkcije.<br />\n"
 "<br />\n"
 "Povezava do publikacije {$contextName}: {$contextUrl}<br />\n"
-"Povezava do prispevka: $submissionUrl}<br />\n"
+"Povezava do prispevka: {$submissionUrl}<br />\n"
 "Uporabniško ime: {$recipientUsername}"
 
 msgid "emails.editorDecisionNewReviewRound.subject"

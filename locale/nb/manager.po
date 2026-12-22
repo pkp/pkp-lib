@@ -1096,14 +1096,14 @@ msgid "manager.setup.notifyUsers.description"
 msgstr "Velg de brukerne som skal motta din e-postbeskjed."
 
 msgid "manager.setup.notifyUsers.copyDetails"
-msgstr "Send en kopi av denne e-posten til meg på {email}."
+msgstr "Send en kopi av denne e-posten til meg på {$email}."
 
 msgid "manager.setup.notifyUsers.send"
 msgstr "Send e-post"
 
 msgid "manager.setup.notifyUsers.confirm"
 msgstr ""
-"Du skal til å sende en e-post til {total} brukere. Er du sikker på at du vil "
+"Du skal til å sende en e-post til {$total} brukere. Er du sikker på at du vil "
 "sende denne e-posten?"
 
 msgid "manager.setup.notifyUsers.sending"
@@ -2288,7 +2288,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "Innholdet er ikke kodet som {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Ukjent brukergruppe {$param}"
+msgstr "Ukjent brukergruppe {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr ""

@@ -278,7 +278,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Bakgrunnsjobben som skal behandle loggfilen {$file} og lagre "
+"Bakgrunnsjobben som skal behandle loggfilen og lagre "
 "statistikkdataene er sendt."
 
 msgid "admin.server.apacheVersion"

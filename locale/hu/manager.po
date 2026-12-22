@@ -2189,7 +2189,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "A tartalom nem eszerint lett kódolva: {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Ismeretlen felhasználói csoport {$param}"
+msgstr "Ismeretlen felhasználói csoport {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "A szerzői névhez {$param} tartozó felhasználói csoport hiányzik"

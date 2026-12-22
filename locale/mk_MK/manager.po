@@ -1267,7 +1267,7 @@ msgstr ""
 "приклучокот е компресиран како датотека .tar.gz."
 
 msgid "manager.plugins.upgradeFailed"
-msgstr "Ажурирањето не успеа. $errorString}"
+msgstr "Ажурирањето не успеа. {$errorString}"
 
 msgid "manager.plugins.upgradeSuccessful"
 msgstr "Успешно ажурирано до верзија {$versionString}"
@@ -1300,7 +1300,7 @@ msgid "notification.localeUninstalled"
 msgstr "Деинсталирано е локално {$locale}."
 
 msgid "notification.localeReloaded"
-msgstr "{$locale} локацијата е повторно вчитана за {$textName}."
+msgstr "{$locale} локацијата е повторно вчитана за {$contextName}."
 
 msgid "notification.localeSettingsSaved"
 msgstr "Поставките за локација се зачувани."

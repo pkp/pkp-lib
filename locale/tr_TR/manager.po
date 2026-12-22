@@ -1872,7 +1872,7 @@ msgstr "Bilinmeyen kullanıcı grubu: {$param}"
 
 msgid "plugins.importexport.common.error.missingGivenName"
 msgstr ""
-"{$authorName} adlı yazarın gönderi dilinde  {$authorName} adlı belirli bir "
+"{$authorName} adlı yazarın gönderi dilinde ({$localeName}) "
 "adı yok. Bu bilgi olmadan başvuru alınamaz."
 
 msgid "plugins.importexport.common.error.unknownUploader"

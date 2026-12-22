@@ -1925,7 +1925,7 @@ msgid "validator.different"
 msgstr "{$attribute} e {$other} deben ser diferentes."
 
 msgid "validator.digits"
-msgstr "Isto debe ter {$díxitos} díxitos."
+msgstr "Isto debe ter {$digits} díxitos."
 
 msgid "validator.digits_between"
 msgstr "Isto debe ter entre {$min} e {$max} díxitos."
@@ -1998,7 +1998,7 @@ msgid "validator.min.array"
 msgstr "Isto debe ter polo menos {$min} elementos."
 
 msgid "validator.not_in"
-msgstr "O {$atributo} seleccionado non é válido."
+msgstr "O {$attribute} seleccionado non é válido."
 
 msgid "validator.numeric"
 msgstr "Este número non é válido."

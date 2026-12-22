@@ -623,7 +623,7 @@ msgstr "Første steg av innlevering ferdig."
 
 msgid "submission.event.fileRevised"
 msgstr ""
-"Den reviderte filen \"{$name}\" (file ID {$fileId}-{$fileRevision}) ble "
+"Den reviderte filen \"{$name}\" (file ID {$submissionFileId}) ble "
 "lastet opp."
 
 msgid "submission.event.general.metadataUpdated"

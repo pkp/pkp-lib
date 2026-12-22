@@ -111,7 +111,7 @@ msgid "user.profile.form.profileImageInvalid"
 msgstr ""
 
 msgid "user.login.accountDisabledWithReason"
-msgstr "Vaš korisnički račun je onemogućen zbog sljedećeg razloga: {$razlog}"
+msgstr "Vaš korisnički račun je onemogućen zbog sljedećeg razloga: {$reason}"
 
 msgid "user.login.accountDisabled"
 msgstr ""

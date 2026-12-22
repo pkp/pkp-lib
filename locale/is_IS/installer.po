@@ -141,7 +141,7 @@ msgstr "Villa við þáttun uppsetningarskrár gagnagrunnsins <tt>{$file}</tt>."
 msgid "installer.installMigrationError"
 msgstr ""
 "Frábrigði kom upp þegar verið var að keyra yfirfærslu klasa  <tt>{$class}</"
-"tt>.  Frábrigðið var þetta: {$message}."
+"tt>."
 
 msgid "installer.installParseEmailTemplatesFileError"
 msgstr "Villa við þáttun skráar fyrir tölvupóstssniðmát <tt>{$file}</tt>."

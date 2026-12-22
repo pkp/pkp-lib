@@ -2134,7 +2134,7 @@ msgstr "Tem certeza de que deseja criar uma nova versão?"
 msgid "publication.wordCountLong"
 msgstr ""
 "O resumo é muito longo. Ele deve ter {$limit} palavras ou menos. Atualmente "
-"ele possui {$limit} palavras."
+"ele possui {$count} palavras."
 
 msgid "publication.wordCount"
 msgstr "Contagem de palavras: {$count}/{$limit}"

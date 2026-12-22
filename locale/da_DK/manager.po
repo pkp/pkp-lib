@@ -496,7 +496,7 @@ msgid "manager.people.saveAndCreateAnotherUser"
 msgstr "Gem og opret en ny"
 
 msgid "manager.people.signedInAs"
-msgstr "Du er i øjeblikket logget ind som {$brugernavn}"
+msgstr "Du er i øjeblikket logget ind som {$username}"
 
 msgid "manager.people.signInAs"
 msgstr "Log på som"

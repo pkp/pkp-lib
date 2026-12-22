@@ -2027,7 +2027,7 @@ msgid "validator.min.array"
 msgstr "Cela doit compter au moins {$min} éléments."
 
 msgid "validator.not_in"
-msgstr "Le,La {$attribut} sélectionné-e n'est pas valide."
+msgstr "Le,La {$attribute} sélectionné-e n'est pas valide."
 
 msgid "validator.numeric"
 msgstr "Ce n'est pas un nombre valide."
@@ -2036,7 +2036,7 @@ msgid "validator.orcid"
 msgstr "Ceci n'est pas un ORCID valide."
 
 msgid "validator.present"
-msgstr "Le champ {$attribut} doit être présent."
+msgstr "Le champ {$attribute} doit être présent."
 
 msgid "validator.regex"
 msgstr "Ceci n'est pas formaté correctement."

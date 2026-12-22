@@ -400,10 +400,10 @@ msgid "common.file"
 msgstr "فایل"
 
 msgid "common.file.namingPattern"
-msgstr "{$username}، {$userGroup}، {$originalFilename}"
+msgstr "{$username}، {$originalFilename}"
 
 msgid "common.file.anonymousNamingPattern"
-msgstr "{$userGroup}،  {$originalFilename}"
+msgstr "{$genre}،  {$originalFilename}"
 
 msgid "common.fileName"
 msgstr "نام فایل"

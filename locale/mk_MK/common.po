@@ -1927,10 +1927,10 @@ msgid "validator.date_format"
 msgstr "Ова не се совпаѓа со форматот {$format}."
 
 msgid "validator.different"
-msgstr "{$attribute}} и  {$other} мора да бидат различни."
+msgstr "{$attribute} и  {$other} мора да бидат различни."
 
 msgid "validator.digits"
-msgstr "Ова мора да биде долга{ $digits}  цифри."
+msgstr "Ова мора да биде долга{$digits}  цифри."
 
 msgid "validator.digits_between"
 msgstr "Ова мора да биде помеѓу {$min} и {$max} цифри."

@@ -607,7 +607,7 @@ msgstr "Incijalna prijava članka kompletirana."
 
 #, fuzzy
 msgid "submission.event.fileRevised"
-msgstr "Revizija \"{$name}\" (file ID {$fileId}-{$revision}) je dostavljena."
+msgstr "Revizija \"{$name}\" (file ID {$submissionFileId}) je dostavljena."
 
 msgid "submission.event.general.metadataUpdated"
 msgstr "Metapodaci predaje su ažurirani"

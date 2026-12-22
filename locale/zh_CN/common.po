@@ -904,7 +904,7 @@ msgid "debug.notes.localeListLoad"
 msgstr "从XML里载入语言环境列表 \"{$localeList}\""
 
 msgid "debug.notes.localeLoad"
-msgstr "从XML里载入语言环境列表 \"{$localeList}\""
+msgstr "从XML里载入语言环境列表 \"{$localeFile}\""
 
 msgid "debug.notes.missingLocaleKey"
 msgstr "缺少语言环境键值 \"{$key}\"."
@@ -1952,7 +1952,7 @@ msgid "validator.required_if"
 msgstr "当 {$other} 为 {$value} 时，此字段是必填项。"
 
 msgid "validator.required_unless"
-msgstr "除非 {$others} 位于 {$values} 中，否则此字段是必填项。"
+msgstr "除非 {$other} 位于 {$values} 中，否则此字段是必填项。"
 
 msgid "validator.required_with"
 msgstr "如果存在 {$values}，则此字段为必填项。"

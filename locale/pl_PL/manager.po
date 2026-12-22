@@ -1885,7 +1885,7 @@ msgstr "Plik tekstu nie został zaimportowany"
 
 msgid "plugins.importexport.native.error.submissionFileSkipped"
 msgstr ""
-"Plik zgłoszenia {#id} został pominięty gdyż zawiera informacje które nie "
+"Plik zgłoszenia {$id} został pominięty gdyż zawiera informacje które nie "
 "dadzą się importować takie jak dyskusja czy zaproszeni recenzenci."
 
 msgid "plugins.importexport.user.importExportErrors"

@@ -662,7 +662,7 @@ msgstr "Rolul {$userGroupName} este unul implicit și nu poate fi eliminat."
 
 msgid "grid.userGroup.cantRemoveUserGroup"
 msgstr ""
-"Nu se poate elimina rolul {$userGroupName}. În prezent, {$utilizatoriCount} "
+"Nu se poate elimina rolul {$userGroupName}. În prezent, {$usersCount} "
 "utilizatori unt asociați acestuia."
 
 msgid "grid.userGroup.removed"

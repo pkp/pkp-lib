@@ -10,6 +10,33 @@
 import 'cypress-file-upload';
 import 'cypress-wait-until';
 
+// The TinyMCE commands of @foreachbe/cypress-tinymce, which looks editors up
+// in tinymce.editors: TinyMCE 6+ has no such list, use tinymce.get(id). An
+// editor takes content only once it is initialized, so wait for that.
+Cypress.Commands.add('getTinyMce', (tinyMceId) => {
+	return cy.window().then((win) => {
+		return cy.waitUntil(() => {
+			const editor = win.tinymce && win.tinymce.get(tinyMceId);
+			return !!editor && editor.initialized;
+		}, {timeout: 10000}).then(() => win.tinymce.get(tinyMceId));
+	});
+});
+
+Cypress.Commands.add('setContent', {prevSubject: true}, (subject, content) => {
+	subject.setContent(content);
+	return subject;
+});
+
+Cypress.Commands.add('setTinyMceContent', (tinyMceId, content) => {
+	cy.getTinyMce(tinyMceId).then((editor) => {
+		editor.setContent(content);
+	});
+});
+
+Cypress.Commands.add('getTinyMceContent', (tinyMceId) => {
+	return cy.getTinyMce(tinyMceId).then((editor) => editor.getContent());
+});
+
 Cypress.Commands.add('install', function() {
 	cy.visit('/');
 
@@ -142,7 +169,7 @@ Cypress.Commands.add('createSubmission', (data, context) => {
 			cy.get('a:contains("Add galley")').click();
 			cy.wait(2000); // Avoid occasional failure due to form init taking time
 			cy.get('div.pkp_modal_panel').then($modalDiv => {
-				cy.wait(3000);
+				cy.wait(1000); // With 3000 Cypress 9 now and then held the save back for over 10 seconds
 				if ($modalDiv.find('div.header:contains("Create New Galley")').length) {
 					cy.get('div.pkp_modal_panel input[id^="label-"]').type('PDF', {delay: 0});
 					cy.get('div.pkp_modal_panel button:contains("Save")').click();

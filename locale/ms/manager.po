@@ -2058,7 +2058,7 @@ msgid "manager.setup.metadata.type.description"
 msgstr ""
 "Sifat atau genre kandungan utama penyerahan. Jenisnya biasanya \"Teks\", "
 "tetapi mungkin juga \"Set Data\", \"Imej\" atau mana-mana <a target=\"_blank"
-"\" href=\"http://dublincore.org/documents/dcmi-type-vocabulary/# section-7-"
+"\" href=\"http://dublincore.org/documents/dcmi-type-vocabulary/#section-7-"
 "dcmi-type-vocabulary\">Jenis Dublin Core</a>."
 
 msgid "manager.setup.metadata.type.enable"

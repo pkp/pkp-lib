@@ -2386,7 +2386,7 @@ msgstr "Editör Ata"
 
 msgid "submission.wizard.alreadySubmitted"
 msgstr ""
-"Aday makale başvurusu tamamlandı. Görüntülemek için <a href=“{$url}”>makale "
+"Aday makale başvurusu tamamlandı. Görüntülemek için <a href=\"{$url}\">makale "
 "paneli</a>ni ziyaret edin."
 
 msgid "submission.wizard.beforeStart"

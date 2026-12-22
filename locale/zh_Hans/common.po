@@ -999,7 +999,7 @@ msgid "debug.notes.localeListLoad"
 msgstr "从XML里载入语言环境列表 \"{$localeList}\""
 
 msgid "debug.notes.localeLoad"
-msgstr "从XML里载入语言环境列表 \"{$localeList}\""
+msgstr "从XML里载入语言环境列表 \"{$localeFile}\""
 
 msgid "debug.notes.missingLocaleKey"
 msgstr "缺少语言环境键值 \"{$key}\"."
@@ -2042,7 +2042,7 @@ msgid "validator.localeKey"
 msgstr "必须使用语言环境代码指定语言。 例如：en_US，fr_CA，sr_RS@cyrillic。"
 
 msgid "validator.max.numeric"
-msgstr "此项不得大于{$ max}。"
+msgstr "此项不得大于{$max}。"
 
 msgid "validator.max.file"
 msgstr "此项不得超过 {$max} 千字节。"
@@ -2090,7 +2090,7 @@ msgid "validator.required_if"
 msgstr "当 {$other} 为 {$value} 时，此字段是必填项。"
 
 msgid "validator.required_unless"
-msgstr "除非 {$others} 位于 {$values} 中，否则此字段是必填项。"
+msgstr "除非 {$other} 位于 {$values} 中，否则此字段是必填项。"
 
 msgid "validator.required_with"
 msgstr "如果存在 {$values}，则此字段为必填项。"

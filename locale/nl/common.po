@@ -2166,19 +2166,19 @@ msgid "validator.required"
 msgstr "Dit veld is verplicht."
 
 msgid "validator.required_if"
-msgstr "Dit veld is verplicht wanneer {$other} {$values} is."
+msgstr "Dit veld is verplicht wanneer {$other} {$value} is."
 
 msgid "validator.required_unless"
 msgstr "Dit veld is verplicht tenzij {$other} {$values} is."
 
 msgid "validator.required_with"
-msgstr "Dit veld is verplicht wanneer {$value} is opgegeven."
+msgstr "Dit veld is verplicht wanneer {$values} is opgegeven."
 
 msgid "validator.required_with_all"
 msgstr "Dit veld is verplicht wanneer {$values} zijn opgegeven."
 
 msgid "validator.required_without"
-msgstr "Dit veld is verplicht wanneer {$value} niet is opgegeven."
+msgstr "Dit veld is verplicht wanneer {$values} niet is opgegeven."
 
 msgid "validator.required_without_all"
 msgstr "Dit veld is verplicht wanneer {$values} niet zijn opgegeven."
@@ -2331,7 +2331,7 @@ msgstr "Peer reviewers in voorgaande jaren"
 
 msgid "common.editorialMasthead.peerReviewers.description"
 msgstr ""
-"De redactie spreekt haar waardering uit voor de reviewers van {$jaar} die "
+"De redactie spreekt haar waardering uit voor de reviewers van {$year} die "
 "hieronder worden vermeld."
 
 msgid "navigation.mySubmissions"

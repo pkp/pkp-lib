@@ -730,7 +730,7 @@ msgid "manager.plugins.upgradeSuccessful"
 msgstr "Uğurla təkmilləşdirilən versiya: {$versionString}"
 
 msgid "manager.plugins.uploadError"
-msgstr "Fayl yükləyərkən xəta baş verdi {"
+msgstr "Fayl yükləyərkən xəta baş verdi"
 
 msgid "manager.plugins.uploadPluginDir"
 msgstr "Əlavə faylı seçin"
@@ -1196,7 +1196,7 @@ msgid "stats.submissionsActive"
 msgstr "Aktiv Məqalələr"
 
 msgid "stats.total"
-msgstr "Ümumi elementlər {$Generic} nəfərdir)"
+msgstr "Cəmi"
 
 msgid "stats.totalWithinDateRange"
 msgstr "Tarix aralığı içindəki yekun"
@@ -2910,8 +2910,8 @@ msgstr "Naməlum istifadəçi qrupu: {$param}"
 
 msgid "plugins.importexport.common.error.missingGivenName"
 msgstr ""
-"{$authorName} adlı Müəllifin təqdimat dilində {$authorName} adlı müəyyən bir "
-"ad yoxdur. Bu məlumat olmandan müraciət qəbul edilə bilməz."
+"{$authorName} adlı Müəllifin təqdimat dilində ({$localeName}) adı"
+" yoxdur. Bu məlumat olmandan müraciət qəbul edilə bilməz."
 
 #, fuzzy
 msgid "plugins.importexport.native.error.submissionFileRevisionMissing"

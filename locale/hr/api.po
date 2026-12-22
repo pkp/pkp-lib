@@ -59,7 +59,7 @@ msgid "api.institutions.404.institutionNotFound"
 msgstr "Institucija koju ste tražili nije pronađena."
 
 msgid "api.contexts.400.localesNotSupported"
-msgstr "Sljedeće oznake jezika nisu podržane: {$locale}."
+msgstr "Sljedeće oznake jezika nisu podržane: {$locales}."
 
 msgid "api.dois.403.editItemOutOfContext"
 msgstr "Ne možete uređivati DOI stavke koja nije u ovom kontekstu."

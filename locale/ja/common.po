@@ -2074,7 +2074,7 @@ msgid "validator.email"
 msgstr "有効なメールアドレスではありません。"
 
 msgid "validator.exists"
-msgstr "選択された{$attributeは無効です。"
+msgstr "選択された{$attribute}は無効です。"
 
 msgid "validator.filled"
 msgstr "このフィールドは必須です。"
@@ -2083,7 +2083,7 @@ msgid "validator.image"
 msgstr "画像ファイルである必要があります。"
 
 msgid "validator.in"
-msgstr "選択された{$attributeは無効です。"
+msgstr "選択された{$attribute}は無効です。"
 
 msgid "validator.integer"
 msgstr "有効な整数ではありません。"
@@ -2138,7 +2138,7 @@ msgid "validator.min.array"
 msgstr "少なくとも{$min}個の項目が必要です。"
 
 msgid "validator.not_in"
-msgstr "選択された{$attributeは無効です。"
+msgstr "選択された{$attribute}は無効です。"
 
 msgid "validator.numeric"
 msgstr "有効な数値ではありません。"

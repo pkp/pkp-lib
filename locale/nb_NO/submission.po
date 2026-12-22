@@ -611,11 +611,11 @@ msgid "submission.event.submissionSubmitted"
 msgstr "Første steg av innlevering ferdig."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) godtok opphavsrettsvilkårene for innsending."
+msgstr "{$userFullName} ({$username}) godtok opphavsrettsvilkårene for innsending."
 
 msgid "submission.event.fileRevised"
 msgstr ""
-"Den reviderte filen \"{$filename}\" (file ID {$fileId}-{$fileRevision}) ble "
+"Den reviderte filen \"{$filename}\" (file ID {$submissionFileId}) ble "
 "lastet opp."
 
 msgid "submission.event.general.metadataUpdated"
@@ -1856,7 +1856,7 @@ msgstr ""
 
 msgid "editor.submission.recommend.resubmit.log"
 msgstr ""
-"$editorName} anbefalte at det bes om omarbeidelser og at disse "
+"{$editorName} anbefalte at det bes om omarbeidelser og at disse "
 "omarbeidelsene sendes til vurdering."
 
 msgid "editor.submission.recommend.decline"
@@ -2056,7 +2056,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Forespørselen om gjennomgang i runde {$round} sendt på nytt til "
-"{$reviewerName} for bidrag {$submissionid}."
+"{$reviewerName} for bidrag {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

@@ -895,7 +895,7 @@ msgid "submission.event.submissionSubmitted"
 msgstr "Initial submission completed."
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) agreed to the copyright terms for submission."
+msgstr "{$userFullName} ({$username}) agreed to the copyright terms for submission."
 
 msgid "submission.event.fileRevised"
 msgstr "Revision \"{$filename}\" was uploaded for file {$submissionFileId}."
@@ -2329,7 +2329,7 @@ msgid "log.review.reviewReinstated"
 msgstr "The round {$round} review by {$reviewerName} for submission {$submissionId} has been reinitiated."
 
 msgid "log.review.reviewerResendRequest"
-msgstr "Resent the request to review in round {$round} to {$reviewerName} for submission {$submissionid}."
+msgstr "Resent the request to review in round {$round} to {$reviewerName} for submission {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr "Editor {$editorName} has confirmed a review for the round {$round} review for submission {$submissionId}."

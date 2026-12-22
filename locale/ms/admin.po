@@ -235,7 +235,7 @@ msgstr ""
 
 msgid "admin.job.processLogFile.wrongLoglineFormat"
 msgstr ""
-"Baris {$line Number} dalam fail log {$file} adalah dalam format yang salah "
+"Baris {$lineNumber} dalam fail log {$file} adalah dalam format yang salah "
 "dan ia akan dilangkau."
 
 msgid "admin.job.processLogFile.invalidLogEntry"
@@ -271,12 +271,12 @@ msgstr "ID institusi bukan tatasusunan."
 
 msgid "admin.job.processLogFile.insertError"
 msgstr ""
-"Ralat berlaku semasa memproses fail log {$file} pada baris {$line Number}: "
+"Ralat berlaku semasa memproses fail log {$file} pada baris {$lineNumber}: "
 "{$msg}"
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Kerja latar belakang yang akan memproses fail log {$file} dan menyimpan data "
+"Kerja latar belakang yang akan memproses fail log dan menyimpan data "
 "statistik telah dihantar."
 
 msgid "admin.server.apacheVersion"
@@ -440,7 +440,7 @@ msgstr ""
 
 msgid "admin.error.gzDecompressFile.gzread"
 msgstr ""
-"Fail tidak dapat dinyahmampat. Sumber gz-file {$filePath} tidak dapat dibaca "
+"Fail tidak dapat dinyahmampat. Sumber gz-file {$file} tidak dapat dibaca "
 "dengan gzread."
 
 msgid "admin.error.gzDecompressFile.fwrite"

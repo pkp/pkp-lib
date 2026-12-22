@@ -421,7 +421,7 @@ msgid "submission.authorBiographies"
 msgstr "Biografieën auteurs"
 
 msgid "submission.authorWithAffiliation"
-msgstr "{$name}, {$affiliation)"
+msgstr "{$name}, {$affiliation}"
 
 msgid "submission.shortAuthor"
 msgstr "{$author} e.a."
@@ -612,7 +612,7 @@ msgstr "Initiële inzending voltooid."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) ging akkoord met de auteursrechtelijke voorwaarden "
+"{$userFullName} ({$username}) ging akkoord met de auteursrechtelijke voorwaarden "
 "voor inzending."
 
 msgid "submission.event.fileRevised"
@@ -2071,11 +2071,11 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Stuur het verzoek tot beoordeling in ronde {$round} opnieuw naar "
-"{$reviewerName} voor inzending {$submissionid}."
+"{$reviewerName} voor inzending {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
-"Redacteur {$userName} heeft een review bevestigd voor reviewronde {$round} "
+"Redacteur {$editorName} heeft een review bevestigd voor reviewronde {$round} "
 "voor inzending {$submissionId}."
 
 #, fuzzy
@@ -3124,7 +3124,7 @@ msgstr "Lopende recensie - aanvaard verzoek"
 msgid "dashboard.reviewAssignment.statusAccepted.description"
 msgstr ""
 "Deze recensent heeft het recensieverzoek aanvaard. Hun recensie wordt "
-"verwacht binnen <b>{$days) dagen op {$date}.</b>"
+"verwacht binnen <b>{$days} dagen op {$date}.</b>"
 
 msgid "dashboard.reviewAssignment.statusReviewOverdue.title"
 msgstr "De recensie is overschreden met {$days} dagen"

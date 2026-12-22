@@ -2813,7 +2813,7 @@ msgid "stats.timeline"
 msgstr "Chronologie"
 
 msgid "stats.timeline.downloadReport.description"
-msgstr "Nombre de {$type} pour chaque {$intervalle}."
+msgstr "Nombre de {$type} pour chaque {$interval}."
 
 msgid "stats.timeline.downloadReport.downloadTimeline"
 msgstr "Télécharger la chronologie"

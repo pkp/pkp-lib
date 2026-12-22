@@ -108,11 +108,11 @@ msgstr "เริ่มกระบวนการทบทวนภายนอ
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "ได้ส่งคำขอให้ทบทวนใหม่ในรอบที่ {$round} ถึง {$reviewerName} สำหรับการส่"
-"งบทความหมายเลข {$submissionid}."
+"งบทความหมายเลข {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
-"บรรณาธิการ {$userName} ได้ยืนยันการทบทวนสำหรับรอบที่ {$round} ของการส่"
+"บรรณาธิการ {$editorName} ได้ยืนยันการทบทวนสำหรับรอบที่ {$round} ของการส่"
 "งบทความหมายเลข {$submissionId}."
 
 #, fuzzy
@@ -724,7 +724,7 @@ msgid "submission.event.submissionSubmitted"
 msgstr "การส่งงานเริ่มต้นเสร็จสมบูรณ์"
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) ตกลงในเงื่อนไขลิขสิทธิ์สำหรับการส่งงาน"
+msgstr "{$userFullName} ({$username}) ตกลงในเงื่อนไขลิขสิทธิ์สำหรับการส่งงาน"
 
 msgid "submission.event.fileRevised"
 msgstr "การแก้ไข \"{$filename}\" ถูกอัปโหลดสำหรับไฟล์ {$submissionFileId}"

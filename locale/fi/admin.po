@@ -277,7 +277,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Taustatyö, joka käsittelee lokitiedoston {$file} ja tallentaa tilastotiedot, "
+"Taustatyö, joka käsittelee lokitiedoston ja tallentaa tilastotiedot, "
 "on lähetetty."
 
 msgid "admin.server.apacheVersion"

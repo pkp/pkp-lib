@@ -611,7 +611,7 @@ msgstr "začetna oddaja prispevka je končana."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) se strinja s pogoji avtorskih pravic za oddajo "
+"{$userFullName} ({$username}) se strinja s pogoji avtorskih pravic za oddajo "
 "prispevka."
 
 msgid "submission.event.fileRevised"
@@ -2025,7 +2025,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Recenzentu {$reviewerName} ponovno pošjli prošnjo za opravljanje recenzije v "
-"recenzijskem krogu {$round} za prispevek {$submissionid}."
+"recenzijskem krogu {$round} za prispevek {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

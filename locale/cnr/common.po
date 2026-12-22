@@ -973,7 +973,7 @@ msgstr ""
 "obavijest e-poštom."
 
 msgid "common.withParenthesis"
-msgstr "{$stavka} ({$inParenthesis})"
+msgstr "{$item} ({$inParenthesis})"
 
 msgid "notification.reviewerResendRequest"
 msgstr "Poslan je zahtjev za preispitivanje zadatka."
@@ -2244,10 +2244,10 @@ msgid "plugins.importexport.common.error.unknownCommand"
 msgstr "Nepoznata naredba {$command}"
 
 msgid "common.withForwardSlash"
-msgstr "{$stavka}/{$afterSlash}"
+msgstr "{$item}/{$afterSlash}"
 
 msgid "common.categorySeparator"
-msgstr "{$roditelj} > {$dijete}"
+msgstr "{$parent} > {$child}"
 
 msgid "notification.addedAuthor"
 msgstr "Dodan autor."

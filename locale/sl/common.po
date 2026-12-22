@@ -2143,7 +2143,7 @@ msgid "validator.required_if"
 msgstr "To polje je obvezno, če ima {$other} vrednost {$value}."
 
 msgid "validator.required_unless"
-msgstr "To polje je obvezno, razen če ima {$other} eno od vrednosti {$value}."
+msgstr "To polje je obvezno, razen če ima {$other} eno od vrednosti {$values}."
 
 msgid "validator.required_with"
 msgstr "To polje je obvezno kadar je določeno {$values}."
@@ -2257,7 +2257,7 @@ msgid "common.editorialHistory.peerReviewers"
 msgstr "Recenzije v preteklih letih"
 
 msgid "common.editorialMasthead.peerReviewers.description"
-msgstr "Uredništvo se zahvaljuje spodaj navedenim recenzentom za {$leto}."
+msgstr "Uredništvo se zahvaljuje spodaj navedenim recenzentom za {$year}."
 
 msgid "common.editorialHistory"
 msgstr "Zgodovina uredništva"

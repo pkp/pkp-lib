@@ -610,7 +610,7 @@ msgstr "Käsikirjoituksen ensimmäinen lähetys suoritettu."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) on hyväksynyt tekijänoikeutta koskevat ehdot."
+"{$userFullName} ({$username}) on hyväksynyt tekijänoikeutta koskevat ehdot."
 
 msgid "submission.event.fileRevised"
 msgstr ""
@@ -1948,7 +1948,7 @@ msgstr ""
 
 msgid "submission.event.fileAuditorCleared"
 msgstr ""
-"\"{$userFullname}\" ({$username}) on poistettiin tiedoston \"{$filename}\" tarkastajan "
+"\"{$userFullName}\" ({$username}) on poistettiin tiedoston \"{$filename}\" tarkastajan "
 "roolista."
 
 msgid "submission.event.fileAuditUploaded"
@@ -2064,7 +2064,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Arviointipyyntö lähetettiin uudelleen kierroksella {$round} arvioijalle "
-"{$reviewerName} käsikirjoituksessa {$submissionid}."
+"{$reviewerName} käsikirjoituksessa {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

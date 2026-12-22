@@ -636,7 +636,7 @@ msgstr ""
 "muut aiemmin sinulla olleet roolit pysyvät edelleen voimassa.</p>        "
 "<p>Ota yhteyttä, jos sinulla on kysyttävää.</p>        <p>Ystävällisin "
 "terveisin,</p>        <p>{$contextName}</p>    "
-"</div></div><style>{$emailTemplateStyle}</style>"
+"</div></div>"
 
 msgid "orcid.orcidRequestUpdateScope.name"
 msgstr "orcidRequestUpdateScope"

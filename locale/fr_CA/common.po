@@ -1254,7 +1254,7 @@ msgstr "Veuillez corriger {$count} erreurs."
 
 msgid "form.errors"
 msgstr ""
-"Le formulaire n'a pas été enregistré car {$ count} erreurs ont été "
+"Le formulaire n'a pas été enregistré car {$count} erreurs ont été "
 "rencontrées. Veuillez corriger ces erreurs et réessayer."
 
 msgid "form.errorsOccurred"
@@ -1292,7 +1292,7 @@ msgid "form.required"
 msgstr "(* Obligatoire)"
 
 msgid "form.requirePrimaryLocale"
-msgstr "Vous devez remplir ce champ en {$ language}."
+msgstr "Vous devez remplir ce champ en {$language}."
 
 msgid "form.requireId"
 msgstr "Vous devez fournir un identifiant (ID) valide."
@@ -2207,7 +2207,7 @@ msgid "validator.min.array"
 msgstr "Cela doit compter au moins {$min} éléments."
 
 msgid "validator.not_in"
-msgstr "Le,La {$attribut} sélectionné-e n'est pas valide."
+msgstr "Le,La {$attribute} sélectionné-e n'est pas valide."
 
 msgid "validator.numeric"
 msgstr "Ce n'est pas un nombre valide."
@@ -2216,7 +2216,7 @@ msgid "validator.orcid"
 msgstr "Ceci n'est pas un ORCID valide."
 
 msgid "validator.present"
-msgstr "Le champ {$attribut} doit être présent."
+msgstr "Le champ {$attribute} doit être présent."
 
 msgid "validator.regex"
 msgstr "Ceci n'est pas formaté correctement."
@@ -2264,7 +2264,7 @@ msgid "validator.timezone"
 msgstr "Ce n'est pas un fuseau horaire valide."
 
 msgid "validator.unique"
-msgstr "Le,La {$ attribut} est déjà pris-e."
+msgstr "Le,La {$attribute} est déjà pris-e."
 
 msgid "validator.url"
 msgstr "Ceci n'est pas un URL valide."

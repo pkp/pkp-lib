@@ -16,7 +16,7 @@ msgid "default.contextSettings.emailSignature"
 msgstr ""
 "<br/><hr /><br/><p><a href=\"{$contextUrl}\""
 ">{$contextName}</a></p><p>{$mailingAddress}</p><p>{$contactName}, <a href="
-"\"mailto: {$contactEmail}\">{$contactEmail}</a></p>"
+"\"mailto:{$contactEmail}\">{$contactEmail}</a></p>"
 
 msgid "default.groups.name.siteAdmin"
 msgstr "Sayt idarəçisi"

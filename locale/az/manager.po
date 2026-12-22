@@ -2434,7 +2434,7 @@ msgstr "Defolt nümunədən/şablondan istifadə edin"
 #, fuzzy
 msgid "doi.manager.settings.doiSuffixManual"
 msgstr ""
-"Heç biri - şəkilçiləri <a href=\"{$doimanagementurl}\"> Doi Management Page "
+"Heç biri - şəkilçiləri <a href=\"{$doiManagementUrl}\"> Doi Management Page "
 "</a> və avtomatik olaraq yaradılmayacaq"
 
 #, fuzzy

@@ -776,7 +776,7 @@ msgstr "Nahradit soubor"
 
 msgid "common.requiredField"
 msgstr ""
-"Povinná pole jsou označena hvězdičkou: <abbr class=\"požadováno\" title="
+"Povinná pole jsou označena hvězdičkou: <abbr class=\"required\" title="
 "\"požadováno\">*</abbr>"
 
 msgid "common.required"

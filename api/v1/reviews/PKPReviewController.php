@@ -118,6 +118,7 @@ class PKPReviewController extends PKPBaseController
                     Role::ROLE_ID_SITE_ADMIN,
                     Role::ROLE_ID_MANAGER,
                     Role::ROLE_ID_SUB_EDITOR,
+                    Role::ROLE_ID_ASSISTANT,
                     Role::ROLE_ID_AUTHOR,
                 ])
             ]);
@@ -952,7 +953,7 @@ class PKPReviewController extends PKPBaseController
             );
         }
 
-        $canView = $reviewRound->canUserAccessAuthorResponses($user, [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_AUTHOR], $context);
+        $canView = $reviewRound->canUserAccessAuthorResponses($user, [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT, Role::ROLE_ID_AUTHOR], $context);
 
         if (!$canView) {
             return response()->json(

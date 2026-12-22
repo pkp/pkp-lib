@@ -11,10 +11,14 @@ import 'cypress-file-upload';
 import 'cypress-wait-until';
 
 // The TinyMCE commands of @foreachbe/cypress-tinymce, which looks editors up
-// in tinymce.editors: TinyMCE 6+ has no such list, use tinymce.get(id)
+// in tinymce.editors: TinyMCE 6+ has no such list, use tinymce.get(id). An
+// editor takes content only once it is initialized, so wait for that.
 Cypress.Commands.add('getTinyMce', (tinyMceId) => {
-	cy.window().then((win) => {
-		return win.tinymce.get(tinyMceId);
+	return cy.window().then((win) => {
+		return cy.waitUntil(() => {
+			const editor = win.tinymce && win.tinymce.get(tinyMceId);
+			return !!editor && editor.initialized;
+		}, {timeout: 10000}).then(() => win.tinymce.get(tinyMceId));
 	});
 });
 
@@ -24,17 +28,13 @@ Cypress.Commands.add('setContent', {prevSubject: true}, (subject, content) => {
 });
 
 Cypress.Commands.add('setTinyMceContent', (tinyMceId, content) => {
-	cy.window().then((win) => {
-		const editor = win.tinymce.get(tinyMceId);
+	cy.getTinyMce(tinyMceId).then((editor) => {
 		editor.setContent(content);
 	});
 });
 
-Cypress.Commands.add('getTinyMceContent', (tinyMceId, content) => {
-	cy.window().then((win) => {
-		const editor = win.tinymce.get(tinyMceId);
-		return editor.getContent();
-	});
+Cypress.Commands.add('getTinyMceContent', (tinyMceId) => {
+	return cy.getTinyMce(tinyMceId).then((editor) => editor.getContent());
 });
 
 Cypress.Commands.add('install', function() {

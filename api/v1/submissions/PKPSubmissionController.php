@@ -72,7 +72,6 @@ use PKP\security\authorization\ContextAccessPolicy;
 use PKP\security\authorization\DecisionWritePolicy;
 use PKP\security\authorization\internal\SubmissionCompletePolicy;
 use PKP\security\authorization\PublicationAccessPolicy;
-use PKP\security\authorization\PublicationPublishPolicy;
 use PKP\security\authorization\PublicationWritePolicy;
 use PKP\security\authorization\StageRolePolicy;
 use PKP\security\authorization\SubmissionAccessPolicy;
@@ -142,7 +141,10 @@ class PKPSubmissionController extends PKPBaseController
         'editContributor',
         'saveContributorsOrder',
         'changeLocale',
-        'changeVersion'
+        'changeVersion',
+        'versionPublication',
+        'publishPublication',
+        'unpublishPublication',
     ];
 
     /** @var array Handlers that must be authorized to access a submission's production stage */
@@ -425,8 +427,9 @@ class PKPSubmissionController extends PKPBaseController
         }
 
         if (in_array($actionName, $this->requiresPublishAccess)) {
-            $allowAuthors = in_array(Role::ROLE_ID_AUTHOR, $this->productionStageAccessRoles);
-            $this->addPolicy(new PublicationPublishPolicy($request, $args, $roleAssignments, $allowAuthors));
+            // Assistants with access to the production stage may not publish
+            $publishRoles = array_diff($this->productionStageAccessRoles, [Role::ROLE_ID_ASSISTANT]);
+            $this->addPolicy(new StageRolePolicy($publishRoles, WORKFLOW_STAGE_ID_PRODUCTION, false));
         }
 
         if ($actionName === 'addDecision') {

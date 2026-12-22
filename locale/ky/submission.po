@@ -1429,7 +1429,7 @@ msgstr ""
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) материал үчүн автордук укук шарттарына макул болду."
+"{$userFullName} ({$username}) материал үчүн автордук укук шарттарына макул болду."
 
 msgid "submission.event.fileRevised"
 msgstr "Файл {$submissionFileId} үчүн \"{$filename}\" ревизиясы жүктөлдү."
@@ -2369,7 +2369,7 @@ msgstr ""
 
 msgid "log.review.reviewerResendRequest"
 msgstr ""
-"{$submissionid} материалы үчүн {$reviewerName} дарегине {$round}-айлампа "
+"{$submissionId} материалы үчүн {$reviewerName} дарегине {$round}-айлампа "
 "рецензия өтүнүчү кайра жөнөтүлдү."
 
 msgid "log.review.reviewConfirmed"

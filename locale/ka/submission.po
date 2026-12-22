@@ -272,7 +272,7 @@ msgid "metadata.property.validationMessage.publisher-name"
 msgstr "გთხოვთ, მიუთითოთ გამომცემლის სწორი სახელი."
 
 msgid "metadata.property.displayName.isbn"
-msgstr "{$submissionId}"
+msgstr "ISBN"
 
 msgid "metadata.property.validationMessage.isbn"
 msgstr "გთხოვთ, შეიყვანოთ სწორი ISBN (9 ან 13 ციფრი)."
@@ -284,7 +284,7 @@ msgid "metadata.property.validationMessage.issn"
 msgstr "გთხოვთ, შეიყვანოთ სწორი ბეჭდვითი ISSN."
 
 msgid "metadata.property.displayName.eissn"
-msgstr "{$submissionId}"
+msgstr "eISSN"
 
 msgid "metadata.property.validationMessage.eissn"
 msgstr "გთხოვთ, შეიყვანოთ სწორი eISSN."
@@ -1332,7 +1332,7 @@ msgstr "გაგზავნილია ახალი მიმოხილ�
 
 #, fuzzy
 msgid "editor.submission.roundStatus.reviewsCompleted"
-msgstr "ყველა მიმომხილველმა უპასუხა და გადაწყვეტილება საჭიროა {$stage}-ზე."
+msgstr "ყველა მიმომხილველმა უპასუხა და გადაწყვეტილება საჭიროა."
 
 msgid "editor.submission.roundStatus.reviewOverdue"
 msgstr "განხილვა დაგვიანებულია."

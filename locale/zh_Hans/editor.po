@@ -163,7 +163,7 @@ msgid "editor.submissionReview.sendEmail"
 msgstr "发送电子邮件通知给作者：{$authorName}"
 
 msgid "editor.submissionReview.sendEmail.editors"
-msgstr "发送电子邮件通知给编辑：{$authorName}"
+msgstr "发送电子邮件通知给编辑：{$editorNames}"
 
 msgid "editor.submissionReview.skipEmail"
 msgstr "不发送电子邮件通知"

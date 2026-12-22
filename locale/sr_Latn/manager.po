@@ -3826,12 +3826,12 @@ msgstr ""
 
 msgid "plugins.importexport.user.error.invalidRoleDate"
 msgstr ""
-"Uloga „{userGroup}” korisnika „{username}” nije uvezena jer „{$date}” nije "
+"Uloga „{$userGroup}” korisnika „{$username}” nije uvezena jer „{$date}” nije "
 "važeći datum."
 
 msgid "plugins.importexport.user.error.roleOverlap"
 msgstr ""
-"Uloga „{userGroup}” korisnika „{username}” nije uvezena jer korisnik već ima "
+"Uloga „{$userGroup}” korisnika „{$username}” nije uvezena jer korisnik već ima "
 "ovu ulogu u periodu koji se preklapa."
 
 msgid "manager.setup.enableEnrollmentMasthead.enable"
@@ -3842,7 +3842,7 @@ msgstr "Omogući prikazivanje recenzenata u impresumu"
 
 msgid "plugins.importexport.user.error.invalidRolePeriod"
 msgstr ""
-"Uloga „{userGroup}” korisnika „{username}” nije uvezena jer njen datum "
+"Uloga „{$userGroup}” korisnika „{$username}” nije uvezena jer njen datum "
 "početka nije pre datuma završetka."
 
 msgid "manager.setup.enableEnrollmentMasthead"

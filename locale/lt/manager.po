@@ -1348,7 +1348,7 @@ msgid "manager.siteAccessOptions.siteAccessOptions"
 msgstr "Svetainės prieigos nustatymai"
 
 msgid "manager.statistics.statistics.count.value"
-msgstr "{$count ({$percentage}%)"
+msgstr "{$count} ({$percentage}%)"
 
 msgid "manager.statistics.statistics.totalNewValue"
 msgstr "{$numTotal} ({$numNew} nauji)"
@@ -1452,7 +1452,7 @@ msgstr "Paspausdami „ištrinti“, ištrinsite įskiepį iš serverio failų s
 
 msgid "manager.plugins.deleteError"
 msgstr ""
-"Įskiepio „{$plunginName}“ nepavyko ištrinti iš failų sistemos, galimai dėl "
+"Įskiepio „{$pluginName}“ nepavyko ištrinti iš failų sistemos, galimai dėl "
 "leidimų. Įsitikinkite, kad serveris leidžia tiesiogiai rašyti į įskiepio "
 "katalogus ir pakatalogius. Neužmirškite vėliau jį vėl apsaugoti."
 
@@ -3441,14 +3441,14 @@ msgid "manager.mailables.removeTemplate"
 msgstr "Pašalinti šabloną"
 
 msgid "manager.mailables.removeTemplate.confirm"
-msgstr "Ar tikrai norite ištrinti šabloną <strong>{$template</strong>?"
+msgstr "Ar tikrai norite ištrinti šabloną <strong>{$template}</strong>?"
 
 msgid "manager.mailables.resetTemplate"
 msgstr "Atstatyti šabloną"
 
 msgid "manager.mailables.resetTemplate.confirm"
 msgstr ""
-"Ar tikrai norite atkurti šablono <strong>{$template</strong> temos ir "
+"Ar tikrai norite atkurti šablono <strong>{$template}</strong> temos ir "
 "turinio numatytąsias reikšmes?"
 
 msgid "manager.mailables.search"

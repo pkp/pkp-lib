@@ -701,7 +701,7 @@ msgstr "Su leidimo lygmeniu, nustatytu"
 
 msgid "grid.userGroup.cantRemoveUserGroup"
 msgstr ""
-"Negalima pašalinti funkcijos „{$userGroupName}“. Šiuo metu {$userCount} "
+"Negalima pašalinti funkcijos „{$userGroupName}“. Šiuo metu {$usersCount} "
 "vartotojas (-ai) atlieka šią funkciją."
 
 msgid "grid.userGroup.removed"

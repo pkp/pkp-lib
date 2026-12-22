@@ -1123,7 +1123,7 @@ msgstr ""
 "Selecteer de gebruikers die een kennisgeving per e-mail behoren te ontvangen."
 
 msgid "manager.setup.notifyUsers.copyDetails"
-msgstr "Verstuurt u een kopie van deze e-mail aan mij naar $email}."
+msgstr "Verstuurt u een kopie van deze e-mail aan mij naar {$email}."
 
 msgid "manager.setup.notifyUsers.send"
 msgstr "Verstuur e-mail"
@@ -2619,7 +2619,7 @@ msgid "stats.downloads.timelineInterval"
 msgstr "Het volledige aantal downloads gesorteerd op datum"
 
 msgid "stats.countWithYearlyAverage"
-msgstr "{$aantal} ({$gemiddeld}/jaar)"
+msgstr "{$count} ({$average}/jaar)"
 
 msgid "stats.daily"
 msgstr "Dagelijks"

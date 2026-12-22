@@ -302,7 +302,7 @@ msgstr "Təşkilat şəxsiyyət vəsiqələri bir sıra deyil."
 #, fuzzy
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Giriş faylını {$file} emal edəcək və statistik məlumatlarını saxlayacaq fon "
+"Giriş faylını emal edəcək və statistik məlumatlarını saxlayacaq fon "
 "işi göndərildi."
 
 #, fuzzy
@@ -425,7 +425,7 @@ msgstr "Növbədə cəmi <strong> {$total} </strong> iş (lər) var"
 #, fuzzy
 msgid "admin.job.processLogFile.insertError"
 msgstr ""
-"Giriş faylını {$file} -də {$linenumber} -də emal edərkən səhv baş verdi: "
+"Giriş faylını {$file} -də {$lineNumber} -də emal edərkən səhv baş verdi: "
 "{$msg}"
 
 #, fuzzy
@@ -588,7 +588,7 @@ msgstr "{$filename} faylı prosesdən keçirildi və arxivləşdirildi."
 #, fuzzy
 msgid "admin.error.gzDecompressFile.gzopen"
 msgstr ""
-"Fayl dekompressiya edilə bilməzdi. Mənbə GZ-File {$Filepath} gzopen ilə "
+"Fayl dekompressiya edilə bilməzdi. Mənbə GZ-File {$filePath} gzopen ilə "
 "açıla bilmədi."
 
 #, fuzzy
@@ -645,7 +645,7 @@ msgstr ""
 
 #, fuzzy
 msgid "admin.error.gzCompressFile.gzopen"
-msgstr "Fayl sıxılmırdı. Gzopen ilə birlikdə GZ-File {filePath} açıla bilmədi."
+msgstr "Fayl sıxılmırdı. Gzopen ilə birlikdə GZ-File {$filePath} açıla bilmədi."
 
 #, fuzzy
 msgid "admin.cli.tool.jobs.maintenance.message"
@@ -684,11 +684,11 @@ msgstr ""
 
 #, fuzzy
 msgid "admin.cli.tool.jobs.available.options.run.completed.description"
-msgstr "{$Jobcount} tapşırıqları {$queueName} adı ilə növbəyə tamamlandı."
+msgstr "{$jobCount} tapşırıqları {$queueName} adı ilə növbəyə tamamlandı."
 
 #, fuzzy
 msgid "admin.cli.tool.jobs.available.options.run.empty.description"
-msgstr "{$QueueName} adlı növbəyə başlamaq üçün heç bir iş yoxdur."
+msgstr "{$queueName} adlı növbəyə başlamaq üçün heç bir iş yoxdur."
 
 #, fuzzy
 msgid "admin.cli.tool.jobs.queued.jobs.failed.title"

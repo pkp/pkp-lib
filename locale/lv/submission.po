@@ -428,7 +428,7 @@ msgstr ""
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) piekrita autortiesību noteikumiem materiāla "
+"{$userFullName} ({$username}) piekrita autortiesību noteikumiem materiāla "
 "iesniegšanai."
 
 msgid "submission.authorBiographies"
@@ -2235,7 +2235,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Atkārtoti nosūtīt {$round}. kārtas recenzēšanas pieprasījumu recenzentam "
-"{$reviewwerName} par materiālu {$submissionid}."
+"{$reviewerName} par materiālu {$submissionId}."
 
 msgid "submission.event.fileDeleted"
 msgstr "Datni \"{$filename}\" materiālam {$submissionId} izdzēsa {$username}."

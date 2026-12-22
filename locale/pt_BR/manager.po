@@ -2712,7 +2712,7 @@ msgid "stats.downloadReport.betweenDates"
 msgstr "{$startDate} até {$endDate}"
 
 msgid "stats.downloadReport.allFilters"
-msgstr "Todos {$filtro}"
+msgstr "Todos {$filter}"
 
 msgid "stats.publications.downloadReport.downloadFiles"
 msgstr "Baixar Arquivos"

@@ -643,7 +643,7 @@ msgstr ""
 "Convite</a></td></tr>            <tr><td class='btn-cell btn-decline' "
 "bgcolor='#dc3545'><a class='btn' href='{$declineUrl}'>Recusar "
 "Convite</a></td></tr>        </table> <p>Atenciosamente,</p> "
-"<p>{$contextName}</p> </div></div><style>{$emailTemplateStyle}</style>"
+"<p>{$contextName}</p> </div></div>"
 
 msgid "emails.userRoleAssignmentInvitationNotify.userGroupSection"
 msgstr ""

@@ -634,7 +634,7 @@ msgstr ""
 "betrekking tot {$contextName} is nog actief en eventuele andere en eerdere "
 "rollen eveneens.</p>        <p>Voor vragen over het proces kunt u altijd "
 "contact met mij opnemen </p>        <p>Kind regards,</p>        "
-"<p>{$contextName}</p>    </div></div><style>{$emailTemplateStyle}</style>"
+"<p>{$contextName}</p>    </div></div>"
 
 #, fuzzy
 msgid "emails.orcidRequestUpdateScope.body"

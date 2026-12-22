@@ -314,7 +314,7 @@ msgstr ""
 
 msgid "invitation.reviewerAccess.validation.error.reviewAssignmentId.notExisting"
 msgstr ""
-"Идентификатор {reviewAssignmentId} не соответствует действительному "
+"Идентификатор {$reviewAssignmentId} не соответствует действительному "
 "назначению на рецензирование"
 
 msgid "invitation.userRoleAssignment.userGroup.startDate.mustBeAfterToday"

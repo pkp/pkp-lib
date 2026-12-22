@@ -300,7 +300,7 @@ msgstr ""
 #, fuzzy
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Le travail en arrière plan qui traitera le fichier de journal {$file} et "
+"Le travail en arrière plan qui traitera le fichier de journal et "
 "stockera les données statistiques a été lancé."
 
 msgid "admin.server.apacheVersion"

@@ -610,7 +610,7 @@ msgstr "Úvodní odeslání zakončeno."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) souhlasil/a s podmínkami autorských práv pro "
+"{$userFullName} ({$username}) souhlasil/a s podmínkami autorských práv pro "
 "příspěvek."
 
 msgid "submission.event.fileRevised"
@@ -2024,7 +2024,7 @@ msgstr ""
 
 msgid "log.review.reviewUnconsidered"
 msgstr ""
-"{$editorName} označil kolo {$round} hodnocení k příspěvku {$submitId} za "
+"{$editorName} označil kolo {$round} hodnocení k příspěvku {$submissionId} za "
 "nezohledněné."
 
 msgid "log.review.reviewReinstated"
@@ -2035,7 +2035,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Opětovné odeslání žádosti o recenzi v kole {$round} na adresu "
-"{$reviewerName} pro příspěvek {$submissionid}."
+"{$reviewerName} pro příspěvek {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

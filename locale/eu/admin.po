@@ -966,7 +966,7 @@ msgstr "Langileek adeitasunez utziko dute lana uneko zeregina amaitu ondoren."
 msgid "admin.job.archiveLogFile.error"
 msgstr ""
 "Ezin izan da eraman {$file} fitxategia {$dispatchFilePath}(e)tik "
-"{$archFilePath}(e)ra."
+"{$archivedFilePath}(e)ra."
 
 msgid "admin.job.processLogFile.fileNotFound"
 msgstr "{$file} fitxategia ez da existitzen."

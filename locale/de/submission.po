@@ -641,7 +641,7 @@ msgstr "Ersteinreichung abgeschlossen."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) hat den Copyright-Bedingungen für die Einreichung "
+"{$userFullName} ({$username}) hat den Copyright-Bedingungen für die Einreichung "
 "zugestimmt."
 
 msgid "submission.event.fileRevised"
@@ -2125,7 +2125,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Anfrage zu einem Gutachten in Runde {$round} an {$reviewerName} für die "
-"Einreichung {$submissionid} wurde erneut verschickt."
+"Einreichung {$submissionId} wurde erneut verschickt."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

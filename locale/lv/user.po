@@ -353,7 +353,7 @@ msgid "user.register.form.usernameExists"
 msgstr "Izvēlēto lietotājvārdu jau izmanto cits lietotājs."
 
 msgid "user.register.form.passwordLengthRestriction"
-msgstr "Parolei jāsatur vismaz {$lenght} rakstzīmes."
+msgstr "Parolei jāsatur vismaz {$length} rakstzīmes."
 
 msgid "user.register.registerAs"
 msgstr "Reģistrēties {$contextName} kā..."

@@ -620,7 +620,7 @@ msgstr "La tramesa inicial s'ha completat."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) ha acceptat els termes dels drets d'autoria per a "
+"{$userFullName} ({$username}) ha acceptat els termes dels drets d'autoria per a "
 "la tramesa."
 
 msgid "submission.event.fileRevised"

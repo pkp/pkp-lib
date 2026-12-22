@@ -410,13 +410,13 @@ msgid "submission.authorBiographies"
 msgstr "Biografije autora"
 
 msgid "submission.authorWithAffiliation"
-msgstr "{$ime} {$affilijacija}"
+msgstr "{$name} {$affiliation}"
 
 msgid "submission.shortAuthor"
 msgstr "{$author} i drugi."
 
 msgid "submission.representationOfTitle"
-msgstr "{$predstavništvo} {$naslova}"
+msgstr "{$representation} {$title}"
 
 msgid "submission.mySubmissions"
 msgstr "Moje autorstvo"
@@ -601,7 +601,7 @@ msgstr "Incijalna prijava članka kompletirana."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$username} je prihvatio/la uslove autorskih prava za rad „{$filename}“."
+"{$userFullName} ({$username}) je prihvatio/la uslove autorskih prava za prijavu rada."
 
 msgid "submission.event.fileRevised"
 msgstr "Revizija „{$filename}” je otpremljena za fajl {$submissionFileId}."

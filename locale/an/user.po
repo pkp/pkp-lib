@@ -855,7 +855,7 @@ msgstr ""
 "una error, contacte con l'administrador/a."
 
 msgid "user.disabledModal.description"
-msgstr "Rols actuals: {$rols}"
+msgstr "Rols actuals: {$roles}"
 
 msgid "user.disabledModal.title"
 msgstr "Deshabilitar {$fullName}"

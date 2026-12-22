@@ -141,7 +141,7 @@ msgstr "Cadangan Editor"
 #, fuzzy
 msgid "emails.editorRecommendation.body"
 msgstr ""
-"{$editor}: <br />\n"
+"{$recipientName}: <br />\n"
 "<br />\n"
 "Cadangan mengenai penyerahan kepada {$contextName}, &quot; "
 "{$submissionTitle} &quot; ialah: {$recommendation}"

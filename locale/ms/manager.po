@@ -1386,7 +1386,7 @@ msgstr ""
 "mengamankannya semula kemudian."
 
 msgid "manager.plugins.deleteSuccess"
-msgstr "Plugin \"{$ pluginName}\" berjaya dipadamkan"
+msgstr "Plugin \"{$pluginName}\" berjaya dipadamkan"
 
 msgid "manager.plugins.description"
 msgstr ""

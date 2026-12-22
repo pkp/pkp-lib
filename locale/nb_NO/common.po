@@ -2060,7 +2060,7 @@ msgid "validator.date_format"
 msgstr "Dette matcher ikke formatet {$format}."
 
 msgid "validator.different"
-msgstr "$attribute} og {$other} må være forskellige."
+msgstr "{$attribute} og {$other} må være forskellige."
 
 msgid "validator.digits"
 msgstr "Dette skal være {$digits} siffer langt."

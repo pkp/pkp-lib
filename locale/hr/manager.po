@@ -2144,7 +2144,7 @@ msgstr ""
 "Vrsta ili žanr glavnog sadržaja podneska. Tip je obično \"tekst\", ali "
 "također može biti \"skup podataka\", \"slika\" ili bilo koji od <a target="
 "\"_blank\" href=\"http://dublincore.org/documents/dcmi-type-vocabulary/"
-"#section -7-dcmi-type-vocabulary\">Dublin Core Vrste</a>."
+"#section-7-dcmi-type-vocabulary\">Dublin Core Vrste</a>."
 
 msgid "manager.setup.metadata.type.enable"
 msgstr "Omogućite metapodatke za tip"

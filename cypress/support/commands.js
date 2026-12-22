@@ -169,7 +169,7 @@ Cypress.Commands.add('createSubmission', (data, context) => {
 			cy.get('a:contains("Add galley")').click();
 			cy.wait(2000); // Avoid occasional failure due to form init taking time
 			cy.get('div.pkp_modal_panel').then($modalDiv => {
-				cy.wait(3000);
+				cy.wait(1000); // With 3000 Cypress 9 now and then held the save back for over 10 seconds
 				if ($modalDiv.find('div.header:contains("Create New Galley")').length) {
 					cy.get('div.pkp_modal_panel input[id^="label-"]').type('PDF', {delay: 0});
 					cy.get('div.pkp_modal_panel button:contains("Save")').click();

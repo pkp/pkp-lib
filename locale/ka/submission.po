@@ -582,7 +582,7 @@ msgid "submission.event.participantAdded"
 msgstr "{$userFullName} ({$username}) ამ წარდგენას მიენიჭა, როგორც {$userGroupName}."
 
 msgid "submission.event.participantRemoved"
-msgstr "\"{$userFullName}\" ({$\\username}) წაიშალა, როგორც {$userGroupName}."
+msgstr "\"{$userFullName}\" ({$username}) წაიშალა, როგორც {$userGroupName}."
 
 msgid "submission.event.backToEventLog"
 msgstr "ღონისძიების ჟურნალში დაბრუნება"

@@ -2201,7 +2201,7 @@ msgstr "Лиценца CC Attribution-ShareAlike 4.0"
 
 msgid "submission.license.cc.by-nc-nd4.footer"
 msgstr ""
-"<a rel=\"лиценца\" href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/"
+"<a rel=\"license\" href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/"
 "\"><img alt=\"Creative Commons License\" src=\"//i.creativecommons.org/l/by-"
 "nc-nd/4.0/88x31.png\" /></a><p>This work is licensed under a <a rel=\"license"
 "\" href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\">Creative "

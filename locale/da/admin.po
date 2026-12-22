@@ -280,7 +280,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Baggrundsopgaven med at behandle logfilen {$file} og gemme statistikdata er "
+"Baggrundsopgaven med at behandle logfilen og gemme statistikdata er "
 "blevet behandlet."
 
 msgid "admin.server.apacheVersion"
@@ -446,7 +446,7 @@ msgstr ""
 
 msgid "admin.error.gzDecompressFile.gzread"
 msgstr ""
-"Filen kunne ikke dekomprimeres. Kilde-gz-filen {$filePath} kunne ikke læses "
+"Filen kunne ikke dekomprimeres. Kilde-gz-filen {$file} kunne ikke læses "
 "af gzopen."
 
 msgid "admin.error.gzDecompressFile.fwrite"
@@ -745,7 +745,7 @@ msgid "admin.jobs.list.actions"
 msgstr "Handlinger"
 
 msgid "admin.jobs.failedAt"
-msgstr "Skabt den {$createdAt}"
+msgstr "Skabt den {$failedAt}"
 
 msgid "admin.jobs.createdAt"
 msgstr "Skabt den {$createdAt}"

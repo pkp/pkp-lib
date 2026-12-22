@@ -590,7 +590,7 @@ msgid "submission.event.submissionSubmitted"
 msgstr "初回投稿が完了した。"
 
 msgid "submission.event.copyrightAgreed"
-msgstr "{$filename} ({$username}) は、投稿の著作権条件に同意しました。"
+msgstr "{$userFullName} ({$username}) は、投稿の著作権条件に同意しました。"
 
 msgid "submission.event.fileRevised"
 msgstr "{$submissionFileId}ファイルの改訂「{$filename}」がアップロードされました。"
@@ -1765,7 +1765,7 @@ msgid "editor.submission.recommendation.display"
 msgstr "査読結果: {$recommendation}"
 
 msgid "editor.submission.allRecommendations.display"
-msgstr "査読結果: {$recommendation}"
+msgstr "査読結果: {$recommendations}"
 
 msgid "editor.submission.recommendation.noDecidingEditors"
 msgstr "決定を記録する権限を持つ編集者が指定されるまで、推奨を行うことはできません。"
@@ -1830,7 +1830,7 @@ msgstr "ファイル「{$filename}」 の最新改訂が {$username}によって
 
 msgid "submission.event.fileAuditorAdded"
 msgstr ""
-"\"{$userFullName}\" ({$username})がファイル「{$file}」の監査役として追加されました。"
+"\"{$userFullName}\" ({$username})がファイル「{$filename}」の監査役として追加されました。"
 
 msgid "submission.event.fileAuditorCleared"
 msgstr ""
@@ -1943,7 +1943,7 @@ msgstr ""
 "た。"
 
 msgid "log.review.reviewerResendRequest"
-msgstr "投稿 {$submissionid} について、ラウンド {$round} の査読依頼を {$reviewerName}"
+msgstr "投稿 {$submissionId} について、ラウンド {$round} の査読依頼を {$reviewerName}"
 " に再送信します。"
 
 msgid "log.review.reviewConfirmed"

@@ -2014,7 +2014,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Resent the request to review in round {$round} to {$reviewerName} for "
-"submission {$submissionid}."
+"submission {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

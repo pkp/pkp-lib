@@ -2258,7 +2258,7 @@ msgstr "Il contenuto non è codificato come {$param}"
 
 #, fuzzy
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Gruppo utente sconosciuto {$param}"
+msgstr "Gruppo utente sconosciuto {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "Gruppo utente mancante per il nome dell'autore {$param}"

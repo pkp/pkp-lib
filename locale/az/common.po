@@ -993,7 +993,7 @@ msgid "common.pagination.label"
 msgstr "Əlavə səhifələri sadalayın"
 
 msgid "common.pagination.goToPage"
-msgstr "{$page-ci səhifəyə gedin"
+msgstr "{$page}-ci səhifəyə gedin"
 
 msgid "common.pagination.next"
 msgstr "Növbəti səhifə"
@@ -1144,7 +1144,7 @@ msgstr "Keçid"
 
 #, fuzzy
 msgid "common.switchToNamedItem"
-msgstr "{$Name} - ə keçin"
+msgstr "{$name} - ə keçin"
 
 msgid "common.title"
 msgstr "Başlıq"

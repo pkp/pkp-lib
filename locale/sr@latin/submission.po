@@ -591,7 +591,7 @@ msgstr ""
 
 #, fuzzy
 msgid "submission.event.fileRevised"
-msgstr "Revizija \"{$filename}\" (file ID {$fileId}-{$revision}) je dostavljena."
+msgstr "Revizija \"{$filename}\" (file ID {$submissionFileId}) je dostavljena."
 
 msgid "submission.event.general.metadataUpdated"
 msgstr "Metapodaci predaje su ažurirani"

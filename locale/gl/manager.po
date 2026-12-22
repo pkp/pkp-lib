@@ -631,7 +631,7 @@ msgstr "Fusionar usuario/a"
 msgid "manager.people.mergeUsers.confirm"
 msgstr ""
 "Estás seguro de que desexas combinar a conta {$oldAccountCount} coa conta "
-"\"{$newUsername}\"? A conta {$ oldAccountCount} eliminarase. Esta acción non "
+"\"{$newUsername}\"? A conta {$oldAccountCount} eliminarase. Esta acción non "
 "é reversible."
 
 msgid "manager.people.mergeUsers"
@@ -2203,7 +2203,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "O contido non está codificado como {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Grupo de usuarios {$param} descoñecido"
+msgstr "Grupo de usuarios {$userGroupName} descoñecido"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "Falta o grupo de usuarios para o nome do autor {$param}"

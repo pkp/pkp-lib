@@ -2057,7 +2057,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "محتوا به {$param} عنوان کدگذاری نشده است."
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "گروه کاربری نامشخص {$param}"
+msgstr "گروه کاربری نامشخص {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr ""

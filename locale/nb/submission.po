@@ -612,7 +612,7 @@ msgstr ""
 
 msgid "submission.event.fileRevised"
 msgstr ""
-"Den reviderte filen \"{$filename}\" (file ID {$fileId}-{$fileRevision}) ble "
+"Den reviderte filen \"{$filename}\" (file ID {$submissionFileId}) ble "
 "lastet opp."
 
 msgid "submission.event.general.metadataUpdated"

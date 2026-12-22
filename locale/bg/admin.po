@@ -282,7 +282,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"Фоновото задание, което ще обработва регистрационния файл {$file} и ще "
+"Фоновото задание, което ще обработва регистрационния файл и ще "
 "съхранява статистическите данни, е изпратено."
 
 msgid "admin.server.apacheVersion"

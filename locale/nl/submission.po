@@ -610,7 +610,7 @@ msgstr "Initiële inzending voltooid."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) ging akkoord met de auteursrechtelijke voorwaarden "
+"{$userFullName} ({$username}) ging akkoord met de auteursrechtelijke voorwaarden "
 "voor inzending."
 
 msgid "submission.event.fileRevised"
@@ -2055,11 +2055,11 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Stuur het verzoek tot beoordeling in ronde {$round} opnieuw naar "
-"{$reviewerName} voor inzending {$submissionid}."
+"{$reviewerName} voor inzending {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
-"Redacteur {$userName} heeft een review bevestigd voor reviewronde {$round} "
+"Redacteur {$editorName} heeft een review bevestigd voor reviewronde {$round} "
 "voor inzending {$submissionId}."
 
 msgid "log.review.reviewReady"

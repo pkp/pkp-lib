@@ -1388,7 +1388,7 @@ msgstr ""
 "mengamankannya semula kemudian."
 
 msgid "manager.plugins.deleteSuccess"
-msgstr "Plugin \"{$ pluginName}\" berjaya dipadamkan"
+msgstr "Plugin \"{$pluginName}\" berjaya dipadamkan"
 
 msgid "manager.plugins.description"
 msgstr ""
@@ -2192,7 +2192,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "Kandungan tidak dikodkan sebagai {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Kumpulan pengguna tidak diketahui {$param}"
+msgstr "Kumpulan pengguna tidak diketahui {$userGroupName}"
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr "Kumpulan Pengguna Tiada untuk nama pengarang {$param}"

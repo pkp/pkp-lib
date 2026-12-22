@@ -617,7 +617,7 @@ msgstr "Первоначальная отправка материала зав�
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) согласился(ась) с условиями авторского права на "
+"{$userFullName} ({$username}) согласился(ась) с условиями авторского права на "
 "отправленный материал."
 
 msgid "submission.event.fileRevised"
@@ -2058,7 +2058,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Повторно отправлен запрос на рецензию в раунде {$round} на имя рецензента "
-"{$reviewerName} для материала {$submissionid}."
+"{$reviewerName} для материала {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""

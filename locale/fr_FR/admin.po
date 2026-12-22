@@ -290,7 +290,7 @@ msgstr ""
 
 msgid "admin.scheduledTask.usageStatsLoader.jobDispatched"
 msgstr ""
-"La tâche d'arrière-plan qui traitera le fichier journal {$file} et stockera "
+"La tâche d'arrière-plan qui traitera le fichier journal et stockera "
 "les données statistiques a été lancée."
 
 msgid "admin.server.apacheVersion"
@@ -686,7 +686,7 @@ msgstr ""
 "en échec."
 
 msgid "admin.cli.tool.jobs.failed.redispatch.successful"
-msgstr "$jobsCount} travaux réintégrés avec succès à la file d'attente."
+msgstr "{$jobsCount} travaux réintégrés avec succès à la file d'attente."
 
 msgid "admin.cli.tool.jobs.total.failed.jobs"
 msgstr "Il y a {$total} travaux en échec"

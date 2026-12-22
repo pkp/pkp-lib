@@ -631,7 +631,7 @@ msgstr "Soumission initiale complétée."
 
 msgid "submission.event.copyrightAgreed"
 msgstr ""
-"{$filename} ({$username}) a accepté les conditions de droits d'auteur pour "
+"{$userFullName} ({$username}) a accepté les conditions de droits d'auteur pour "
 "la soumission."
 
 msgid "submission.event.fileRevised"
@@ -1578,7 +1578,7 @@ msgstr ""
 "acceptée pour publication."
 
 msgid "editor.submission.decision.requestRevisions.log"
-msgstr "[$editorName} a demandé des révisions pour cette soumission."
+msgstr "[{$editorName} a demandé des révisions pour cette soumission."
 
 msgid "editor.submission.decision.requestRevisions.completed"
 msgstr "Révisions demandées"
@@ -2094,7 +2094,7 @@ msgstr ""
 msgid "log.review.reviewerResendRequest"
 msgstr ""
 "Envoyer à nouveau la demande d'évaluation dans le cycle {$round} à "
-"{$reviewerName} pour la soumission {$submissionid}."
+"{$reviewerName} pour la soumission {$submissionId}."
 
 msgid "log.review.reviewConfirmed"
 msgstr ""
@@ -2539,7 +2539,7 @@ msgstr "Cette soumission n'inclut aucun contributeur ou contributrice."
 
 msgid "submission.wizard.missingContributorLanguage"
 msgstr ""
-"Le prénom est manquant en {$langue} pour un ou plusieurs des contributeurs "
+"Le prénom est manquant en {$language} pour un ou plusieurs des contributeurs "
 "ou contributrices."
 
 msgid "submission.wizard.notAllowed"

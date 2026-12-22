@@ -2263,7 +2263,7 @@ msgid "plugins.importexport.common.error.encodingError"
 msgstr "De inhoud is niet gecodeerd als {$param}"
 
 msgid "plugins.importexport.common.error.unknownUserGroup"
-msgstr "Onbekende gebruikersgroep {$param}."
+msgstr "Onbekende gebruikersgroep {$userGroupName}."
 
 msgid "plugins.importexport.common.error.userGroupMissing"
 msgstr ""

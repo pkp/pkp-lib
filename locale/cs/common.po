@@ -658,7 +658,7 @@ msgid "common.orderUp"
 msgstr "Zvýšit pozici o {$itemTitle}"
 
 msgid "common.orderDown"
-msgstr "Snížit pozici o {$ itemTitle}"
+msgstr "Snížit pozici o {$itemTitle}"
 
 msgid "common.originalFileName"
 msgstr "Původní jméno souboru"
@@ -891,7 +891,7 @@ msgid "common.type"
 msgstr "Typ"
 
 msgid "common.uploadedBy"
-msgstr "Nahrál/a {$jméno}"
+msgstr "Nahrál/a {$name}"
 
 msgid "common.uploadedByAndWhen"
 msgstr "Nahrál/a {$name} dne {$date}"
@@ -2197,13 +2197,13 @@ msgid "validator.required_unless"
 msgstr "Toto pole je povinné, pokud {$other} není v {$values}."
 
 msgid "validator.required_with"
-msgstr "Toto pole je povinné, pokud je k dispozici {$hodnoty}."
+msgstr "Toto pole je povinné, pokud je k dispozici {$values}."
 
 msgid "validator.required_with_all"
-msgstr "Toto pole je povinné, pokud je k dispozici {$hodnoty}."
+msgstr "Toto pole je povinné, pokud je k dispozici {$values}."
 
 msgid "validator.required_without"
-msgstr "Toto pole je povinné, pokud není k dispozici {$value}."
+msgstr "Toto pole je povinné, pokud není k dispozici {$values}."
 
 msgid "validator.required_without_all"
 msgstr "Toto pole je povinné, pokud není přítomna žádná z {$values}."

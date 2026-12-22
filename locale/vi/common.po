@@ -1479,7 +1479,7 @@ msgid "navigation.items"
 msgstr "{$from} - {$to} của {$total} mục"
 
 msgid "navigation.items.shownTotal"
-msgstr "{$shows} trong số {$total} hạng mục"
+msgstr "{$shown} trong số {$total} hạng mục"
 
 msgid "navigation.login"
 msgstr "Đăng nhập"

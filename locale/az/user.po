@@ -266,7 +266,7 @@ msgstr ""
 msgid "user.register.registrationCompleted"
 msgstr ""
 "Uğurla qeydiyyatdan keçmisiniz. Profilinizi doldurmaq üçün buraya vurun <a "
-"href=\" $frofileurl }\"> </a>."
+"href=\"{$profileUrl}\"> </a>."
 
 msgid "user.role.reviewer"
 msgstr "Rəyçi"
@@ -506,7 +506,7 @@ msgstr ""
 
 msgid "user.privacyLink"
 msgstr ""
-"Məlumatlarınız <a href=\"{$privacyurl} - hədəf=\"_blank\"> Məxfilik Bəyanatı "
+"Məlumatlarınız <a href=\"{$privacyUrl}\" target=\"_blank\"> Məxfilik Bəyanatı "
 "</a> -ə uyğun olaraq saxlanılır."
 
 msgid "user.login.lostPassword.invalidUser"

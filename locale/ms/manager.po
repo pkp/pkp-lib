@@ -2549,7 +2549,7 @@ msgstr ""
 "Bilangan hari yang diambil untuk kebanyakan penyerahan menerima keputusan "
 "editorial pertama, seperti penolakan desk atau hantar untuk ulasan."
 "<br><br>Angka ini menunjukkan bahawa 80% penyerahan mencapai keputusan dalam "
-"bilangan hari yang diberikan.< br><br>Statistik ini cuba menggambarkan "
+"bilangan hari yang diberikan.<br><br>Statistik ini cuba menggambarkan "
 "apabila majoriti pengarang yang menyerahkan ke jurnal anda boleh "
 "mengharapkan keputusan."
 

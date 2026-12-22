@@ -420,7 +420,7 @@ msgstr ""
 "'uğursuz' keçin."
 
 msgid "admin.jobs.totalCount"
-msgstr "Növbədə cəmi <strong> {$total} </ strong> iş (lər) var"
+msgstr "Növbədə cəmi <strong> {$total} </strong> iş (lər) var"
 
 #, fuzzy
 msgid "admin.job.processLogFile.insertError"
@@ -805,8 +805,8 @@ msgstr "Girişləri sıxışdırın"
 #, fuzzy
 msgid "admin.settings.statistics.compressStatsLogs.description"
 msgstr ""
-"Statistikalar, işlənmiş bir dəfə <kod> {$path} </ kod> köçürülən giriş giriş "
-"sənədlərindən yaradılır. Giriş sənədləri işlənmiş bir dəfə <kod> .gz </ kod> "
+"Statistikalar, işlənmiş bir dəfə <code>{$path}</code> köçürülən giriş giriş "
+"sənədlərindən yaradılır. Giriş sənədləri işlənmiş bir dəfə <code>.gz</code> "
 "fayllarına sıxılırsa? Giriş sənədlərini sıxışdırmaq serverdə disk boşluğunu "
 "saxlaya bilər."
 
@@ -913,7 +913,7 @@ msgstr "Bizdə {$total} yerinə yetirilməmiş tapşırıqlar var"
 
 #, fuzzy
 msgid "admin.jobs.failed.totalCount"
-msgstr "Cəmi <strong> {$total} </ strong> uğursuz iş (lər) var."
+msgstr "Cəmi <strong> {$total} </strong> uğursuz iş (lər) var."
 
 #, fuzzy
 msgid "navigation.tools.jobs.failed"

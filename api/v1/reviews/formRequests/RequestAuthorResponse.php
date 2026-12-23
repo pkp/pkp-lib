@@ -28,6 +28,7 @@ use PKP\db\DAORegistry;
 use PKP\file\TemporaryFileManager;
 use PKP\peerReview\OpenReviewStatusData;
 use PKP\submission\reviewAssignment\ReviewAssignment;
+use PKP\submission\reviewRound\authorResponse\AuthorResponseManager;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\submission\reviewRound\ReviewRoundDAO;
 use PKP\submissionFile\SubmissionFile;
@@ -193,7 +194,21 @@ class RequestAuthorResponse extends FormRequest
             );
         }
 
-        $context = Application::get()->getRequest()->getContext();
+        $request = Application::get()->getRequest();
+        $context = $request->getContext();
+
+        $authorResponseManager = new AuthorResponseManager(
+            reviewRound: $this->reviewRound,
+            submission: $this->submission,
+            context: $context,
+            request: $request
+        );
+
+        if (empty($authorResponseManager->getAssignedAuthors())) {
+            throw new HttpResponseException(
+                response()->json(['error' => __('editor.submission.reviewRound.authorResponse.noActiveAuthors')], Response::HTTP_UNPROCESSABLE_ENTITY)
+            );
+        }
 
         $assignments = Repo::reviewAssignment()
             ->getCollector()

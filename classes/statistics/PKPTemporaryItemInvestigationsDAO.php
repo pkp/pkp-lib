@@ -18,9 +18,8 @@ namespace PKP\statistics;
 
 use Illuminate\Support\Facades\DB;
 use PKP\config\Config;
-use PKP\db\DAORegistry;
 
-class PKPTemporaryItemInvestigationsDAO
+class PKPTemporaryItemInvestigationsDAO extends PKPTemporaryRecordsDAO
 {
     /**
      * The name of the table.
@@ -28,18 +27,6 @@ class PKPTemporaryItemInvestigationsDAO
      * considering abstract, primary and supp file views.
      */
     public string $table = 'usage_stats_unique_item_investigations_temporary_records';
-
-    /**
-     * Add the passed usage statistic record.
-     */
-    public function insert(object $entryData, int $lineNumber, string $loadId): void
-    {
-        $insertData = $this->getInsertData($entryData);
-        $insertData['line_number'] = $lineNumber;
-        $insertData['load_id'] = $loadId;
-
-        DB::table($this->table)->insert($insertData);
-    }
 
     /**
      * Get Laravel optimized array of data to insert into the table based on the log entry
@@ -82,43 +69,7 @@ class PKPTemporaryItemInvestigationsDAO
      */
     public function compileUniqueClicks(string $loadId): void
     {
-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
-            DB::statement(
-                "
-                DELETE FROM {$this->table} usui
-                WHERE EXISTS (
-                    SELECT * FROM (
-                        SELECT 1 FROM {$this->table} usuit
-                        WHERE usui.load_id = ? AND usuit.load_id = usui.load_id AND
-                        usuit.context_id = usui.context_id AND
-                        usuit.ip = usui.ip AND
-                        usuit.user_agent = usui.user_agent AND
-                        usuit.submission_id = usui.submission_id AND
-                        EXTRACT(HOUR FROM usuit.date) = EXTRACT(HOUR FROM usui.date) AND
-                        usui.line_number < usuit.line_number
-                    ) AS tmp
-                )
-                ",
-                [$loadId]
-            );
-        } else {
-            DB::statement(
-                "
-                DELETE FROM usui USING {$this->table} usui
-                INNER JOIN {$this->table} usuit ON (
-                    usuit.load_id = usui.load_id AND
-                    usuit.context_id = usui.context_id AND
-                    usuit.ip = usui.ip AND
-                    usuit.user_agent = usui.user_agent AND
-                    usuit.submission_id = usui.submission_id
-                )
-                WHERE usui.load_id = ? AND
-                    TIMESTAMPDIFF(HOUR, usui.date, usuit.date) = 0 AND
-                    usui.line_number < usuit.line_number
-                ",
-                [$loadId]
-            );
-        }
+        $this->keepLastClicks($loadId, ['submission_id']);
     }
 
     /**
@@ -185,7 +136,7 @@ class PKPTemporaryItemInvestigationsDAO
                 SELECT usui.load_id, usui.context_id, usui.submission_id, DATE(usui.date) as date, usi.institution_id, 0 as metric_investigations, count(*) as metric, 0 as metric_requests, 0 as metric_requests_unique
                 FROM {$this->table} usui
                 JOIN usage_stats_institution_temporary_records usi on (usi.load_id = usui.load_id AND usi.line_number = usui.line_number)
-                WHERE usui.load_id = ? AND submission_id IS NOT NULL AND usi.institution_id = ?
+                WHERE usui.load_id = ? AND submission_id IS NOT NULL
                 GROUP BY usui.load_id, usui.context_id, usui.submission_id, DATE(usui.date), usi.institution_id) AS t
             ";
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
@@ -199,11 +150,7 @@ class PKPTemporaryItemInvestigationsDAO
                 ';
         }
 
-        /** @var TemporaryInstitutionsDAO */
-        $temporaryInstitutionsDAO = DAORegistry::getDAO('TemporaryInstitutionsDAO');
-        $institutionIds = $temporaryInstitutionsDAO->getInstitutionIdsByLoadId($loadId);
-        foreach ($institutionIds as $institutionId) {
-            DB::statement($metricInvestigationsUniqueUpsertSql, [$loadId, (int) $institutionId]);
-        }
+        // One statement for all institutions of the log file: the rows are grouped by institution
+        DB::statement($metricInvestigationsUniqueUpsertSql, [$loadId]);
     }
 }

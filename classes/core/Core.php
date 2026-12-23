@@ -76,37 +76,57 @@ class Core
      */
     public static function isUserAgentBot(string $userAgent, string $botRegexpsFile = COUNTER_USER_AGENTS_FILE): bool
     {
-        $botRegexps = Cache::remember('botUserAgents-' . md5($botRegexpsFile), 24 * 60 * 60, function () use ($botRegexpsFile) {
-            $filteredBotRegexps = array_filter(
-                file($botRegexpsFile),
-                function ($regexp) {
-                    $regexp = trim($regexp);
-                    return !empty($regexp) && $regexp[0] != '#';
-                }
-            );
-            $botRegexps = array_map(
-                function ($regexp) {
-                    $delimiter = '/';
-                    $regexp = trim($regexp);
-                    if (strpos($regexp, $delimiter) !== 0) {
-                        // Make sure delimiters are in place.
-                        $regexp = $delimiter . $regexp . $delimiter;
-                    }
-                    return $regexp;
-                },
-                $filteredBotRegexps
-            );
-            return $botRegexps;
-        });
+        $botRegexps = Cache::remember('botUserAgents-' . md5($botRegexpsFile), 24 * 60 * 60, fn () => static::getBotRegexps($botRegexpsFile));
+        return static::matchesBotRegexps($userAgent, $botRegexps);
+    }
 
+    /**
+     * Get the regular expressions to find bots inside user agent strings from a file:
+     * one per line, empty lines and lines starting with # are ignored.
+     *
+     * @throws Exception If the file cannot be read: without the bot list, bots would be counted
+     *
+     * @return string[]
+     */
+    public static function getBotRegexps(string $botRegexpsFile): array
+    {
+        $lines = @file($botRegexpsFile);
+        if ($lines === false) {
+            throw new Exception(__('admin.job.processLogFile.botListNotReadable', ['file' => $botRegexpsFile]));
+        }
+        $botRegexps = [];
+        foreach ($lines as $regexp) {
+            $regexp = trim($regexp);
+            if ($regexp === '' || $regexp[0] === '#') {
+                continue;
+            }
+            // Make sure delimiters are in place, and escape the delimiter inside, e.g. in Monitor/2.1 (not if escaped already)
+            if (!str_starts_with($regexp, '/')) {
+                $regexp = '/' . preg_replace('#(?<!\\\\)((?:\\\\\\\\)*)/#', '$1\\/', $regexp) . '/';
+            }
+            // Report an invalid line once here, instead of a PHP warning for every user agent it is matched against
+            if (@preg_match($regexp . 'ui', '') === false) {
+                error_log(__('admin.job.processLogFile.invalidBotRegexp', ['regexp' => $regexp, 'file' => $botRegexpsFile]));
+                continue;
+            }
+            $botRegexps[] = $regexp;
+        }
+        return $botRegexps;
+    }
+
+    /**
+     * Does the user agent string match one of the regular expressions of bots
+     *
+     * @param string[] $botRegexps See getBotRegexps()
+     */
+    public static function matchesBotRegexps(string $userAgent, array $botRegexps): bool
+    {
         foreach ($botRegexps as $regexp) {
             // make the search case insensitive
-            $regexp .= 'ui';
-            if (preg_match($regexp, $userAgent)) {
+            if (preg_match($regexp . 'ui', $userAgent)) {
                 return true;
             }
         }
-
         return false;
     }
 

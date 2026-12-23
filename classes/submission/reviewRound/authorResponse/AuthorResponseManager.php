@@ -65,6 +65,27 @@ class AuthorResponseManager
     }
 
     /**
+     * Get the assigned authors on the submission, keyed by user ID. Authors whose accounts are disabled will not be included.
+     *
+     * @return array<int,User>
+     */
+    public function getAssignedAuthors(): array
+    {
+        $authors = [];
+
+        foreach (array_unique($this->getAssignedAuthorIds($this->submission)) as $userId) {
+            $user = Repo::user()->get((int) $userId);
+
+            // Disabled accounts come back as null. Skip them.
+            if ($user) {
+                $authors[$user->getId()] = $user;
+            }
+        }
+
+        return $authors;
+    }
+
+    /**
      * Get the mailable to use.
      */
     public function getMailable(): Mailable

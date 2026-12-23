@@ -128,6 +128,10 @@ class PKPSubmissionController extends PKPBaseController
         'editContributor',
         'saveContributorsOrder',
         'changeLocale',
+        'versionPublication',
+        'publishPublication',
+        'unpublishPublication',
+        'deletePublication',
     ];
 
     /** @var array Handlers that must be authorized to access a submission's production stage */
@@ -143,7 +147,6 @@ class PKPSubmissionController extends PKPBaseController
     public $productionStageAccessRoles = [
         Role::ROLE_ID_MANAGER,
         Role::ROLE_ID_SUB_EDITOR,
-        Role::ROLE_ID_ASSISTANT
     ];
 
     /** @var string[] ORCID properties that should not be written or edited as part of contributor editor process */

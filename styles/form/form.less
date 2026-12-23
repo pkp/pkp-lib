@@ -35,14 +35,26 @@
 		}
 	}
 
-	// At the moment we don't really differentiate in the way we use these
-	// elements
-	legend,
+	// Labels of sections and fields. They use the same typography as the
+	// field labels in the Vue.js forms (.pkpFormFieldLabel in the UI Library)
 	label,
 	.section > .label // Prevents it from effecting .label elements in grids
 	{
 		display: block;
-		font-size: 1rem;
+		font-size: @font-sml;
+		line-height: @line-sml;
+		font-weight: @bold;
+	}
+
+	// Titles of a group of fields: a form area, or a section with fields
+	// that have their own labels. They use the same typography as the group
+	// titles in the Vue.js forms (.pkpFormGroup__legend in the UI Library)
+	legend,
+	.section:has(.field_label) > label:not(.description):not(.sub_label):not(.error),
+	.section:has(.field_label) > .label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: @font-base-larger;
 		font-weight: @bold;
 	}
 
@@ -174,9 +186,10 @@
 		background: transparent;
 	}
 
-	// Field descriptions and labels beneath fields
+	// Field descriptions. A .sub_label that is not the label of a field
+	// (.field_label) was written by hand in a template as a hint.
 	.description,
-	.sub_label {
+	.sub_label:not(.field_label) {
 		font-size: @font-sml;
 		line-height: @line-sml;
 		font-weight: @normal;
@@ -188,8 +201,42 @@
 		margin-bottom: 0.5rem;
 	}
 
-	.sub_label {
-		font-style: italic;
+	// Labels of individual fields, shown above the field
+	.field_label {
+		margin-bottom: 0.25rem;
+	}
+
+	// The description of a field uses the width of the section, also when
+	// the field itself is narrower. Not in a row of fields (.inline), where
+	// it would run into the next field.
+	.section > .pkp_helpers_quarter:not(.inline) > .description {
+		width: 400%;
+	}
+
+	.section > .pkp_helpers_half:not(.inline) > .description {
+		width: 200%;
+	}
+
+	.section > .pkp_helpers_threeQuarter:not(.inline) > .description {
+		width: 133.33%;
+	}
+
+	// Space between the labelled fields of a section, as between the fields
+	// in the Vue.js forms. Fields in a row (.inline) are left alone.
+	.section > div ~ div:not(.inline):has(.field_label) {
+		margin-top: 1.5rem;
+	}
+
+	// A button after labelled fields in a row (.inline): keep it level with
+	// the controls, which are under the one line of their labels
+	.section:has(> .inline .field_label) > button {
+		margin-top: 1.75rem;
+	}
+
+	// The description of a section under the label of the section
+	.section > label:not(.description) + .description,
+	.section > .label + .description {
+		margin-top: 0.25rem;
 	}
 
 	// When a .description element is followed by another .description
@@ -210,6 +257,14 @@
 		// Reserve space for the globe icon so input text doesn't overlap
 		input[type="text"] {
 			padding-inline-end: 2.5rem;
+		}
+
+		// The placeholder names the language of the field, so it has to be
+		// as readable as the other secondary text
+		input::placeholder,
+		textarea::placeholder {
+			color: @text-light;
+			opacity: 1;
 		}
 
 		// Localization globe icon within TinyMce
@@ -516,8 +571,8 @@ a[id^="publicIdentifiersForm-clearObjectsPubIds-button"] {
 	border: @bg-border;
 	border-top: none;
 	background: @lift;
-	font-size: @font-tiny;
-	line-height: @line-tiny;
+	font-size: @font-sml;
+	line-height: @line-sml;
 	box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 	z-index: 99999;
 	max-height: 20rem;

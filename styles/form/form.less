@@ -46,6 +46,12 @@
 		font-weight: @bold;
 	}
 
+	// Titles of form areas use the same font size as the group titles in
+	// the Vue.js forms
+	legend {
+		font-size: @font-base-larger;
+	}
+
 	// error
 	label.error, span.error {
 		margin-top: 4px;
@@ -210,6 +216,14 @@
 		// Reserve space for the globe icon so input text doesn't overlap
 		input[type="text"] {
 			padding-inline-end: 2.5rem;
+		}
+
+		// The placeholder names the language of the field, so it has to be
+		// as readable as the other secondary text
+		input::placeholder,
+		textarea::placeholder {
+			color: @text-light;
+			opacity: 1;
 		}
 
 		// Localization globe icon within TinyMce
@@ -516,8 +530,8 @@ a[id^="publicIdentifiersForm-clearObjectsPubIds-button"] {
 	border: @bg-border;
 	border-top: none;
 	background: @lift;
-	font-size: @font-tiny;
-	line-height: @line-tiny;
+	font-size: @font-sml;
+	line-height: @line-sml;
 	box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 	z-index: 99999;
 	max-height: 20rem;

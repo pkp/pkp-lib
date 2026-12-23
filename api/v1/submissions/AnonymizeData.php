@@ -63,8 +63,12 @@ trait AnonymizeData
         );
 
         if ($currentUserReviewAssignment->isNotEmpty() || $isAuthor) {
-            $reviewsToAnonymize = $reviewAssignments->map(function (ReviewAssignment $reviewAssignment, int $reviewId) use ($currentUserReviewAssignment) {
+            $editorialSubmissionIds = $this->getSubmissionIdsWithEditorialAccess($submissionIds);
+            $reviewsToAnonymize = $reviewAssignments->map(function (ReviewAssignment $reviewAssignment, int $reviewId) use ($currentUserReviewAssignment, $editorialSubmissionIds) {
                 if ($currentUserReviewAssignment->isNotEmpty() && $currentUserReviewAssignment->has($reviewId)) {
+                    return false;
+                }
+                if (in_array((int) $reviewAssignment->getSubmissionId(), $editorialSubmissionIds, true)) {
                     return false;
                 }
                 return $reviewAssignment->getReviewMethod() !== ReviewAssignment::SUBMISSION_REVIEW_METHOD_OPEN;
@@ -88,8 +92,14 @@ trait AnonymizeData
         $submissionIds = is_a($submissions, Submission::class) ? [$submissions->getId()] : $submissions->keys()->toArray();
         $reviewAssignments = $reviewAssignments ?? Repo::reviewAssignment()->getCollector()->filterBySubmissionIds($submissionIds)->getMany();
 
-        $submissionsToAnonymizeByAuthor = $reviewAssignments->filter(function (ReviewAssignment $reviewAssignment) use ($currentUser) {
+        $editorialSubmissionIds = $this->getSubmissionIdsWithEditorialAccess($submissionIds);
+        $submissionsToAnonymizeByAuthor = $reviewAssignments->filter(function (ReviewAssignment $reviewAssignment) use ($currentUser, $editorialSubmissionIds) {
             if ($reviewAssignment->getReviewerId() !== $currentUser->getId()) {
+                return false;
+            }
+
+            // Users with editorial access to the submission are not anonymized
+            if (in_array((int) $reviewAssignment->getSubmissionId(), $editorialSubmissionIds, true)) {
                 return false;
             }
 
@@ -107,5 +117,38 @@ trait AnonymizeData
             ->toArray();
 
         return $submissionsToAnonymizeByAuthor ?? [];
+    }
+
+    /**
+     * Get the IDs of the given submissions in which the current user has editorial access,
+     * either by an editorial stage assignment (manager or sub-editor) or by the manager role
+     * in the context. These users must not get anonymized data, even if they were also
+     * assigned as a reviewer of the submission.
+     *
+     * @param int[] $submissionIds
+     *
+     * @return int[]
+     */
+    protected function getSubmissionIdsWithEditorialAccess(array $submissionIds): array
+    {
+        $request = $this->getRequest();
+        $currentUser = $request->getUser();
+        if (!$currentUser || empty($submissionIds)) {
+            return [];
+        }
+
+        $context = $request->getContext();
+        if ($context && $currentUser->hasRole([Role::ROLE_ID_MANAGER], $context->getId())) {
+            return array_map('intval', $submissionIds);
+        }
+
+        return StageAssignment::withSubmissionIds($submissionIds)
+            ->withUserId($currentUser->getId())
+            ->withRoleIds([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR])
+            ->pluck('stage_assignments.submission_id')
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->toArray();
     }
 }

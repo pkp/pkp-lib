@@ -3,8 +3,8 @@
 /**
  * @file classes/scheduledTask/PKPScheduler.php
  *
- * Copyright (c) 2025 Simon Fraser University
- * Copyright (c) 2025 John Willinsky
+ * Copyright (c) 2025-2026 Simon Fraser University
+ * Copyright (c) 2025-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class PKPScheduler
@@ -19,6 +19,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use PKP\core\PKPContainer;
 use PKP\plugins\interfaces\HasTaskScheduler;
 use PKP\plugins\PluginRegistry;
+use PKP\task\DepositDois;
 use PKP\task\ProcessQueueJobs;
 use PKP\task\RemoveExpiredInvitations;
 use PKP\task\RemoveFailedJobs;
@@ -112,6 +113,13 @@ abstract class PKPScheduler
             ->call(fn () => (new UpdateRorRegistryDataset())->execute())
             ->monthly()
             ->name(UpdateRorRegistryDataset::class)
+            ->withoutOverlapping();
+
+        $this
+            ->schedule
+            ->call(fn () => (new DepositDois())->execute())
+            ->daily()
+            ->name(DepositDois::class)
             ->withoutOverlapping();
 
         // We only load all plugins and register their scheduled tasks when running under the CLI

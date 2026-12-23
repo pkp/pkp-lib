@@ -73,6 +73,9 @@ class UserDetailsForm extends UserForm
         if ($userId !== null) {
             $this->user = Repo::user()->get($userId, true);
         }
+
+        $this->addCheck(new \PKP\form\validation\FormValidatorPost($this));
+        $this->addCheck(new \PKP\form\validation\FormValidatorCSRF($this));
     }
 
     /**
@@ -125,8 +128,6 @@ class UserDetailsForm extends UserForm
             $user = Repo::user()->getByEmail($email, true);
             return !$user || $user->getId() == $currentUserId;
         }, [$this->userId]));
-        $this->addCheck(new \PKP\form\validation\FormValidatorPost($this));
-        $this->addCheck(new \PKP\form\validation\FormValidatorCSRF($this));
 
         return $this;
     }

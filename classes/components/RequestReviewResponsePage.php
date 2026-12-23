@@ -31,8 +31,6 @@ use PKP\facades\Locale;
 use PKP\i18n\LocaleMetadata;
 use PKP\mail\Mailable;
 use PKP\mail\mailables\RequestReviewRoundAuthorResponse;
-use PKP\security\Role;
-use PKP\stageAssignment\StageAssignment;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewRound\authorResponse\AuthorResponseManager;
 use PKP\submission\reviewRound\ReviewRound;
@@ -124,7 +122,7 @@ class RequestReviewResponsePage
         );
 
         $mailable = $reviewAuthorResponseManager->getMailable();
-        $assignedAuthors = $this->getAssignedAuthors();
+        $assignedAuthors = collect($reviewAuthorResponseManager->getAssignedAuthors());
 
         $mailable->recipients($assignedAuthors->all())->sender($request->getUser());
         return [
@@ -226,26 +224,6 @@ class RequestReviewResponsePage
         }
 
         return $variables;
-    }
-
-    /**
-     * Get Authors assigned to the submission the review round is associated with.
-     */
-    private function getAssignedAuthors(): Enumerable
-    {
-        $userIds = StageAssignment::withSubmissionIds([$this->submission->getId()])
-            ->withRoleIds([Role::ROLE_ID_AUTHOR])
-            ->withStageIds([$this->stageId])
-            ->get()
-            ->pluck('user_id')
-            ->all();
-
-        $authors = collect();
-        foreach (array_unique($userIds) as $authorUserId) {
-            $authors->put($authorUserId, Repo::user()->get($authorUserId));
-        }
-
-        return $authors;
     }
 
     /**

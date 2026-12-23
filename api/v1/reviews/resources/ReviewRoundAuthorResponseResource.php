@@ -23,6 +23,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use PKP\facades\Locale;
 use PKP\security\Role;
 use PKP\submission\reviewRound\authorResponse\AuthorResponse;
+use PKP\submission\reviewRound\ReviewRound;
 use PKP\user\User;
 
 class ReviewRoundAuthorResponseResource extends JsonResource
@@ -34,12 +35,13 @@ class ReviewRoundAuthorResponseResource extends JsonResource
 
         /** @var User $user */
         $user = $this->submittedBy;
-
         $associatedAuthors = $response->associatedAuthors;
+
+        /** @var ReviewRound $reviewRound */
         $reviewRound = $response->reviewRound;
         $loggedInUser = Application::get()->getRequest()->getUser();
         $context = Application::get()->getRequest()->getContext();
-        $canAccessEditorialData = $loggedInUser && $reviewRound->canUserAccessAuthorResponses($loggedInUser, [Role::ROLE_ID_SUB_EDITOR], $context);
+        $canAccessCompletionData = $loggedInUser && $reviewRound->canUserAccessAuthorResponses($loggedInUser, [Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT], $context);
         $isAssignedAuthor = $loggedInUser && $reviewRound->canUserAccessAuthorResponses($loggedInUser, [Role::ROLE_ID_AUTHOR], $context);
 
         return [
@@ -62,12 +64,14 @@ class ReviewRoundAuthorResponseResource extends JsonResource
             ],
             'isPublic' => $response->isPublic,
             'createdAt' => $response->created_at?->format('Y-m-d H:i:s'),
-            $this->mergeWhen($canAccessEditorialData, [
+            $this->mergeWhen($canAccessCompletionData, [
                 'dateReverted' => $response->dateReverted?->format('Y-m-d H:i:s'),
+            ]),
+            $this->mergeWhen($canAccessCompletionData, [
                 'confirmationChangedByUser' => $response->confirmationChangedByUserId ? $this->getUserInfo($response->confirmationChangedByUserId) : null,
                 'lastModifiedByUser' => $response->lastModifiedById ? $this->getUserInfo($response->lastModifiedById) : null,
             ]),
-            $this->mergeWhen($isAssignedAuthor || $canAccessEditorialData, [
+            $this->mergeWhen($isAssignedAuthor || $canAccessCompletionData, [
                 'dateConfirmed' => $response->dateConfirmed?->format('Y-m-d H:i:s'),
             ])
         ];

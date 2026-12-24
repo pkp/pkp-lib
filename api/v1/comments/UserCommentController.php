@@ -31,6 +31,7 @@ use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
 use PKP\core\PKPString;
 use PKP\notification\Notification;
+use PKP\publication\PKPPublication;
 use PKP\security\authorization\PublicAccessPolicy;
 use PKP\security\Role;
 use PKP\userComment\relationships\UserCommentReport;
@@ -156,6 +157,7 @@ class UserCommentController extends PKPBaseController
     {
         $publicationIdsRaw = paramToArray($illuminateRequest->query('publicationIds') ?? []);
         $submissionIdsRaw = paramToArray($illuminateRequest->query('submissionIds') ?? []);
+        $publicationCollector = Repo::publication()->getCollector();
 
         if (!empty($publicationIdsRaw)) {
             $publicationIds = [];
@@ -167,6 +169,7 @@ class UserCommentController extends PKPBaseController
                 }
                 $publicationIds[] = (int) $id;
             }
+            $publicationCollector->filterByPublicationIds($publicationIds);
         } elseif (!empty($submissionIdsRaw)) {
             $submissionIds = [];
             foreach ($submissionIdsRaw as $id) {
@@ -178,13 +181,15 @@ class UserCommentController extends PKPBaseController
 
                 $submissionIds[] = (int) $id;
             }
-            $publicationIds = Repo::publication()
-                ->getCollector()
-                ->filterBySubmissionIds($submissionIds)
-                ->getIds();
+            $publicationCollector->filterBySubmissionIds($submissionIds);
         } else {
             return response()->json(['error' => __('api.userComments.400.missingParam')], Response::HTTP_BAD_REQUEST);
         }
+
+        // Comments are public only while the publication they were written on is published.
+        $publicationIds = $publicationCollector
+            ->filterByStatus([PKPPublication::STATUS_PUBLISHED])
+            ->getIds();
 
         $query = UserComment::withContextIds([$this->getRequest()->getContext()->getId()])
             ->withIsApproved(true);
@@ -330,7 +335,8 @@ class UserCommentController extends PKPBaseController
         $submission = Repo::submission()->get($submissionId, $context->getId());
         $publication = $submission?->getCurrentPublication();
 
-        if (!$submission || !$publication) {
+        // Comments are only allowed on the most recent published version
+        if ($publication?->getData('status') !== PKPPublication::STATUS_PUBLISHED) {
             return response()->json([
                 'error' => __('api.404.resourceNotFound'),
             ], Response::HTTP_NOT_FOUND);

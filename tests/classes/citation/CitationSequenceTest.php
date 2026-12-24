@@ -12,7 +12,7 @@
  *
  * @see \PKP\citation\Repository
  *
- * @brief Test that saving bibliography order preserves citation IDs and keeps uncited references last.
+ * @brief Test that saving citation order preserves citation IDs and keeps uncited references last.
  */
 
 namespace PKP\tests\classes\citation;
@@ -20,7 +20,10 @@ namespace PKP\tests\classes\citation;
 use APP\facades\Repo;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PKP\citation\enum\CitationProcessingStatus;
 use PKP\citation\Repository;
+use PKP\jobs\citation\ExtractPidsJob;
+use PKP\plugins\Hook;
 use PKP\tests\DatabaseTestCase;
 
 #[CoversClass(Repository::class)]
@@ -59,6 +62,46 @@ class CitationSequenceTest extends DatabaseTestCase
             $repository->syncBibliographyOrder($publicationId, []);
             $this->assertSame($expected, $order());
         } finally {
+            DB::rollBack();
+        }
+    }
+
+    public function testMetadataJobPreservesOrderChangedAfterItReadTheCitation(): void
+    {
+        $publicationId = DB::table('publications')->min('publication_id');
+        if (!$publicationId) {
+            $this->markTestSkipped('Needs a publication.');
+        }
+
+        $hooks = & Hook::getHooks();
+        $originalHooks = $hooks;
+        DB::beginTransaction();
+        try {
+            $repository = Repo::citation();
+            $seq = $repository->getLastSeq($publicationId) + 2;
+            $citation = $repository->newDataObject([
+                'publicationId' => $publicationId,
+                'rawCitation' => 'Zhang. https://doi.org/10.1234/example',
+                'processingStatus' => CitationProcessingStatus::QUEUED->value,
+                'seq' => $seq,
+            ]);
+            $id = $repository->add($citation);
+
+            // Simulate an editor moving the reference just before the job saves its results.
+            Hook::add('Citation::edit', function ($hookName, $args) use ($repository, $publicationId, $id, $seq) {
+                self::assertSame($seq, $args[0]->getSequence());
+                self::assertSame($seq, $args[1]->getSequence());
+                $repository->syncBibliographyOrder($publicationId, [$id]);
+                return Hook::CONTINUE;
+            });
+            (new ExtractPidsJob(1, $id))->handle();
+
+            $saved = $repository->get($id);
+            self::assertSame(1, $saved->getSequence());
+            self::assertSame('10.1234/example', $saved->getData('doi'));
+            self::assertSame(CitationProcessingStatus::PID_EXTRACTED->value, $saved->getProcessingStatus());
+        } finally {
+            $hooks = $originalHooks;
             DB::rollBack();
         }
     }

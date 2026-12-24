@@ -38,7 +38,7 @@ abstract class CitationJob extends BaseJob
         if ($citation) {
             $lastProcessingStatus = $citation->getProcessingStatus();
             $citation->setProcessingStatus(CitationProcessingStatus::FAILED->value);
-            Repo::citation()->edit($citation, []);
+            Repo::citation()->editMetadata($citation);
         }
 
         Log::error('Citation metadata lookup abandoned', [

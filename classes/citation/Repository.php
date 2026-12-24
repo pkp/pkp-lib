@@ -145,10 +145,42 @@ class Repository
     /** @copydoc DAO::update() */
     public function edit(Citation $citation, array $params): void
     {
+        $this->dao->update($this->prepareEdit($citation, $params));
+    }
+
+    /**
+     * Save a job's results without changing the reference order.
+     *
+     * An editor may have reordered the references while the job was running.
+     * Keep the sequence available to plugins, then omit it from the update so
+     * the job cannot restore an old position or take another reference's place.
+     */
+    public function editMetadata(Citation $citation): void
+    {
+        $newCitation = $this->prepareEdit($citation, []);
+        $newCitation->unsetData('seq');
+        $this->dao->update($newCitation);
+    }
+
+    /**
+     * Prepare a copy of the citation with the requested changes.
+     *
+     * Both edit() and editMetadata() use this method so that plugins
+     * can access and modify the complete citation before it is saved.
+     *
+     * @param Citation $citation The original citation
+     * @param array $params A key/value array of properties to update
+     *
+     * @return Citation The updated copy of the citation, ready to be saved
+     *
+     * @hook Citation::edit [[$newCitation, $citation, $params]]
+     */
+    protected function prepareEdit(Citation $citation, array $params): Citation
+    {
         $newCitation = clone $citation;
         $newCitation->setAllData(array_merge($newCitation->_data, $params));
         Hook::call('Citation::edit', [$newCitation, $citation, $params]);
-        $this->dao->update($newCitation);
+        return $newCitation;
     }
 
     /** @copydoc DAO::delete() */
@@ -207,11 +239,11 @@ class Repository
     }
 
     /**
-     * Save cited references in the order they appear in the bibliography.
+     * Save references in the order they are first cited in the text.
      * Keep uncited references at the end, in their original relative order.
      * Call this within the same transaction that saves the body text.
      *
-     * @param array<int, int|string> $citedIds Citation IDs in bibliography order.
+     * @param array<int, int|string> $citedIds Citation IDs in order of first appearance.
      */
     public function syncBibliographyOrder(int $publicationId, array $citedIds): void
     {
@@ -244,10 +276,13 @@ class Repository
         }
 
         /**
-         * For example, if Zhang is cited before Adams, IEEE lists Zhang first and Adams second.
-         * Switching to APA puts Adams first alphabetically, but Zhang still occupies position 1.
-         * Each position must be unique within the publication, so move the changed references
-         * to temporary positions before assigning their final positions.
+         * Each (publication_id, seq) pair must be unique. For example, moving
+         * Zhang from 1 to 2 would fail while Adams still occupies position 2.
+         * To swap the two references, move both to temporary positions first:
+         *
+         *              Original   Temporary   Final
+         * Zhang           1           4         2
+         * Adams           2           3         1
          */
         $temporaryOffset = max((int) $currentPositions->max(), count($orderedIds));
         foreach ($changedPositions as $id => $position) {

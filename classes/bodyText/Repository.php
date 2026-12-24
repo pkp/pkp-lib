@@ -156,7 +156,7 @@ class Repository
     }
 
     /**
-     * Save localized body text and, when supplied, the publication's bibliography order.
+     * Save localized body text and, when supplied, the publication's citation order.
      *
      * @param array{doc: stdClass, contentLocale: string, citationStyle?: string, citationOrder?: list<int|string>} $data
      */

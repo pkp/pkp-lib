@@ -9,7 +9,7 @@
  *
  * @class SaveBodyText
  *
- * @brief Validate one editor document and its optional shared citation style and bibliography order.
+ * @brief Validate one editor document and its optional shared citation style and citation order.
  */
 
 namespace PKP\API\v1\bodyText\formRequests;

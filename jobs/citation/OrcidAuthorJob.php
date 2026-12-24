@@ -109,7 +109,7 @@ class OrcidAuthorJob extends CitationLookupJob
         }
 
         $citation->setData('authors', $authors);
-        Repo::citation()->edit($citation, []);
+        Repo::citation()->editMetadata($citation);
     }
 
     /**

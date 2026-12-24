@@ -47,6 +47,6 @@ class ExtractPidsJob extends CitationJob
         $extractPids = new ExtractPidsHelper();
         $citationChanged = $extractPids->execute($citation);
         $citationChanged->setProcessingStatus(CitationProcessingStatus::PID_EXTRACTED->value);
-        Repo::citation()->edit($citationChanged, []);
+        Repo::citation()->editMetadata($citationChanged);
     }
 }

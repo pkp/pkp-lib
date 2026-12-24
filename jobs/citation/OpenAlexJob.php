@@ -95,6 +95,6 @@ class OpenAlexJob extends CitationLookupJob
             }
         }
         $citationChanged->setProcessingStatus(CitationProcessingStatus::OPEN_ALEX->value);
-        Repo::citation()->edit($citationChanged, []);
+        Repo::citation()->editMetadata($citationChanged);
     }
 }

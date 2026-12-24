@@ -24,7 +24,7 @@ use PKP\form\validation\FormValidatorLength;
 use PKP\tests\PKPTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 
-#[CoversClass(FormValidatorLengthTest::class)]
+#[CoversClass(FormValidatorLength::class)]
 class FormValidatorLengthTest extends PKPTestCase
 {
     public function testIsValid()

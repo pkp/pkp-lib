@@ -24,7 +24,7 @@ class PluginTest extends PKPTestCase
 {
     public function testFailToInstantiate()
     {
-        $plugin = new class(false) extends Plugin {
+        $plugin = new class (false) extends Plugin {
             public static $triggered = false;
             public function __construct(bool $run = true)
             {
@@ -50,12 +50,13 @@ class PluginTest extends PKPTestCase
 
         class_alias($plugin::class, 'APP\plugins\generic\failToInstantiate\FailToInstantiatePlugin');
         PluginRegistry::loadPlugin('generic', 'failToInstantiate');
+        $this->expectErrorLog();
         static::assertEquals($plugin::$triggered, true);
     }
 
     public function testFailToRegister()
     {
-        $plugin = new class extends Plugin {
+        $plugin = new class () extends Plugin {
             public static $triggered = false;
 
             public function register($category, $path, $mainContextId = null)
@@ -79,12 +80,13 @@ class PluginTest extends PKPTestCase
 
         class_alias($plugin::class, 'APP\plugins\generic\failToRegister\FailToRegisterPlugin');
         PluginRegistry::loadPlugin('generic', 'failToRegister');
+        $this->expectErrorLog();
         static::assertEquals($plugin::$triggered, true);
     }
 
     public function testFailToHandleHook()
     {
-        $plugin = new class(false) extends Plugin {
+        $plugin = new class (false) extends Plugin {
             public static $counter = 0;
 
             public function __construct(bool $run = true)
@@ -123,6 +125,7 @@ class PluginTest extends PKPTestCase
         class_alias($plugin::class, 'APP\plugins\generic\failToHandleHook\FailToHandleHookPlugin');
         PluginRegistry::loadPlugin('generic', 'failToHandleHook');
         Hook::call('testPluginHook');
+        $this->expectErrorLog();
         static::assertEquals($plugin::$counter, 3);
     }
 }

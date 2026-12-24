@@ -23,7 +23,7 @@ use PKP\security\authorization\AuthorizationPolicy;
 use PKP\security\authorization\PolicySet;
 use PKP\tests\PKPTestCase;
 
-#[CoversClass(PolicySetTest::class)]
+#[CoversClass(PolicySet::class)]
 class PolicySetTest extends PKPTestCase
 {
     public function testPolicySet()

@@ -90,8 +90,7 @@ class LocaleMetadata
         ?string $locale = null,
         bool $qualified = false,
         int $langLocaleStatus = self::LANGUAGE_LOCALE_WITHOUT
-    ): string
-    {
+    ): string {
         if (!in_array($langLocaleStatus, static::getLanguageLocaleStatuses())) {
             throw new Exception(
                 sprintf(

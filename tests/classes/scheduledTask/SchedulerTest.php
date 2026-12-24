@@ -465,6 +465,8 @@ class SchedulerTest extends PKPTestCase
     {
         \Illuminate\Support\Facades\Cache::forget('schedule::taskRunner::lastRunAt');
 
+        $this->expectErrorLog();
+
         $this->mockRequest();
 
         $scheduler = Mockery::mock(Scheduler::class);

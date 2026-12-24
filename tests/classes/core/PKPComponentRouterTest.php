@@ -19,7 +19,7 @@
 namespace PKP\tests\classes\core;
 
 use PHPUnit\Framework\Attributes\BackupGlobals;
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PKP\core\PKPComponentRouter;
@@ -28,17 +28,7 @@ use PKP\db\DAORegistry;
 use PKP\security\authorization\UserRolesRequiredPolicy;
 
 #[BackupGlobals(true)]
-#[CoversMethod(PKPComponentRouter::class, 'supports')]
-#[CoversMethod(PKPComponentRouter::class, 'route')]
-#[CoversMethod(PKPComponentRouter::class, 'getRequestedOp')]
-#[CoversMethod(PKPComponentRouter::class, 'getRpcServiceEndpoint')]
-#[CoversMethod(PKPComponentRouter::class, '_getValidatedServiceEndpointParts')]
-#[CoversMethod(PKPComponentRouter::class, '_retrieveServiceEndpointParts')]
-#[CoversMethod(PKPComponentRouter::class, '_validateServiceEndpointParts')]
-#[CoversMethod(PKPComponentRouter::class, 'url')]
-#[CoversMethod(PKPComponentRouter::class, '_urlGetBaseAndContext')]
-#[CoversMethod(PKPComponentRouter::class, '_urlGetAdditionalParameters')]
-#[CoversMethod(PKPComponentRouter::class, '_urlFromParts')]
+#[CoversClass(PKPComponentRouter::class)]
 class PKPComponentRouterTest extends PKPRouterTestCase
 {
     /**

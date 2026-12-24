@@ -238,6 +238,7 @@ class OpenSearchEngine extends ScoutEngine
         // Ensure we don't disturb reuse of the builder, which is consumed here
         $originalBuilder = $builder;
         $builder = clone $builder;
+        $builder->wheres = array_column($builder->wheres, 'value', 'field');
 
         // The "where" conditions by field (Scout 11 lists them as ['field' => ..., 'operator' => ..., 'value' => ...])
         $wheres = array_column($builder->wheres, 'value', 'field');

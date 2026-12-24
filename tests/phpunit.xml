@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit 
+<phpunit
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.2/phpunit.xsd"
     cacheResult="true"
@@ -35,7 +35,7 @@
     </testsuites>
     <coverage>
         <report>
-            <text 
+            <text
                 outputFile="results/coverage.txt"
                 showUncoveredFiles="false"
                 showOnlySummary="true"
@@ -45,9 +45,13 @@
     <source>
         <include>
             <directory suffix=".php">./../classes</directory>
+            <directory suffix=".php">./../jobs</directory>
             <directory suffix=".php">./../api</directory>
             <directory suffix=".php">./../controllers</directory>
             <directory suffix=".php">./../pages</directory>
+            <directory suffix=".php">./../../../classes</directory>
+            <directory suffix=".php">./../../../jobs</directory>
+            <directory suffix=".php">./../../../plugins</directory>
         </include>
     </source>
     <php>

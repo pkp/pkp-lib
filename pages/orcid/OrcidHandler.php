@@ -27,7 +27,6 @@ use PKP\core\Core;
 use PKP\core\PKPSessionGuard;
 use PKP\identity\Identity;
 use PKP\orcid\actions\AuthorizeUserData;
-use PKP\orcid\actions\VerifyAuthorWithOrcid;
 use PKP\orcid\actions\VerifyIdentityWithOrcid;
 use PKP\orcid\enums\OrcidDepositType;
 use PKP\orcid\OrcidManager;
@@ -184,6 +183,8 @@ class OrcidHandler extends Handler
 
     /**
      * Helper to retrieve author for which the ORCID verification was requested.
+     *
+     * @param null|mixed $templateMgr
      */
     private function getAuthorToVerify(Request $request, $templateMgr = null): ?Author
     {
@@ -205,7 +206,7 @@ class OrcidHandler extends Handler
                 }
             }
         }
-        if($authorToVerify === null && $authorSelected !== null && $templateMgr !== null) {
+        if ($authorToVerify === null && $authorSelected !== null && $templateMgr !== null) {
             // Author has already verified
             $templateMgr->assign('duplicateOrcid', true);
         }
@@ -239,7 +240,7 @@ class OrcidHandler extends Handler
 
         if ($identity instanceof Author) {
             Repo::author()->dao->update($identity);
-        } else if ($identity instanceof User) {
+        } elseif ($identity instanceof User) {
             Repo::user()->dao->update($identity);
         }
         OrcidManager::logError('OrcidHandler::verify - ORCID access denied. Error description: ' . $errorDescription);

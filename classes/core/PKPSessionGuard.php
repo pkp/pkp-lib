@@ -143,11 +143,11 @@ class PKPSessionGuard extends SessionGuard
      */
     public function logoutOtherDevices($password)
     {
-        $user = parent::logoutOtherDevices($password);
+        parent::logoutOtherDevices($password);
 
         $this->updateSessionCookieToResponse();
 
-        return $user;
+        return $this->user;
     }
 
     /**

@@ -86,6 +86,7 @@ class ValidatorFactory
             'different' => __('validator.different'),
             'digits' => __('validator.digits'),
             'digits_between' => __('validator.digits_between'),
+            'distinct' => __('validator.distinct'),
             'email' => __('validator.email'),
             'email_or_localhost' => __('validator.email'),
             'exists' => __('validator.exists'),
@@ -96,6 +97,7 @@ class ValidatorFactory
             'ip' => __('validator.ip'),
             'issn' => __('validator.issn'),
             'json' => __('validator.json'),
+            'list' => __('validator.list'),
             'max' => [
                 'numeric' => __('validator.max.numeric'),
                 'file' => __('validator.max.file'),

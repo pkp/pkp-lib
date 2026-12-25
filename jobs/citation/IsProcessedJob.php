@@ -41,6 +41,6 @@ class IsProcessedJob extends CitationJob
 
         $citation->setProcessingStatus(CitationProcessingStatus::PROCESSED->value);
 
-        Repo::citation()->edit($citation, []);
+        Repo::citation()->editMetadata($citation);
     }
 }

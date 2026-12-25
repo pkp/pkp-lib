@@ -3219,6 +3219,9 @@ msgstr "No structured data, so the citation style cannot format this reference."
 msgid "publication.bodyText.citationStyle"
 msgstr "Citation style"
 
+msgid "publication.bodyText.citationStyle.fallback"
+msgstr "IEEE (fallback)"
+
 msgid "publication.bodyText.citationStyle.loading"
 msgstr "Loading the citation style…"
 

@@ -27,12 +27,22 @@ use PKP\core\PKPRequest;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\NullAction;
 use PKP\notification\Notification;
+use PKP\security\authorization\UserRequiredPolicy;
 
 class NotificationsGridHandler extends GridHandler
 {
     /** @var array $_selectedNotificationIds Set of selected IDs */
     public $_selectedNotificationIds;
 
+    /**
+     * @copydoc GridHandler::authorize()
+     */
+    public function authorize($request, &$args, $roleAssignments)
+    {
+        $this->addPolicy(new UserRequiredPolicy($request));
+
+        return parent::authorize($request, $args, $roleAssignments);
+    }
 
     /**
      * @copydoc GridHandler::initialize()

@@ -28,6 +28,7 @@ define('YB_IN_BYTES', 1024 * ZB_IN_BYTES);
 
 /**
  * Recursively strip HTML from a (multidimensional) array.
+ * Values that are neither scalar nor array, such as null, are kept as they are.
  *
  * @param array $values
  *
@@ -38,7 +39,7 @@ function stripAssocArray($values)
     foreach ($values as $key => $value) {
         if (is_scalar($value)) {
             $values[$key] = strip_tags($values[$key]);
-        } else {
+        } elseif (is_array($value)) {
             $values[$key] = stripAssocArray($values[$key]);
         }
     }

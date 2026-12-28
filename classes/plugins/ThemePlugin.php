@@ -437,6 +437,31 @@ abstract class ThemePlugin extends LazyLoadPlugin
     }
 
     /**
+     * Add SkipTo.js, a menu to navigate the landmarks and headings of the page
+     *
+     * @param array $config SkipTo.js configuration options, such as the colours
+     *   of the theme. They take precedence over the defaults set here.
+     *
+     * @see https://skipto-landmarks-headings.github.io/page-script-5/page-script-config.html
+     */
+    public function addSkipTo(array $config = []): void
+    {
+        $min = Config::getVar('general', 'enable_minified') ? '.min' : '';
+        $this->addScript('skipto', 'skipto' . $min . '.js', [
+            'baseUrl' => Application::get()->getRequest()->getBaseUrl() . '/' . PKP_LIB_PATH . '/js/lib/skipto/',
+        ]);
+
+        $config = array_merge([
+            // Shown only when focused, like the skip links it replaces
+            'displayOption' => 'popup',
+            'landmarks' => 'main search navigation complementary contentinfo',
+            'headings' => 'h1 h2',
+            'highlightTarget' => 'smooth',
+        ], $config);
+        $this->addScript('skipto-config', 'var SkipToConfig = ' . json_encode($config) . ';', ['inline' => true]);
+    }
+
+    /**
      * Add a theme option
      *
      * Theme options are added programmatically to the Settings > Website >

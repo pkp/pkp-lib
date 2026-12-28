@@ -197,6 +197,26 @@ class PKPComponentRouterTest extends PKPRouterTestCase
         self::assertInstanceOf(\PKP\context\Context::class, $firstContextDao->getByPath('context1'));
     }
 
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testRouteWithoutUserIsRefused()
+    {
+        $this->setTestConfiguration('mysql');
+        $this->_setUpMockEnvironment();
+
+        $_SERVER = [
+            'SCRIPT_NAME' => '/index.php',
+            'PATH_INFO' => '/context1/$$$call$$$/grid/notifications/task-notifications-grid/fetch-grid',
+        ];
+
+        $this->_setUpMockDAOs('context1');
+
+        $this->expectOutputRegex('/^{"status":false,"content":"[^"]+","elementId":"0"/');
+
+        Registry::set('request', $this->request);
+        $this->router->route($this->request);
+    }
+
     public function testRouteWithPathinfoAndComponentFileDoesNotExist()
     {
         $this->_setUpMockEnvironment();

@@ -328,7 +328,7 @@ abstract class Invitation
             ->pluck('id')
             ->all();
 
-        InvitationModel::query()
+        InvitationModel::byStatus(InvitationStatus::PENDING)
             ->whereIn('invitation_id', $invitationIds)
             ->delete();
 

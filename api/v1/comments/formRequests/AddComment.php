@@ -33,7 +33,8 @@ class AddComment extends FormRequest
             'submissionId' => [
                 'required',
                 'integer',
-                Rule::exists('submissions', 'submission_id'),
+                Rule::exists('submissions', 'submission_id')
+                    ->where('context_id', Application::get()->getRequest()->getContext()->getId()),
             ],
             'commentText' => [
                 'required',
@@ -57,10 +58,12 @@ class AddComment extends FormRequest
                 // Only run this validation if all initial checks in `rules` passed
                 if (!$validator->errors()->count()) {
                     $submissionId = (int) $this->input('submissionId');
-                    $submission = Repo::submission()->get($submissionId);
+                    $contextId = Application::get()->getRequest()->getContext()->getId();
+                    $submission = Repo::submission()->get($submissionId, $contextId);
                     $publication = $submission?->getCurrentPublication();
 
-                    if (!$submission || !$publication) {
+                    // A comment can only be submitted to the latest published version of a submission
+                    if ($publication?->getData('status') !== PKPPublication::STATUS_PUBLISHED) {
                         $validator->errors()->add('publicationId', __('api.userComments.400.cannotCommentOnUnpublishedSubmission'));
                     }
                 }

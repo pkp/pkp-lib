@@ -63,6 +63,6 @@ class OrcidJob extends CitationJob
         $this->prependToChain($authorJobs);
 
         $citation->setProcessingStatus(CitationProcessingStatus::ORCID->value);
-        Repo::citation()->edit($citation, []);
+        Repo::citation()->editMetadata($citation);
     }
 }

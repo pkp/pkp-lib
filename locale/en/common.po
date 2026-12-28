@@ -2259,6 +2259,9 @@ msgstr "This must be {$digits} digits long."
 msgid "validator.digits_between"
 msgstr "This must be between {$min} and {$max} digits."
 
+msgid "validator.distinct"
+msgstr "This value appears more than once."
+
 msgid "validator.email"
 msgstr "This is not a valid email address."
 
@@ -2285,6 +2288,9 @@ msgstr "This is not a valid ISSN."
 
 msgid "validator.json"
 msgstr "This is not a valid JSON string."
+
+msgid "validator.list"
+msgstr "This must be a list."
 
 msgid "validator.locale"
 msgstr "This language is not accepted."

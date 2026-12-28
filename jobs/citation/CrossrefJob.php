@@ -104,6 +104,6 @@ class CrossrefJob extends CitationLookupJob
             }
         }
         $citationChanged->setProcessingStatus(CitationProcessingStatus::CROSSREF->value);
-        Repo::citation()->edit($citationChanged, []);
+        Repo::citation()->editMetadata($citationChanged);
     }
 }

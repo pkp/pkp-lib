@@ -693,7 +693,7 @@ abstract class OAI
             $printParams = true;
         }
 
-        $this->response("\t<error code=\"{$code}\">{$message}</error>", $printParams);
+        $this->response("\t<error code=\"{$code}\">" . OAIUtils::prepOutput($message) . "</error>", $printParams);
     }
 
     /**

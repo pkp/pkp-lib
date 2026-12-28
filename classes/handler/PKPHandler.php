@@ -450,6 +450,7 @@ class PKPHandler
     {
         $context = $request->getContext();
         $pageNum = $request->getUserVar(self::getPageParamName($rangeName));
+        $pageNum = is_numeric($pageNum) && (int) $pageNum > 0 ? (int) $pageNum : null;
         if (empty($pageNum)) {
             $session = $request->getSession();
             $pageNum = 1; // Default to page 1

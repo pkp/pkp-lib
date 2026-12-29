@@ -378,8 +378,11 @@ class PKPUserController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        // Users can't end their own last active role, to not lock themselves out
-        if ($user->getId() === $currentUser->getId() && $userUserGroups->count() === 1) {
+        // Users can't end their own last active role, to not lock themselves out.
+        // The last role falls back to Reader, so a last Reader role can't be ended.
+        if ($userUserGroups->count() === 1
+            && ($user->getId() === $currentUser->getId() || $userGroup->roleId === Role::ROLE_ID_READER)
+        ) {
             return response()->json([
                 'error' => __('user.removeRole.roleRemainMessage'),
             ], Response::HTTP_BAD_REQUEST);
@@ -389,9 +392,7 @@ class PKPUserController extends PKPBaseController
         Repo::userGroup()->endAssignments($context->getId(), $userId, $userGroupId);
 
         // Keep the user in the context as a reader
-        if ($userGroup->roleId !== Role::ROLE_ID_READER) {
-            $this->assignFallbackRole($userId, $context->getId());
-        }
+        $this->assignFallbackRole($userId, $context->getId());
 
         // Send email notification
         $mailable = new UserRoleEndNotify($context, Repo::userGroup()->get($userGroupId));

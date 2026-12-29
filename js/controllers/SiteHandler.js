@@ -241,6 +241,219 @@
 		var $inputElement = $('#' +
 				$.pkp.classes.Helper.escapeJQuerySelector(tinyMCEObject.id));
 		$inputElement.trigger('tinyMCEInitialized', [tinyMCEObject]);
+		$.pkp.controllers.SiteHandler.prototype.
+				applyToolbarKeyboardPattern(tinyMCEObject);
+		$.pkp.controllers.SiteHandler.prototype.
+				applyEditorLabel(tinyMCEObject);
+	};
+
+
+	/**
+	 * Name the editor with the label of its form field.
+	 *
+	 * The label's `for` attribute refers to the textarea, which TinyMCE
+	 * hides, and TinyMCE names every editing area "Rich Text Area". The
+	 * editing area and the toolbar get the label instead, and a click on the
+	 * label moves focus to the editor. Screen readers otherwise also announce
+	 * the editing area as a frame.
+	 *
+	 * @param {Object} tinyMCEObject The tinyMCE object instance.
+	 */
+	$.pkp.controllers.SiteHandler.prototype.applyEditorLabel =
+			function(tinyMCEObject) {
+		var textarea = tinyMCEObject.getElement(),
+				toolbar = tinyMCEObject.getContainer()
+						.querySelector('.tox-toolbar__primary'),
+				$field = $(textarea).closest('.localization_popover_container'),
+				firstTextarea = $field.find('textarea')[0],
+				labels = [], ids = [], texts = [], addLabelsFor;
+
+		addLabelsFor = function(id) {
+			if (!id) {
+				return;
+			}
+			$('label').each(function() {
+				if (this.htmlFor === id && labels.indexOf(this) === -1) {
+					labels.push(this);
+				}
+			});
+		};
+
+		// A multilingual field can have a label for the field, one for the
+		// textarea of its first language, and one for every other language.
+		addLabelsFor($field.attr('id'));
+		if (firstTextarea) {
+			addLabelsFor(firstTextarea.id);
+		}
+		addLabelsFor(textarea.id);
+
+		$.each(labels, function(index, label) {
+			var $text = $(label).clone();
+
+			$text.find('[aria-hidden="true"]').remove();
+			label.id = label.id || textarea.id + '-label-' + index;
+			ids.push(label.id);
+			texts.push($text.text().replace(/\s+/g, ' ').trim());
+
+			if (label.htmlFor === textarea.id || textarea === firstTextarea) {
+				$(label).off('click.pkpEditorLabel').on('click.pkpEditorLabel',
+						function() {
+							tinyMCEObject.focus();
+						});
+			}
+		});
+
+		if (ids.length) {
+			// The editing area is in the document of an iframe, from where it
+			// can not refer to the labels.
+			tinyMCEObject.getBody().setAttribute('aria-label', texts.join(' '));
+			if (toolbar) {
+				toolbar.setAttribute('aria-labelledby', ids.join(' '));
+			}
+		}
+		if (tinyMCEObject.iframeElement) {
+			tinyMCEObject.iframeElement.setAttribute('role', 'presentation');
+		}
+	};
+
+
+	/**
+	 * Make the toolbar a single tab stop, following the WAI-ARIA toolbar
+	 * pattern.
+	 *
+	 * TinyMCE keeps the toolbar out of the tab order and expects users to
+	 * press Alt+F10, then use the arrow keys within a group and Tab between
+	 * groups. Instead, the toolbar becomes one tab stop with a roving
+	 * tabindex: Tab moves into the toolbar, the arrow keys (and Home/End)
+	 * move between all buttons, and Tab or Shift+Tab move out again.
+	 * Shift+Tab from the content returns to the last used button. Enter and
+	 * Space activate a button while focus stays in the toolbar. Escape
+	 * returns to the content, and TinyMCE's Alt+F10 still works.
+	 *
+	 * @see https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
+	 * @param {Object} tinyMCEObject The tinyMCE object instance.
+	 */
+	$.pkp.controllers.SiteHandler.prototype.applyToolbarKeyboardPattern =
+			function(tinyMCEObject) {
+		var container = tinyMCEObject.getContainer(),
+				toolbar = container.querySelector('.tox-toolbar__primary'),
+				itemSelector = '.tox-toolbar__group > .tox-tbtn:not([disabled]), ' +
+				'.tox-toolbar__group > .tox-split-button:not([disabled])',
+				execCommand = tinyMCEObject.execCommand.bind(tinyMCEObject),
+				lastUsed = null,
+				isUsingKeyboard = false,
+				getItems, setTabStop, refresh;
+
+		if (!toolbar) {
+			return;
+		}
+		getItems = function() {
+			return Array.prototype.slice.call(toolbar.querySelectorAll(itemSelector));
+		};
+		setTabStop = function(item) {
+			getItems().forEach(function(i) {
+				i.setAttribute('tabindex', i === item ? '0' : '-1');
+			});
+		};
+
+		// One toolbar that holds groups of buttons. TinyMCE makes every group
+		// a toolbar instead.
+		toolbar.setAttribute('role', 'toolbar');
+
+		// TinyMCE can render the groups after the editor is initialized,
+		// disable buttons, and move groups to the popup with more buttons and
+		// back when the width changes. Keep the last used button as the tab
+		// stop while it is in the toolbar, the first button otherwise.
+		refresh = function() {
+			var items = getItems();
+			Array.prototype.forEach.call(
+					toolbar.querySelectorAll('.tox-toolbar__group'), function(group) {
+						group.setAttribute('role', 'group');
+					});
+			if (items.length) {
+				setTabStop(items.indexOf(lastUsed) !== -1 ? lastUsed : items[0]);
+			}
+		};
+		refresh();
+		/*global MutationObserver: false */
+		new MutationObserver(refresh).observe(toolbar, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			attributeFilter: ['disabled']
+		});
+
+		// Remember the last used button as the tab stop
+		toolbar.addEventListener('focusin', function(event) {
+			var item = event.target.closest(itemSelector);
+			if (item) {
+				lastUsed = item;
+				setTabStop(item);
+			}
+		});
+
+		// The capture phase is used because TinyMCE handles the keys on the
+		// same container element.
+		container.addEventListener('keydown', function(event) {
+			var item = event.target.closest(itemSelector), items, index, target,
+					isRtl;
+
+			isUsingKeyboard = true;
+			if (!item || !toolbar.contains(item)) {
+				return;
+			}
+			if (event.key === 'Tab') {
+				// Let the browser move focus out of the toolbar
+				event.stopImmediatePropagation();
+				return;
+			}
+			if (event.key === 'Escape') {
+				// TinyMCE returns focus to the content, but leaves the key to
+				// others, such as a modal that closes with Escape.
+				tinyMCEObject.focus();
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				return;
+			}
+			items = getItems();
+			index = items.indexOf(item);
+			// The buttons are in the reverse visual order in a right-to-left
+			// toolbar
+			/*global getComputedStyle: false */
+			isRtl = getComputedStyle(toolbar).direction === 'rtl';
+			switch (event.key) {
+				case isRtl ? 'ArrowLeft' : 'ArrowRight':
+					target = items[(index + 1) % items.length];
+					break;
+				case isRtl ? 'ArrowRight' : 'ArrowLeft':
+					target = items[(index - 1 + items.length) % items.length];
+					break;
+				case 'Home':
+					target = items[0];
+					break;
+				case 'End':
+					target = items[items.length - 1];
+					break;
+				default:
+					return;
+			}
+			target.focus();
+			event.preventDefault();
+			event.stopImmediatePropagation();
+		}, true);
+
+		// TinyMCE moves focus to the content when a command runs, unless the
+		// command is called with skip_focus. Keep focus on a button that was
+		// activated with the keyboard. A click on a button does not move focus
+		// to it, so another button can still have focus then.
+		container.addEventListener('pointerdown', function() {
+			isUsingKeyboard = false;
+		}, true);
+		tinyMCEObject.execCommand = function(command, ui, value, args) {
+			return execCommand(command, ui, value,
+					isUsingKeyboard && toolbar.contains(document.activeElement) ?
+					$.extend({}, args, {skip_focus: true}) : args);
+		};
 	};
 
 

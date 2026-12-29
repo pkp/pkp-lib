@@ -18,6 +18,9 @@
 			);
 	{rdelim});
 	</script>
+	{$FBV_label_content}
+	{if $FBV_fieldDescription}<div class="description" id="{$FBV_id|escape}{$uniqId}-description">{$FBV_fieldDescription|strip_unsafe_html}</div>{/if}
+
 	{* This is a multilingual control. Enable popover display. *}
 	<span id="{$FBV_name|escape}-localization-popover-container{$uniqId}" class="localization_popover_container">
 		{strip}
@@ -33,12 +36,11 @@
 				{if $FBV_variables} data-variables="{$FBV_variables|@json_encode|escape:"url"}"{/if}
 				{if $FBV_variablesType} data-variablesType="{$FBV_variablesType|@json_encode|escape:"url"}"{/if}
 				{if $FBV_required} required aria-required="true"{/if}
+				{if $FBV_fieldDescription} aria-describedby="{$FBV_id|escape}{$uniqId}-description"{/if}
 				{if $FBV_rich && $localeDirection === "rtl"} dir="rtl"{/if}
 				name="{$FBV_name|escape}[{$formLocale|escape}]">{$FBV_value[$formLocale]|default:""|escape}
 			</textarea>
 		{/strip}
-
-		{$FBV_label_content}
 
 		<div class="localization_popover">
 			{foreach from=$formLocales key=thisFormLocale item=thisFormLocaleName}{if $formLocale != $thisFormLocale}
@@ -61,8 +63,12 @@
 			{/if}{/foreach}
 		</div>
 	</span>
+	{if $FBV_error}<label class="error" for="{$FBV_id|escape}-{$formLocale|escape}{$uniqId}">{$FBV_error|escape}</label>{/if}
 {else}
 	{* This is not a multilingual control or there is only one locale available *}
+	<span>{$FBV_label_content}</span>
+	{if $FBV_fieldDescription}<div class="description" id="{$FBV_id|escape}{$uniqId}-description">{$FBV_fieldDescription|strip_unsafe_html}</div>{/if}
+
 	{if $FBV_rich && $FBV_disabled}
 		{if $FBV_multilingual}{$FBV_value[$formLocale]|strip_unsafe_html}{else}{$FBV_value|strip_unsafe_html}{/if}
 	{else}
@@ -75,12 +81,13 @@
 			{if $FBV_variables} data-variables="{$FBV_variables|@json_encode|escape:"url"}"{/if}
 			{if $FBV_variablesType} data-variablesType="{$FBV_variablesType|@json_encode|escape:"url"}"{/if}
 			{if $FBV_required} required aria-required="true"{/if}
+			{if $FBV_fieldDescription} aria-describedby="{$FBV_id|escape}{$uniqId}-description"{/if}
 			{if $FBV_rich && $localeDirection === "rtl"} dir="rtl"{/if}
 			name="{$FBV_name|escape}{if $FBV_multilingual}[{$formLocale|escape}]{/if}"
 			rows="{$FBV_rows|escape}"
 			cols="{$FBV_cols|escape}"
 			id="{$FBV_id|escape}{$uniqId}">{if $FBV_multilingual}{$FBV_value[$formLocale]|default:""|escape}{else}{$FBV_value|default:""|escape}{/if}</textarea>
 	{/if}
-		<span>{$FBV_label_content}</span>
+	{if $FBV_error}<label class="error" for="{$FBV_id|escape}{$uniqId}">{$FBV_error|escape}</label>{/if}
 {/if}
 </div>

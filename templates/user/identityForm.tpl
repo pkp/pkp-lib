@@ -52,13 +52,13 @@
 		{/fbvFormSection}
 	{/fbvFormArea}
 
-	{fbvFormSection for="preferredPublicName" description="user.preferredPublicName.description"}
-		{fbvElement type="text" label="user.preferredPublicName" multilingual="true" name="preferredPublicName" id="preferredPublicName" value=$preferredPublicName size=$fbvStyles.size.LARGE}
+	{fbvFormSection}
+		{fbvElement type="text" label="user.preferredPublicName" description="user.preferredPublicName.description" multilingual="true" name="preferredPublicName" id="preferredPublicName" value=$preferredPublicName size=$fbvStyles.size.LARGE}
 	{/fbvFormSection}
 
 
-	{fbvFormSection for="preferredAvatarInitials" description="user.preferredAvatarInitials.description"}
-		{fbvElement type="text" label="user.preferredAvatarInitials" name="preferredAvatarInitials" maxlength="2" id="preferredAvatarInitials" value=$preferredAvatarInitials size=$fbvStyles.size.SMALL}
+	{fbvFormSection}
+		{fbvElement type="text" label="user.preferredAvatarInitials" description="user.preferredAvatarInitials.description" name="preferredAvatarInitials" maxlength="2" id="preferredAvatarInitials" value=$preferredAvatarInitials size=$fbvStyles.size.SMALL}
 	{/fbvFormSection}
 
 	{if $orcidEnabled}

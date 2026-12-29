@@ -30,22 +30,24 @@
 		{fbvElement type="text" label="user.familyName" multilingual="true" name="familyName" id="familyName" value=$familyName maxlength="255" inline=true size=$fbvStyles.size.MEDIUM}
 	{/fbvFormSection}
 
-	{fbvFormSection for="preferredPublicName" description="user.preferredPublicName.description"}
-		{fbvElement type="text" label="user.preferredPublicName" multilingual="true" name="preferredPublicName" id="preferredPublicName" value=$preferredPublicName size=$fbvStyles.size.LARGE}
+	{fbvFormSection}
+		{fbvElement type="text" label="user.preferredPublicName" description="user.preferredPublicName.description" multilingual="true" name="preferredPublicName" id="preferredPublicName" value=$preferredPublicName size=$fbvStyles.size.LARGE}
 	{/fbvFormSection}
 
 	{if !$disableUserNameSection}
-		{if !$userId}{capture assign="usernameInstruction"}{translate key="user.register.usernameRestriction"}{/capture}{/if}
-		{fbvFormSection for="username" description=$usernameInstruction translate=false}
-			{if !$userId}
-				{fbvElement type="text" label="user.username" id="username" required="true" value=$username maxlength="32" inline=true size=$fbvStyles.size.MEDIUM}
+		{if !$userId}
+			{fbvFormSection label="user.username" for="username" required="true"}
+				<div class="description" id="usernameDescription">{translate key="user.register.usernameRestriction"}</div>
+				{fbvElement type="text" id="username" required="true" value=$username maxlength="32" inline=true size=$fbvStyles.size.MEDIUM aria-describedby="usernameDescription"}
 				{fbvElement type="button" label="common.suggest" id="suggestUsernameButton" inline=true class="default"}
-			{else}
+			{/fbvFormSection}
+		{else}
+			{fbvFormSection}
 				{fbvFormSection title="user.username" suppressId="true"}
 					{$username|escape}
 				{/fbvFormSection}
-			{/if}
-		{/fbvFormSection}
+			{/fbvFormSection}
+		{/if}
 	{/if}
 
 	{if !$disableEmailSection}

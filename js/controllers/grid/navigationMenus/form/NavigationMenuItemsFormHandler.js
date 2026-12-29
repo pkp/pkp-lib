@@ -114,7 +114,8 @@
 	$.pkp.controllers.grid.navigationMenus.form.NavigationMenuItemsFormHandler.
 			prototype.setType = function() {
 		var itemType = $('#menuItemType', this.getHtmlElement()).val(),
-				$descriptionEl = $('#menuItemTypeSection [for="menuItemType"]');
+				$descriptionEl = $('#menuItemTypeSection .description',
+						this.getHtmlElement());
 
 		$('.NMI_TYPE_CUSTOM_EDIT', this.getHtmlElement()).hide();
 		$('#' + itemType).fadeIn();

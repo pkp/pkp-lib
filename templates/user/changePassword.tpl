@@ -24,12 +24,13 @@
 	<p><span class="instruct">{translate key="user.profile.changePasswordInstructions"}</span></p>
 
 	{fbvFormArea id="changePasswordFormArea"}
-		{fbvFormSection label="user.profile.oldPassword"}
-			{fbvElement type="text" password="true" id="oldPassword" maxLength="32" size=$fbvStyles.size.MEDIUM}
+		{fbvFormSection}
+			{fbvElement type="text" password="true" id="oldPassword" label="user.profile.oldPassword" maxLength="32" size=$fbvStyles.size.MEDIUM}
 		{/fbvFormSection}
-		{fbvFormSection label="user.profile.newPassword"}
+		{fbvFormSection}
+			{capture assign="newPasswordLabel"}{translate key="user.profile.newPassword"}{/capture}
 			{capture assign="passwordLengthRestriction"}{translate key="user.register.form.passwordLengthRestriction" length=$minPasswordLength}{/capture}
-			{fbvElement type="text" password="true" id="password" label=$passwordLengthRestriction subLabelTranslate=false maxLength="32" size=$fbvStyles.size.MEDIUM}
+			{fbvElement type="text" password="true" id="password" label=$newPasswordLabel description=$passwordLengthRestriction subLabelTranslate=false maxLength="32" size=$fbvStyles.size.MEDIUM}
 			{fbvElement type="text" password="true" id="password2" maxLength="32" label="user.profile.repeatNewPassword" size=$fbvStyles.size.MEDIUM}
 		{/fbvFormSection}
 

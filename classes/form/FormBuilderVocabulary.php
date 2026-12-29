@@ -327,6 +327,30 @@ class FormBuilderVocabulary
         // Unset these parameters so they don't get assigned twice
         unset($params['class']);
 
+        // A description of the field, displayed between its label and its control.
+        // It is supported by the text, select and textarea fields, and it is
+        // translated in the same way as the label (see subLabelTranslate).
+        $fieldDescription = null;
+        if (in_array(strtolower($params['type']), ['email', 'search', 'tel', 'text', 'url', 'select', 'textarea'])) {
+            $fieldDescription = $params['description'] ?? null;
+            if (!empty($fieldDescription) && ($params['subLabelTranslate'] ?? true)) {
+                $fieldDescription = __($fieldDescription);
+            }
+            unset($params['description']);
+        }
+        $smarty->assign('FBV_fieldDescription', $fieldDescription);
+
+        // The error of the field. The field templates display it in a label of
+        // its own after the control, where the client-side validation puts its
+        // messages, so that the label of the field keeps the name of the field.
+        $fieldError = null;
+        $form = $this->getForm();
+        $fieldName = $params['name'] ?? $params['id'];
+        if (isset($form) && isset($form->errorFields[$fieldName])) {
+            $fieldError = $form->getErrorsArray()[$fieldName] ?? null;
+        }
+        $smarty->assign('FBV_error', $fieldError);
+
         // Find fields that the form class has marked as required and add the 'required' class to them
         $params = $this->_addClientSideValidation($params);
         $smarty->assign('FBV_validation', $params['validation'] ?? null);
@@ -924,16 +948,6 @@ class FormBuilderVocabulary
                     $smarty->assign('FBV_' . $key, $value);
                     break;
             }
-        }
-
-        $form = $this->getForm();
-        if (isset($form) && isset($form->errorFields[$params['name']])) {
-            $smarty->assign('FBV_error', true);
-            $errors = $form->getErrorsArray();
-            $smarty->assign('FBV_subLabelTranslate', false);
-            $smarty->assign('FBV_label', $errors[$params['name']]);
-        } else {
-            $smarty->assign('FBV_error', false);
         }
 
         $returner = $smarty->fetch('form/subLabel.tpl');

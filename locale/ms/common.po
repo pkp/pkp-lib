@@ -380,6 +380,9 @@ msgstr "Muat turun"
 msgid "common.downloadPdf"
 msgstr "Muat turun PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Muat turun data (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

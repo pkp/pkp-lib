@@ -1638,6 +1638,9 @@ msgstr "הורדה"
 msgid "common.downloadPdf"
 msgstr "הורד PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "הורדת הנתונים (CSV)"
+
 msgid "common.downloadReport"
 msgstr "להורדת הדוח"
 

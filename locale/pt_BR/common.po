@@ -390,6 +390,9 @@ msgstr "Baixar"
 msgid "common.downloadPdf"
 msgstr "Baixar PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Baixar os dados (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Baixar Relatório"
 

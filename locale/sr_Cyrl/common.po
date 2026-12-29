@@ -371,6 +371,9 @@ msgstr "Преузми фајл"
 msgid "common.downloadPdf"
 msgstr "Преузми PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Преузми податке (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

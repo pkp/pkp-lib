@@ -475,6 +475,9 @@ msgstr "Drag to reorder"
 msgid "common.downloadPdf"
 msgstr "Download PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Get the data (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Download Report"
 

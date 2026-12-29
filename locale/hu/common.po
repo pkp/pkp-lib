@@ -386,6 +386,9 @@ msgstr "Letöltés"
 msgid "common.downloadPdf"
 msgstr "PDF Letöltés"
 
+msgid "common.downloadDataCsv"
+msgstr "Adatok letöltése (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Jelentés letöltése"
 

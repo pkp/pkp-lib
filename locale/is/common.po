@@ -378,6 +378,9 @@ msgstr "Niðurhal"
 msgid "common.downloadPdf"
 msgstr "Hlaða niður PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Sækja gögnin (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

@@ -384,6 +384,9 @@ msgstr "تنزيل"
 msgid "common.downloadPdf"
 msgstr "تنزيل بصيغة PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "تنزيل البيانات (CSV)"
+
 msgid "common.downloadReport"
 msgstr "تنزيل التقرير"
 

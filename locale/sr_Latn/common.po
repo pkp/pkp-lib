@@ -384,6 +384,9 @@ msgstr "Preuzmi fajl"
 msgid "common.downloadPdf"
 msgstr "Preuzmi PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Preuzmi podatke (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Preuzmi izveštaj"
 

@@ -1030,6 +1030,8 @@ abstract class ThemePlugin extends LazyLoadPlugin
         $script_data .= 'pkpUsageStats.locale.months = ' . json_encode(explode(' ', __('plugins.themes.default.displayStats.monthInitials'))) . ';';
         $script_data .= 'pkpUsageStats.locale.lastYear = ' . json_encode(__('plugins.themes.default.displayStats.lastYear')) . ';';
         $script_data .= 'pkpUsageStats.locale.allTime = ' . json_encode(__('plugins.themes.default.displayStats.allTime')) . ';';
+        $script_data .= 'pkpUsageStats.locale.month = ' . json_encode(__('common.month')) . ';';
+        $script_data .= 'pkpUsageStats.locale.downloadDataCsv = ' . json_encode(__('common.downloadDataCsv')) . ';';
         $script_data .= 'pkpUsageStats.config = pkpUsageStats.config || {};';
         $script_data .= 'pkpUsageStats.config.chartType = ' . json_encode($chartType) . ';';
 

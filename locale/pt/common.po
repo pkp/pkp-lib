@@ -385,6 +385,9 @@ msgstr "Transferir"
 msgid "common.downloadPdf"
 msgstr "Download PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Descarregar os dados (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Descarregar Relatório"
 

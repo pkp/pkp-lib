@@ -1631,6 +1631,9 @@ msgstr "<strong>{$start} - {$finish}</strong> ичинен {$total} көрсөт
 msgid "common.size"
 msgstr "Өлчөмү"
 
+msgid "common.downloadDataCsv"
+msgstr "Маалыматтарды жүктөө (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Отчетту жүктөө"
 

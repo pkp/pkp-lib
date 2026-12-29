@@ -105,6 +105,65 @@
 	optionsEvent.chartOptions = chartOptions;
 	document.dispatchEvent(optionsEvent);
 
+	/**
+	 * Write the months and figures shown in a chart to its table
+	 */
+	function fillDataTable(table, caption, labels, data) {
+		table.textContent = '';
+		table.createCaption().textContent = caption;
+		var tbody = table.createTBody();
+		for (var i = 0; i < labels.length; i++) {
+			var row = tbody.insertRow();
+			var monthHeader = document.createElement('th');
+			monthHeader.scope = 'row';
+			monthHeader.textContent = labels[i];
+			row.appendChild(monthHeader);
+			row.insertCell().textContent = data[i];
+		}
+	}
+
+	/**
+	 * Wrap a table so that only screen readers get it
+	 *
+	 * The styles are inline because not every theme has a class for this. They are
+	 * on a wrapper because browsers do not shrink a table below its content.
+	 */
+	function createScreenReaderWrapper(table) {
+		var wrapper = document.createElement('div');
+		wrapper.style.cssText =
+			'position:absolute;width:1px;height:1px;margin:-1px;padding:0;' +
+			'overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
+		wrapper.appendChild(table);
+		return wrapper;
+	}
+
+	/**
+	 * Create a link to download a chart's full history as a CSV file
+	 */
+	function createCsvLink(objectId, label, months, data) {
+		var rows = [[pkpUsageStats.locale.month, label]];
+		for (var i = 0; i < months.length; i++) {
+			rows.push([months[i], data[i]]);
+		}
+		var csv = rows
+			.map(function (row) {
+				return row
+					.map(function (cell) {
+						return '"' + String(cell).replace(/"/g, '""') + '"';
+					})
+					.join(',');
+			})
+			.join('\r\n');
+
+		var link = document.createElement('a');
+		link.className = 'usageStatsDownload';
+		// The byte order mark makes Excel read the file as UTF-8
+		link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv);
+		link.download = 'downloads-' + objectId + '.csv';
+		link.textContent = pkpUsageStats.locale.downloadDataCsv;
+		return link;
+	}
+
 	var graph, objectType, objectId, graphData, initializedEvent;
 	pkpUsageStats.charts = {};
 	for (var g = 0; g < graphs.length; g++) {
@@ -140,6 +199,7 @@
 		// Build full history arrays — one entry per month from first publication to now
 		var allTimeData = [],
 			allTimeLabels = [],
+			allTimeMonths = [], // ISO 8601, for the CSV file
 			currentDate = new Date(),
 			currentYear = currentDate.getFullYear(),
 			currentMonth = currentDate.getMonth() + 1; // 1-indexed
@@ -150,6 +210,7 @@
 			for (var month = 1; month <= lastMonth; month++) {
 				allTimeData.push(graphData.data[year][month] || 0);
 				allTimeLabels.push(pkpUsageStats.locale.months[month - 1] + ' ' + year);
+				allTimeMonths.push(year + '-' + (month < 10 ? '0' : '') + month);
 			}
 		}
 
@@ -171,9 +232,20 @@
 			options: chartOptions,
 		});
 
+		// Give screen readers the figures as a table, and everyone a link to download them
+		graph.setAttribute('aria-hidden', 'true');
+		var dataTable = document.createElement('table');
+		if (allTimeData.length) {
+			fillDataTable(dataTable, graphData.label, labelsArray, dataArray);
+			var csvLinkWrapper = document.createElement('div');
+			csvLinkWrapper.appendChild(createCsvLink(objectId, graphData.label, allTimeMonths, allTimeData));
+			graph.parentNode.insertBefore(csvLinkWrapper, graph.nextSibling);
+			graph.parentNode.insertBefore(createScreenReaderWrapper(dataTable), csvLinkWrapper);
+		}
+
 		// Add toggle button when there is more than 12 months of data
 		if (allTimeData.length > 12) {
-			(function(chart, graph, allTimeData, allTimeLabels) {
+			(function(chart, graph, dataTable, allTimeData, allTimeLabels) {
 				var showingAllTime = false;
 				var toggleBtn = document.createElement('button');
 				toggleBtn.type = 'button';
@@ -184,12 +256,13 @@
 					chart.data.labels = showingAllTime ? allTimeLabels : allTimeLabels.slice(-12);
 					chart.data.datasets[0].data = showingAllTime ? allTimeData : allTimeData.slice(-12);
 					chart.update();
+					fillDataTable(dataTable, chart.data.datasets[0].label, chart.data.labels, chart.data.datasets[0].data);
 					toggleBtn.textContent = showingAllTime
 						? pkpUsageStats.locale.lastYear
 						: pkpUsageStats.locale.allTime;
 				});
 				graph.parentNode.insertBefore(toggleBtn, graph.nextSibling);
-			})(pkpUsageStats.charts[objectType + '_' + objectId], graph, allTimeData, allTimeLabels);
+			})(pkpUsageStats.charts[objectType + '_' + objectId], graph, dataTable, allTimeData, allTimeLabels);
 		}
 
 		// Fire an event when the chart is initialized

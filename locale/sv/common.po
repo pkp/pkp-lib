@@ -383,6 +383,9 @@ msgstr "Ladda ner"
 msgid "common.downloadPdf"
 msgstr "Ladda ned PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Ladda ner data (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Ladda ned rapport"
 

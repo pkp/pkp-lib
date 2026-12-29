@@ -379,6 +379,9 @@ msgstr "Сваляне"
 msgid "common.downloadPdf"
 msgstr "Сваляне на PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Сваляне на данните (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Сваляне на отчет"
 

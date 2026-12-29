@@ -382,6 +382,9 @@ msgstr "Lataa"
 msgid "common.downloadPdf"
 msgstr "Lataa PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Lataa tiedot (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Lataa raportti"
 

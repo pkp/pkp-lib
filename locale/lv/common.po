@@ -300,6 +300,9 @@ msgstr "Paveikts"
 msgid "common.downloadPdf"
 msgstr "Lejupielādēt PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Lejupielādēt datus (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Lejupielādēt pārskatu"
 

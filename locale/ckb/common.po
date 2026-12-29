@@ -352,6 +352,9 @@ msgstr ""
 msgid "common.downloadPdf"
 msgstr ""
 
+msgid "common.downloadDataCsv"
+msgstr "داگرتنی داتا (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

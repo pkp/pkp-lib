@@ -477,6 +477,9 @@ msgstr "Atsiųsti"
 msgid "common.downloadPdf"
 msgstr "Atsiųsti PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Atsisiųsti duomenis (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Atsisiųsti ataskaitą"
 

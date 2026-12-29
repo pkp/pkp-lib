@@ -385,6 +385,9 @@ msgstr "Unduh"
 msgid "common.downloadPdf"
 msgstr "Unduh PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Unduh data (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Unduh Laporan"
 

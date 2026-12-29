@@ -389,6 +389,9 @@ msgstr "Scarica"
 msgid "common.downloadPdf"
 msgstr "Scarica PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Scarica i dati (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Scarica report"
 

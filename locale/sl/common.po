@@ -380,6 +380,9 @@ msgstr "Prenesi datoteko"
 msgid "common.downloadPdf"
 msgstr "Prenesi PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Prenesi podatke (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Poročilo o prenosih"
 

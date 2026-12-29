@@ -384,6 +384,9 @@ msgstr "Ներբեռնել"
 msgid "common.downloadPdf"
 msgstr "Ներբեռնել PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Ներբեռնել տվյալները (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Ներբեռնեք հաշվետվությունը"
 

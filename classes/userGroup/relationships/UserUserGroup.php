@@ -135,7 +135,7 @@ class UserUserGroup extends \Illuminate\Database\Eloquent\Model
                     )
                         ->where(function ($q) use ($currentDateTime) {
                             $q->whereNull('user_user_groups.date_end') // No end date means still active
-                                ->orWhere('user_user_groups.date_end', '>=', $currentDateTime); // End date in the future
+                                ->orWhere('user_user_groups.date_end', '>', $currentDateTime); // End date in the future
                         });
                 })
                     ->orWhere('user_user_groups.date_start', '>', $currentDateTime); // Future ones

@@ -87,6 +87,9 @@ msgstr "Mitteilungen ansehen"
 msgid "common.allDownloads"
 msgstr "Alle Downloads"
 
+msgid "common.navigation.menu"
+msgstr "Menü"
+
 msgid "common.navigation.sidebar"
 msgstr "Seitenleiste"
 

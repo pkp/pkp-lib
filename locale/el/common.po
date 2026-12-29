@@ -83,6 +83,9 @@ msgstr "Προβολή ανακοίνωσης"
 msgid "common.allDownloads"
 msgstr "Όλες οι λήψεις"
 
+msgid "common.navigation.menu"
+msgstr "Μενού"
+
 msgid "common.navigation.sidebar"
 msgstr "Πλευρική στήλη"
 

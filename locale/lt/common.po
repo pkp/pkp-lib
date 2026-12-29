@@ -158,6 +158,9 @@ msgstr "Žiūrėti pranešimą"
 msgid "common.allDownloads"
 msgstr "Visi atsisiuntimai"
 
+msgid "common.navigation.menu"
+msgstr "Meniu"
+
 msgid "common.navigation.sidebar"
 msgstr "Šoninė juosta"
 

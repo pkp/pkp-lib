@@ -85,6 +85,9 @@ msgstr "Lihat Pengumuman"
 msgid "common.allDownloads"
 msgstr "Semua Unduhan"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Sidebar"
 

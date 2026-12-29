@@ -1515,6 +1515,9 @@ msgstr "פורסם ב {$postDate}"
 msgid "announcement.view"
 msgstr "הצג הודעה"
 
+msgid "common.navigation.menu"
+msgstr "תפריט"
+
 msgid "common.navigation.sidebar"
 msgstr "הסרגל הצידי"
 

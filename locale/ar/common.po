@@ -84,6 +84,9 @@ msgstr "معاينة الإعلان"
 msgid "common.allDownloads"
 msgstr "كل التحميلات"
 
+msgid "common.navigation.menu"
+msgstr "القائمة"
+
 msgid "common.navigation.sidebar"
 msgstr "الشريط الجانبي"
 

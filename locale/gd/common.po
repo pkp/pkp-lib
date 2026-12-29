@@ -78,6 +78,9 @@ msgstr "Seall am fios-naidheachd"
 msgid "common.allDownloads"
 msgstr "Gach luchdadh a-nuas"
 
+msgid "common.navigation.menu"
+msgstr "Clàr-taice"
+
 msgid "common.navigation.sidebar"
 msgstr "Bàr-taoibh"
 

@@ -82,6 +82,9 @@ msgstr "Zobrazit oznámení"
 msgid "common.allDownloads"
 msgstr "Všechny stažené soubory"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Boční sloupec"
 

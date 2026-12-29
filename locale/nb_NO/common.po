@@ -83,6 +83,9 @@ msgstr "Vis oppslag"
 msgid "common.allDownloads"
 msgstr "Alle nedlastinger"
 
+msgid "common.navigation.menu"
+msgstr "Meny"
+
 msgid "common.navigation.sidebar"
 msgstr "Sidemeny"
 

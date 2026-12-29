@@ -727,6 +727,9 @@ msgstr "{$postDate} күнү жарыяланды"
 msgid "common.allDownloads"
 msgstr "Бардык жүктөөлөр"
 
+msgid "common.navigation.menu"
+msgstr "Меню"
+
 msgid "common.navigation.sidebar"
 msgstr "Каптал тилке"
 

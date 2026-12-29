@@ -81,6 +81,9 @@ msgstr "Visa meddelande"
 msgid "common.allDownloads"
 msgstr "Alla nedladdningar"
 
+msgid "common.navigation.menu"
+msgstr "Meny"
+
 msgid "common.navigation.sidebar"
 msgstr "Sidomeny"
 

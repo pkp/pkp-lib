@@ -81,6 +81,9 @@ msgstr "Näytä ilmoitus"
 msgid "common.allDownloads"
 msgstr "Kaikki lataukset"
 
+msgid "common.navigation.menu"
+msgstr "Valikko"
+
 msgid "common.navigation.sidebar"
 msgstr "Sivupalkki"
 

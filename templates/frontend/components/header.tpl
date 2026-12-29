@@ -34,8 +34,8 @@
 			<div class="pkp_head_wrapper">
 
 				<div class="pkp_site_name_wrapper">
-					<button class="pkp_site_nav_toggle">
-						<span>Open Menu</span>
+					<button type="button" class="pkp_site_nav_toggle" aria-controls="siteNavMenu">
+						<span>{translate key="common.navigation.menu"}</span>
 					</button>
 					{if !$requestedPage || $requestedPage === 'index'}
 						<h1 class="pkp_screen_reader">
@@ -68,7 +68,7 @@
 					{load_menu name="primary" id="navigationPrimary" ulClass="pkp_navigation_primary"}
 				{/capture}
 
-				<nav class="pkp_site_nav_menu" aria-label="{translate|escape key="common.navigation.site"}">
+				<nav id="siteNavMenu" class="pkp_site_nav_menu" aria-label="{translate|escape key="common.navigation.site"}">
 					<a id="siteNav"></a>
 					<div class="pkp_navigation_primary_row">
 						<div class="pkp_navigation_primary_wrapper">

@@ -85,6 +85,9 @@ msgstr "Voir l'annonce"
 msgid "common.allDownloads"
 msgstr "Tous les téléchargements"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Barre de navigation"
 

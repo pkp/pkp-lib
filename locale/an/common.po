@@ -45,6 +45,9 @@ msgstr "Contacto de suporte"
 msgid "about.editorialMasthead.linkToEditorialHistory"
 msgstr "Veyer l'historico <a href=\"{$url}\"> editorial</a>"
 
+msgid "common.navigation.menu"
+msgstr "Menú"
+
 msgid "common.navigation.sidebar"
 msgstr "Barra lateral"
 

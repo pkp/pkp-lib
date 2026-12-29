@@ -79,6 +79,9 @@ msgstr "Vezi anunțul"
 msgid "common.allDownloads"
 msgstr "Toate descărcările"
 
+msgid "common.navigation.menu"
+msgstr "Meniu"
+
 msgid "common.navigation.sidebar"
 msgstr "Bara laterală"
 

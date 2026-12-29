@@ -80,6 +80,9 @@ msgstr "Види објава"
 msgid "common.allDownloads"
 msgstr "Сите преземања"
 
+msgid "common.navigation.menu"
+msgstr "Мени"
+
 msgid "common.navigation.sidebar"
 msgstr "Странична лента"
 

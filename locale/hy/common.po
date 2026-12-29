@@ -81,6 +81,9 @@ msgstr "Տեսնել հայտարարությունը"
 msgid "common.allDownloads"
 msgstr "Բոլոր ներբեռնումները"
 
+msgid "common.navigation.menu"
+msgstr "Մենյու"
+
 msgid "common.navigation.sidebar"
 msgstr "Կողմնային մենյու"
 

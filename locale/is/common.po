@@ -78,6 +78,9 @@ msgstr "Skoða tilkynningu"
 msgid "common.allDownloads"
 msgstr "Allt niðurhal"
 
+msgid "common.navigation.menu"
+msgstr "Valmynd"
+
 msgid "common.navigation.sidebar"
 msgstr "Valmynd"
 

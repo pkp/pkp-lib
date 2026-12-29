@@ -83,6 +83,9 @@ msgstr "Pregledaj obaveštenja"
 msgid "common.allDownloads"
 msgstr "Sva preuzimanja"
 
+msgid "common.navigation.menu"
+msgstr "Meni"
+
 msgid "common.navigation.sidebar"
 msgstr "Bočna traka"
 

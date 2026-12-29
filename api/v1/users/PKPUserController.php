@@ -20,6 +20,7 @@ namespace PKP\API\v1\users;
 use APP\core\Application;
 use APP\facades\Repo;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -27,6 +28,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\LazyCollection;
 use PKP\context\Context;
+use PKP\core\Core;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
 use PKP\core\PKPString;
@@ -369,7 +371,7 @@ class PKPUserController extends PKPBaseController
         // Ensure user has role
         // Will not appear if role has ended or if user never had role to begin with
         $userGroupId = $request->route('userGroupId');
-        $userUserGroups = Repo::userGroup()->userUserGroups($userId); /** @var LazyCollection<UserGroup> $userUserGroups */
+        $userUserGroups = Repo::userGroup()->userUserGroups($userId, $context->getId()); /** @var LazyCollection<UserGroup> $userUserGroups */
         $userGroup = $userUserGroups->first(fn (UserGroup $userGroup) => $userGroup->id === (int) $userGroupId); /** @var UserGroup $userGroup */
         if (!$userGroup) {
             return response()->json([
@@ -377,8 +379,20 @@ class PKPUserController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        // Users can't end their own last active role, to not lock themselves out
+        if ($user->getId() === $currentUser->getId() && $userUserGroups->count() === 1) {
+            return response()->json([
+                'error' => __('user.removeRole.roleRemainMessage'),
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
         // Set end date for role and save
         Repo::userGroup()->endAssignments($context->getId(), $userId, $userGroupId);
+
+        // Keep the user in the context as a reader
+        if ($userGroup->roleId !== Role::ROLE_ID_READER) {
+            $this->assignFallbackRole($userId, $context->getId());
+        }
 
         // Send email notification
         $mailable = new UserRoleEndNotify($context, Repo::userGroup()->get($userGroupId));
@@ -491,6 +505,34 @@ class PKPUserController extends PKPBaseController
         $user = Repo::user()->get($userId, true);
         $mapped = $map->mapManyWithOptions(collect([$user]), $options)->first();
         return response()->json($mapped, Response::HTTP_OK);
+    }
+
+    /**
+     * Assign the default user group of a role to a user who has no current or upcoming role in the context.
+     */
+    protected function assignFallbackRole(int $userId, int $contextId, int $roleId = Role::ROLE_ID_READER): void
+    {
+        $hasCurrentOrUpcomingRole = UserUserGroup::query()
+            ->withUserId($userId)
+            ->withContextId($contextId)
+            ->where(
+                fn (Builder $query) => $query
+                    ->whereNull('date_end')
+                    ->orWhere('date_end', '>', Core::getCurrentDate())
+            )
+            ->exists();
+
+        if ($hasCurrentOrUpcomingRole) {
+            return;
+        }
+
+        $fallbackUserGroup = Repo::userGroup()
+            ->getByRoleIds([$roleId], $contextId, true)
+            ->first();
+
+        if ($fallbackUserGroup) {
+            Repo::userGroup()->assignUserToGroup($userId, $fallbackUserGroup->id, masthead: false);
+        }
     }
 
     /**

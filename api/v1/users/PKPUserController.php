@@ -20,7 +20,6 @@ namespace PKP\API\v1\users;
 use APP\core\Application;
 use APP\facades\Repo;
 use Exception;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -28,7 +27,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\LazyCollection;
 use PKP\context\Context;
-use PKP\core\Core;
 use PKP\core\PKPBaseController;
 use PKP\core\PKPRequest;
 use PKP\core\PKPString;
@@ -379,9 +377,16 @@ class PKPUserController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
-        // Users can't end their own last active role, to not lock themselves out.
+        $hasOtherRole = UserUserGroup::query()
+            ->withUserId($userId)
+            ->withContextId($context->getId())
+            ->where('user_group_id', '!=', $userGroup->id)
+            ->withActiveAndActiveInFuture()
+            ->exists();
+
+        // Users can't end their own last role, to not lock themselves out.
         // The last role falls back to Reader, so a last Reader role can't be ended.
-        if ($userUserGroups->count() === 1
+        if (!$hasOtherRole
             && ($user->getId() === $currentUser->getId() || $userGroup->roleId === Role::ROLE_ID_READER)
         ) {
             return response()->json([
@@ -393,7 +398,9 @@ class PKPUserController extends PKPBaseController
         Repo::userGroup()->endAssignments($context->getId(), $userId, $userGroupId);
 
         // Keep the user in the context as a reader
-        $this->assignFallbackRole($userId, $context->getId());
+        if (!$hasOtherRole) {
+            $this->assignFallbackRole($userId, $context->getId());
+        }
 
         // Send email notification
         $mailable = new UserRoleEndNotify($context, Repo::userGroup()->get($userGroupId));
@@ -513,20 +520,6 @@ class PKPUserController extends PKPBaseController
      */
     protected function assignFallbackRole(int $userId, int $contextId, int $roleId = Role::ROLE_ID_READER): void
     {
-        $hasCurrentOrUpcomingRole = UserUserGroup::query()
-            ->withUserId($userId)
-            ->withContextId($contextId)
-            ->where(
-                fn (Builder $query) => $query
-                    ->whereNull('date_end')
-                    ->orWhere('date_end', '>', Core::getCurrentDate())
-            )
-            ->exists();
-
-        if ($hasCurrentOrUpcomingRole) {
-            return;
-        }
-
         $fallbackUserGroup = Repo::userGroup()
             ->getByRoleIds([$roleId], $contextId, true)
             ->first();

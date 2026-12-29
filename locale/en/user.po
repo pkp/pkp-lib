@@ -896,6 +896,9 @@ msgstr "Enable {$fullName}"
 msgid "user.bioStatement"
 msgstr "Bio Statement"
 
+msgid "user.removeRole.lastRoleMessage"
+msgstr "Are you sure you want to remove this role? The user will lose access and permissions associated with it. As this is their only role, they will be assigned the default Reader role instead."
+
 msgid "user.removeRole.roleRemainMessage"
 msgstr "You cannot remove the role. At least one role must be assigned to the user."
 

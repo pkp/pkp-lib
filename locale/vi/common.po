@@ -78,6 +78,9 @@ msgstr "Xem thông báo"
 msgid "common.allDownloads"
 msgstr "Tất cả lượt tải xuống"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Thanh bên"
 

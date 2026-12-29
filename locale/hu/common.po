@@ -82,6 +82,9 @@ msgstr "Értesítés megtekintése"
 msgid "common.allDownloads"
 msgstr "Összes letöltés"
 
+msgid "common.navigation.menu"
+msgstr "Menü"
+
 msgid "common.navigation.sidebar"
 msgstr "Oldalsáv"
 

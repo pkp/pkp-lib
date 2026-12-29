@@ -48,6 +48,9 @@ msgstr "सध्याचे शैलीपत्रक (Stylesheet)"
 msgid "about.contact.supportContact"
 msgstr "मदतीकरता संपर्क"
 
+msgid "common.navigation.menu"
+msgstr "मेनू"
+
 msgid "common.navigation.sidebar"
 msgstr "कडेच्या पट्टीवर (साइडबार)"
 

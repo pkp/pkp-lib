@@ -81,6 +81,9 @@ msgstr "دیدن اطلاعیه"
 msgid "common.allDownloads"
 msgstr "تمامی دانلودها"
 
+msgid "common.navigation.menu"
+msgstr "منو"
+
 msgid "common.navigation.sidebar"
 msgstr "نوار حاشیه"
 

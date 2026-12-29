@@ -78,6 +78,9 @@ msgstr "განცხადების ნახვა"
 msgid "common.allDownloads"
 msgstr "ყველა გადმოტვირთვა"
 
+msgid "common.navigation.menu"
+msgstr "მენიუ"
+
 msgid "common.navigation.sidebar"
 msgstr "გვერდითი პანელი"
 

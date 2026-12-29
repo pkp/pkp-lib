@@ -83,6 +83,9 @@ msgstr "Ikusi anuntzioa"
 msgid "common.allDownloads"
 msgstr "Deskarga guztiak"
 
+msgid "common.navigation.menu"
+msgstr "Menua"
+
 msgid "common.navigation.sidebar"
 msgstr "Alboko barra"
 

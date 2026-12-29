@@ -80,6 +80,9 @@ msgstr ""
 msgid "common.allDownloads"
 msgstr ""
 
+msgid "common.navigation.menu"
+msgstr "選單"
+
 msgid "common.navigation.sidebar"
 msgstr ""
 

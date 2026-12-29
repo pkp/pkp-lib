@@ -507,6 +507,9 @@ msgstr "Elana baxın"
 msgid "common.allDownloads"
 msgstr "Bütün endirmələr"
 
+msgid "common.navigation.menu"
+msgstr "Menyu"
+
 msgid "common.navigation.sidebar"
 msgstr "Yan tərəf"
 

@@ -79,6 +79,9 @@ msgstr "お知らせを閲覧"
 msgid "common.allDownloads"
 msgstr "すべてのダウンロード"
 
+msgid "common.navigation.menu"
+msgstr "メニュー"
+
 msgid "common.navigation.sidebar"
 msgstr "サイドバー"
 

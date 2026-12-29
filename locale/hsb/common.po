@@ -84,3 +84,6 @@ msgstr "Hesła"
 
 msgid "search.title"
 msgstr "titul"
+
+msgid "common.navigation.menu"
+msgstr "Meni"

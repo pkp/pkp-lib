@@ -82,6 +82,9 @@ msgstr "浏览公告"
 msgid "common.allDownloads"
 msgstr "所有下载"
 
+msgid "common.navigation.menu"
+msgstr "菜单"
+
 msgid "common.navigation.sidebar"
 msgstr "侧边栏"
 

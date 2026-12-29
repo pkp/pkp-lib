@@ -83,6 +83,9 @@ msgstr "Показать объявление"
 msgid "common.allDownloads"
 msgstr "Все загрузки"
 
+msgid "common.navigation.menu"
+msgstr "Меню"
+
 msgid "common.navigation.sidebar"
 msgstr "Боковая панель"
 

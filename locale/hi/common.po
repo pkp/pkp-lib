@@ -102,6 +102,9 @@ msgstr "आरंभिक तिथि"
 msgid "common.yetToBegin"
 msgstr "अभी शुरू होना बाकी है"
 
+msgid "common.navigation.menu"
+msgstr "मेनू"
+
 msgid "common.navigation.sidebar"
 msgstr "साइडबार"
 

@@ -85,6 +85,9 @@ msgstr "Ler notícia"
 msgid "common.allDownloads"
 msgstr "Todos os Downloads"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Barra Lateral"
 

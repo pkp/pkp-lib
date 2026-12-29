@@ -580,6 +580,9 @@ msgstr "ดูประกาศ"
 msgid "common.allDownloads"
 msgstr "การดาวน์โหลดทั้งหมด"
 
+msgid "common.navigation.menu"
+msgstr "เมนู"
+
 msgid "common.navigation.sidebar"
 msgstr "แถบด้านข้าง"
 

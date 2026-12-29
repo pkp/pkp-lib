@@ -86,6 +86,9 @@ msgstr "Pokaż ogłoszenie"
 msgid "common.allDownloads"
 msgstr "Wszystkie do pobrania"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Pasek boczny"
 

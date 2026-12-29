@@ -79,6 +79,9 @@ msgstr "Хабарландыруды көрсету"
 msgid "common.allDownloads"
 msgstr "Барлық жүктеулер"
 
+msgid "common.navigation.menu"
+msgstr "Мәзір"
+
 msgid "common.navigation.sidebar"
 msgstr "Бүйірлік тақта"
 

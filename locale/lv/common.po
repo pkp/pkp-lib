@@ -73,6 +73,9 @@ msgstr "Skatīt paziņojumu"
 msgid "common.allDownloads"
 msgstr "Visas lejupielādes"
 
+msgid "common.navigation.menu"
+msgstr "Izvēlne"
+
 msgid "common.navigation.sidebar"
 msgstr "Sānjosla"
 

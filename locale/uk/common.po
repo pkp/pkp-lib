@@ -82,6 +82,9 @@ msgstr "Переглянути оголошення"
 msgid "common.allDownloads"
 msgstr "Усі завантаження"
 
+msgid "common.navigation.menu"
+msgstr "Меню"
+
 msgid "common.navigation.sidebar"
 msgstr "Бічна панель"
 

@@ -82,6 +82,9 @@ msgstr "Poglej obvestilo"
 msgid "common.allDownloads"
 msgstr "Vsi prenosi"
 
+msgid "common.navigation.menu"
+msgstr "Meni"
+
 msgid "common.navigation.sidebar"
 msgstr "Stranska vrstica"
 

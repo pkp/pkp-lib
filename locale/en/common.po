@@ -108,6 +108,9 @@ msgstr "Start Date"
 msgid "common.yetToBegin"
 msgstr "Yet to begin"
 
+msgid "common.navigation.menu"
+msgstr "Menu"
+
 msgid "common.navigation.sidebar"
 msgstr "Sidebar"
 

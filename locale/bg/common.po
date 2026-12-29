@@ -78,6 +78,9 @@ msgstr "Показване на съобщение"
 msgid "common.allDownloads"
 msgstr "Всички сваляния (downloads)"
 
+msgid "common.navigation.menu"
+msgstr "Меню"
+
 msgid "common.navigation.sidebar"
 msgstr "Странична лента"
 

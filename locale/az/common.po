@@ -1819,6 +1819,9 @@ msgstr "Naməlum komanda {$command}"
 msgid "common.discardChanges"
 msgstr "Xeyr, saxlanılmamış dəyişiklikləri atın"
 
+msgid "common.downloadDataCsv"
+msgstr "Məlumatları endirin (CSV)"
+
 #, fuzzy
 msgid "common.downloadReport"
 msgstr "Hesabatı yükləyin"

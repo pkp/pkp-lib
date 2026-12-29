@@ -870,6 +870,9 @@ msgstr "ดาวน์โหลด"
 msgid "common.downloadPdf"
 msgstr "ดาวน์โหลด PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "ดาวน์โหลดข้อมูล (CSV)"
+
 msgid "common.downloadReport"
 msgstr "ดาวน์โหลดรายงาน"
 

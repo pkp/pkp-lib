@@ -350,6 +350,9 @@ msgstr ""
 msgid "common.downloadPdf"
 msgstr ""
 
+msgid "common.downloadDataCsv"
+msgstr "下載資料 (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

@@ -102,3 +102,6 @@ msgstr "Riika"
 
 msgid "user.email"
 msgstr "E-poastačujuhus"
+
+msgid "common.downloadDataCsv"
+msgstr "Viečča dáhtaid (CSV)"

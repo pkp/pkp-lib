@@ -384,6 +384,9 @@ msgstr "Last ned"
 msgid "common.downloadPdf"
 msgstr "Last ned PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Last ned data (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Last ned rapport"
 

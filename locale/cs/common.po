@@ -387,6 +387,9 @@ msgstr "Stáhnout"
 msgid "common.downloadPdf"
 msgstr "Stáhnout PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Stáhnout data (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Stáhnout zprávu"
 

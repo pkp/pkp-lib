@@ -388,6 +388,9 @@ msgstr "Μεταφόρτωση"
 msgid "common.downloadPdf"
 msgstr "Μεταφόρτωση PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Λήψη δεδομένων (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Λήψη Αναφοράς"
 

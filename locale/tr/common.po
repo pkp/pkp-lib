@@ -382,6 +382,9 @@ msgstr "İndir"
 msgid "common.downloadPdf"
 msgstr "PDF İndir"
 
+msgid "common.downloadDataCsv"
+msgstr "Verileri indir (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Rapor İndir"
 

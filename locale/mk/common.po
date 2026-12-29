@@ -383,6 +383,9 @@ msgstr "Преземи"
 msgid "common.downloadPdf"
 msgstr "Преземи ПДФ"
 
+msgid "common.downloadDataCsv"
+msgstr "Преземи ги податоците (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Преземете го извештајот"
 

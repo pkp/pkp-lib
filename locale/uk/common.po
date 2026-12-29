@@ -382,6 +382,9 @@ msgstr "Завантажити"
 msgid "common.downloadPdf"
 msgstr "Завантажити PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Завантажити дані (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Завантажити звіт"
 

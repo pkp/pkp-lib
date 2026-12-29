@@ -381,6 +381,9 @@ msgstr "Жүктеп алу"
 msgid "common.downloadPdf"
 msgstr "PDF файлын жүктеп алу"
 
+msgid "common.downloadDataCsv"
+msgstr "Деректерді жүктеп алу (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

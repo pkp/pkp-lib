@@ -432,6 +432,9 @@ msgstr "पुनः व्यवस्थित करने के लिए �
 msgid "common.downloadPdf"
 msgstr "पीडीएफ डाउनलोड करें"
 
+msgid "common.downloadDataCsv"
+msgstr "डेटा डाउनलोड करें (CSV)"
+
 msgid "common.downloadReport"
 msgstr "रिपोर्ट डाउनलोड करें"
 

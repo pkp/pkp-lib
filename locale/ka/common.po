@@ -381,6 +381,9 @@ msgstr "ჩამოტვირთვა"
 msgid "common.downloadPdf"
 msgstr "PDF-ფაილის ჩამოტვირთვა"
 
+msgid "common.downloadDataCsv"
+msgstr "მონაცემების ჩამოტვირთვა (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

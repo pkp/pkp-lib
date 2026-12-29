@@ -383,6 +383,9 @@ msgstr "Pobierz"
 msgid "common.downloadPdf"
 msgstr "Pobierz PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Pobierz dane (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Pobierz raport"
 

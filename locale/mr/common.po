@@ -297,6 +297,9 @@ msgstr "पूर्ण केले"
 msgid "common.download"
 msgstr "डाउनलोड करा"
 
+msgid "common.downloadDataCsv"
+msgstr "डेटा डाउनलोड करा (CSV)"
+
 msgid "common.downloadReport"
 msgstr "अहवाल डाउनलोड करा"
 

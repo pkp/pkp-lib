@@ -379,6 +379,9 @@ msgstr "Tải xuống"
 msgid "common.downloadPdf"
 msgstr "Tải xuống PDF"
 
+msgid "common.downloadDataCsv"
+msgstr "Tải xuống dữ liệu (CSV)"
+
 msgid "common.downloadReport"
 msgstr "Tải xuống báo cáo"
 

@@ -354,6 +354,9 @@ msgstr ""
 msgid "common.downloadPdf"
 msgstr ""
 
+msgid "common.downloadDataCsv"
+msgstr "Luchdaich a-nuas an dàta (CSV)"
+
 msgid "common.downloadReport"
 msgstr ""
 

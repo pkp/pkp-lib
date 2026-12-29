@@ -368,7 +368,7 @@ class PKPUserController extends PKPBaseController
         // Ensure user has role
         // Will not appear if role has ended or if user never had role to begin with
         $userGroupId = $request->route('userGroupId');
-        $userUserGroups = Repo::userGroup()->userUserGroups($userId); /** @var LazyCollection<UserGroup> $userUserGroups */
+        $userUserGroups = Repo::userGroup()->userUserGroups($userId, $context->getId()); /** @var LazyCollection<UserGroup> $userUserGroups */
         $userGroup = $userUserGroups->first(fn (UserGroup $userGroup) => $userGroup->id === (int) $userGroupId); /** @var UserGroup $userGroup */
         if (!$userGroup) {
             return response()->json([
@@ -376,8 +376,30 @@ class PKPUserController extends PKPBaseController
             ], Response::HTTP_NOT_FOUND);
         }
 
+        $hasOtherRole = UserUserGroup::query()
+            ->withUserId($userId)
+            ->withContextId($context->getId())
+            ->where('user_group_id', '!=', $userGroup->id)
+            ->withActiveAndActiveInFuture()
+            ->exists();
+
+        // Users can't end their own last role, to not lock themselves out.
+        // The last role falls back to Reader, so a last Reader role can't be ended.
+        if (!$hasOtherRole
+            && ($user->getId() === $currentUser->getId() || $userGroup->roleId === Role::ROLE_ID_READER)
+        ) {
+            return response()->json([
+                'error' => __('user.removeRole.roleRemainMessage'),
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
         // Set end date for role and save
         Repo::userGroup()->endAssignments($context->getId(), $userId, $userGroupId);
+
+        // Keep the user in the context as a reader
+        if (!$hasOtherRole) {
+            $this->assignFallbackRole($userId, $context->getId());
+        }
 
         // Send email notification
         $mailable = new UserRoleEndNotify($context, Repo::userGroup()->get($userGroupId));
@@ -489,6 +511,20 @@ class PKPUserController extends PKPBaseController
         $user = Repo::user()->get($userId, true);
         $mapped = $map->mapManyWithOptions(collect([$user]), $options)->first();
         return response()->json($mapped, Response::HTTP_OK);
+    }
+
+    /**
+     * Assign the default user group of a role to a user who has no current or upcoming role in the context.
+     */
+    protected function assignFallbackRole(int $userId, int $contextId, int $roleId = Role::ROLE_ID_READER): void
+    {
+        $fallbackUserGroup = Repo::userGroup()
+            ->getByRoleIds([$roleId], $contextId, true)
+            ->first();
+
+        if ($fallbackUserGroup) {
+            Repo::userGroup()->assignUserToGroup($userId, $fallbackUserGroup->id, masthead: false);
+        }
     }
 
     /**

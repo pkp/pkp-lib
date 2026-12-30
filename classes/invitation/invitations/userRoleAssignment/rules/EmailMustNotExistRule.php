@@ -30,7 +30,7 @@ class EmailMustNotExistRule implements Rule
     public function passes($attribute, $value)
     {
         if ($this->email) {
-            $user = Repo::user()->getByEmail($this->email);
+            $user = Repo::user()->getByEmail($this->email, true);
             return !isset($user);  // Fail if the email is already associated with a user
         }
 

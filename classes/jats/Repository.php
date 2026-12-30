@@ -15,11 +15,16 @@
 namespace PKP\jats;
 
 use APP\core\Application;
-use APP\submission\Submission;
 use APP\facades\Repo;
 use APP\plugins\generic\jatsTemplate\classes\Article;
+use APP\publication\Publication;
+use APP\submission\Submission;
 use Exception;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use PKP\context\Context;
+use PKP\core\PKPApplication;
+use PKP\core\PKPRequest;
 use PKP\db\DAORegistry;
 use PKP\file\FileManager;
 use PKP\jats\exceptions\UnableToCreateJATSContentException;
@@ -30,7 +35,7 @@ use Throwable;
 class Repository
 {
     public const JATS_FILE_CACHE_LIFETIME = 24 * 60 * 60; // 24 hours
-    
+
     /**
      * Summarize the JatsFile along with the jatsContent
      */
@@ -241,7 +246,7 @@ class Repository
      */
     protected function convertSubmissionToJatsXml($submission, $journal, $section, $issue, $publication, $request): string
     {
-        if (!class_exists(\APP\plugins\generic\jatsTemplate\classes\Article::class)) {
+        if (!$this->canCreateDefaultJats()) {
             throw new UnableToCreateJATSContentException();
         }
 
@@ -285,7 +290,7 @@ class Repository
 
         return Cache::remember($cacheKey, static::JATS_FILE_CACHE_LIFETIME, function () use ($publicationId, $submissionId) {
             $submission = Repo::submission()->get($submissionId);
-            
+
             $genreDao = DAORegistry::getDAO('GenreDAO'); /** @var GenreDAO $genreDao */
             $genres = $genreDao->getEnabledByContextId($submission->getData('contextId'));
 
@@ -293,6 +298,70 @@ class Repository
 
             return $jatsFile?->jatsContent;
         });
+    }
+
+    /**
+     * Get the public JATS download URL of a publication, or null if its JATS is not public or not available
+     */
+    public function getPublicJatsUrl(PKPRequest $request, Context $context, Publication $publication): ?string
+    {
+        if (!$publication->getData('jatsPublicVisibility') || $this->getPublicJatsPublicationIds([$publication->getId()])->isEmpty()) {
+            return null;
+        }
+
+        return $this->buildPublicJatsUrl($request, $context, $publication->getData('submissionId'), $publication->getId());
+    }
+
+    /**
+     * Build the public JATS download URL, without checking that the JATS is public
+     *
+     * @see self::getPublicJatsPublicationIds()
+     */
+    public function buildPublicJatsUrl(PKPRequest $request, Context $context, int $submissionId, int $publicationId): string
+    {
+        return $request->getDispatcher()->url(
+            $request,
+            PKPApplication::ROUTE_API,
+            $context->getPath(),
+            "submissions/{$submissionId}/publications/{$publicationId}/jats/download"
+        );
+    }
+
+    /**
+     * Get those of the given publications whose JATS is public and available, without creating the JATS
+     *
+     * @param int[] $publicationIds
+     *
+     * @return Collection<int,int>
+     */
+    public function getPublicJatsPublicationIds(array $publicationIds): Collection
+    {
+        $publicIds = Repo::publication()
+            ->getCollector()
+            ->filterByPublicationIds($publicationIds)
+            ->filterByJatsPublicVisibility(true)
+            ->getIds();
+
+        if ($publicIds->isEmpty() || $this->canCreateDefaultJats()) {
+            return $publicIds;
+        }
+
+        $idsWithFile = Repo::submissionFile()
+            ->getCollector()
+            ->filterByFileStages([SubmissionFile::SUBMISSION_FILE_JATS])
+            ->filterByAssoc(Application::ASSOC_TYPE_PUBLICATION, $publicIds->all())
+            ->getBestIds()
+            ->pluck('assocId');
+
+        return $publicIds->intersect($idsWithFile)->values();
+    }
+
+    /**
+     * Whether JATS can be generated for publications without an uploaded JATS file
+     */
+    protected function canCreateDefaultJats(): bool
+    {
+        return class_exists(Article::class);
     }
 
     /**

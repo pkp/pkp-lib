@@ -119,6 +119,9 @@ class PKPTemplateManager extends Smarty
     /** @var array Initial state data to be managed by the page's Vue.js component */
     protected array $_state = [];
 
+    /** File genre flags reused across chapter lists rendered in this request. */
+    private array $chapterFileGenreDependencies = [];
+
     /** @var array Shared page context exposed to frontend Pinia stores (pkp._piniaData.page) */
     protected array $_piniaPageData = [];
 
@@ -2923,8 +2926,15 @@ class PKPTemplateManager extends Smarty
         foreach ($params['files'] as $file) {
             switch ($params['by']) {
                 case 'chapter':
-                    $genre = $genreDao->getById($file->getGenreId());
-                    if (!$genre->getDependent() && method_exists($file, 'getChapterId')) {
+                    if (!method_exists($file, 'getChapterId')) {
+                        break;
+                    }
+                    $genreId = $file->getGenreId();
+                    if (!isset($this->chapterFileGenreDependencies[$genreId])) {
+                        $genre = $genreDao->getById($genreId);
+                        $this->chapterFileGenreDependencies[$genreId] = !$genre || (bool) $genre->getDependent();
+                    }
+                    if (!$this->chapterFileGenreDependencies[$genreId]) {
                         if ($params['value'] === 'any' && $file->getChapterId()) {
                             $matching_files[] = $file;
                         } elseif ($file->getChapterId() == $params['value']) {

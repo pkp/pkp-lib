@@ -358,7 +358,7 @@ abstract class Invitation
             return null;
         }
 
-        return Repo::user()->getByEmail($this->invitationModel->email);
+        return Repo::user()->getByEmail($this->invitationModel->email, true);
     }
 
     public function getContext(): ?Context

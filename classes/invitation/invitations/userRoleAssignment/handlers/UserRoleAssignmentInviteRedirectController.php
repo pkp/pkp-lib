@@ -48,7 +48,18 @@ class UserRoleAssignmentInviteRedirectController extends InvitationActionRedirec
         $context = $this->getInvitation()->getContext();
         $steps = new AcceptInvitationStep();
         $invitationModel = $this->getInvitation()->invitationModel->toArray();
-        $user = $invitationModel['userId'] ? Repo::user()->get($invitationModel['userId']) : null;
+        $user = $invitationModel['userId'] ? Repo::user()->get($invitationModel['userId'], true) : null;
+
+        if ($user?->getDisabled()) {
+            $templateMgr->displaySystemMessage(
+                title: __('invitation.unavailable.title'),
+                message: __('user.login.accountDisabled'),
+                type: 'error',
+            );
+
+            return;
+        }
+
         $templateMgr->setState([
             'steps' => $steps->getSteps($this->getInvitation(), $context, $user),
             'primaryLocale' => $this->getInvitation()->getUsedLocale(),

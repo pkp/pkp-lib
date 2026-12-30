@@ -284,7 +284,7 @@ class InvitationController extends PKPBaseController
                 'email',
                 function ($attribute, $value, $fail) {
                     if (Repo::user()->getByEmail($value, true)?->getDisabled()) {
-                        $fail(__('userInvitation.user.disableMessage'));
+                        $fail(__('userInvitation.user.notActive'));
                     }
                 },
             ]

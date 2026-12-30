@@ -48,7 +48,9 @@ class UserRoleAssignmentInviteRedirectController extends InvitationActionRedirec
         $context = $this->getInvitation()->getContext();
         $steps = new AcceptInvitationStep();
         $invitationModel = $this->getInvitation()->invitationModel->toArray();
-        $user = $invitationModel['userId'] ? Repo::user()->get($invitationModel['userId'], true) : null;
+        $user = $invitationModel['userId']
+            ? Repo::user()->get($invitationModel['userId'], true)
+            : Repo::user()->getByEmail($invitationModel['email'], true);
 
         if ($user?->getDisabled()) {
             $templateMgr->assign([

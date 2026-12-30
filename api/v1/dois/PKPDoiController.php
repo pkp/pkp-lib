@@ -449,7 +449,8 @@ class PKPDoiController extends PKPBaseController
 
         if (!empty($submissionsData['xmlErrors'])) {
             return response()->json([
-                'error' => $this->getXmlExportFailedMessage($submissionsData['xmlErrors'])
+                'error' => $this->getXmlExportFailedMessage($submissionsData['xmlErrors'], $submissionsData['temporaryFileId'] ?? null),
+                'temporaryFileId' => $submissionsData['temporaryFileId'] ?? null,
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -468,7 +469,8 @@ class PKPDoiController extends PKPBaseController
 
             if (!empty($peerReviewsData['xmlErrors'])) {
                 return response()->json([
-                    'error' => $this->getXmlExportFailedMessage($peerReviewsData['xmlErrors'])
+                    'error' => $this->getXmlExportFailedMessage($peerReviewsData['xmlErrors'], $peerReviewsData['temporaryFileId'] ?? null),
+                    'temporaryFileId' => $peerReviewsData['temporaryFileId'] ?? null,
                 ], Response::HTTP_BAD_REQUEST);
             }
 
@@ -510,18 +512,26 @@ class PKPDoiController extends PKPBaseController
     }
 
     /**
-     * Get the XML export failure message listing the validation errors.
+     * Get the XML export failure message. It lists the validation errors and
+     * contains a link to download the invalid XML.
      *
      * @param array $xmlErrors LibXMLError objects or strings
+     * @param ?int $temporaryFileId The file with the invalid XML
      */
-    protected function getXmlExportFailedMessage(array $xmlErrors): string
+    protected function getXmlExportFailedMessage(array $xmlErrors, ?int $temporaryFileId = null): string
     {
         $messages = array_unique(array_map(
             fn ($error) => trim($error instanceof LibXMLError ? $error->message : (string) $error),
             $xmlErrors
         ));
         $items = array_map(fn (string $message) => '<li>' . htmlspecialchars($message) . '</li>', $messages);
-        return __('api.dois.400.xmlExportFailed') . '<ul>' . implode('', $items) . '</ul>';
+        $errorMessage = __('api.dois.400.xmlExportFailed') . '<ul>' . implode('', $items) . '</ul>';
+        if ($temporaryFileId) {
+            $request = $this->getRequest();
+            $url = $request->getDispatcher()->url($request, Application::ROUTE_API, $request->getContext()->getPath(), 'dois/exports/' . $temporaryFileId);
+            $errorMessage .= '<p><a href="' . htmlspecialchars($url) . '">' . __('manager.dois.actions.export.downloadInvalid') . '</a></p>';
+        }
+        return $errorMessage;
     }
 
     /**

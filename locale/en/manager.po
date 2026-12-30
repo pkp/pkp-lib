@@ -204,6 +204,9 @@ msgstr ""
 "You are about to export DOI metadata records for {$count} item(s) for "
 "{$registrationAgency}. Are you sure you want to export these records?"
 
+msgid "manager.dois.actions.export.downloadInvalid"
+msgstr "Download Invalid XML"
+
 msgid "manager.dois.actions.assign.label"
 msgstr "Assign DOIs"
 

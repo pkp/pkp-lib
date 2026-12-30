@@ -115,7 +115,7 @@ abstract class Repository
             return true;
         }
 
-        if ($ids->has($excludeDoiId) && $ids->count() < 2) {
+        if ($ids->contains($excludeDoiId) && $ids->count() < 2) {
             return false;
         }
 

@@ -23,6 +23,7 @@ use APP\handler\Handler;
 use APP\template\TemplateManager;
 use Illuminate\Http\Response;
 use PKP\invitation\core\enums\InvitationAction;
+use PKP\invitation\core\exceptions\InvitedUserDisabledException;
 use PKP\invitation\core\exceptions\SignedInAsDifferentUserException;
 use PKP\invitation\core\Invitation;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -50,6 +51,8 @@ class InvitationHandler extends Handler
             $invitationHandler->acceptHandle($request);
         } catch (SignedInAsDifferentUserException $e) {
             $this->displaySignedInAsDifferentUserPage($request);
+        } catch (InvitedUserDisabledException $e) {
+            $this->displayInvitedUserDisabledPage($request);
         }
     }
 
@@ -206,5 +209,19 @@ class InvitationHandler extends Handler
 
         $templateMgr->display('invitation/invitationSignedInAsDifferentUser.tpl');
         exit;
+    }
+
+    /**
+     * Display a message when the account of the invited user is disabled.
+     */
+    private function displayInvitedUserDisabledPage(Request $request): void
+    {
+        $templateMgr = TemplateManager::getManager($request);
+        $templateMgr->assign([
+            'pageTitle' => 'invitation.unavailable.title',
+            'errorMsg' => 'user.login.accountDisabled',
+        ]);
+
+        $templateMgr->display('frontend/pages/error.tpl');
     }
 }

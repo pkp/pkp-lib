@@ -23,6 +23,7 @@ use PKP\invitation\core\contracts\IMailableUrlUpdateable;
 use PKP\invitation\core\enums\InvitationAction;
 use PKP\invitation\core\enums\InvitationStatus;
 use PKP\invitation\core\enums\ValidationContext;
+use PKP\invitation\core\exceptions\InvitedUserDisabledException;
 use PKP\invitation\core\exceptions\SignedInAsDifferentUserException;
 use PKP\invitation\core\Invitation;
 use PKP\invitation\core\InvitationActionRedirectController;
@@ -142,9 +143,13 @@ class ReviewerAccessInvite extends Invitation implements IBackofficeHandleable, 
         }
 
         // Get the reviewer user object
-        $user = Repo::user()->get($this->invitationModel->userId);
+        $user = Repo::user()->get($this->invitationModel->userId, true);
         if (!$user) {
             throw new Exception('The reviewer account associated with this invitation could not be found.');
+        }
+
+        if ($user->getDisabled()) {
+            throw new InvitedUserDisabledException('The reviewer account associated with this invitation is disabled.');
         }
 
         // Register the user object in the session

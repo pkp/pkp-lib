@@ -2714,6 +2714,12 @@ msgstr "Activity"
 msgid "submission.list.daysSinceLastActivity"
 msgstr "Days since last activity"
 
+msgid "submission.list.dateSubmittedStart"
+msgstr "Submitted from"
+
+msgid "submission.list.dateSubmittedEnd"
+msgstr "Submitted until"
+
 msgid "submission.list.assignEditor"
 msgstr "Assign Editor"
 

@@ -464,6 +464,12 @@ class PKPSubmissionController extends PKPBaseController
         $junk1 = \APP\submission\Submission::STATUS_PUBLISHED;
         $junk2 = \APP\publication\Publication::STATUS_PUBLISHED;
 
+        if (!$this->isValidDateRange($illuminateRequest->query(), 'dateSubmittedStart', 'dateSubmittedEnd')) {
+            return response()->json([
+                'error' => __('api.submissions.400.invalidDateSubmitted'),
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
         $collector = $this->getSubmissionCollector($illuminateRequest->query());
 
         Hook::run('API::submissions::params', [$collector, $illuminateRequest]);
@@ -598,6 +604,12 @@ class PKPSubmissionController extends PKPBaseController
                     $collector->filterByisUnassigned(true);
                     break;
             }
+        }
+
+        // Invalid dates are rejected by getMany(), the other endpoints ignore them
+        if ((!empty($queryParams['dateSubmittedStart']) || !empty($queryParams['dateSubmittedEnd']))
+            && $this->isValidDateRange($queryParams, 'dateSubmittedStart', 'dateSubmittedEnd')) {
+            $collector->filterByDateSubmitted(($queryParams['dateSubmittedStart'] ?? null) ?: null, ($queryParams['dateSubmittedEnd'] ?? null) ?: null);
         }
 
         return $collector;

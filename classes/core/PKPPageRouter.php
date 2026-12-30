@@ -356,7 +356,9 @@ class PKPPageRouter extends PKPRouter
         // Context, locale?, page, operation and additional path go into the path info.
         $pathInfoArray = $context ? [$context] : [];
         if ($urlLocaleForPage !== '') {
-            [$contextObject, $contextLocales] = $this->_getContextAndLocales($request, $context ?? '');
+            // $context is null when base_url is overridden, so find the context path another way
+            $localeContextPath = $context ?? $newContext ?? $this->getContext($request)?->getPath() ?? Application::SITE_CONTEXT_PATH;
+            [$contextObject, $contextLocales] = $this->_getContextAndLocales($request, $localeContextPath);
             if (count($contextLocales) > 1) {
                 $pathInfoArray[] = $this->_getLocaleForUrl($request, $contextObject, $contextLocales, $urlLocaleForPage);
             }

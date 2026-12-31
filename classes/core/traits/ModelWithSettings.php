@@ -106,6 +106,20 @@ trait ModelWithSettings
     }
 
     /**
+     * Set the key of the loaded model for a save or delete query, so a delete doesn't resolve its ID from the query
+     *
+     * @see \Illuminate\Database\Eloquent\Model::setKeysForSaveQuery()
+     *
+     * @param SettingsBuilder $query
+     *
+     * @return SettingsBuilder
+     */
+    protected function setKeysForSaveQuery($query)
+    {
+        return $query->whereSavedModel($this->getKeyForSaveQuery());
+    }
+
+    /**
      * Get a list of attributes from the settings table associated with the Model
      */
     public function getSettings(): array

@@ -91,8 +91,15 @@ class InvitationHandler extends Handler
 
     private function getInvitationByKey(Request $request): Invitation
     {
+        // The address of these pages contains the invitation key, do not send it to other pages
+        header('Referrer-Policy: strict-origin');
+
         $key = $request->getUserVar('key') ?: null;
-        $id = $request->getUserVar('id') ?: null;
+        $id = (int) $request->getUserVar('id') ?: null;
+
+        if (!$id || !$key) {
+            throw new NotFoundHttpException();
+        }
 
         $invitation = Repo::invitation()
             ->getByIdAndKey($id, $key);
@@ -218,10 +225,10 @@ class InvitationHandler extends Handler
     {
         $templateMgr = TemplateManager::getManager($request);
         $templateMgr->assign([
-            'pageTitle' => 'invitation.unavailable.title',
-            'errorMsg' => 'user.login.accountDisabled',
+            'isUserDisabled' => true,
+            'pageComponent' => 'Page',
         ]);
 
-        $templateMgr->display('frontend/pages/error.tpl');
+        $templateMgr->display('invitation/invitationUnavailable.tpl');
     }
 }

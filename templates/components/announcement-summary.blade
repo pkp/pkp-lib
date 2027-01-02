@@ -13,7 +13,7 @@
             {{ $announcement->getLocalizedData('title') }}
         </{{ $heading }}>
         <div class="announcement-summary-date">
-            {{ $announcement->datePosted->format($dateFormat) }}
+            {{ $announcement->datePosted->pkpFormat($dateFormat) }}
         </div>
     </a>
     <div class="announcement-summary-desc">

@@ -17,11 +17,10 @@
 
 namespace PKP\controllers\grid\files;
 
-use APP\core\Application;
+use Carbon\Carbon;
 use PKP\controllers\grid\ColumnBasedGridCellProvider;
 use PKP\controllers\grid\GridColumn;
-use PKP\core\PKPString;
-use PKP\facades\Locale;
+use PKP\core\enums\DateFormat;
 
 class FileDateGridColumn extends GridColumn
 {
@@ -69,10 +68,7 @@ class FileDateGridColumn extends GridColumn
         $submissionFile = $submissionFileData['submissionFile'];
         assert($submissionFile instanceof \PKP\submissionFile\SubmissionFile);
         $mtimestamp = strtotime($submissionFile->getData('updatedAt'));
-        $dateFormatLong = PKPString::convertStrftimeFormat(Application::get()->getRequest()->getContext()->getLocalizedDateFormatLong());
-        $date = (new \Carbon\Carbon($mtimestamp))
-            ->locale(Locale::getLocale())
-            ->translatedFormat($dateFormatLong);
+        $date = Carbon::pkpParse($mtimestamp)?->pkpFormat(DateFormat::DATE_LONG);
         // File age
         $age = (int)floor((date('U') - $mtimestamp) / 86400);
         switch (true) {

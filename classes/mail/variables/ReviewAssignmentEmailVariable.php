@@ -17,9 +17,10 @@
 namespace PKP\mail\variables;
 
 use APP\facades\Repo;
+use Carbon\Carbon;
 use PKP\context\Context;
+use PKP\core\enums\DateFormat;
 use PKP\core\PKPApplication;
-use PKP\core\PKPString;
 use PKP\mail\Mailable;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 
@@ -89,9 +90,7 @@ class ReviewAssignmentEmailVariable extends Variable
             return null;
         }
 
-        $format = PKPString::convertStrftimeFormat($context->getLocalizedDateFormatShort($locale));
-
-        return (new \Carbon\Carbon($time))->locale($locale)->translatedFormat($format);
+        return Carbon::pkpParse($time)?->pkpFormat(DateFormat::DATE_SHORT, $context, $locale);
     }
 
     protected function getRecommendation(string $locale): string

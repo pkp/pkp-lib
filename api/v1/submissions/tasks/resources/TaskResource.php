@@ -87,10 +87,10 @@ class TaskResource extends JsonResource
             $activityMessage = __($activity->getMessage(), [
                 'taskType' => EditorialTaskType::from($this->type)->label(),
                 'username' => $activity->getData('username'),
-                'dateLogged' => $dateLogged ? Carbon::parse($dateLogged)->format('Y-m-d') : null,
+                'dateLogged' => Carbon::pkpParse($dateLogged)?->pkpFormat(),
                 'userGroupName' => $activity->getLocalizedData('userGroupName') ?? implode(', ', $activity->getLocalizedData('userGroupNames') ?? []),
-                'taskDateDueOld' => $taskDateDueOld ? Carbon::parse($taskDateDueOld)->format('Y-m-d') : null,
-                'taskDateDueNew' => $taskDateDueNew ? Carbon::parse($taskDateDueNew)->format('Y-m-d') : null,
+                'taskDateDueOld' => Carbon::pkpParse($taskDateDueOld)?->pkpFormat(),
+                'taskDateDueNew' => Carbon::pkpParse($taskDateDueNew)?->pkpFormat(),
                 'filename' => $activity->getLocalizedData('filename'),
                 'taskOwnerOldUsername' => $activity->getData('taskOwnerOldUsername'),
                 'taskOwnerNewUsername' => $activity->getData('taskOwnerNewUsername'),

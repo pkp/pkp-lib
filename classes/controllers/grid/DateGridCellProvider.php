@@ -17,7 +17,6 @@
 namespace PKP\controllers\grid;
 
 use PKP\core\PKPString;
-use PKP\facades\Locale;
 
 class DateGridCellProvider extends GridCellProvider
 {
@@ -55,7 +54,7 @@ class DateGridCellProvider extends GridCellProvider
     public function getTemplateVarsFromRowColumn($row, $column)
     {
         $v = $this->_dataProvider->getTemplateVarsFromRowColumn($row, $column);
-        $v['label'] = (new \Carbon\Carbon($v['label']))->locale(Locale::getLocale())->translatedFormat($this->_format);
+        $v['label'] = \Carbon\Carbon::pkpParse($v['label'])?->pkpFormat($this->_format) ?? '';
         return $v;
     }
 }

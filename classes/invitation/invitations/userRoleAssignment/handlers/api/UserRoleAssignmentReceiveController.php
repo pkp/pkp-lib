@@ -137,7 +137,7 @@ class UserRoleAssignmentReceiveController extends ReceiveInvitationController
                 $user->getId(),
                 $userGroupHelper->userGroupId,
                 $effectiveDateStart,
-                $userGroupHelper->dateEnd,
+                $userGroupHelper->dateEnd?->toDateString(),
                 (isset($userGroupHelper->masthead) && $userGroupHelper->masthead)
             );
         }

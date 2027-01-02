@@ -18,6 +18,7 @@ namespace PKP\mail\variables;
 
 use APP\core\Application;
 use APP\facades\Repo;
+use PKP\core\enums\DateFormat;
 use PKP\editorialTask\EditorialTask;
 use PKP\editorialTask\enums\EditorialTaskType;
 use PKP\mail\Mailable;
@@ -53,7 +54,7 @@ class EditorialTaskEmailVariable extends Variable
     public function values(string $locale): array
     {
         return [
-            self::DATE_DUE => $this->getDueDate(),
+            self::DATE_DUE => $this->getDueDate($locale),
             self::TASK_OWNER_NAME => $this->getTaskOwnerName(),
         ];
     }
@@ -85,7 +86,7 @@ class EditorialTaskEmailVariable extends Variable
     /**
      * @return string The specific date by which the task should be finished
      */
-    protected function getDueDate(): string
+    protected function getDueDate(string $locale): string
     {
         if ($this->editorialTask->type !== EditorialTaskType::TASK->value) {
             return '';
@@ -101,6 +102,7 @@ class EditorialTaskEmailVariable extends Variable
         $submission = Repo::submission()->get($submissionId);
         $contextDao = Application::get()->getContextDAO();
         $context = $contextDao->getById($submission->getData('contextId'));
-        return $this->editorialTask->dateDue->format($context->getLocalizedDateFormatShort());
+
+        return $this->editorialTask->dateDue->pkpFormat(DateFormat::DATE_SHORT, $context, $locale);
     }
 }

@@ -16,6 +16,7 @@
 namespace PKP\core;
 
 use APP\core\Application;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use PKP\services\PKPStatsSushiService;
@@ -24,6 +25,8 @@ use PKP\services\PKPStatsContextService;
 use PKP\services\PKPSiteService;
 use PKP\services\PKPFileService;
 use PKP\context\Context;
+use PKP\core\enums\DateFormat;
+use PKP\facades\Locale;
 use PKP\services\PKPSchemaService;
 
 class AppServiceProvider extends ServiceProvider
@@ -76,5 +79,27 @@ class AppServiceProvider extends ServiceProvider
         // to enable this add the following to config.inc.php of the `general` section as
         // app_env = 'development'
         Model::preventLazyLoading(!app()->isProduction());
+
+        // Carbon::parse() turns an empty date into the current one; this returns null instead.
+        // It also reads a timestamp in UTC; this reads it in the time zone of the config.
+        Carbon::macro('pkpParse', static fn (mixed $date): ?Carbon => match (true) {
+            !$date => null,
+            is_int($date) => Carbon::createFromTimestamp($date, date_default_timezone_get()),
+            default => Carbon::parse($date),
+        });
+
+        // Format a date to display, in the format of the context or, without one, of the config.
+        // A pattern can be given instead, as the templates do.
+        Carbon::macro('pkpFormat', function (DateFormat|string $format = DateFormat::DATE_SHORT, ?Context $context = null, ?string $locale = null): string {
+            $locale ??= Locale::getLocale();
+
+            if ($format instanceof DateFormat) {
+                $format = $format->getPattern($context, $locale);
+            }
+
+            return $this->copy()
+                ->locale($locale)
+                ->translatedFormat(PKPString::convertStrftimeFormat($format));
+        });
     }
 }

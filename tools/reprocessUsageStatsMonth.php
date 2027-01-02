@@ -14,7 +14,9 @@
  * @brief CLI tool to reprocess the usage stats log files for a month.
  */
 
+use APP\facades\Repo;
 use APP\tasks\UsageStatsLoader;
+use PKP\scheduledTask\ScheduledTaskHelper;
 
 require(dirname(__FILE__, 4) . '/tools/bootstrap.php');
 
@@ -56,14 +58,18 @@ class ReprocessUsageStatsMonth extends \PKP\cliTool\CommandLineTool
      */
     public function execute(): void
     {
-        // Remove the month from the monthly DB tables
-        $counterService = app()->get('sushiStats');
-        $geoService = app()->get('geoStats');
-        $counterService->deleteMonthlyMetrics($this->month);
-        $geoService->deleteMonthlyMetrics($this->month);
-        // Check if all log files from that month are in usageEventLogs folder???
+        if (Repo::job()->hasUsageStatsJobs()) {
+            echo "Usage stats jobs are still in the queue. Run this tool again after they are done.\n";
+            exit(1);
+        }
+        // The loader deletes the month's monthly usage stats, after its own check of the queue
         $usageStatsLoader = new UsageStatsLoader([$this->month]);
         $usageStatsLoader->execute();
+        if (!$usageStatsLoader->areJobsDispatched()) {
+            echo 'Nothing was reprocessed, see the log file of the process ' . $usageStatsLoader->getProcessId() . ' in the folder ' . ScheduledTaskHelper::SCHEDULED_TASK_EXECUTION_LOG_DIR . " of the files directory.\n";
+            exit(1);
+        }
+        echo "The jobs that reprocess the month are in the queue.\n";
     }
 }
 

@@ -26,6 +26,12 @@ use PKP\plugins\Hook;
 
 class PKPStatsSushiQueryBuilder extends PKPStatsQueryBuilder
 {
+    /** The COUNTER daily tables with their monthly tables */
+    protected const MONTHLY_TABLES = [
+        'metrics_counter_submission_daily' => 'metrics_counter_submission_monthly',
+        'metrics_counter_submission_institution_daily' => 'metrics_counter_submission_institution_monthly',
+    ];
+
     /** Include records for the submissions that have these years of publications (YOP) */
     protected array $yearsOfPublication = [];
 
@@ -184,19 +190,92 @@ class PKPStatsSushiQueryBuilder extends PKPStatsQueryBuilder
     }
 
     /**
-     * Delete daily usage stats for a month
+     * Were the daily usage stats of the given month deleted already, in a table that has monthly usage stats of the month.
+     * Each table on its own: they are deleted one by one, and the institution tables can be empty.
      *
      * @param string $month Month in the form YYYYMM
      */
+    public function dailyMetricsDeleted(string $month): bool
+    {
+        foreach (self::MONTHLY_TABLES as $dailyTable => $monthlyTable) {
+            if (DB::table($monthlyTable)->where(StatisticsHelper::STATISTICS_DIMENSION_MONTH, $month)->exists() && !$this->dailyRowsExist($dailyTable, $month)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Delete daily usage stats for a month
+     *
+     * @param string $month Month in the form YYYYMM
+     *
+     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+     */
     public function deleteDailyMetrics(string $month): void
     {
-        // Construct the SQL part depending on the DB
-        $monthFormatSql = "DATE_FORMAT(date, '%Y%m')";
-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
-            $monthFormatSql = "to_char(date, 'YYYYMM')";
+        $this->whereDateInMonth(DB::table('metrics_counter_submission_daily'), $month)->delete();
+        $this->whereDateInMonth(DB::table('metrics_counter_submission_institution_daily'), $month)->delete();
+    }
+
+    /**
+     * Compile the monthly usage metrics of a month from its daily usage metrics.
+     * Each table on its own: without daily metrics in a month whose daily metrics can already be deleted,
+     * its existing monthly metrics are kept.
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    public function compileMonthlyMetrics(string $month): void
+    {
+        foreach (self::MONTHLY_TABLES as $dailyTable => $monthlyTable) {
+            if (!$this->dailyRowsExist($dailyTable, $month) && $this->dailyRowsMayBeDeleted($month)) {
+                continue;
+            }
+            // If the job stops in between, the old monthly metrics remain
+            DB::transaction(function () use ($dailyTable, $monthlyTable, $month) {
+                DB::table($monthlyTable)->where('month', $month)->delete();
+                $this->addMonthlyMetricsOfTable($dailyTable, $month);
+            });
         }
-        DB::table('metrics_counter_submission_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
-        DB::table('metrics_counter_submission_institution_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
+    }
+
+    /**
+     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
+     * Otherwise they are needed to compile the monthly usage metrics again.
+     * Each table is checked and deleted on its own, so a table that is done stays done.
+     *
+     * @param string $month Month in the form YYYYMM
+     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
+     *
+     * @return bool False if the daily usage metrics of a table are kept because they differ from the monthly ones
+     */
+    public function deleteCompiledDailyMetrics(string $month, ?string $dailyTable = null): bool
+    {
+        $monthlyTables = self::MONTHLY_TABLES;
+        if ($dailyTable !== null) {
+            $monthlyTables = [$dailyTable => $monthlyTables[$dailyTable]];
+        }
+        $deleted = true;
+        foreach ($monthlyTables as $daily => $monthly) {
+            $deleted = $this->deleteCompiledDailyRows($daily, $monthly, StatisticsHelper::getCounterMetricsColumns(), $month) && $deleted;
+        }
+        return $deleted;
+    }
+
+    /**
+     * Get the months that have daily usage metrics before the given date
+     *
+     * @param string $date Date in the form YYYY-MM-DD
+     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
+     *
+     * @return string[] Months in the form YYYYMM
+     */
+    public function getDailyMetricsMonthsBefore(string $date, ?string $dailyTable = null): array
+    {
+        $dailyTables = $dailyTable === null ? array_keys(self::MONTHLY_TABLES) : [$dailyTable];
+        $months = array_unique(array_merge(...array_map(fn (string $table) => $this->getDailyRowsMonthsBefore($table, $date), $dailyTables)));
+        sort($months);
+        return $months;
     }
 
     /**
@@ -217,6 +296,18 @@ class PKPStatsSushiQueryBuilder extends PKPStatsQueryBuilder
      */
     public function addMonthlyMetrics(string $month): void
     {
+        foreach (array_keys(self::MONTHLY_TABLES) as $dailyTable) {
+            $this->addMonthlyMetricsOfTable($dailyTable, $month);
+        }
+    }
+
+    /**
+     * Aggregate the daily usage metrics of one COUNTER daily table by a month
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    protected function addMonthlyMetricsOfTable(string $dailyTable, string $month): void
+    {
         // Construct the SQL part depending on the DB
         $monthFormatSql = "CAST(DATE_FORMAT(csd.date, '%Y%m') AS UNSIGNED)";
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
@@ -227,16 +318,14 @@ class PKPStatsSushiQueryBuilder extends PKPStatsQueryBuilder
         // SQL part for the select sub-statement creates the SUM for each metrics column, and then connects them with ','
         $selectSql = implode(', ', array_map(fn ($value): string => 'SUM(csd.' . $value . ')', $counterMetricsColumns));
 
-        $selectSubmissionDaily = DB::table('metrics_counter_submission_daily as csd')
-            ->select(DB::raw("csd.context_id, csd.submission_id, {$monthFormatSql} as csdmonth, {$selectSql}"))
-            ->whereRaw("{$monthFormatSql} = ?", [$month])
-            ->groupBy(DB::raw('csd.context_id, csd.submission_id, csdmonth'));
-        DB::table('metrics_counter_submission_monthly')->insertUsing(array_merge(['context_id', 'submission_id', 'month'], $counterMetricsColumns), $selectSubmissionDaily);
+        $groupColumns = $dailyTable === 'metrics_counter_submission_institution_daily'
+            ? ['context_id', 'submission_id', 'institution_id']
+            : ['context_id', 'submission_id'];
+        $groupSql = implode(', ', array_map(fn (string $column) => "csd.{$column}", $groupColumns));
 
-        $selectSubmissionInstitutionDaily = DB::table('metrics_counter_submission_institution_daily as csd')
-            ->select(DB::raw("csd.context_id, csd.submission_id, csd.institution_id, {$monthFormatSql} as csdmonth, {$selectSql}"))
-            ->whereRaw("{$monthFormatSql} = ?", [$month])
-            ->groupBy(DB::raw('csd.context_id, csd.submission_id, csd.institution_id, csdmonth'));
-        DB::table('metrics_counter_submission_institution_monthly')->insertUsing(array_merge(['context_id', 'submission_id', 'institution_id', 'month'], $counterMetricsColumns), $selectSubmissionInstitutionDaily);
+        $selectDaily = $this->whereDateInMonth(DB::table("{$dailyTable} as csd"), $month, 'csd.date')
+            ->select(DB::raw("{$groupSql}, {$monthFormatSql} as csdmonth, {$selectSql}"))
+            ->groupBy(DB::raw("{$groupSql}, csdmonth"));
+        DB::table(self::MONTHLY_TABLES[$dailyTable])->insertUsing(array_merge($groupColumns, ['month'], $counterMetricsColumns), $selectDaily);
     }
 }

@@ -12,14 +12,15 @@
 
 namespace PKP\tests\jobs\statistics;
 
-use ReflectionClass;
-use PKP\task\FileLoader;
-use PKP\file\FileManager;
-use PKP\tests\PKPTestCase;
 use APP\statistics\StatisticsHelper;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PKP\jobs\statistics\ArchiveUsageStatsLogFile;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PKP\file\FileManager;
+use PKP\jobs\statistics\ArchiveUsageStatsLogFile;
+use PKP\site\Site;
+use PKP\task\FileLoader;
+use PKP\tests\PKPTestCase;
+use ReflectionClass;
 
 #[RunTestsInSeparateProcesses]
 #[CoversClass(ArchiveUsageStatsLogFile::class)]
@@ -69,11 +70,34 @@ class ArchiveUsageStatsLogFileTest extends PKPTestCase
                     . '/'
                     . FileLoader::FILE_LOADER_PATH_ARCHIVE
                     . '/'
-                    .$dummyFileName
+                    . $dummyFileName
             );
         }
 
         $this->expectNotToPerformAssertions();
+    }
+
+    /**
+     * A retried job of an earlier job chain finds the log file already archived by a later one
+     */
+    public function testAlreadyArchivedLogFile(): void
+    {
+        $this->createArchiveDirectoryIfRequired();
+        $archivePath = StatisticsHelper::getUsageStatsDirPath() . '/' . FileLoader::FILE_LOADER_PATH_ARCHIVE . '/';
+        $errorLog = tempnam(sys_get_temp_dir(), 'errorLog');
+        $previousErrorLog = ini_set('error_log', $errorLog);
+        foreach (['usage_events_20200111.log' => '', 'usage_events_20200112.log' => '.gz'] as $loadId => $extension) {
+            try {
+                file_put_contents($archivePath . $loadId . $extension, $this->dummyFileContent);
+                (new ArchiveUsageStatsLogFile($loadId, new Site()))->handle();
+                $this->assertFileExists($archivePath . $loadId . $extension);
+                $this->assertStringContainsString($loadId, file_get_contents($errorLog));
+            } finally {
+                @unlink($archivePath . $loadId . $extension);
+            }
+        }
+        ini_set('error_log', $previousErrorLog);
+        @unlink($errorLog);
     }
 
     /**
@@ -100,7 +124,7 @@ class ArchiveUsageStatsLogFileTest extends PKPTestCase
             }
 
             touch($filePath . $fileName);
-            
+
             file_put_contents($filePath . $fileName, $this->dummyFileContent);
             return $fileName;
         }
@@ -117,7 +141,7 @@ class ArchiveUsageStatsLogFileTest extends PKPTestCase
             . DIRECTORY_SEPARATOR
             . FileLoader::FILE_LOADER_PATH_ARCHIVE
             . DIRECTORY_SEPARATOR;
-        
+
         if (file_exists($filePath)) {
             return true;
         }

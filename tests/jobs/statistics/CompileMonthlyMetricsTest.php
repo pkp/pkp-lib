@@ -13,10 +13,10 @@
 namespace PKP\tests\jobs\statistics;
 
 use Mockery;
-use PKP\tests\PKPTestCase;
-use PKP\jobs\statistics\CompileMonthlyMetrics;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PKP\jobs\statistics\CompileMonthlyMetrics;
+use PKP\tests\PKPTestCase;
 
 #[RunTestsInSeparateProcesses]
 #[CoversClass(CompileMonthlyMetrics::class)]
@@ -51,9 +51,7 @@ class CompileMonthlyMetricsTest extends PKPTestCase
         $statsGeoServiceMock = Mockery::mock(\PKP\services\PKPStatsGeoService::class)
             ->makePartial()
             ->shouldReceive([
-                'deleteMonthlyMetrics' => null,
-                'addMonthlyMetrics' => null,
-                'deleteDailyMetrics' => null,
+                'compileMonthlyMetrics' => null,
             ])
             ->withAnyArgs()
             ->getMock();
@@ -63,13 +61,11 @@ class CompileMonthlyMetricsTest extends PKPTestCase
         $statsSushiService = Mockery::mock(\PKP\services\PKPStatsSushiService::class)
             ->makePartial()
             ->shouldReceive([
-                'deleteMonthlyMetrics' => null,
-                'addMonthlyMetrics' => null,
-                'deleteDailyMetrics' => null,
+                'compileMonthlyMetrics' => null,
             ])
             ->withAnyArgs()
             ->getMock();
-        
+
         app()->instance('sushiStats', $statsSushiService);
 
         $compileMonthlyMetricsJob->handle();

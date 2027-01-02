@@ -57,6 +57,17 @@ class PKPStatsSushiService
     }
 
     /**
+     * Were the daily usage stats of the given month deleted already, in a table that has monthly usage stats of the month
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    public function dailyMetricsDeleted(string $month): bool
+    {
+        $statsQB = new PKPStatsSushiQueryBuilder();
+        return $statsQB->dailyMetricsDeleted($month);
+    }
+
+    /**
      * Get earliest date, the COUNTER R5 (introduced in the release 3.4.0.) counting started at
      * The start date is determined in classes/migration/upgrade/v3_4_0/I8508_ConvertCurrentLogFile.php
      *
@@ -77,6 +88,8 @@ class PKPStatsSushiService
      * Delete daily usage metrics for a month
      *
      * @param string $month Month in the form YYYYMM
+     *
+     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
      */
     public function deleteDailyMetrics(string $month): void
     {
@@ -104,5 +117,48 @@ class PKPStatsSushiService
     {
         $statsQB = new PKPStatsSushiQueryBuilder();
         $statsQB->addMonthlyMetrics($month);
+    }
+
+    /**
+     * Compile the monthly usage metrics of a month from its daily usage metrics.
+     * Without daily metrics, e.g. when they were already deleted, the existing monthly metrics are kept.
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    public function compileMonthlyMetrics(string $month): void
+    {
+        $statsQB = new PKPStatsSushiQueryBuilder();
+        $statsQB->compileMonthlyMetrics($month);
+    }
+
+    /**
+     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
+     * Otherwise they are needed to compile the monthly usage metrics again.
+     *
+     * Each table is checked and deleted on its own, so a table that is done stays done.
+     *
+     * @param string $month Month in the form YYYYMM
+     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
+     *
+     * @return bool False if the daily usage metrics of a table are kept because they differ from the monthly ones
+     */
+    public function deleteCompiledDailyMetrics(string $month, ?string $dailyTable = null): bool
+    {
+        $statsQB = new PKPStatsSushiQueryBuilder();
+        return $statsQB->deleteCompiledDailyMetrics($month, $dailyTable);
+    }
+
+    /**
+     * Get the months that have daily usage metrics before the given date
+     *
+     * @param string $date Date in the form YYYY-MM-DD
+     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
+     *
+     * @return string[] Months in the form YYYYMM
+     */
+    public function getDailyMetricsMonthsBefore(string $date, ?string $dailyTable = null): array
+    {
+        $statsQB = new PKPStatsSushiQueryBuilder();
+        return $statsQB->getDailyMetricsMonthsBefore($date, $dailyTable);
     }
 }

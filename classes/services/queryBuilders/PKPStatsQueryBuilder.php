@@ -161,4 +161,101 @@ abstract class PKPStatsQueryBuilder
         }
         return $selectColumns;
     }
+
+    /**
+     * Limit the query to the dates of the month.
+     * A range on the date column, instead of a function on it, so that the date index can be used.
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    protected function whereDateInMonth(Builder $q, string $month, string $column = 'date'): Builder
+    {
+        $firstDay = date('Y-m-d', strtotime($month . '01'));
+        return $q->where($column, '>=', $firstDay)
+            ->where($column, '<', date('Y-m-d', strtotime($firstDay . ' +1 month')));
+    }
+
+    /**
+     * Can the daily rows of the month be deleted already: then a month without daily rows can still have monthly ones.
+     * Only months before the last one: the current and last month always keep their daily rows.
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    protected function dailyRowsMayBeDeleted(string $month): bool
+    {
+        return $month < date('Ym', strtotime('first day of last month'));
+    }
+
+    /**
+     * Delete the daily rows of a month, but only if the monthly rows were compiled from them
+     *
+     * @param string[] $columns The metric columns to compare
+     * @param string $month Month in the form YYYYMM
+     *
+     * @return bool False if the daily rows are kept because they differ from the monthly ones
+     */
+    protected function deleteCompiledDailyRows(string $dailyTable, string $monthlyTable, array $columns, string $month): bool
+    {
+        if (!$this->dailyRowsExist($dailyTable, $month)) {
+            return true;
+        }
+        if (!$this->dailyRowsMatchMonthly($dailyTable, $monthlyTable, $columns, $month)) {
+            return false;
+        }
+        $this->whereDateInMonth(DB::table($dailyTable), $month)->delete();
+        return true;
+    }
+
+    /**
+     * Do daily metrics exist in the table for the given month
+     *
+     * @param string $month Month in the form YYYYMM
+     */
+    protected function dailyRowsExist(string $dailyTable, string $month): bool
+    {
+        return $this->whereDateInMonth(DB::table($dailyTable), $month)->exists();
+    }
+
+    /**
+     * Get the months of the daily metrics in the table before the given date
+     *
+     * @param string $date Date in the form YYYY-MM-DD
+     *
+     * @return string[] Months in the form YYYYMM
+     */
+    protected function getDailyRowsMonthsBefore(string $dailyTable, string $date): array
+    {
+        return DB::table($dailyTable)
+            ->where('date', '<', $date)
+            ->distinct()
+            ->pluck('date')
+            ->map(fn (string $day) => date('Ym', strtotime($day)))
+            ->unique()
+            ->sort()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Are the sums of the metrics columns of the month the same in the daily and in the monthly table,
+     * i.e. were the monthly metrics compiled from exactly these daily metrics
+     *
+     * @param string[] $columns The metrics columns
+     * @param string $month Month in the form YYYYMM
+     */
+    protected function dailyRowsMatchMonthly(string $dailyTable, string $monthlyTable, array $columns, string $month): bool
+    {
+        $sums = implode(', ', array_map(fn (string $column) => "COALESCE(SUM({$column}), 0) AS {$column}", $columns));
+        $daily = $this->whereDateInMonth(DB::table($dailyTable)->selectRaw($sums), $month)->first();
+        $monthly = DB::table($monthlyTable)
+            ->selectRaw($sums)
+            ->where('month', $month)
+            ->first();
+        foreach ($columns as $column) {
+            if ((int) $daily->{$column} !== (int) $monthly->{$column}) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

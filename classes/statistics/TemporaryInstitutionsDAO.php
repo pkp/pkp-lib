@@ -39,6 +39,26 @@ class TemporaryInstitutionsDAO
     }
 
     /**
+     * Insert the institution ids of several log entries with one statement.
+     *
+     * @param array<int,object> $entries Log entries by line number
+     */
+    public function insertEntries(array $entries, string $loadId): void
+    {
+        $rows = [];
+        foreach ($entries as $lineNumber => $entryData) {
+            foreach ($entryData->institutionIds as $institutionId) {
+                $rows[] = [
+                    'load_id' => $loadId,
+                    'line_number' => $lineNumber,
+                    'institution_id' => $institutionId
+                ];
+            }
+        }
+        DB::table($this->table)->insert($rows);
+    }
+
+    /**
      * Delete all records associated
      * with the passed load id.
      */

@@ -19,27 +19,14 @@ namespace PKP\statistics;
 use APP\core\Application;
 use Illuminate\Support\Facades\DB;
 use PKP\config\Config;
-use PKP\db\DAORegistry;
 
-class PKPTemporaryItemRequestsDAO
+class PKPTemporaryItemRequestsDAO extends PKPTemporaryRecordsDAO
 {
     /**
      * The name of the table.
      * This table contains all primary files downloads.
      */
     public string $table = 'usage_stats_unique_item_requests_temporary_records';
-
-    /**
-     * Add the passed usage statistic record.
-     */
-    public function insert(object $entryData, int $lineNumber, string $loadId): void
-    {
-        $insertData = $this->getInsertData($entryData);
-        $insertData['line_number'] = $lineNumber;
-        $insertData['load_id'] = $loadId;
-
-        DB::table($this->table)->insert($insertData);
-    }
 
     /**
      * Get Laravel optimized array of data to insert into the table based on the log entry
@@ -82,41 +69,7 @@ class PKPTemporaryItemRequestsDAO
      */
     public function compileUniqueClicks(string $loadId): void
     {
-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
-            DB::statement(
-                "
-                DELETE FROM {$this->table} usur
-                WHERE EXISTS (
-                    SELECT * FROM (
-                        SELECT 1 FROM {$this->table} usurt
-                        WHERE usur.load_id = ? AND usurt.load_id = usur.load_id AND
-                        usurt.context_id = usur.context_id AND
-                        usurt.ip = usur.ip AND
-                        usurt.user_agent = usur.user_agent AND
-                        usurt.submission_id = usur.submission_id AND
-                        EXTRACT(HOUR FROM usurt.date) = EXTRACT(HOUR FROM usur.date) AND
-                        usur.line_number < usurt.line_number
-                    ) AS tmp
-                )
-                ",
-                [$loadId]
-            );
-        } else {
-            DB::statement(
-                "
-                DELETE FROM usur USING {$this->table} usur
-                INNER JOIN {$this->table} usurt ON (
-                    usurt.load_id = usur.load_id AND
-                    usurt.context_id = usur.context_id AND
-                    usurt.ip = usur.ip AND
-                    usurt.user_agent = usur.user_agent AND
-                    usurt.submission_id = usur.submission_id
-                )
-                WHERE usur.load_id = ? AND TIMESTAMPDIFF(HOUR, usur.date, usurt.date) = 0 AND usur.line_number < usurt.line_number
-                ",
-                [$loadId]
-            );
-        }
+        $this->keepLastClicks($loadId, ['submission_id']);
     }
 
     /**
@@ -159,7 +112,7 @@ class PKPTemporaryItemRequestsDAO
                     SELECT usur.load_id, usur.context_id, usur.submission_id, DATE(usur.date) as date, usi.institution_id, 0 as metric_investigations, 0 as metric_investigations_unique, 0 as metric_requests, count(*) as metric
                     FROM {$this->table} usur
                     JOIN usage_stats_institution_temporary_records usi on (usi.load_id = usur.load_id AND usi.line_number = usur.line_number)
-                    WHERE usur.load_id = ? AND usur.assoc_type = ? AND usi.institution_id = ?
+                    WHERE usur.load_id = ? AND usur.assoc_type = ?
                     GROUP BY usur.load_id, usur.context_id, usur.submission_id, DATE(usur.date), usi.institution_id) AS t
             ";
         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
@@ -173,11 +126,7 @@ class PKPTemporaryItemRequestsDAO
                 ';
         }
 
-        /** @var TemporaryInstitutionsDAO */
-        $temporaryInstitutionsDAO = DAORegistry::getDAO('TemporaryInstitutionsDAO');
-        $institutionIds = $temporaryInstitutionsDAO->getInstitutionIdsByLoadId($loadId);
-        foreach ($institutionIds as $institutionId) {
-            DB::statement($metricRequestsUniqueUpsertSql, [$loadId, Application::ASSOC_TYPE_SUBMISSION_FILE, (int) $institutionId]);
-        }
+        // One statement for all institutions of the log file: the rows are grouped by institution
+        DB::statement($metricRequestsUniqueUpsertSql, [$loadId, Application::ASSOC_TYPE_SUBMISSION_FILE]);
     }
 }

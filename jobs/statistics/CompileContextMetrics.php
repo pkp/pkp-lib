@@ -18,9 +18,8 @@ namespace PKP\jobs\statistics;
 
 use APP\statistics\TemporaryTotalsDAO;
 use PKP\db\DAORegistry;
-use PKP\jobs\BaseJob;
 
-class CompileContextMetrics extends BaseJob
+class CompileContextMetrics extends CompileMetricsFromTemporaryRecordsJob
 {
     /**
      * The load ID = usage stats log file name

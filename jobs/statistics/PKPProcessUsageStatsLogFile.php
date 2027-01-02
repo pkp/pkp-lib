@@ -19,15 +19,20 @@ namespace PKP\jobs\statistics;
 use APP\statistics\StatisticsHelper;
 use DateTime;
 use Exception;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+use PKP\config\Config;
 use PKP\core\Core;
 use PKP\job\exceptions\JobException;
-use PKP\jobs\BaseJob;
+use PKP\statistics\PKPTemporaryRecordsDAO;
+use PKP\statistics\TemporaryInstitutionsDAO;
 use PKP\task\FileLoader;
 use SplFileObject;
 
-abstract class PKPProcessUsageStatsLogFile extends BaseJob
+abstract class PKPProcessUsageStatsLogFile extends UsageStatsJob
 {
-    public int $timeout = 600;
+    /** Number of log entries that are inserted into the temporary tables at once */
+    protected const BATCH_SIZE = 100;
 
     /**
      * Create a new job instance.
@@ -51,8 +56,18 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
 
     /**
      * Insert usage stats log entry into temporary tables
+     *
+     * @deprecated 3.5.0 Not used any more: the log entries are inserted in batches, see insertTemporaryUsageStatsBatch()
      */
     abstract protected function insertTemporaryUsageStatsData(object $entry, int $lineNumber): void;
+
+    /**
+     * Insert several usage stats log entries into the temporary tables, each table with insertIntoTable().
+     * The entries that cannot be inserted into the totals table are left out of the other tables.
+     *
+     * @param array<int,object> $entries Log entries by line number
+     */
+    abstract protected function insertTemporaryUsageStatsBatch(array $entries): void;
 
     /**
      * Execute the job.
@@ -87,11 +102,14 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
             throw new JobException(__('admin.job.processLogFile.openFileFailed', ['file' => $dispatchFilePath]), 0, $e);
         }
 
+        $botRegexps = $this->getBotRegexps();
+
         // Make sure we don't have any temporary records associated
         // with the current load ID in database.
         $this->deleteByLoadId();
 
         $lineNumber = 0;
+        $entries = [];
         while (!$splFileObject->eof()) {
             $lineNumber++;
             $line = $splFileObject->fgets();
@@ -122,14 +140,81 @@ abstract class PKPProcessUsageStatsLogFile extends BaseJob
             }
 
             // Avoid bots.
-            if (Core::isUserAgentBot($entryData->userAgent)) {
+            if (Core::matchesBotRegexps($entryData->userAgent, $botRegexps)) {
                 continue;
             }
 
-            $this->insertTemporaryUsageStatsData($entryData, $lineNumber);
+            $entries[$lineNumber] = $entryData;
+            if (count($entries) === static::BATCH_SIZE) {
+                $this->insertTemporaryUsageStatsBatch($entries);
+                $entries = [];
+            }
+        }
+        if ($entries) {
+            $this->insertTemporaryUsageStatsBatch($entries);
         }
         //explicitly assign null, so that the file can be deleted
         $splFileObject = null;
+    }
+
+    /**
+     * Insert the log entries into one temporary table with one statement.
+     * If that fails, e.g. because a submission was deleted, insert them one by one, in one transaction,
+     * as committing each of them is slow. The entries that cannot be inserted are skipped and logged.
+     *
+     * @param array<int,object> $entries Log entries by line number
+     *
+     * @return array<int,object> The inserted entries
+     */
+    protected function insertIntoTable(PKPTemporaryRecordsDAO|TemporaryInstitutionsDAO $dao, array $entries): array
+    {
+        try {
+            $dao->insertEntries($entries, $this->loadId);
+            return $entries;
+        } catch (QueryException) {
+            // Find the invalid entries below
+        }
+
+        $errors = [];
+        DB::transaction(function () use ($dao, $entries, &$errors) {
+            foreach ($entries as $lineNumber => $entry) {
+                try {
+                    // A savepoint: PostgreSQL would otherwise refuse all statements after the failed one
+                    DB::transaction(fn () => $dao->insertEntries([$lineNumber => $entry], $this->loadId));
+                } catch (QueryException $e) {
+                    $errors[$lineNumber] = $e->getMessage();
+                }
+            }
+        });
+        foreach ($errors as $lineNumber => $message) {
+            error_log(__(
+                'admin.job.processLogFile.insertError',
+                ['file' => $this->loadId, 'lineNumber' => $lineNumber, 'msg' => $message]
+            ));
+        }
+        return array_diff_key($entries, $errors);
+    }
+
+    /**
+     * Get the regular expressions of the bots from the COUNTER list and from the site's own file, if configured.
+     * They are read from the files for each log file, not from the 24-hour cache of Core::isUserAgentBot(),
+     * so that a changed file of the site is used from the next log file on.
+     *
+     * If the site's own file cannot be read, only the COUNTER list is used,
+     * so that a wrong path does not stop the usage stats. The usage stats loader reports it too.
+     */
+    protected function getBotRegexps(): array
+    {
+        $botRegexps = Core::getBotRegexps(COUNTER_USER_AGENTS_FILE);
+        $userAgentsFile = Config::getVar('statistics', 'user_agents_file');
+        if (!$userAgentsFile) {
+            return $botRegexps;
+        }
+        if (!is_readable($userAgentsFile)) {
+            error_log(__('admin.job.processLogFile.userAgentsFileNotReadable', ['file' => $userAgentsFile]));
+            return $botRegexps;
+        }
+        return array_merge($botRegexps, Core::getBotRegexps($userAgentsFile));
     }
 
     /**

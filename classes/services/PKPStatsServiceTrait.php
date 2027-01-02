@@ -16,9 +16,7 @@
 
 namespace PKP\services;
 
-use APP\core\Application;
-use PKP\core\PKPString;
-use PKP\facades\Locale;
+use PKP\core\enums\DateFormat;
 use PKP\plugins\Hook;
 use PKP\statistics\PKPStatisticsHelper;
 
@@ -92,7 +90,7 @@ trait PKPStatsServiceTrait
             $interval = 'P1M';
         } elseif ($timelineInterval === PKPStatisticsHelper::STATISTICS_DIMENSION_DAY) {
             $dateFormat = 'Y-m-d';
-            $labelFormat = PKPString::convertStrftimeFormat(Application::get()->getRequest()->getContext()->getLocalizedDateFormatLong());
+            $labelFormat = DateFormat::DATE_LONG->getPattern();
             $interval = 'P1D';
         }
 
@@ -103,7 +101,7 @@ trait PKPStatsServiceTrait
         while ($startDate->format($dateFormat) <= $endDate->format($dateFormat)) {
             $timelineIntervals[] = [
                 'date' => $startDate->format($dateFormat),
-                'label' => \Carbon\Carbon::instance($startDate)->locale(Locale::getLocale())->translatedFormat($labelFormat),
+                'label' => \Carbon\Carbon::instance($startDate)->pkpFormat($labelFormat),
                 'value' => 0,
             ];
             $startDate->add(new \DateInterval($interval));

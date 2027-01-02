@@ -19,7 +19,7 @@
 
     $months = [];
     for ($i = 1; $i <= 12; $i++) {
-        $months[$i] = date('M', strtotime('2020-' . $i . '-01'));
+        $months[$i] = \Carbon\Carbon::create(2020, $i)->pkpFormat('M');
     }
 
     $days = [];

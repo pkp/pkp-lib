@@ -22,19 +22,19 @@ use APP\publication\DAO;
 use APP\publication\enums\VersionStage;
 use APP\publication\Publication;
 use APP\submission\Submission;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
 use PKP\context\Context;
 use PKP\core\Core;
+use PKP\core\enums\DateFormat;
 use PKP\core\exceptions\StoreTemporaryFileException;
 use PKP\core\PKPApplication;
-use PKP\core\PKPString;
 use PKP\dataCitation\DataCitation;
 use PKP\db\DAORegistry;
 use PKP\doi\Doi;
 use PKP\doi\exceptions\DoiException;
-use PKP\facades\Locale;
 use PKP\file\TemporaryFileManager;
 use PKP\log\event\PKPSubmissionEventLogEntry;
 use PKP\observers\events\PublicationPublished;
@@ -953,12 +953,8 @@ abstract class Repository
                 $submissionContext = app()->get('context')->get($submission->getData('contextId'));
             }
 
-            $dateFormatShort = PKPString::convertStrftimeFormat($submissionContext->getLocalizedDateFormatShort());
-
             return __('publication.versionStage.unassignedVersion', [
-                'publicationCreatedDate' => (new \Carbon\Carbon($publication->getData('createdAt')))
-                    ->locale(Locale::getLocale())
-                    ->translatedFormat($dateFormatShort),
+                'publicationCreatedDate' => Carbon::pkpParse($publication->getData('createdAt'))?->pkpFormat(DateFormat::DATE_SHORT, $submissionContext),
             ]);
         }
 

@@ -29,7 +29,7 @@
 			</a>
 		</{$heading}>
 		<div class="date">
-			{$announcement->datePosted->format($dateFormatShort)}
+			{$announcement->datePosted|date_format:$dateFormatShort}
 		</div>
 		<div class="summary">
 			{$announcement->getLocalizedData('descriptionShort')|strip_unsafe_html}

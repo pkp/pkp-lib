@@ -2459,7 +2459,7 @@ class PKPTemplateManager extends Smarty
      */
     public function smartyDateFormat($string, $format = null, $default_date = '', $formatter = 'auto')
     {
-        return (new \Carbon\Carbon($string))->locale(Locale::getLocale())->translatedFormat($format);
+        return (\Carbon\Carbon::pkpParse($string) ?? \Carbon\Carbon::now())->pkpFormat($format);
     }
     /**
      * Override the built-in smarty escape modifier to
@@ -3004,7 +3004,7 @@ class PKPTemplateManager extends Smarty
 
         $months = [];
         for ($i = 1; $i <= 12; $i++) {
-            $months[$i] = date('M', strtotime('2020-' . $i . '-01'));
+            $months[$i] = \Carbon\Carbon::create(2020, $i)->pkpFormat('M');
         }
 
         $days = [];

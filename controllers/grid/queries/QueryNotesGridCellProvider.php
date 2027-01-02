@@ -25,8 +25,7 @@ use PKP\controllers\grid\DataObjectGridCellProvider;
 use PKP\controllers\grid\GridColumn;
 use PKP\controllers\grid\GridHandler;
 use PKP\core\DataObject;
-use PKP\core\PKPString;
-use PKP\facades\Locale;
+use PKP\core\enums\DateFormat;
 use PKP\note\Note;
 use PKP\submissionFile\SubmissionFile;
 
@@ -65,11 +64,10 @@ class QueryNotesGridCellProvider extends DataObjectGridCellProvider
         assert(($element instanceof DataObject || $element instanceof Model) && !empty($columnId));
         /** @var Note $element */
         $user = $element->user;
-        $datetimeFormatShort = PKPString::convertStrftimeFormat(Application::get()->getRequest()->getContext()->getLocalizedDateTimeFormatShort());
 
         switch ($columnId) {
             case 'from':
-                return ['label' => ($user?->getUsername() ?? '&mdash;') . '<br />' . $element->dateCreated->locale(Locale::getLocale())->translatedFormat($datetimeFormatShort)];
+                return ['label' => ($user?->getUsername() ?? '&mdash;') . '<br />' . $element->dateCreated->pkpFormat(DateFormat::DATETIME_SHORT)];
         }
 
         return parent::getTemplateVarsFromRowColumn($row, $column);

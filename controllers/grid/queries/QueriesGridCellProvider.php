@@ -16,7 +16,6 @@
 
 namespace PKP\controllers\grid\queries;
 
-use APP\core\Application;
 use APP\facades\Repo;
 use APP\submission\Submission;
 use Illuminate\Database\Eloquent\Model;
@@ -24,9 +23,8 @@ use PKP\controllers\grid\DataObjectGridCellProvider;
 use PKP\controllers\grid\GridColumn;
 use PKP\controllers\grid\GridHandler;
 use PKP\core\DataObject;
+use PKP\core\enums\DateFormat;
 use PKP\core\PKPApplication;
-use PKP\core\PKPString;
-use PKP\facades\Locale;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\AjaxAction;
 use PKP\note\Note;
@@ -81,19 +79,17 @@ class QueriesGridCellProvider extends DataObjectGridCellProvider
         $notes = Note::withAssoc(PKPApplication::ASSOC_TYPE_QUERY, $element->id)
             ->withSort(Note::NOTE_ORDER_ID)
             ->lazy();
-        $context = Application::get()->getRequest()->getContext();
-        $datetimeFormatShort = PKPString::convertStrftimeFormat($context->getLocalizedDateTimeFormatShort());
 
         switch ($columnId) {
             case 'replies':
                 return ['label' => max(0, $notes->count() - 1)];
             case 'from':
-                return ['label' => ($user?->getUsername() ?? '&mdash;') . '<br />' . $headNote?->dateCreated->format($datetimeFormatShort)];
+                return ['label' => ($user?->getUsername() ?? '&mdash;') . '<br />' . $headNote?->dateCreated->pkpFormat(DateFormat::DATETIME_SHORT)];
             case 'lastReply':
                 $latestReply = $notes->first();
                 if ($latestReply && $latestReply->id != $headNote->id) {
                     $repliedUser = $latestReply->user;
-                    return ['label' => ($repliedUser?->getUsername() ?? '&mdash;') . '<br />' . $latestReply->dateCreated->format($datetimeFormatShort)];
+                    return ['label' => ($repliedUser?->getUsername() ?? '&mdash;') . '<br />' . $latestReply->dateCreated->pkpFormat(DateFormat::DATETIME_SHORT)];
                 } else {
                     return ['label' => '-'];
                 }

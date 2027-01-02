@@ -15,9 +15,8 @@
 namespace PKP\mail\mailables;
 
 use APP\facades\Repo;
-use Carbon\Carbon;
 use PKP\context\Context;
-use PKP\core\PKPString;
+use PKP\core\enums\DateFormat;
 use PKP\facades\Locale;
 use PKP\mail\Mailable;
 use PKP\mail\traits\AddsStyleToSymfonyMessage;
@@ -89,13 +88,8 @@ class UserRoleMastheadUpdateNotify extends Mailable
 
         $userGroup = Repo::userGroup()->get($this->userUserGroup->userGroupId);
         $roleName = $userGroup->getLocalizedData('name', $locale);
-        $dateFormatLong = PKPString::convertStrftimeFormat($this->context->getLocalizedDateFormatLong());
-        $startDate = $this->userUserGroup->dateStart
-            ? Carbon::parse($this->userUserGroup->dateStart)->locale($locale)->translatedFormat($dateFormatLong)
-            : null;
-        $endDate = $this->userUserGroup->dateEnd
-            ? Carbon::parse($this->userUserGroup->dateEnd)->locale($locale)->translatedFormat($dateFormatLong)
-            : null;
+        $startDate = $this->userUserGroup->dateStart?->pkpFormat(DateFormat::DATE_LONG, $this->context, $locale);
+        $endDate = $this->userUserGroup->dateEnd?->pkpFormat(DateFormat::DATE_LONG, $this->context, $locale);
 
         if ($startDate && $endDate) {
             $role = __('emailTemplate.variable.userRoleMastheadUpdateNotify.roleNameAndDates.value', [

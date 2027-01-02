@@ -14,8 +14,10 @@
 
 namespace PKP\mail\mailables;
 
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use PKP\context\Context;
+use PKP\core\enums\DateFormat;
 use PKP\facades\Locale;
 use PKP\identity\Identity;
 use PKP\invitation\core\enums\InvitationAction;
@@ -133,7 +135,7 @@ class UserRoleAssignmentInvitationNotify extends Mailable
             $sectionEndingDate = __(
                 'emails.userRoleAssignmentInvitationNotify.userGroupSectionEndingDate',
                 [
-                    'dateEnd' => $userUserGroup->dateEnd
+                    'dateEnd' => Carbon::pkpParse($userUserGroup->dateEnd)?->pkpFormat(DateFormat::DATE_SHORT, $context, $locale)
                 ]
             );
         }
@@ -164,7 +166,7 @@ class UserRoleAssignmentInvitationNotify extends Mailable
             [
                 'sectionNumber' => $count,
                 'sectionName' => $userGroup->getLocalizedData('name', $locale),
-                'dateStart' => $userUserGroup->dateStart,
+                'dateStart' => Carbon::pkpParse($userUserGroup->dateStart)?->pkpFormat(DateFormat::DATE_SHORT, $context, $locale),
                 'sectionEndingDate' => $sectionEndingDate,
                 'sectionMastheadAppear' => $sectionMastheadAppear
             ]
